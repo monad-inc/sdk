@@ -3423,7 +3423,7 @@
                         "uniqueItems": false
                     },
                     "max_batch_data_size": {
-                        "description": "The maximum size in KB for a single batch of data to be sent in one request. This does not effect the single payload structure.",
+                        "description": "The maximum size in KB of each request body. This does not affect the single payload structure.",
                         "type": "integer"
                     },
                     "max_batch_record_count": {
@@ -4103,9 +4103,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
-                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray"
+                    "payloadFormatJSONArray",
+                    "defaultPayloadFormat"
                 ]
             },
             "kafka.saslMechanism": {

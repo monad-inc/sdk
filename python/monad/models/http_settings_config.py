@@ -32,7 +32,7 @@ class HttpSettingsConfig(BaseModel):
     """ # noqa: E501
     endpoint: Optional[StrictStr] = Field(default=None, description="The full URL of the HTTP endpoint to send data to. Must include the scheme (http or https).")
     headers: Optional[List[HttpHeaders]] = Field(default=None, description="Non secret headers")
-    max_batch_data_size: Optional[StrictInt] = Field(default=None, description="The maximum size in KB for a single batch of data to be sent in one request. This does not effect the single payload structure.")
+    max_batch_data_size: Optional[StrictInt] = Field(default=None, description="The maximum size in KB of each request body. This does not affect the single payload structure.")
     max_batch_record_count: Optional[StrictInt] = Field(default=None, description="The maximum number of records to include in a single batch. For single payload structure, this is automatically set to 1. For other payload structures, this determines the maximum number of records sent in a single request.")
     method: Optional[StrictStr] = Field(default=None, description="The HTTP method to use for requests (GET, POST, PUT, PATCH, or DELETE).")
     payload_structure: Optional[HttpPayloadStructure] = None

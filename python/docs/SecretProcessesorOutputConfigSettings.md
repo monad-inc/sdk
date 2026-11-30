@@ -60,7 +60,7 @@ Name | Type | Description | Notes
 **log_entry_time_path** | **str** |  | 
 **log_type** | **str** |  | 
 **headers** | [**List[KafkaKafkaHeader]**](KafkaKafkaHeader.md) | Static headers to add to each Kafka message | [optional] 
-**max_batch_data_size** | **int** | The maximum size in KB for a single batch of data to be sent in one request. This does not effect the single payload structure. | [optional] 
+**max_batch_data_size** | **int** | The maximum size in KB of each request body. This does not affect the single payload structure. | [optional] 
 **max_batch_record_count** | **int** | The maximum number of records to include in a single batch. For single payload structure, this is automatically set to 1. For other payload structures, this determines the maximum number of records sent in a single request. | [optional] 
 **method** | **str** | The HTTP method to use for requests (GET, POST, PUT, PATCH, or DELETE). | [optional] 
 **payload_structure** | [**HttpPayloadStructure**](HttpPayloadStructure.md) |  | [optional] 

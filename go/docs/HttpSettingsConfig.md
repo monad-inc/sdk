@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Endpoint** | Pointer to **string** | The full URL of the HTTP endpoint to send data to. Must include the scheme (http or https). | [optional] 
 **Headers** | Pointer to [**[]HttpHeaders**](HttpHeaders.md) | Non secret headers | [optional] 
-**MaxBatchDataSize** | Pointer to **int32** | The maximum size in KB for a single batch of data to be sent in one request. This does not effect the single payload structure. | [optional] 
+**MaxBatchDataSize** | Pointer to **int32** | The maximum size in KB of each request body. This does not affect the single payload structure. | [optional] 
 **MaxBatchRecordCount** | Pointer to **int32** | The maximum number of records to include in a single batch. For single payload structure, this is automatically set to 1. For other payload structures, this determines the maximum number of records sent in a single request. | [optional] 
 **Method** | Pointer to **string** | The HTTP method to use for requests (GET, POST, PUT, PATCH, or DELETE). | [optional] 
 **PayloadStructure** | Pointer to [**HttpPayloadStructure**](HttpPayloadStructure.md) |  | [optional] 

@@ -24,7 +24,7 @@ type HttpSettingsConfig struct {
 	Endpoint *string `json:"endpoint,omitempty"`
 	// Non secret headers
 	Headers []HttpHeaders `json:"headers,omitempty"`
-	// The maximum size in KB for a single batch of data to be sent in one request. This does not effect the single payload structure.
+	// The maximum size in KB of each request body. This does not affect the single payload structure.
 	MaxBatchDataSize *int32 `json:"max_batch_data_size,omitempty"`
 	// The maximum number of records to include in a single batch. For single payload structure, this is automatically set to 1. For other payload structures, this determines the maximum number of records sent in a single request.
 	MaxBatchRecordCount *int32 `json:"max_batch_record_count,omitempty"`

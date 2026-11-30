@@ -154,7 +154,7 @@ public class HttpSettingsConfig {
   }
 
   /**
-   * The maximum size in KB for a single batch of data to be sent in one request. This does not effect the single payload structure.
+   * The maximum size in KB of each request body. This does not affect the single payload structure.
    * @return maxBatchDataSize
    */
   @javax.annotation.Nullable
