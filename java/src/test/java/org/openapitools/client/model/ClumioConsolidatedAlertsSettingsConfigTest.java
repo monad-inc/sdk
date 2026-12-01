@@ -38,6 +38,14 @@ public class ClumioConsolidatedAlertsSettingsConfigTest {
     }
 
     /**
+     * Test the property 'alertStatus'
+     */
+    @Test
+    public void alertStatusTest() {
+        // TODO: test alertStatus
+    }
+
+    /**
      * Test the property 'backfillStartTime'
      */
     @Test

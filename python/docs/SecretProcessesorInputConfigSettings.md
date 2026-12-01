@@ -72,6 +72,7 @@ Name | Type | Description | Notes
 **zone_id** | **str** | Cloudflare Zone ID | [optional] 
 **fields** | **List[str]** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. | [optional] 
 **filter_my_scans** | **bool** | Filter to only show scans created by the current API token | [optional] 
+**alert_status** | **str** | Filter by alert status (active, cleared) | [optional] 
 **parent_entity_id** | **str** | The system-generated ID of the parent entity that is associated with the primary entity affected by the alert. | [optional] 
 **parent_entity_type** | **str** | The system-generated name of the parent entity that is associated with the primary entity affected by the alert. | [optional] 
 **api_key_id** | **str** | API Key ID for authentication | 

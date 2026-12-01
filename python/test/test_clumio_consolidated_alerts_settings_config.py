@@ -36,6 +36,7 @@ class TestClumioConsolidatedAlertsSettingsConfig(unittest.TestCase):
         model = ClumioConsolidatedAlertsSettingsConfig()
         if include_optional:
             return ClumioConsolidatedAlertsSettingsConfig(
+                alert_status = 'active',
                 backfill_start_time = '',
                 parent_entity_id = '',
                 parent_entity_type = '',

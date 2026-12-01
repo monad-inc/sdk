@@ -50,6 +50,63 @@ import org.openapitools.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0")
 public class ClumioConsolidatedAlertsSettingsConfig {
+  /**
+   * Filter by alert status (active, cleared)
+   */
+  @JsonAdapter(AlertStatusEnum.Adapter.class)
+  public enum AlertStatusEnum {
+    ACTIVE("active"),
+    
+    CLEARED("cleared");
+
+    private String value;
+
+    AlertStatusEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static AlertStatusEnum fromValue(String value) {
+      for (AlertStatusEnum b : AlertStatusEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<AlertStatusEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final AlertStatusEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public AlertStatusEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return AlertStatusEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      AlertStatusEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_ALERT_STATUS = "alert_status";
+  @SerializedName(SERIALIZED_NAME_ALERT_STATUS)
+  @javax.annotation.Nullable
+  private AlertStatusEnum alertStatus;
+
   public static final String SERIALIZED_NAME_BACKFILL_START_TIME = "backfill_start_time";
   @SerializedName(SERIALIZED_NAME_BACKFILL_START_TIME)
   @javax.annotation.Nullable
@@ -77,6 +134,25 @@ public class ClumioConsolidatedAlertsSettingsConfig {
 
   public ClumioConsolidatedAlertsSettingsConfig() {
   }
+
+  public ClumioConsolidatedAlertsSettingsConfig alertStatus(@javax.annotation.Nullable AlertStatusEnum alertStatus) {
+    this.alertStatus = alertStatus;
+    return this;
+  }
+
+  /**
+   * Filter by alert status (active, cleared)
+   * @return alertStatus
+   */
+  @javax.annotation.Nullable
+  public AlertStatusEnum getAlertStatus() {
+    return alertStatus;
+  }
+
+  public void setAlertStatus(@javax.annotation.Nullable AlertStatusEnum alertStatus) {
+    this.alertStatus = alertStatus;
+  }
+
 
   public ClumioConsolidatedAlertsSettingsConfig backfillStartTime(@javax.annotation.Nullable String backfillStartTime) {
     this.backfillStartTime = backfillStartTime;
@@ -183,7 +259,8 @@ public class ClumioConsolidatedAlertsSettingsConfig {
       return false;
     }
     ClumioConsolidatedAlertsSettingsConfig clumioConsolidatedAlertsSettingsConfig = (ClumioConsolidatedAlertsSettingsConfig) o;
-    return Objects.equals(this.backfillStartTime, clumioConsolidatedAlertsSettingsConfig.backfillStartTime) &&
+    return Objects.equals(this.alertStatus, clumioConsolidatedAlertsSettingsConfig.alertStatus) &&
+        Objects.equals(this.backfillStartTime, clumioConsolidatedAlertsSettingsConfig.backfillStartTime) &&
         Objects.equals(this.parentEntityId, clumioConsolidatedAlertsSettingsConfig.parentEntityId) &&
         Objects.equals(this.parentEntityType, clumioConsolidatedAlertsSettingsConfig.parentEntityType) &&
         Objects.equals(this.region, clumioConsolidatedAlertsSettingsConfig.region) &&
@@ -192,13 +269,14 @@ public class ClumioConsolidatedAlertsSettingsConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(backfillStartTime, parentEntityId, parentEntityType, region, useSyntheticData);
+    return Objects.hash(alertStatus, backfillStartTime, parentEntityId, parentEntityType, region, useSyntheticData);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ClumioConsolidatedAlertsSettingsConfig {\n");
+    sb.append("    alertStatus: ").append(toIndentedString(alertStatus)).append("\n");
     sb.append("    backfillStartTime: ").append(toIndentedString(backfillStartTime)).append("\n");
     sb.append("    parentEntityId: ").append(toIndentedString(parentEntityId)).append("\n");
     sb.append("    parentEntityType: ").append(toIndentedString(parentEntityType)).append("\n");
@@ -222,7 +300,7 @@ public class ClumioConsolidatedAlertsSettingsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("backfill_start_time", "parent_entity_id", "parent_entity_type", "region", "use_synthetic_data"));
+    openapiFields = new HashSet<String>(Arrays.asList("alert_status", "backfill_start_time", "parent_entity_id", "parent_entity_type", "region", "use_synthetic_data"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -249,6 +327,13 @@ public class ClumioConsolidatedAlertsSettingsConfig {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("alert_status") != null && !jsonObj.get("alert_status").isJsonNull()) && !jsonObj.get("alert_status").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `alert_status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("alert_status").toString()));
+      }
+      // validate the optional field `alert_status`
+      if (jsonObj.get("alert_status") != null && !jsonObj.get("alert_status").isJsonNull()) {
+        AlertStatusEnum.validateJsonElement(jsonObj.get("alert_status"));
+      }
       if ((jsonObj.get("backfill_start_time") != null && !jsonObj.get("backfill_start_time").isJsonNull()) && !jsonObj.get("backfill_start_time").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `backfill_start_time` to be a primitive type in the JSON string but got `%s`", jsonObj.get("backfill_start_time").toString()));
       }

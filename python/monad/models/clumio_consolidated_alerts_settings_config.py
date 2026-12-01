@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,12 +28,23 @@ class ClumioConsolidatedAlertsSettingsConfig(BaseModel):
     """
     Clumio Alerts settings
     """ # noqa: E501
+    alert_status: Optional[StrictStr] = Field(default=None, description="Filter by alert status (active, cleared)")
     backfill_start_time: Optional[StrictStr] = Field(default=None, description="Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.")
     parent_entity_id: Optional[StrictStr] = Field(default=None, description="The system-generated ID of the parent entity that is associated with the primary entity affected by the alert.")
     parent_entity_type: Optional[StrictStr] = Field(default=None, description="The system-generated name of the parent entity that is associated with the primary entity affected by the alert.")
     region: Optional[StrictStr] = Field(default=None, description="The region associated with your Clumio account")
     use_synthetic_data: Optional[StrictBool] = Field(default=None, description="Generate synthetic demo data instead of connecting to the real data source.")
-    __properties: ClassVar[List[str]] = ["backfill_start_time", "parent_entity_id", "parent_entity_type", "region", "use_synthetic_data"]
+    __properties: ClassVar[List[str]] = ["alert_status", "backfill_start_time", "parent_entity_id", "parent_entity_type", "region", "use_synthetic_data"]
+
+    @field_validator('alert_status')
+    def alert_status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['active', 'cleared']):
+            raise ValueError("must be one of enum values ('active', 'cleared')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +97,7 @@ class ClumioConsolidatedAlertsSettingsConfig(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "alert_status": obj.get("alert_status"),
             "backfill_start_time": obj.get("backfill_start_time"),
             "parent_entity_id": obj.get("parent_entity_id"),
             "parent_entity_type": obj.get("parent_entity_type"),

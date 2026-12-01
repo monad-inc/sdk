@@ -74,6 +74,7 @@
 |**zoneId** | **String** | Cloudflare Zone ID |  [optional] |
 |**fields** | **List&lt;String&gt;** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. |  [optional] |
 |**filterMyScans** | **Boolean** | Filter to only show scans created by the current API token |  [optional] |
+|**alertStatus** | [**AlertStatusEnum**](#AlertStatusEnum) | Filter by alert status (active, cleared) |  [optional] |
 |**parentEntityId** | **String** | The system-generated ID of the parent entity that is associated with the primary entity affected by the alert. |  [optional] |
 |**parentEntityType** | **String** | The system-generated name of the parent entity that is associated with the primary entity affected by the alert. |  [optional] |
 |**apiKeyId** | **String** | API Key ID for authentication |  |
@@ -185,6 +186,15 @@
 | FLAT_HIVE_COMPLIANT | &quot;flat hive compliant&quot; |
 | HIVE_COMPLIANT | &quot;hive compliant&quot; |
 | SIMPLE_DATE | &quot;simple date&quot; |
+
+
+
+## Enum: AlertStatusEnum
+
+| Name | Value |
+|---- | -----|
+| ACTIVE | &quot;active&quot; |
+| CLEARED | &quot;cleared&quot; |
 
 
 

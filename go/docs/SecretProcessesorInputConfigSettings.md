@@ -71,6 +71,7 @@ Name | Type | Description | Notes
 **ZoneId** | Pointer to **string** | Cloudflare Zone ID | [optional] 
 **Fields** | Pointer to **[]string** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. | [optional] 
 **FilterMyScans** | Pointer to **bool** | Filter to only show scans created by the current API token | [optional] 
+**AlertStatus** | Pointer to **string** | Filter by alert status (active, cleared) | [optional] 
 **ParentEntityId** | Pointer to **string** | The system-generated ID of the parent entity that is associated with the primary entity affected by the alert. | [optional] 
 **ParentEntityType** | Pointer to **string** | The system-generated name of the parent entity that is associated with the primary entity affected by the alert. | [optional] 
 **ApiKeyId** | **string** | API Key ID for authentication | 
@@ -1767,6 +1768,31 @@ SetFilterMyScans sets FilterMyScans field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasFilterMyScans() bool`
 
 HasFilterMyScans returns a boolean if a field has been set.
+
+### GetAlertStatus
+
+`func (o *SecretProcessesorInputConfigSettings) GetAlertStatus() string`
+
+GetAlertStatus returns the AlertStatus field if non-nil, zero value otherwise.
+
+### GetAlertStatusOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetAlertStatusOk() (*string, bool)`
+
+GetAlertStatusOk returns a tuple with the AlertStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAlertStatus
+
+`func (o *SecretProcessesorInputConfigSettings) SetAlertStatus(v string)`
+
+SetAlertStatus sets AlertStatus field to given value.
+
+### HasAlertStatus
+
+`func (o *SecretProcessesorInputConfigSettings) HasAlertStatus() bool`
+
+HasAlertStatus returns a boolean if a field has been set.
 
 ### GetParentEntityId
 

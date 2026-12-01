@@ -17,6 +17,10 @@ import { HttpFile } from '../http/http';
 */
 export class ClumioConsolidatedAlertsSettingsConfig {
     /**
+    * Filter by alert status (active, cleared)
+    */
+    'alertStatus'?: ClumioConsolidatedAlertsSettingsConfigAlertStatusEnum;
+    /**
     * Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.
     */
     'backfillStartTime'?: string;
@@ -42,6 +46,12 @@ export class ClumioConsolidatedAlertsSettingsConfig {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "alertStatus",
+            "baseName": "alert_status",
+            "type": "ClumioConsolidatedAlertsSettingsConfigAlertStatusEnum",
+            "format": ""
+        },
         {
             "name": "backfillStartTime",
             "baseName": "backfill_start_time",
@@ -80,3 +90,9 @@ export class ClumioConsolidatedAlertsSettingsConfig {
     public constructor() {
     }
 }
+
+export enum ClumioConsolidatedAlertsSettingsConfigAlertStatusEnum {
+    Active = 'active',
+    Cleared = 'cleared'
+}
+

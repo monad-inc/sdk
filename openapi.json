@@ -1559,6 +1559,14 @@
             "clumio_consolidated_alerts.SettingsConfig": {
                 "description": "Clumio Alerts settings",
                 "properties": {
+                    "alert_status": {
+                        "description": "Filter by alert status (active, cleared)",
+                        "enum": [
+                            "active",
+                            "cleared"
+                        ],
+                        "type": "string"
+                    },
                     "backfill_start_time": {
                         "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
                         "type": "string"

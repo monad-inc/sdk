@@ -705,7 +705,7 @@ import { CloudtrailSettingsConfig } from '../models/CloudtrailSettingsConfig';
 import { ClumioAuditLogsSecretsConfig } from '../models/ClumioAuditLogsSecretsConfig';
 import { ClumioAuditLogsSettingsConfig } from '../models/ClumioAuditLogsSettingsConfig';
 import { ClumioConsolidatedAlertsSecretsConfig } from '../models/ClumioConsolidatedAlertsSecretsConfig';
-import { ClumioConsolidatedAlertsSettingsConfig } from '../models/ClumioConsolidatedAlertsSettingsConfig';
+import { ClumioConsolidatedAlertsSettingsConfig, ClumioConsolidatedAlertsSettingsConfigAlertStatusEnum        } from '../models/ClumioConsolidatedAlertsSettingsConfig';
 import { CommonAuthConfig  , CommonAuthConfigTypeEnum   } from '../models/CommonAuthConfig';
 import { CommonAuthType } from '../models/CommonAuthType';
 import { CommonGitHubAppVariant } from '../models/CommonGitHubAppVariant';
@@ -1285,6 +1285,7 @@ let enumsMap: Set<string> = new Set<string>([
     "Awssqss3SettingsConfigCompressionEnum",
     "Awssqss3SettingsConfigFormatEnum",
     "BlastradiusSeverity",
+    "ClumioConsolidatedAlertsSettingsConfigAlertStatusEnum",
     "CommonAuthConfigTypeEnum",
     "CommonAuthType",
     "ConvertTimestampParseErrorMode",
@@ -1346,6 +1347,7 @@ let enumsMap: Set<string> = new Set<string>([
     "SecretProcessesorInputConfigSettingsCompressionEnum",
     "SecretProcessesorInputConfigSettingsFormatEnum",
     "SecretProcessesorInputConfigSettingsPartitionFormatEnum",
+    "SecretProcessesorInputConfigSettingsAlertStatusEnum",
     "SecretProcessesorInputConfigSettingsCategoryEnum",
     "SecretProcessesorInputConfigSettingsLogTypeEnum",
     "SecretProcessesorOutputConfigSettingsCompressionEnum",

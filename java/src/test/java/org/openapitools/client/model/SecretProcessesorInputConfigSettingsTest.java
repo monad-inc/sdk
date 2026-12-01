@@ -662,6 +662,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'alertStatus'
+     */
+    @Test
+    public void alertStatusTest() {
+        // TODO: test alertStatus
+    }
+
+    /**
      * Test the property 'parentEntityId'
      */
     @Test

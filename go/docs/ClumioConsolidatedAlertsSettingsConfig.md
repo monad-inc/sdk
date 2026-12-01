@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AlertStatus** | Pointer to **string** | Filter by alert status (active, cleared) | [optional] 
 **BackfillStartTime** | Pointer to **string** | Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental. | [optional] 
 **ParentEntityId** | Pointer to **string** | The system-generated ID of the parent entity that is associated with the primary entity affected by the alert. | [optional] 
 **ParentEntityType** | Pointer to **string** | The system-generated name of the parent entity that is associated with the primary entity affected by the alert. | [optional] 
@@ -28,6 +29,31 @@ will change when the set of required properties is changed
 NewClumioConsolidatedAlertsSettingsConfigWithDefaults instantiates a new ClumioConsolidatedAlertsSettingsConfig object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAlertStatus
+
+`func (o *ClumioConsolidatedAlertsSettingsConfig) GetAlertStatus() string`
+
+GetAlertStatus returns the AlertStatus field if non-nil, zero value otherwise.
+
+### GetAlertStatusOk
+
+`func (o *ClumioConsolidatedAlertsSettingsConfig) GetAlertStatusOk() (*string, bool)`
+
+GetAlertStatusOk returns a tuple with the AlertStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAlertStatus
+
+`func (o *ClumioConsolidatedAlertsSettingsConfig) SetAlertStatus(v string)`
+
+SetAlertStatus sets AlertStatus field to given value.
+
+### HasAlertStatus
+
+`func (o *ClumioConsolidatedAlertsSettingsConfig) HasAlertStatus() bool`
+
+HasAlertStatus returns a boolean if a field has been set.
 
 ### GetBackfillStartTime
 

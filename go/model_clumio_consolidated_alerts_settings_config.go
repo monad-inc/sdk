@@ -20,6 +20,8 @@ var _ MappedNullable = &ClumioConsolidatedAlertsSettingsConfig{}
 
 // ClumioConsolidatedAlertsSettingsConfig Clumio Alerts settings
 type ClumioConsolidatedAlertsSettingsConfig struct {
+	// Filter by alert status (active, cleared)
+	AlertStatus *string `json:"alert_status,omitempty"`
 	// Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.
 	BackfillStartTime *string `json:"backfill_start_time,omitempty"`
 	// The system-generated ID of the parent entity that is associated with the primary entity affected by the alert.
@@ -47,6 +49,38 @@ func NewClumioConsolidatedAlertsSettingsConfig() *ClumioConsolidatedAlertsSettin
 func NewClumioConsolidatedAlertsSettingsConfigWithDefaults() *ClumioConsolidatedAlertsSettingsConfig {
 	this := ClumioConsolidatedAlertsSettingsConfig{}
 	return &this
+}
+
+// GetAlertStatus returns the AlertStatus field value if set, zero value otherwise.
+func (o *ClumioConsolidatedAlertsSettingsConfig) GetAlertStatus() string {
+	if o == nil || IsNil(o.AlertStatus) {
+		var ret string
+		return ret
+	}
+	return *o.AlertStatus
+}
+
+// GetAlertStatusOk returns a tuple with the AlertStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClumioConsolidatedAlertsSettingsConfig) GetAlertStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.AlertStatus) {
+		return nil, false
+	}
+	return o.AlertStatus, true
+}
+
+// HasAlertStatus returns a boolean if a field has been set.
+func (o *ClumioConsolidatedAlertsSettingsConfig) HasAlertStatus() bool {
+	if o != nil && !IsNil(o.AlertStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetAlertStatus gets a reference to the given string and assigns it to the AlertStatus field.
+func (o *ClumioConsolidatedAlertsSettingsConfig) SetAlertStatus(v string) {
+	o.AlertStatus = &v
 }
 
 // GetBackfillStartTime returns the BackfillStartTime field value if set, zero value otherwise.
@@ -219,6 +253,9 @@ func (o ClumioConsolidatedAlertsSettingsConfig) MarshalJSON() ([]byte, error) {
 
 func (o ClumioConsolidatedAlertsSettingsConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AlertStatus) {
+		toSerialize["alert_status"] = o.AlertStatus
+	}
 	if !IsNil(o.BackfillStartTime) {
 		toSerialize["backfill_start_time"] = o.BackfillStartTime
 	}
