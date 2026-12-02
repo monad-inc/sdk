@@ -116,7 +116,7 @@
 |**stage** | **String** | The name of the Snowflake stage where the data will be copied to. The connector creates or replaces the stage. |  [optional] |
 |**warehouse** | **String** | The Snowflake virtual warehouse to use for executing queries and processing data. |  [optional] |
 |**channelPrefix** | **String** | Optional prefix for the channel name. Channels are named \&quot;{prefix}_{instanceID}_{i}\&quot; where instanceID is a fresh random ID per connector instance. |  [optional] |
-|**pipe** | **String** | The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE &#x3D;&gt; &#39;STREAMING&#39;)). |  |
+|**pipe** | **String** | The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE &#x3D;&gt; &#39;STREAMING&#39;)), or the table&#39;s default pipe \&quot;&lt;TABLE&gt;-STREAMING\&quot;. |  |
 |**privateKey** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**allowInsecure** | **Boolean** | Skip TLS verification. Not recommended outside local testing. |  [optional] |
 |**source** | **String** | The source set on every event, used as-is. If left empty, the token&#39;s default source applies. |  [optional] |

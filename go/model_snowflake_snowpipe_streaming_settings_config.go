@@ -29,7 +29,7 @@ type SnowflakeSnowpipeStreamingSettingsConfig struct {
 	ChannelPrefix *string `json:"channel_prefix,omitempty"`
 	// The Snowflake database that contains the target pipe.
 	Database string `json:"database"`
-	// The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE => 'STREAMING')).
+	// The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE => 'STREAMING')), or the table's default pipe \"<TABLE>-STREAMING\".
 	Pipe string `json:"pipe"`
 	PrivateKey ModelsSecret `json:"private_key"`
 	// The schema within the database that contains the target pipe.

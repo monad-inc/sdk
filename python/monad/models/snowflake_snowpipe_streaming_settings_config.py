@@ -34,7 +34,7 @@ class SnowflakeSnowpipeStreamingSettingsConfig(BaseModel):
     batch_config: Optional[BatchConfigBatchConfig] = None
     channel_prefix: Optional[StrictStr] = Field(default=None, description="Optional prefix for the channel name. Channels are named \"{prefix}_{instanceID}_{i}\" where instanceID is a fresh random ID per connector instance.")
     database: StrictStr = Field(description="The Snowflake database that contains the target pipe.")
-    pipe: StrictStr = Field(description="The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE => 'STREAMING')).")
+    pipe: StrictStr = Field(description="The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE => 'STREAMING')), or the table's default pipe \"<TABLE>-STREAMING\".")
     private_key: ModelsSecret
     var_schema: StrictStr = Field(description="The schema within the database that contains the target pipe.", alias="schema")
     user: StrictStr = Field(description="The username of the Snowflake account used to authenticate. The user's DEFAULT_ROLE must be set to a role with access to the pipe.")

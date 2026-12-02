@@ -177,7 +177,7 @@ public class SnowflakeSnowpipeStreamingSettingsConfig {
   }
 
   /**
-   * The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE &#x3D;&gt; &#39;STREAMING&#39;)).
+   * The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE &#x3D;&gt; &#39;STREAMING&#39;)), or the table&#39;s default pipe \&quot;&lt;TABLE&gt;-STREAMING\&quot;.
    * @return pipe
    */
   @javax.annotation.Nonnull

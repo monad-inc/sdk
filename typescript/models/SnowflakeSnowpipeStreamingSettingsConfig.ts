@@ -32,7 +32,7 @@ export class SnowflakeSnowpipeStreamingSettingsConfig {
     */
     'database': string;
     /**
-    * The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE => \'STREAMING\')).
+    * The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE => \'STREAMING\')), or the table\'s default pipe \"<TABLE>-STREAMING\".
     */
     'pipe': string;
     'privateKey': ModelsSecret;

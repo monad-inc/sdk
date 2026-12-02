@@ -4111,9 +4111,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
-                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray"
+                    "payloadFormatJSONArray",
+                    "defaultPayloadFormat"
                 ]
             },
             "kafka.saslMechanism": {
@@ -11894,7 +11894,7 @@
                         "type": "string"
                     },
                     "pipe": {
-                        "description": "The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE =\u003e 'STREAMING')).",
+                        "description": "The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE =\u003e 'STREAMING')), or the table's default pipe \"\u003cTABLE\u003e-STREAMING\".",
                         "type": "string"
                     },
                     "private_key": {
