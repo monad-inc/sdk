@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 
-import { CommonAuthConfig } from '../models/CommonAuthConfig';
 import { GithubActionsWorkflowLogsWebhookScopeConfig } from '../models/GithubActionsWorkflowLogsWebhookScopeConfig';
+import { GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig } from '../models/GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig';
 import { ModelsSecret } from '../models/ModelsSecret';
 import { HttpFile } from '../http/http';
 
 export class GithubActionsWorkflowLogsWebhookSettingsConfig {
-    'authConfig'?: CommonAuthConfig;
+    'authConfig'?: GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig;
     'scope'?: GithubActionsWorkflowLogsWebhookScopeConfig;
     'webhookSecret': ModelsSecret;
 
@@ -28,7 +28,7 @@ export class GithubActionsWorkflowLogsWebhookSettingsConfig {
         {
             "name": "authConfig",
             "baseName": "auth_config",
-            "type": "CommonAuthConfig",
+            "type": "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig",
             "format": ""
         },
         {

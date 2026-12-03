@@ -17,38 +17,38 @@ import (
 	"fmt"
 )
 
-// checks if the CommonAuthConfig type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &CommonAuthConfig{}
+// checks if the GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig{}
 
-// CommonAuthConfig AuthConfig downloads logs; needs actions:read on the scoped repos.
-type CommonAuthConfig struct {
+// GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig AuthConfig downloads logs; needs actions:read on the scoped repos.
+type GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig struct {
 	GithubApp *CommonGitHubAppVariant `json:"github_app,omitempty"`
 	PersonalAccessToken *CommonPersonalAccessTokenVariant `json:"personal_access_token,omitempty"`
 	Type string `json:"type"`
 }
 
-type _CommonAuthConfig CommonAuthConfig
+type _GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
 
-// NewCommonAuthConfig instantiates a new CommonAuthConfig object
+// NewGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig instantiates a new GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCommonAuthConfig(type_ string) *CommonAuthConfig {
-	this := CommonAuthConfig{}
+func NewGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig(type_ string) *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig {
+	this := GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig{}
 	this.Type = type_
 	return &this
 }
 
-// NewCommonAuthConfigWithDefaults instantiates a new CommonAuthConfig object
+// NewGithubComMonadIncInputsPkgInputsGithubCommonAuthConfigWithDefaults instantiates a new GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewCommonAuthConfigWithDefaults() *CommonAuthConfig {
-	this := CommonAuthConfig{}
+func NewGithubComMonadIncInputsPkgInputsGithubCommonAuthConfigWithDefaults() *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig {
+	this := GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig{}
 	return &this
 }
 
 // GetGithubApp returns the GithubApp field value if set, zero value otherwise.
-func (o *CommonAuthConfig) GetGithubApp() CommonGitHubAppVariant {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) GetGithubApp() CommonGitHubAppVariant {
 	if o == nil || IsNil(o.GithubApp) {
 		var ret CommonGitHubAppVariant
 		return ret
@@ -58,7 +58,7 @@ func (o *CommonAuthConfig) GetGithubApp() CommonGitHubAppVariant {
 
 // GetGithubAppOk returns a tuple with the GithubApp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CommonAuthConfig) GetGithubAppOk() (*CommonGitHubAppVariant, bool) {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) GetGithubAppOk() (*CommonGitHubAppVariant, bool) {
 	if o == nil || IsNil(o.GithubApp) {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *CommonAuthConfig) GetGithubAppOk() (*CommonGitHubAppVariant, bool) {
 }
 
 // HasGithubApp returns a boolean if a field has been set.
-func (o *CommonAuthConfig) HasGithubApp() bool {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) HasGithubApp() bool {
 	if o != nil && !IsNil(o.GithubApp) {
 		return true
 	}
@@ -75,12 +75,12 @@ func (o *CommonAuthConfig) HasGithubApp() bool {
 }
 
 // SetGithubApp gets a reference to the given CommonGitHubAppVariant and assigns it to the GithubApp field.
-func (o *CommonAuthConfig) SetGithubApp(v CommonGitHubAppVariant) {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) SetGithubApp(v CommonGitHubAppVariant) {
 	o.GithubApp = &v
 }
 
 // GetPersonalAccessToken returns the PersonalAccessToken field value if set, zero value otherwise.
-func (o *CommonAuthConfig) GetPersonalAccessToken() CommonPersonalAccessTokenVariant {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) GetPersonalAccessToken() CommonPersonalAccessTokenVariant {
 	if o == nil || IsNil(o.PersonalAccessToken) {
 		var ret CommonPersonalAccessTokenVariant
 		return ret
@@ -90,7 +90,7 @@ func (o *CommonAuthConfig) GetPersonalAccessToken() CommonPersonalAccessTokenVar
 
 // GetPersonalAccessTokenOk returns a tuple with the PersonalAccessToken field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CommonAuthConfig) GetPersonalAccessTokenOk() (*CommonPersonalAccessTokenVariant, bool) {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) GetPersonalAccessTokenOk() (*CommonPersonalAccessTokenVariant, bool) {
 	if o == nil || IsNil(o.PersonalAccessToken) {
 		return nil, false
 	}
@@ -98,7 +98,7 @@ func (o *CommonAuthConfig) GetPersonalAccessTokenOk() (*CommonPersonalAccessToke
 }
 
 // HasPersonalAccessToken returns a boolean if a field has been set.
-func (o *CommonAuthConfig) HasPersonalAccessToken() bool {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) HasPersonalAccessToken() bool {
 	if o != nil && !IsNil(o.PersonalAccessToken) {
 		return true
 	}
@@ -107,12 +107,12 @@ func (o *CommonAuthConfig) HasPersonalAccessToken() bool {
 }
 
 // SetPersonalAccessToken gets a reference to the given CommonPersonalAccessTokenVariant and assigns it to the PersonalAccessToken field.
-func (o *CommonAuthConfig) SetPersonalAccessToken(v CommonPersonalAccessTokenVariant) {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) SetPersonalAccessToken(v CommonPersonalAccessTokenVariant) {
 	o.PersonalAccessToken = &v
 }
 
 // GetType returns the Type field value
-func (o *CommonAuthConfig) GetType() string {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) GetType() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -123,7 +123,7 @@ func (o *CommonAuthConfig) GetType() string {
 
 // GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
-func (o *CommonAuthConfig) GetTypeOk() (*string, bool) {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) GetTypeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -131,11 +131,11 @@ func (o *CommonAuthConfig) GetTypeOk() (*string, bool) {
 }
 
 // SetType sets field value
-func (o *CommonAuthConfig) SetType(v string) {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) SetType(v string) {
 	o.Type = v
 }
 
-func (o CommonAuthConfig) MarshalJSON() ([]byte, error) {
+func (o GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -143,7 +143,7 @@ func (o CommonAuthConfig) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o CommonAuthConfig) ToMap() (map[string]interface{}, error) {
+func (o GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.GithubApp) {
 		toSerialize["github_app"] = o.GithubApp
@@ -155,7 +155,7 @@ func (o CommonAuthConfig) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-func (o *CommonAuthConfig) UnmarshalJSON(data []byte) (err error) {
+func (o *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -177,53 +177,53 @@ func (o *CommonAuthConfig) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varCommonAuthConfig := _CommonAuthConfig{}
+	varGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig := _GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCommonAuthConfig)
+	err = decoder.Decode(&varGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig)
 
 	if err != nil {
 		return err
 	}
 
-	*o = CommonAuthConfig(varCommonAuthConfig)
+	*o = GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig(varGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig)
 
 	return err
 }
 
-type NullableCommonAuthConfig struct {
-	value *CommonAuthConfig
+type NullableGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig struct {
+	value *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
 	isSet bool
 }
 
-func (v NullableCommonAuthConfig) Get() *CommonAuthConfig {
+func (v NullableGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) Get() *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig {
 	return v.value
 }
 
-func (v *NullableCommonAuthConfig) Set(val *CommonAuthConfig) {
+func (v *NullableGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) Set(val *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableCommonAuthConfig) IsSet() bool {
+func (v NullableGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableCommonAuthConfig) Unset() {
+func (v *NullableGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableCommonAuthConfig(val *CommonAuthConfig) *NullableCommonAuthConfig {
-	return &NullableCommonAuthConfig{value: val, isSet: true}
+func NewNullableGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig(val *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) *NullableGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig {
+	return &NullableGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig{value: val, isSet: true}
 }
 
-func (v NullableCommonAuthConfig) MarshalJSON() ([]byte, error) {
+func (v NullableGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableCommonAuthConfig) UnmarshalJSON(src []byte) error {
+func (v *NullableGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

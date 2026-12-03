@@ -15,10 +15,10 @@
 
 import unittest
 
-from monad.models.common_auth_config import CommonAuthConfig
+from monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common_auth_config import GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
 
-class TestCommonAuthConfig(unittest.TestCase):
-    """CommonAuthConfig unit test stubs"""
+class TestGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig(unittest.TestCase):
+    """GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,16 +26,16 @@ class TestCommonAuthConfig(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> CommonAuthConfig:
-        """Test CommonAuthConfig
+    def make_instance(self, include_optional) -> GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig:
+        """Test GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `CommonAuthConfig`
+        # uncomment below to create an instance of `GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig`
         """
-        model = CommonAuthConfig()
+        model = GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig()
         if include_optional:
-            return CommonAuthConfig(
+            return GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig(
                 github_app = monad.models.common/git_hub_app_variant.common.GitHubAppVariant(
                     client_id = '', 
                     installation_id = '', 
@@ -69,13 +69,13 @@ class TestCommonAuthConfig(unittest.TestCase):
                 type = 'personal_access_token'
             )
         else:
-            return CommonAuthConfig(
+            return GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig(
                 type = 'personal_access_token',
         )
         """
 
-    def testCommonAuthConfig(self):
-        """Test CommonAuthConfig"""
+    def testGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig(self):
+        """Test GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

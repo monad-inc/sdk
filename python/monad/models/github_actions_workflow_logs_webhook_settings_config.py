@@ -20,8 +20,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
-from monad.models.common_auth_config import CommonAuthConfig
 from monad.models.github_actions_workflow_logs_webhook_scope_config import GithubActionsWorkflowLogsWebhookScopeConfig
+from monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common_auth_config import GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
 from monad.models.models_secret import ModelsSecret
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,7 +31,7 @@ class GithubActionsWorkflowLogsWebhookSettingsConfig(BaseModel):
     """
     GithubActionsWorkflowLogsWebhookSettingsConfig
     """ # noqa: E501
-    auth_config: Optional[CommonAuthConfig] = None
+    auth_config: Optional[GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig] = None
     scope: Optional[GithubActionsWorkflowLogsWebhookScopeConfig] = None
     webhook_secret: ModelsSecret
     __properties: ClassVar[List[str]] = ["auth_config", "scope", "webhook_secret"]
@@ -96,7 +96,7 @@ class GithubActionsWorkflowLogsWebhookSettingsConfig(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "auth_config": CommonAuthConfig.from_dict(obj["auth_config"]) if obj.get("auth_config") is not None else None,
+            "auth_config": GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.from_dict(obj["auth_config"]) if obj.get("auth_config") is not None else None,
             "scope": GithubActionsWorkflowLogsWebhookScopeConfig.from_dict(obj["scope"]) if obj.get("scope") is not None else None,
             "webhook_secret": ModelsSecret.from_dict(obj["webhook_secret"]) if obj.get("webhook_secret") is not None else None
         })

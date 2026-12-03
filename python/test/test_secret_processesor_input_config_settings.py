@@ -159,7 +159,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 workspace_id = '',
                 org_slug = '',
                 repo = '',
-                auth_config = monad.models.common/auth_config.common.AuthConfig(
+                auth_config = monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common/auth_config.github_com_monad-inc_inputs_pkg_inputs_github_common.AuthConfig(
                     github_app = monad.models.common/git_hub_app_variant.common.GitHubAppVariant(
                         client_id = '', 
                         installation_id = '', 

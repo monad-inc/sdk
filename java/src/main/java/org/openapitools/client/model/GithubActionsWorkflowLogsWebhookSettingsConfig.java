@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import org.openapitools.client.model.CommonAuthConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookScopeConfig;
+import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig;
 import org.openapitools.client.model.ModelsSecret;
 
 import com.google.gson.Gson;
@@ -56,7 +56,7 @@ public class GithubActionsWorkflowLogsWebhookSettingsConfig {
   public static final String SERIALIZED_NAME_AUTH_CONFIG = "auth_config";
   @SerializedName(SERIALIZED_NAME_AUTH_CONFIG)
   @javax.annotation.Nullable
-  private CommonAuthConfig authConfig;
+  private GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig authConfig;
 
   public static final String SERIALIZED_NAME_SCOPE = "scope";
   @SerializedName(SERIALIZED_NAME_SCOPE)
@@ -71,7 +71,7 @@ public class GithubActionsWorkflowLogsWebhookSettingsConfig {
   public GithubActionsWorkflowLogsWebhookSettingsConfig() {
   }
 
-  public GithubActionsWorkflowLogsWebhookSettingsConfig authConfig(@javax.annotation.Nullable CommonAuthConfig authConfig) {
+  public GithubActionsWorkflowLogsWebhookSettingsConfig authConfig(@javax.annotation.Nullable GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig authConfig) {
     this.authConfig = authConfig;
     return this;
   }
@@ -81,11 +81,11 @@ public class GithubActionsWorkflowLogsWebhookSettingsConfig {
    * @return authConfig
    */
   @javax.annotation.Nullable
-  public CommonAuthConfig getAuthConfig() {
+  public GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig getAuthConfig() {
     return authConfig;
   }
 
-  public void setAuthConfig(@javax.annotation.Nullable CommonAuthConfig authConfig) {
+  public void setAuthConfig(@javax.annotation.Nullable GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig authConfig) {
     this.authConfig = authConfig;
   }
 
@@ -209,7 +209,7 @@ public class GithubActionsWorkflowLogsWebhookSettingsConfig {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `auth_config`
       if (jsonObj.get("auth_config") != null && !jsonObj.get("auth_config").isJsonNull()) {
-        CommonAuthConfig.validateJsonElement(jsonObj.get("auth_config"));
+        GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.validateJsonElement(jsonObj.get("auth_config"));
       }
       // validate the optional field `scope`
       if (jsonObj.get("scope") != null && !jsonObj.get("scope").isJsonNull()) {

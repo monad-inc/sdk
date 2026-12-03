@@ -83,7 +83,7 @@ Name | Type | Description | Notes
 **workspace_id** | **str** | The workspace ID of the Log Analytics workspace | 
 **org_slug** | **str** | Cron expression for scheduling the input | 
 **repo** | **str** | A repository slug to filter full-scans by. | [optional] 
-**auth_config** | [**CommonAuthConfig**](CommonAuthConfig.md) |  | [optional] 
+**auth_config** | [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
 **scope** | [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  | [optional] 
 **webhook_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **cluster_name** | **str** | The name of the GKE cluster. | 

@@ -148,7 +148,6 @@ __all__ = [
     "ClumioAuditLogsSettingsConfig",
     "ClumioConsolidatedAlertsSecretsConfig",
     "ClumioConsolidatedAlertsSettingsConfig",
-    "CommonAuthConfig",
     "CommonAuthType",
     "CommonGitHubAppVariant",
     "CommonPersonalAccessTokenVariant",
@@ -245,6 +244,7 @@ __all__ = [
     "GithubActionsWorkflowLogsWebhookRepositoryScope",
     "GithubActionsWorkflowLogsWebhookScopeConfig",
     "GithubActionsWorkflowLogsWebhookSettingsConfig",
+    "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig",
     "GkeAuditLogsSecretsConfig",
     "GkeAuditLogsSettingsConfig",
     "GoogleCloudStorageOutputSecretsConfig",
@@ -839,7 +839,6 @@ from monad.models.clumio_audit_logs_secrets_config import ClumioAuditLogsSecrets
 from monad.models.clumio_audit_logs_settings_config import ClumioAuditLogsSettingsConfig as ClumioAuditLogsSettingsConfig
 from monad.models.clumio_consolidated_alerts_secrets_config import ClumioConsolidatedAlertsSecretsConfig as ClumioConsolidatedAlertsSecretsConfig
 from monad.models.clumio_consolidated_alerts_settings_config import ClumioConsolidatedAlertsSettingsConfig as ClumioConsolidatedAlertsSettingsConfig
-from monad.models.common_auth_config import CommonAuthConfig as CommonAuthConfig
 from monad.models.common_auth_type import CommonAuthType as CommonAuthType
 from monad.models.common_git_hub_app_variant import CommonGitHubAppVariant as CommonGitHubAppVariant
 from monad.models.common_personal_access_token_variant import CommonPersonalAccessTokenVariant as CommonPersonalAccessTokenVariant
@@ -936,6 +935,7 @@ from monad.models.github_actions_workflow_logs_webhook_organization_scope import
 from monad.models.github_actions_workflow_logs_webhook_repository_scope import GithubActionsWorkflowLogsWebhookRepositoryScope as GithubActionsWorkflowLogsWebhookRepositoryScope
 from monad.models.github_actions_workflow_logs_webhook_scope_config import GithubActionsWorkflowLogsWebhookScopeConfig as GithubActionsWorkflowLogsWebhookScopeConfig
 from monad.models.github_actions_workflow_logs_webhook_settings_config import GithubActionsWorkflowLogsWebhookSettingsConfig as GithubActionsWorkflowLogsWebhookSettingsConfig
+from monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common_auth_config import GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig as GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
 from monad.models.gke_audit_logs_secrets_config import GkeAuditLogsSecretsConfig as GkeAuditLogsSecretsConfig
 from monad.models.gke_audit_logs_settings_config import GkeAuditLogsSettingsConfig as GkeAuditLogsSettingsConfig
 from monad.models.google_cloud_storage_output_secrets_config import GoogleCloudStorageOutputSecretsConfig as GoogleCloudStorageOutputSecretsConfig

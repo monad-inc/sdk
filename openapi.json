@@ -1590,28 +1590,6 @@
                 },
                 "type": "object"
             },
-            "common.AuthConfig": {
-                "description": "AuthConfig downloads logs; needs actions:read on the scoped repos.",
-                "properties": {
-                    "github_app": {
-                        "$ref": "#/components/schemas/common.GitHubAppVariant"
-                    },
-                    "personal_access_token": {
-                        "$ref": "#/components/schemas/common.PersonalAccessTokenVariant"
-                    },
-                    "type": {
-                        "enum": [
-                            "personal_access_token",
-                            "github_app"
-                        ],
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "type"
-                ],
-                "type": "object"
-            },
             "common.AuthType": {
                 "description": "Authentication type to use",
                 "enum": [
@@ -3126,7 +3104,7 @@
             "github_actions_workflow_logs_webhook.SettingsConfig": {
                 "properties": {
                     "auth_config": {
-                        "$ref": "#/components/schemas/common.AuthConfig"
+                        "$ref": "#/components/schemas/github_com_monad-inc_inputs_pkg_inputs_github_common.AuthConfig"
                     },
                     "scope": {
                         "$ref": "#/components/schemas/github_actions_workflow_logs_webhook.ScopeConfig"
@@ -3137,6 +3115,28 @@
                 },
                 "required": [
                     "webhook_secret"
+                ],
+                "type": "object"
+            },
+            "github_com_monad-inc_inputs_pkg_inputs_github_common.AuthConfig": {
+                "description": "AuthConfig downloads logs; needs actions:read on the scoped repos.",
+                "properties": {
+                    "github_app": {
+                        "$ref": "#/components/schemas/common.GitHubAppVariant"
+                    },
+                    "personal_access_token": {
+                        "$ref": "#/components/schemas/common.PersonalAccessTokenVariant"
+                    },
+                    "type": {
+                        "enum": [
+                            "personal_access_token",
+                            "github_app"
+                        ],
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "type"
                 ],
                 "type": "object"
             },

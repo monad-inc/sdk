@@ -74,7 +74,6 @@ export * from '../models/ClumioAuditLogsSecretsConfig';
 export * from '../models/ClumioAuditLogsSettingsConfig';
 export * from '../models/ClumioConsolidatedAlertsSecretsConfig';
 export * from '../models/ClumioConsolidatedAlertsSettingsConfig';
-export * from '../models/CommonAuthConfig';
 export * from '../models/CommonAuthType';
 export * from '../models/CommonGitHubAppVariant';
 export * from '../models/CommonPersonalAccessTokenVariant';
@@ -171,6 +170,7 @@ export * from '../models/GithubActionsWorkflowLogsWebhookOrganizationScope';
 export * from '../models/GithubActionsWorkflowLogsWebhookRepositoryScope';
 export * from '../models/GithubActionsWorkflowLogsWebhookScopeConfig';
 export * from '../models/GithubActionsWorkflowLogsWebhookSettingsConfig';
+export * from '../models/GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig';
 export * from '../models/GkeAuditLogsSecretsConfig';
 export * from '../models/GkeAuditLogsSettingsConfig';
 export * from '../models/GoogleCloudStorageOutputSecretsConfig';
@@ -706,7 +706,6 @@ import { ClumioAuditLogsSecretsConfig } from '../models/ClumioAuditLogsSecretsCo
 import { ClumioAuditLogsSettingsConfig } from '../models/ClumioAuditLogsSettingsConfig';
 import { ClumioConsolidatedAlertsSecretsConfig } from '../models/ClumioConsolidatedAlertsSecretsConfig';
 import { ClumioConsolidatedAlertsSettingsConfig, ClumioConsolidatedAlertsSettingsConfigAlertStatusEnum        } from '../models/ClumioConsolidatedAlertsSettingsConfig';
-import { CommonAuthConfig  , CommonAuthConfigTypeEnum   } from '../models/CommonAuthConfig';
 import { CommonAuthType } from '../models/CommonAuthType';
 import { CommonGitHubAppVariant } from '../models/CommonGitHubAppVariant';
 import { CommonPersonalAccessTokenVariant } from '../models/CommonPersonalAccessTokenVariant';
@@ -803,6 +802,7 @@ import { GithubActionsWorkflowLogsWebhookOrganizationScope } from '../models/Git
 import { GithubActionsWorkflowLogsWebhookRepositoryScope } from '../models/GithubActionsWorkflowLogsWebhookRepositoryScope';
 import { GithubActionsWorkflowLogsWebhookScopeConfig  , GithubActionsWorkflowLogsWebhookScopeConfigTypeEnum   } from '../models/GithubActionsWorkflowLogsWebhookScopeConfig';
 import { GithubActionsWorkflowLogsWebhookSettingsConfig } from '../models/GithubActionsWorkflowLogsWebhookSettingsConfig';
+import { GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig  , GithubComMonadIncInputsPkgInputsGithubCommonAuthConfigTypeEnum   } from '../models/GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig';
 import { GkeAuditLogsSecretsConfig } from '../models/GkeAuditLogsSecretsConfig';
 import { GkeAuditLogsSettingsConfig } from '../models/GkeAuditLogsSettingsConfig';
 import { GoogleCloudStorageOutputSecretsConfig } from '../models/GoogleCloudStorageOutputSecretsConfig';
@@ -1286,7 +1286,6 @@ let enumsMap: Set<string> = new Set<string>([
     "Awssqss3SettingsConfigFormatEnum",
     "BlastradiusSeverity",
     "ClumioConsolidatedAlertsSettingsConfigAlertStatusEnum",
-    "CommonAuthConfigTypeEnum",
     "CommonAuthType",
     "ConvertTimestampParseErrorMode",
     "ConvertTimestampTimestampFormat",
@@ -1302,6 +1301,7 @@ let enumsMap: Set<string> = new Set<string>([
     "EntraIdSettingsConfigCategoryEnum",
     "FormatterType",
     "GithubActionsWorkflowLogsWebhookScopeConfigTypeEnum",
+    "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfigTypeEnum",
     "HttpPayloadStructure",
     "HydrolixAuthConfigTypeEnum",
     "IbmQradarAuthConfigTypeEnum",
@@ -1443,7 +1443,6 @@ let typeMap: {[index: string]: any} = {
     "ClumioAuditLogsSettingsConfig": ClumioAuditLogsSettingsConfig,
     "ClumioConsolidatedAlertsSecretsConfig": ClumioConsolidatedAlertsSecretsConfig,
     "ClumioConsolidatedAlertsSettingsConfig": ClumioConsolidatedAlertsSettingsConfig,
-    "CommonAuthConfig": CommonAuthConfig,
     "CommonGitHubAppVariant": CommonGitHubAppVariant,
     "CommonPersonalAccessTokenVariant": CommonPersonalAccessTokenVariant,
     "CommunityEditionSecretsConfig": CommunityEditionSecretsConfig,
@@ -1535,6 +1534,7 @@ let typeMap: {[index: string]: any} = {
     "GithubActionsWorkflowLogsWebhookRepositoryScope": GithubActionsWorkflowLogsWebhookRepositoryScope,
     "GithubActionsWorkflowLogsWebhookScopeConfig": GithubActionsWorkflowLogsWebhookScopeConfig,
     "GithubActionsWorkflowLogsWebhookSettingsConfig": GithubActionsWorkflowLogsWebhookSettingsConfig,
+    "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig": GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig,
     "GkeAuditLogsSecretsConfig": GkeAuditLogsSecretsConfig,
     "GkeAuditLogsSettingsConfig": GkeAuditLogsSettingsConfig,
     "GoogleCloudStorageOutputSecretsConfig": GoogleCloudStorageOutputSecretsConfig,

@@ -26,17 +26,17 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for CommonAuthConfig
+ * Model tests for GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
  */
-public class CommonAuthConfigTest {
-    private final CommonAuthConfig model = new CommonAuthConfig();
+public class GithubComMonadIncInputsPkgInputsGithubCommonAuthConfigTest {
+    private final GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig model = new GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig();
 
     /**
-     * Model tests for CommonAuthConfig
+     * Model tests for GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
      */
     @Test
-    public void testCommonAuthConfig() {
-        // TODO: test CommonAuthConfig
+    public void testGithubComMonadIncInputsPkgInputsGithubCommonAuthConfig() {
+        // TODO: test GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
     }
 
     /**

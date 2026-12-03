@@ -82,7 +82,7 @@ Name | Type | Description | Notes
 **WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
 **OrgSlug** | **string** | Cron expression for scheduling the input | 
 **Repo** | Pointer to **string** | A repository slug to filter full-scans by. | [optional] 
-**AuthConfig** | Pointer to [**CommonAuthConfig**](CommonAuthConfig.md) |  | [optional] 
+**AuthConfig** | Pointer to [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
 **Scope** | Pointer to [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  | [optional] 
 **WebhookSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ClusterName** | **string** | The name of the GKE cluster. | 
@@ -2016,20 +2016,20 @@ HasRepo returns a boolean if a field has been set.
 
 ### GetAuthConfig
 
-`func (o *SecretProcessesorInputConfigSettings) GetAuthConfig() CommonAuthConfig`
+`func (o *SecretProcessesorInputConfigSettings) GetAuthConfig() GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig`
 
 GetAuthConfig returns the AuthConfig field if non-nil, zero value otherwise.
 
 ### GetAuthConfigOk
 
-`func (o *SecretProcessesorInputConfigSettings) GetAuthConfigOk() (*CommonAuthConfig, bool)`
+`func (o *SecretProcessesorInputConfigSettings) GetAuthConfigOk() (*GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig, bool)`
 
 GetAuthConfigOk returns a tuple with the AuthConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthConfig
 
-`func (o *SecretProcessesorInputConfigSettings) SetAuthConfig(v CommonAuthConfig)`
+`func (o *SecretProcessesorInputConfigSettings) SetAuthConfig(v GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig)`
 
 SetAuthConfig sets AuthConfig field to given value.
 

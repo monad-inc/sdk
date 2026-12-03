@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthConfig** | Pointer to [**CommonAuthConfig**](CommonAuthConfig.md) |  | [optional] 
+**AuthConfig** | Pointer to [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
 **Scope** | Pointer to [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  | [optional] 
 **WebhookSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAuthConfig
 
-`func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) GetAuthConfig() CommonAuthConfig`
+`func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) GetAuthConfig() GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig`
 
 GetAuthConfig returns the AuthConfig field if non-nil, zero value otherwise.
 
 ### GetAuthConfigOk
 
-`func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) GetAuthConfigOk() (*CommonAuthConfig, bool)`
+`func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) GetAuthConfigOk() (*GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig, bool)`
 
 GetAuthConfigOk returns a tuple with the AuthConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthConfig
 
-`func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) SetAuthConfig(v CommonAuthConfig)`
+`func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) SetAuthConfig(v GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig)`
 
 SetAuthConfig sets AuthConfig field to given value.
 

@@ -85,7 +85,7 @@
 |**workspaceId** | **String** | The workspace ID of the Log Analytics workspace |  |
 |**orgSlug** | **String** | Cron expression for scheduling the input |  |
 |**repo** | **String** | A repository slug to filter full-scans by. |  [optional] |
-|**authConfig** | [**CommonAuthConfig**](CommonAuthConfig.md) |  |  [optional] |
+|**authConfig** | [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  |  [optional] |
 |**scope** | [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  |  [optional] |
 |**webhookSecret** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**clusterName** | **String** | The name of the GKE cluster. |  |

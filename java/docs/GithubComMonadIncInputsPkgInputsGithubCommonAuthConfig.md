@@ -1,6 +1,6 @@
 
 
-# CommonAuthConfig
+# GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
 
 AuthConfig downloads logs; needs actions:read on the scoped repos.
 

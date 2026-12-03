@@ -17,10 +17,10 @@ import { HttpFile } from '../http/http';
 /**
 * AuthConfig downloads logs; needs actions:read on the scoped repos.
 */
-export class CommonAuthConfig {
+export class GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig {
     'githubApp'?: CommonGitHubAppVariant;
     'personalAccessToken'?: CommonPersonalAccessTokenVariant;
-    'type': CommonAuthConfigTypeEnum;
+    'type': GithubComMonadIncInputsPkgInputsGithubCommonAuthConfigTypeEnum;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -42,19 +42,19 @@ export class CommonAuthConfig {
         {
             "name": "type",
             "baseName": "type",
-            "type": "CommonAuthConfigTypeEnum",
+            "type": "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfigTypeEnum",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return CommonAuthConfig.attributeTypeMap;
+        return GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.attributeTypeMap;
     }
 
     public constructor() {
     }
 }
 
-export enum CommonAuthConfigTypeEnum {
+export enum GithubComMonadIncInputsPkgInputsGithubCommonAuthConfigTypeEnum {
     PersonalAccessToken = 'personal_access_token',
     GithubApp = 'github_app'
 }

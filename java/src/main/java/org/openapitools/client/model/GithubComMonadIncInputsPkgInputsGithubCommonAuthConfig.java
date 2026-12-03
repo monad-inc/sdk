@@ -51,7 +51,7 @@ import org.openapitools.client.JSON;
  * AuthConfig downloads logs; needs actions:read on the scoped repos.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0")
-public class CommonAuthConfig {
+public class GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig {
   public static final String SERIALIZED_NAME_GITHUB_APP = "github_app";
   @SerializedName(SERIALIZED_NAME_GITHUB_APP)
   @javax.annotation.Nullable
@@ -119,10 +119,10 @@ public class CommonAuthConfig {
   @javax.annotation.Nonnull
   private TypeEnum type;
 
-  public CommonAuthConfig() {
+  public GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig() {
   }
 
-  public CommonAuthConfig githubApp(@javax.annotation.Nullable CommonGitHubAppVariant githubApp) {
+  public GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig githubApp(@javax.annotation.Nullable CommonGitHubAppVariant githubApp) {
     this.githubApp = githubApp;
     return this;
   }
@@ -141,7 +141,7 @@ public class CommonAuthConfig {
   }
 
 
-  public CommonAuthConfig personalAccessToken(@javax.annotation.Nullable CommonPersonalAccessTokenVariant personalAccessToken) {
+  public GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig personalAccessToken(@javax.annotation.Nullable CommonPersonalAccessTokenVariant personalAccessToken) {
     this.personalAccessToken = personalAccessToken;
     return this;
   }
@@ -160,7 +160,7 @@ public class CommonAuthConfig {
   }
 
 
-  public CommonAuthConfig type(@javax.annotation.Nonnull TypeEnum type) {
+  public GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig type(@javax.annotation.Nonnull TypeEnum type) {
     this.type = type;
     return this;
   }
@@ -188,10 +188,10 @@ public class CommonAuthConfig {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    CommonAuthConfig commonAuthConfig = (CommonAuthConfig) o;
-    return Objects.equals(this.githubApp, commonAuthConfig.githubApp) &&
-        Objects.equals(this.personalAccessToken, commonAuthConfig.personalAccessToken) &&
-        Objects.equals(this.type, commonAuthConfig.type);
+    GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig githubComMonadIncInputsPkgInputsGithubCommonAuthConfig = (GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) o;
+    return Objects.equals(this.githubApp, githubComMonadIncInputsPkgInputsGithubCommonAuthConfig.githubApp) &&
+        Objects.equals(this.personalAccessToken, githubComMonadIncInputsPkgInputsGithubCommonAuthConfig.personalAccessToken) &&
+        Objects.equals(this.type, githubComMonadIncInputsPkgInputsGithubCommonAuthConfig.type);
   }
 
   @Override
@@ -202,7 +202,7 @@ public class CommonAuthConfig {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class CommonAuthConfig {\n");
+    sb.append("class GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig {\n");
     sb.append("    githubApp: ").append(toIndentedString(githubApp)).append("\n");
     sb.append("    personalAccessToken: ").append(toIndentedString(personalAccessToken)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
@@ -234,25 +234,25 @@ public class CommonAuthConfig {
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to CommonAuthConfig
+   * @throws IOException if the JSON Element is invalid with respect to GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!CommonAuthConfig.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in CommonAuthConfig is not found in the empty JSON string", CommonAuthConfig.openapiRequiredFields.toString()));
+        if (!GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig is not found in the empty JSON string", GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.openapiRequiredFields.toString()));
         }
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!CommonAuthConfig.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `CommonAuthConfig` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        if (!GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : CommonAuthConfig.openapiRequiredFields) {
+      for (String requiredField : GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
@@ -277,22 +277,22 @@ public class CommonAuthConfig {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CommonAuthConfig.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'CommonAuthConfig' and its subtypes
+       if (!GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<CommonAuthConfig> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(CommonAuthConfig.class));
+       final TypeAdapter<GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<CommonAuthConfig>() {
+       return (TypeAdapter<T>) new TypeAdapter<GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig>() {
            @Override
-           public void write(JsonWriter out, CommonAuthConfig value) throws IOException {
+           public void write(JsonWriter out, GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public CommonAuthConfig read(JsonReader in) throws IOException {
+           public GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -303,18 +303,18 @@ public class CommonAuthConfig {
   }
 
   /**
-   * Create an instance of CommonAuthConfig given an JSON string
+   * Create an instance of GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of CommonAuthConfig
-   * @throws IOException if the JSON string is invalid with respect to CommonAuthConfig
+   * @return An instance of GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
+   * @throws IOException if the JSON string is invalid with respect to GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
    */
-  public static CommonAuthConfig fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, CommonAuthConfig.class);
+  public static GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.class);
   }
 
   /**
-   * Convert an instance of CommonAuthConfig to an JSON string
+   * Convert an instance of GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig to an JSON string
    *
    * @return JSON string
    */

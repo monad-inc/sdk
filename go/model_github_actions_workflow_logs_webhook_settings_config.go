@@ -22,7 +22,7 @@ var _ MappedNullable = &GithubActionsWorkflowLogsWebhookSettingsConfig{}
 
 // GithubActionsWorkflowLogsWebhookSettingsConfig struct for GithubActionsWorkflowLogsWebhookSettingsConfig
 type GithubActionsWorkflowLogsWebhookSettingsConfig struct {
-	AuthConfig *CommonAuthConfig `json:"auth_config,omitempty"`
+	AuthConfig *GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig `json:"auth_config,omitempty"`
 	Scope *GithubActionsWorkflowLogsWebhookScopeConfig `json:"scope,omitempty"`
 	WebhookSecret ModelsSecret `json:"webhook_secret"`
 }
@@ -48,9 +48,9 @@ func NewGithubActionsWorkflowLogsWebhookSettingsConfigWithDefaults() *GithubActi
 }
 
 // GetAuthConfig returns the AuthConfig field value if set, zero value otherwise.
-func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) GetAuthConfig() CommonAuthConfig {
+func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) GetAuthConfig() GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig {
 	if o == nil || IsNil(o.AuthConfig) {
-		var ret CommonAuthConfig
+		var ret GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
 		return ret
 	}
 	return *o.AuthConfig
@@ -58,7 +58,7 @@ func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) GetAuthConfig() CommonA
 
 // GetAuthConfigOk returns a tuple with the AuthConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) GetAuthConfigOk() (*CommonAuthConfig, bool) {
+func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) GetAuthConfigOk() (*GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig, bool) {
 	if o == nil || IsNil(o.AuthConfig) {
 		return nil, false
 	}
@@ -74,8 +74,8 @@ func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) HasAuthConfig() bool {
 	return false
 }
 
-// SetAuthConfig gets a reference to the given CommonAuthConfig and assigns it to the AuthConfig field.
-func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) SetAuthConfig(v CommonAuthConfig) {
+// SetAuthConfig gets a reference to the given GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig and assigns it to the AuthConfig field.
+func (o *GithubActionsWorkflowLogsWebhookSettingsConfig) SetAuthConfig(v GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig) {
 	o.AuthConfig = &v
 }
 
