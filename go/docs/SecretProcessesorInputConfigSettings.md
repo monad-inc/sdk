@@ -54,7 +54,7 @@ Name | Type | Description | Notes
 **AccountId** | Pointer to **string** | Account ID for the input | [optional] 
 **EndpointUrl** | **string** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. | 
 **Result** | Pointer to [**[]WizResult**](WizResult.md) | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. | [optional] 
-**Severity** | Pointer to **string** | Filter by alert severity (error, warning) | [optional] 
+**Severity** | Pointer to **string** |  | [optional] 
 **Status** | Pointer to [**[]WizStatus**](WizStatus.md) | Status types for Wiz. Ex: &#39;OPEN&#39;, &#39;RESOLVED&#39;. | [optional] 
 **EnableProtoPayloadParsing** | Pointer to **bool** | Enables automatic parsing of embedded protocol buffer payloads within the input. | [optional] 
 **Filter** | Pointer to **string** | The filter to apply to the logs. | [optional] 
@@ -87,10 +87,6 @@ Name | Type | Description | Notes
 **Cron** | Pointer to **string** | Optional cron schedule to control polling cadence. Blank keeps the default continuous polling. | [optional] 
 **AuthType** | Pointer to [**CommonAuthType**](CommonAuthType.md) |  | [optional] 
 **Email** | Pointer to **string** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
-**AlertType** | Pointer to **string** | Filter by alert type (e.g., policy_violated, tag_conflict) | [optional] 
-**Embed** | Pointer to **string** | Embed related resources in the data returned (e.g., read-consolidated-alert) | [optional] 
-**PrimaryEntityType** | Pointer to **string** | Filter by primary entity type (e.g., aws_ebs_volume, vmware_vm) | [optional] 
-**PrimaryEntityValue** | Pointer to **string** | Filter by primary entity value (contains search) | [optional] 
 **ControlIds** | Pointer to **[]string** | @Description Filter Issues created by specific control IDs | [optional] 
 **HasNote** | Pointer to [**WizNoteFilter**](WizNoteFilter.md) |  | [optional] 
 **HasRemediation** | Pointer to [**WizRemediationFilter**](WizRemediationFilter.md) |  | [optional] 
@@ -2118,106 +2114,6 @@ SetEmail sets Email field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasEmail() bool`
 
 HasEmail returns a boolean if a field has been set.
-
-### GetAlertType
-
-`func (o *SecretProcessesorInputConfigSettings) GetAlertType() string`
-
-GetAlertType returns the AlertType field if non-nil, zero value otherwise.
-
-### GetAlertTypeOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetAlertTypeOk() (*string, bool)`
-
-GetAlertTypeOk returns a tuple with the AlertType field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAlertType
-
-`func (o *SecretProcessesorInputConfigSettings) SetAlertType(v string)`
-
-SetAlertType sets AlertType field to given value.
-
-### HasAlertType
-
-`func (o *SecretProcessesorInputConfigSettings) HasAlertType() bool`
-
-HasAlertType returns a boolean if a field has been set.
-
-### GetEmbed
-
-`func (o *SecretProcessesorInputConfigSettings) GetEmbed() string`
-
-GetEmbed returns the Embed field if non-nil, zero value otherwise.
-
-### GetEmbedOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetEmbedOk() (*string, bool)`
-
-GetEmbedOk returns a tuple with the Embed field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEmbed
-
-`func (o *SecretProcessesorInputConfigSettings) SetEmbed(v string)`
-
-SetEmbed sets Embed field to given value.
-
-### HasEmbed
-
-`func (o *SecretProcessesorInputConfigSettings) HasEmbed() bool`
-
-HasEmbed returns a boolean if a field has been set.
-
-### GetPrimaryEntityType
-
-`func (o *SecretProcessesorInputConfigSettings) GetPrimaryEntityType() string`
-
-GetPrimaryEntityType returns the PrimaryEntityType field if non-nil, zero value otherwise.
-
-### GetPrimaryEntityTypeOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetPrimaryEntityTypeOk() (*string, bool)`
-
-GetPrimaryEntityTypeOk returns a tuple with the PrimaryEntityType field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPrimaryEntityType
-
-`func (o *SecretProcessesorInputConfigSettings) SetPrimaryEntityType(v string)`
-
-SetPrimaryEntityType sets PrimaryEntityType field to given value.
-
-### HasPrimaryEntityType
-
-`func (o *SecretProcessesorInputConfigSettings) HasPrimaryEntityType() bool`
-
-HasPrimaryEntityType returns a boolean if a field has been set.
-
-### GetPrimaryEntityValue
-
-`func (o *SecretProcessesorInputConfigSettings) GetPrimaryEntityValue() string`
-
-GetPrimaryEntityValue returns the PrimaryEntityValue field if non-nil, zero value otherwise.
-
-### GetPrimaryEntityValueOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetPrimaryEntityValueOk() (*string, bool)`
-
-GetPrimaryEntityValueOk returns a tuple with the PrimaryEntityValue field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPrimaryEntityValue
-
-`func (o *SecretProcessesorInputConfigSettings) SetPrimaryEntityValue(v string)`
-
-SetPrimaryEntityValue sets PrimaryEntityValue field to given value.
-
-### HasPrimaryEntityValue
-
-`func (o *SecretProcessesorInputConfigSettings) HasPrimaryEntityValue() bool`
-
-HasPrimaryEntityValue returns a boolean if a field has been set.
 
 ### GetControlIds
 

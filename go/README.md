@@ -532,8 +532,6 @@ Class | Method | HTTP request | Description
  - [IbmQradarHTTPSVariant](docs/IbmQradarHTTPSVariant.md)
  - [IbmQradarHeaderAuthVariant](docs/IbmQradarHeaderAuthVariant.md)
  - [IbmQradarSettingsConfig](docs/IbmQradarSettingsConfig.md)
- - [IndividualAlertsSecretsConfig](docs/IndividualAlertsSecretsConfig.md)
- - [IndividualAlertsSettingsConfig](docs/IndividualAlertsSettingsConfig.md)
  - [InputsConnectorMeta](docs/InputsConnectorMeta.md)
  - [IssuesSecretsConfig](docs/IssuesSecretsConfig.md)
  - [IssuesSettingsConfig](docs/IssuesSettingsConfig.md)

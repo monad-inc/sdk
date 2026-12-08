@@ -220,10 +220,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 cron = '',
                 auth_type = 'personal_access_token',
                 email = '',
-                alert_type = '',
-                embed = '',
-                primary_entity_type = '',
-                primary_entity_value = '',
                 control_ids = [
                     ''
                     ],

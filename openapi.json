@@ -3600,57 +3600,6 @@
                 ],
                 "type": "object"
             },
-            "individual_alerts.SecretsConfig": {
-                "description": "Clumio Alerts secrets",
-                "properties": {
-                    "access_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "individual_alerts.SettingsConfig": {
-                "description": "Clumio Alerts settings",
-                "properties": {
-                    "alert_type": {
-                        "description": "Filter by alert type (e.g., policy_violated, tag_conflict)",
-                        "type": "string"
-                    },
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "embed": {
-                        "description": "Embed related resources in the data returned (e.g., read-consolidated-alert)",
-                        "type": "string"
-                    },
-                    "primary_entity_type": {
-                        "description": "Filter by primary entity type (e.g., aws_ebs_volume, vmware_vm)",
-                        "type": "string"
-                    },
-                    "primary_entity_value": {
-                        "description": "Filter by primary entity value (contains search)",
-                        "type": "string"
-                    },
-                    "region": {
-                        "description": "The region associated with your Clumio account",
-                        "type": "string"
-                    },
-                    "severity": {
-                        "description": "Filter by alert severity (error, warning)",
-                        "type": "string"
-                    },
-                    "status": {
-                        "description": "Filter by alert status (active, cleared)",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
             "inputs.ConnectorMeta": {
                 "properties": {
                     "billing_type": {
@@ -10975,9 +10924,6 @@
                                 "$ref": "#/components/schemas/google_workspace.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/individual_alerts.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/issues.SecretsConfig"
                             },
                             {
@@ -11141,9 +11087,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/google_workspace.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/individual_alerts.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/issues.SettingsConfig"

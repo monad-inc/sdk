@@ -57,7 +57,7 @@
 |**accountId** | **String** | Account ID for the input |  [optional] |
 |**endpointUrl** | **String** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. |  |
 |**result** | **List&lt;WizResult&gt;** | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. |  [optional] |
-|**severity** | **String** | Filter by alert severity (error, warning) |  [optional] |
+|**severity** | **String** |  |  [optional] |
 |**status** | **List&lt;WizStatus&gt;** | Status types for Wiz. Ex: &#39;OPEN&#39;, &#39;RESOLVED&#39;. |  [optional] |
 |**enableProtoPayloadParsing** | **Boolean** | Enables automatic parsing of embedded protocol buffer payloads within the input. |  [optional] |
 |**filter** | **String** | The filter to apply to the logs. |  [optional] |
@@ -90,10 +90,6 @@
 |**cron** | **String** | Optional cron schedule to control polling cadence. Blank keeps the default continuous polling. |  [optional] |
 |**authType** | **CommonAuthType** |  |  [optional] |
 |**email** | **String** | Email address to use for authenticating with Google Cloud (required for service_account auth). |  [optional] |
-|**alertType** | **String** | Filter by alert type (e.g., policy_violated, tag_conflict) |  [optional] |
-|**embed** | **String** | Embed related resources in the data returned (e.g., read-consolidated-alert) |  [optional] |
-|**primaryEntityType** | **String** | Filter by primary entity type (e.g., aws_ebs_volume, vmware_vm) |  [optional] |
-|**primaryEntityValue** | **String** | Filter by primary entity value (contains search) |  [optional] |
 |**controlIds** | **List&lt;String&gt;** | @Description Filter Issues created by specific control IDs |  [optional] |
 |**hasNote** | **WizNoteFilter** |  |  [optional] |
 |**hasRemediation** | **WizRemediationFilter** |  |  [optional] |

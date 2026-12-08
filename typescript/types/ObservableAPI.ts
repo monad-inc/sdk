@@ -198,8 +198,6 @@ import { IbmQradarHTTPSMTLSVariant } from '../models/IbmQradarHTTPSMTLSVariant';
 import { IbmQradarHTTPSVariant } from '../models/IbmQradarHTTPSVariant';
 import { IbmQradarHeaderAuthVariant } from '../models/IbmQradarHeaderAuthVariant';
 import { IbmQradarSettingsConfig } from '../models/IbmQradarSettingsConfig';
-import { IndividualAlertsSecretsConfig } from '../models/IndividualAlertsSecretsConfig';
-import { IndividualAlertsSettingsConfig } from '../models/IndividualAlertsSettingsConfig';
 import { InputsConnectorMeta } from '../models/InputsConnectorMeta';
 import { IssuesSecretsConfig } from '../models/IssuesSecretsConfig';
 import { IssuesSettingsConfig } from '../models/IssuesSettingsConfig';

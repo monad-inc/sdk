@@ -63,7 +63,6 @@ import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsGithubCommo
 import org.openapitools.client.model.GkeAuditLogsSettingsConfig;
 import org.openapitools.client.model.GoogleCloudStorageSettingsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSettingsConfig;
-import org.openapitools.client.model.IndividualAlertsSettingsConfig;
 import org.openapitools.client.model.IssuesSettingsConfig;
 import org.openapitools.client.model.KoiAuditLogsSettingsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySettingsConfig;
@@ -783,38 +782,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void emailTest() {
         // TODO: test email
-    }
-
-    /**
-     * Test the property 'alertType'
-     */
-    @Test
-    public void alertTypeTest() {
-        // TODO: test alertType
-    }
-
-    /**
-     * Test the property 'embed'
-     */
-    @Test
-    public void embedTest() {
-        // TODO: test embed
-    }
-
-    /**
-     * Test the property 'primaryEntityType'
-     */
-    @Test
-    public void primaryEntityTypeTest() {
-        // TODO: test primaryEntityType
-    }
-
-    /**
-     * Test the property 'primaryEntityValue'
-     */
-    @Test
-    public void primaryEntityValueTest() {
-        // TODO: test primaryEntityValue
     }
 
     /**

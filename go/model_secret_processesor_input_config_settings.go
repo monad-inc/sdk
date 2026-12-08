@@ -52,7 +52,6 @@ type SecretProcessesorInputConfigSettings struct {
 	GkeAuditLogsSettingsConfig *GkeAuditLogsSettingsConfig
 	GoogleCloudStorageSettingsConfig *GoogleCloudStorageSettingsConfig
 	GoogleWorkspaceSettingsConfig *GoogleWorkspaceSettingsConfig
-	IndividualAlertsSettingsConfig *IndividualAlertsSettingsConfig
 	IssuesSettingsConfig *IssuesSettingsConfig
 	KoiAuditLogsSettingsConfig *KoiAuditLogsSettingsConfig
 	LogAnalyticsQuerySettingsConfig *LogAnalyticsQuerySettingsConfig
@@ -304,13 +303,6 @@ func GoogleCloudStorageSettingsConfigAsSecretProcessesorInputConfigSettings(v *G
 func GoogleWorkspaceSettingsConfigAsSecretProcessesorInputConfigSettings(v *GoogleWorkspaceSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		GoogleWorkspaceSettingsConfig: v,
-	}
-}
-
-// IndividualAlertsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns IndividualAlertsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func IndividualAlertsSettingsConfigAsSecretProcessesorInputConfigSettings(v *IndividualAlertsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		IndividualAlertsSettingsConfig: v,
 	}
 }
 
@@ -1027,23 +1019,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.GoogleWorkspaceSettingsConfig = nil
 	}
 
-	// try to unmarshal data into IndividualAlertsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.IndividualAlertsSettingsConfig)
-	if err == nil {
-		jsonIndividualAlertsSettingsConfig, _ := json.Marshal(dst.IndividualAlertsSettingsConfig)
-		if string(jsonIndividualAlertsSettingsConfig) == "{}" { // empty struct
-			dst.IndividualAlertsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.IndividualAlertsSettingsConfig); err != nil {
-				dst.IndividualAlertsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.IndividualAlertsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into IssuesSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.IssuesSettingsConfig)
 	if err == nil {
@@ -1436,7 +1411,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.GkeAuditLogsSettingsConfig = nil
 		dst.GoogleCloudStorageSettingsConfig = nil
 		dst.GoogleWorkspaceSettingsConfig = nil
-		dst.IndividualAlertsSettingsConfig = nil
 		dst.IssuesSettingsConfig = nil
 		dst.KoiAuditLogsSettingsConfig = nil
 		dst.LogAnalyticsQuerySettingsConfig = nil
@@ -1599,10 +1573,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.GoogleWorkspaceSettingsConfig != nil {
 		return json.Marshal(&src.GoogleWorkspaceSettingsConfig)
-	}
-
-	if src.IndividualAlertsSettingsConfig != nil {
-		return json.Marshal(&src.IndividualAlertsSettingsConfig)
 	}
 
 	if src.IssuesSettingsConfig != nil {
@@ -1829,10 +1799,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.GoogleWorkspaceSettingsConfig
 	}
 
-	if obj.IndividualAlertsSettingsConfig != nil {
-		return obj.IndividualAlertsSettingsConfig
-	}
-
 	if obj.IssuesSettingsConfig != nil {
 		return obj.IssuesSettingsConfig
 	}
@@ -2053,10 +2019,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.GoogleWorkspaceSettingsConfig != nil {
 		return *obj.GoogleWorkspaceSettingsConfig
-	}
-
-	if obj.IndividualAlertsSettingsConfig != nil {
-		return *obj.IndividualAlertsSettingsConfig
 	}
 
 	if obj.IssuesSettingsConfig != nil {

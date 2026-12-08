@@ -209,8 +209,6 @@ from monad.models.ibm_qradar_httpsmtls_variant import IbmQradarHTTPSMTLSVariant
 from monad.models.ibm_qradar_https_variant import IbmQradarHTTPSVariant
 from monad.models.ibm_qradar_header_auth_variant import IbmQradarHeaderAuthVariant
 from monad.models.ibm_qradar_settings_config import IbmQradarSettingsConfig
-from monad.models.individual_alerts_secrets_config import IndividualAlertsSecretsConfig
-from monad.models.individual_alerts_settings_config import IndividualAlertsSettingsConfig
 from monad.models.inputs_connector_meta import InputsConnectorMeta
 from monad.models.issues_secrets_config import IssuesSecretsConfig
 from monad.models.issues_settings_config import IssuesSettingsConfig

@@ -267,8 +267,6 @@ __all__ = [
     "IbmQradarHTTPSVariant",
     "IbmQradarHeaderAuthVariant",
     "IbmQradarSettingsConfig",
-    "IndividualAlertsSecretsConfig",
-    "IndividualAlertsSettingsConfig",
     "InputsConnectorMeta",
     "IssuesSecretsConfig",
     "IssuesSettingsConfig",
@@ -951,8 +949,6 @@ from monad.models.ibm_qradar_httpsmtls_variant import IbmQradarHTTPSMTLSVariant 
 from monad.models.ibm_qradar_https_variant import IbmQradarHTTPSVariant as IbmQradarHTTPSVariant
 from monad.models.ibm_qradar_header_auth_variant import IbmQradarHeaderAuthVariant as IbmQradarHeaderAuthVariant
 from monad.models.ibm_qradar_settings_config import IbmQradarSettingsConfig as IbmQradarSettingsConfig
-from monad.models.individual_alerts_secrets_config import IndividualAlertsSecretsConfig as IndividualAlertsSecretsConfig
-from monad.models.individual_alerts_settings_config import IndividualAlertsSettingsConfig as IndividualAlertsSettingsConfig
 from monad.models.inputs_connector_meta import InputsConnectorMeta as InputsConnectorMeta
 from monad.models.issues_secrets_config import IssuesSecretsConfig as IssuesSecretsConfig
 from monad.models.issues_settings_config import IssuesSettingsConfig as IssuesSettingsConfig

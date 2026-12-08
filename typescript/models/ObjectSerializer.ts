@@ -193,8 +193,6 @@ export * from '../models/IbmQradarHTTPSMTLSVariant';
 export * from '../models/IbmQradarHTTPSVariant';
 export * from '../models/IbmQradarHeaderAuthVariant';
 export * from '../models/IbmQradarSettingsConfig';
-export * from '../models/IndividualAlertsSecretsConfig';
-export * from '../models/IndividualAlertsSettingsConfig';
 export * from '../models/InputsConnectorMeta';
 export * from '../models/IssuesSecretsConfig';
 export * from '../models/IssuesSettingsConfig';
@@ -818,8 +816,6 @@ import { IbmQradarHTTPSMTLSVariant } from '../models/IbmQradarHTTPSMTLSVariant';
 import { IbmQradarHTTPSVariant } from '../models/IbmQradarHTTPSVariant';
 import { IbmQradarHeaderAuthVariant } from '../models/IbmQradarHeaderAuthVariant';
 import { IbmQradarSettingsConfig } from '../models/IbmQradarSettingsConfig';
-import { IndividualAlertsSecretsConfig } from '../models/IndividualAlertsSecretsConfig';
-import { IndividualAlertsSettingsConfig } from '../models/IndividualAlertsSettingsConfig';
 import { InputsConnectorMeta              } from '../models/InputsConnectorMeta';
 import { IssuesSecretsConfig } from '../models/IssuesSecretsConfig';
 import { IssuesSettingsConfig                     } from '../models/IssuesSettingsConfig';
@@ -1540,8 +1536,6 @@ let typeMap: {[index: string]: any} = {
     "IbmQradarHTTPSVariant": IbmQradarHTTPSVariant,
     "IbmQradarHeaderAuthVariant": IbmQradarHeaderAuthVariant,
     "IbmQradarSettingsConfig": IbmQradarSettingsConfig,
-    "IndividualAlertsSecretsConfig": IndividualAlertsSecretsConfig,
-    "IndividualAlertsSettingsConfig": IndividualAlertsSettingsConfig,
     "InputsConnectorMeta": InputsConnectorMeta,
     "IssuesSecretsConfig": IssuesSecretsConfig,
     "IssuesSettingsConfig": IssuesSettingsConfig,
