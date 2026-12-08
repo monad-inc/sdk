@@ -71,7 +71,6 @@ type SecretProcessesorInputConfigSettings struct {
 	TwilioSendgridEmailActivitySettingsConfig *TwilioSendgridEmailActivitySettingsConfig
 	VoltioAuditLogsSettingsConfig *VoltioAuditLogsSettingsConfig
 	VulnerabilityFindingsSettingsConfig *VulnerabilityFindingsSettingsConfig
-	WizAuditLogsSettingsConfig *WizAuditLogsSettingsConfig
 	MapmapOfStringAny *map[string]interface{}
 }
 
@@ -436,13 +435,6 @@ func VoltioAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *Volt
 func VulnerabilityFindingsSettingsConfigAsSecretProcessesorInputConfigSettings(v *VulnerabilityFindingsSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		VulnerabilityFindingsSettingsConfig: v,
-	}
-}
-
-// WizAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns WizAuditLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func WizAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *WizAuditLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		WizAuditLogsSettingsConfig: v,
 	}
 }
 
@@ -1342,23 +1334,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.VulnerabilityFindingsSettingsConfig = nil
 	}
 
-	// try to unmarshal data into WizAuditLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.WizAuditLogsSettingsConfig)
-	if err == nil {
-		jsonWizAuditLogsSettingsConfig, _ := json.Marshal(dst.WizAuditLogsSettingsConfig)
-		if string(jsonWizAuditLogsSettingsConfig) == "{}" { // empty struct
-			dst.WizAuditLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.WizAuditLogsSettingsConfig); err != nil {
-				dst.WizAuditLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.WizAuditLogsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into MapmapOfStringAny
 	err = newStrictDecoder(data).Decode(&dst.MapmapOfStringAny)
 	if err == nil {
@@ -1430,7 +1405,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.TwilioSendgridEmailActivitySettingsConfig = nil
 		dst.VoltioAuditLogsSettingsConfig = nil
 		dst.VulnerabilityFindingsSettingsConfig = nil
-		dst.WizAuditLogsSettingsConfig = nil
 		dst.MapmapOfStringAny = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(SecretProcessesorInputConfigSettings)")
@@ -1649,10 +1623,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.VulnerabilityFindingsSettingsConfig != nil {
 		return json.Marshal(&src.VulnerabilityFindingsSettingsConfig)
-	}
-
-	if src.WizAuditLogsSettingsConfig != nil {
-		return json.Marshal(&src.WizAuditLogsSettingsConfig)
 	}
 
 	if src.MapmapOfStringAny != nil {
@@ -1875,10 +1845,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.VulnerabilityFindingsSettingsConfig
 	}
 
-	if obj.WizAuditLogsSettingsConfig != nil {
-		return obj.WizAuditLogsSettingsConfig
-	}
-
 	if obj.MapmapOfStringAny != nil {
 		return obj.MapmapOfStringAny
 	}
@@ -2095,10 +2061,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.VulnerabilityFindingsSettingsConfig != nil {
 		return *obj.VulnerabilityFindingsSettingsConfig
-	}
-
-	if obj.WizAuditLogsSettingsConfig != nil {
-		return *obj.WizAuditLogsSettingsConfig
 	}
 
 	if obj.MapmapOfStringAny != nil {

@@ -3953,9 +3953,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
+                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray",
-                    "defaultPayloadFormat"
+                    "payloadFormatJSONArray"
                 ]
             },
             "kafka.saslMechanism": {
@@ -10979,9 +10979,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/vulnerability_findings.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/wiz_audit_logs.SecretsConfig"
                             }
                         ],
                         "type": "object"
@@ -11147,9 +11144,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/vulnerability_findings.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/wiz_audit_logs.SettingsConfig"
                             }
                         ],
                         "type": "object"
@@ -12780,46 +12774,6 @@
                     "High",
                     "Critical"
                 ]
-            },
-            "wiz_audit_logs.SecretsConfig": {
-                "description": "Wiz Audit Logs secrets",
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "client_id",
-                    "client_secret"
-                ],
-                "type": "object"
-            },
-            "wiz_audit_logs.SettingsConfig": {
-                "description": "Wiz Audit Logs settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from, up to a maximum lookback of 180 days; older values are clamped to 180 days ago. If not specified, no past records are fetched and syncing starts from the current time. All syncs thereafter are incremental.",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "tenant_data_center": {
-                        "description": "DataCenter represents the tenant's data center location. Enter a tenant data center, e.g., \"us1\", \"us2\", \"us3\"",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "tenant_data_center"
-                ],
-                "type": "object"
             },
             "xsiam.SettingsConfig": {
                 "description": "Palo Alto XSIAM Output Settings",

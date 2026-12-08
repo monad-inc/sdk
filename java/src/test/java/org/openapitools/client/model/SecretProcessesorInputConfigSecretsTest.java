@@ -63,7 +63,6 @@ import org.openapitools.client.model.TwilioEventsSecretsConfig;
 import org.openapitools.client.model.TwilioSendgridEmailActivitySecretsConfig;
 import org.openapitools.client.model.VoltioAuditLogsSecretsConfig;
 import org.openapitools.client.model.VulnerabilityFindingsSecretsConfig;
-import org.openapitools.client.model.WizAuditLogsSecretsConfig;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

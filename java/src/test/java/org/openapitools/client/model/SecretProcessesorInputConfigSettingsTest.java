@@ -88,7 +88,6 @@ import org.openapitools.client.model.VoltioAuditLogsSettingsConfig;
 import org.openapitools.client.model.VulnerabilityFindingsSettingsConfig;
 import org.openapitools.client.model.WizAssetStatus;
 import org.openapitools.client.model.WizAssetType;
-import org.openapitools.client.model.WizAuditLogsSettingsConfig;
 import org.openapitools.client.model.WizCloudPlatform;
 import org.openapitools.client.model.WizDetectionMethod;
 import org.openapitools.client.model.WizEntityType;

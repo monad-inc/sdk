@@ -992,8 +992,6 @@ Class | Method | HTTP request | Description
  - [WazuhSettingsConfig](docs/WazuhSettingsConfig.md)
  - [WizAssetStatus](docs/WizAssetStatus.md)
  - [WizAssetType](docs/WizAssetType.md)
- - [WizAuditLogsSecretsConfig](docs/WizAuditLogsSecretsConfig.md)
- - [WizAuditLogsSettingsConfig](docs/WizAuditLogsSettingsConfig.md)
  - [WizCloudPlatform](docs/WizCloudPlatform.md)
  - [WizDetectionMethod](docs/WizDetectionMethod.md)
  - [WizEntityType](docs/WizEntityType.md)

@@ -606,8 +606,6 @@ import { WazuhSecretsConfig } from '../models/WazuhSecretsConfig';
 import { WazuhSettingsConfig } from '../models/WazuhSettingsConfig';
 import { WizAssetStatus } from '../models/WizAssetStatus';
 import { WizAssetType } from '../models/WizAssetType';
-import { WizAuditLogsSecretsConfig } from '../models/WizAuditLogsSecretsConfig';
-import { WizAuditLogsSettingsConfig } from '../models/WizAuditLogsSettingsConfig';
 import { WizCloudPlatform } from '../models/WizCloudPlatform';
 import { WizDetectionMethod } from '../models/WizDetectionMethod';
 import { WizEntityType } from '../models/WizEntityType';

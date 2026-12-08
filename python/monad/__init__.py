@@ -676,8 +676,6 @@ __all__ = [
     "WazuhSettingsConfig",
     "WizAssetStatus",
     "WizAssetType",
-    "WizAuditLogsSecretsConfig",
-    "WizAuditLogsSettingsConfig",
     "WizCloudPlatform",
     "WizDetectionMethod",
     "WizEntityType",
@@ -1358,8 +1356,6 @@ from monad.models.wazuh_secrets_config import WazuhSecretsConfig as WazuhSecrets
 from monad.models.wazuh_settings_config import WazuhSettingsConfig as WazuhSettingsConfig
 from monad.models.wiz_asset_status import WizAssetStatus as WizAssetStatus
 from monad.models.wiz_asset_type import WizAssetType as WizAssetType
-from monad.models.wiz_audit_logs_secrets_config import WizAuditLogsSecretsConfig as WizAuditLogsSecretsConfig
-from monad.models.wiz_audit_logs_settings_config import WizAuditLogsSettingsConfig as WizAuditLogsSettingsConfig
 from monad.models.wiz_cloud_platform import WizCloudPlatform as WizCloudPlatform
 from monad.models.wiz_detection_method import WizDetectionMethod as WizDetectionMethod
 from monad.models.wiz_entity_type import WizEntityType as WizEntityType

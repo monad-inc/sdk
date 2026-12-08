@@ -602,8 +602,6 @@ export * from '../models/WazuhSecretsConfig';
 export * from '../models/WazuhSettingsConfig';
 export * from '../models/WizAssetStatus';
 export * from '../models/WizAssetType';
-export * from '../models/WizAuditLogsSecretsConfig';
-export * from '../models/WizAuditLogsSettingsConfig';
 export * from '../models/WizCloudPlatform';
 export * from '../models/WizDetectionMethod';
 export * from '../models/WizEntityType';
@@ -1225,8 +1223,6 @@ import { WazuhSecretsConfig } from '../models/WazuhSecretsConfig';
 import { WazuhSettingsConfig } from '../models/WazuhSettingsConfig';
 import { WizAssetStatus } from '../models/WizAssetStatus';
 import { WizAssetType } from '../models/WizAssetType';
-import { WizAuditLogsSecretsConfig } from '../models/WizAuditLogsSecretsConfig';
-import { WizAuditLogsSettingsConfig } from '../models/WizAuditLogsSettingsConfig';
 import { WizCloudPlatform } from '../models/WizCloudPlatform';
 import { WizDetectionMethod } from '../models/WizDetectionMethod';
 import { WizEntityType } from '../models/WizEntityType';
@@ -1914,8 +1910,6 @@ let typeMap: {[index: string]: any} = {
     "VulnerabilityFindingsSettingsConfig": VulnerabilityFindingsSettingsConfig,
     "WazuhSecretsConfig": WazuhSecretsConfig,
     "WazuhSettingsConfig": WazuhSettingsConfig,
-    "WizAuditLogsSecretsConfig": WizAuditLogsSecretsConfig,
-    "WizAuditLogsSettingsConfig": WizAuditLogsSettingsConfig,
     "XsiamSettingsConfig": XsiamSettingsConfig,
 }
 
