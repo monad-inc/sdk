@@ -34,7 +34,6 @@ import org.openapitools.client.model.AwsSqsS3GuarddutySettingsConfig;
 import org.openapitools.client.model.Awssqss3SettingsConfig;
 import org.openapitools.client.model.AzureActivityLogsSettingsConfig;
 import org.openapitools.client.model.AzureBlobStorageSettingsConfig;
-import org.openapitools.client.model.AzureEventHubsSettingsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSettingsConfig;
 import org.openapitools.client.model.BackblazeB2SettingsConfig;
 import org.openapitools.client.model.BigqueryInputSettingsConfig;
@@ -57,7 +56,6 @@ import org.openapitools.client.model.CommonAuthType;
 import org.openapitools.client.model.CortexXsoarManagementLogsSettingsConfig;
 import org.openapitools.client.model.DefenderForEndpointAlertsSettingsConfig;
 import org.openapitools.client.model.EndorLabsAuditLogsSettingsConfig;
-import org.openapitools.client.model.EntraIdSettingsConfig;
 import org.openapitools.client.model.FullScansSettingsConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookScopeConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookSettingsConfig;
@@ -390,38 +388,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'consumerGroup'
-     */
-    @Test
-    public void consumerGroupTest() {
-        // TODO: test consumerGroup
-    }
-
-    /**
-     * Test the property 'eventHubName'
-     */
-    @Test
-    public void eventHubNameTest() {
-        // TODO: test eventHubName
-    }
-
-    /**
-     * Test the property 'eventHubNamespace'
-     */
-    @Test
-    public void eventHubNamespaceTest() {
-        // TODO: test eventHubNamespace
-    }
-
-    /**
-     * Test the property 'lookbackDuration'
-     */
-    @Test
-    public void lookbackDurationTest() {
-        // TODO: test lookbackDuration
-    }
-
-    /**
      * Test the property 'storageAccountUrl'
      */
     @Test
@@ -638,6 +604,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'lookbackDuration'
+     */
+    @Test
+    public void lookbackDurationTest() {
+        // TODO: test lookbackDuration
+    }
+
+    /**
      * Test the property 'zoneId'
      */
     @Test
@@ -715,22 +689,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void namespaceTest() {
         // TODO: test namespace
-    }
-
-    /**
-     * Test the property 'ingestionDelay'
-     */
-    @Test
-    public void ingestionDelayTest() {
-        // TODO: test ingestionDelay
-    }
-
-    /**
-     * Test the property 'workspaceId'
-     */
-    @Test
-    public void workspaceIdTest() {
-        // TODO: test workspaceId
     }
 
     /**
@@ -1003,6 +961,22 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void baseUrlTest() {
         // TODO: test baseUrl
+    }
+
+    /**
+     * Test the property 'ingestionDelay'
+     */
+    @Test
+    public void ingestionDelayTest() {
+        // TODO: test ingestionDelay
+    }
+
+    /**
+     * Test the property 'workspaceId'
+     */
+    @Test
+    public void workspaceIdTest() {
+        // TODO: test workspaceId
     }
 
     /**

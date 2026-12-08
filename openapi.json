@@ -686,52 +686,6 @@
                 },
                 "type": "object"
             },
-            "azure_event_hubs.SecretsConfig": {
-                "description": "Microsoft Event Hubs secrets",
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "azure_event_hubs.SettingsConfig": {
-                "description": "Microsoft Event Hubs settings",
-                "properties": {
-                    "consumer_group": {
-                        "description": "The consumer group name for reading events (default: `$Default`)",
-                        "type": "string"
-                    },
-                    "event_hub_name": {
-                        "description": "The name of the specific Event Hub to consume from",
-                        "type": "string"
-                    },
-                    "event_hub_namespace": {
-                        "description": "The fully qualified namespace URL (e.g., `your-namespace.servicebus.windows.net`)",
-                        "type": "string"
-                    },
-                    "lookback_duration": {
-                        "description": "The duration to look back for events in minutes (default: 60 minutes)",
-                        "type": "integer"
-                    },
-                    "record_location": {
-                        "description": "Location of the record in the JSON object. Leave empty if you want the entire record.",
-                        "type": "string"
-                    },
-                    "subscription_id": {
-                        "description": "The Azure subscription ID containing your Event Hubs namespace",
-                        "type": "string"
-                    },
-                    "tenant_id": {
-                        "description": "The Azure Entra ID tenant (directory) ID",
-                        "type": "string"
-                    }
-                },
-                "type": "object"
-            },
             "azure_vnet_flow_logs.SecretsConfig": {
                 "description": "Microsoft Azure Vnet Flow Logs secrets",
                 "properties": {
@@ -2872,67 +2826,6 @@
                 },
                 "type": "object"
             },
-            "entra_id.SecretsConfig": {
-                "description": "Microsoft Entra ID secrets",
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "client_id",
-                    "client_secret"
-                ],
-                "type": "object"
-            },
-            "entra_id.SettingsConfig": {
-                "description": "Microsoft Entra ID settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "The date to start fetching data from on first sync",
-                        "type": "string"
-                    },
-                    "category": {
-                        "description": "The Category of logs to query",
-                        "enum": [
-                            "AuditLogs",
-                            "SigninLogs",
-                            "AADNonInteractiveUserSignInLogs",
-                            "AADServicePrincipalSignInLogs",
-                            "AADManagedIdentitySignInLogs"
-                        ],
-                        "type": "string"
-                    },
-                    "ingestion_delay": {
-                        "description": "The ingestion delay in seconds for the data source",
-                        "type": "integer"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "tenant_id": {
-                        "description": "The tenant ID of the Azure AD application",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    },
-                    "workspace_id": {
-                        "description": "The workspace ID of the Log Analytics workspace",
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "category",
-                    "tenant_id",
-                    "workspace_id"
-                ],
-                "type": "object"
-            },
             "flatten.ArgumentsConfig": {
                 "properties": {
                     "delimiter": {
@@ -4111,9 +4004,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
-                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray"
+                    "payloadFormatJSONArray",
+                    "defaultPayloadFormat"
                 ]
             },
             "kafka.saslMechanism": {
@@ -11068,9 +10961,6 @@
                                 "$ref": "#/components/schemas/azure_blob_storage.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/azure_event_hubs.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/azure_vnet_flow_logs.SecretsConfig"
                             },
                             {
@@ -11129,9 +11019,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/endor_labs_audit_logs.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/entra_id.SecretsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/full_scans.SecretsConfig"
@@ -11239,9 +11126,6 @@
                                 "$ref": "#/components/schemas/azure_blob_storage.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/azure_event_hubs.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/azure_vnet_flow_logs.SettingsConfig"
                             },
                             {
@@ -11303,9 +11187,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/endor_labs_audit_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/entra_id.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/full_scans.SettingsConfig"

@@ -98,10 +98,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 account_url = '',
                 container = '',
                 partition_format_template = '',
-                consumer_group = '',
-                event_hub_name = '',
-                event_hub_namespace = '',
-                lookback_duration = '',
                 storage_account_url = '',
                 virtual_network_name = '',
                 dataset = '',
@@ -143,6 +139,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 full_snapshot = True,
                 interval = 56,
                 include_bot_fields = True,
+                lookback_duration = '',
                 zone_id = '',
                 fields = [
                     ''
@@ -153,10 +150,8 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 parent_entity_type = '',
                 api_key_id = '',
                 domain_name = '',
-                category = 'AuditLogs',
+                category = '',
                 namespace = '',
-                ingestion_delay = 56,
-                workspace_id = '',
                 org_slug = '',
                 repo = '',
                 auth_config = monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common/auth_config.github_com_monad-inc_inputs_pkg_inputs_github_common.AuthConfig(
@@ -255,6 +250,8 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     ''
                     ],
                 base_url = '',
+                ingestion_delay = 56,
+                workspace_id = '',
                 log_categories = [
                     ''
                     ],
@@ -348,9 +345,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     ],
                 api_key_id = '',
                 domain_name = '',
-                category = 'AuditLogs',
                 namespace = '',
-                workspace_id = '',
                 org_slug = '',
                 webhook_secret = monad.models.models/secret.models.Secret(
                     created_at = '', 
@@ -374,6 +369,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     ],
                 tenant_data_center = '',
                 base_url = '',
+                workspace_id = '',
                 log_categories = [
                     ''
                     ],

@@ -103,8 +103,6 @@ __all__ = [
     "AzureActivityLogsSettingsConfig",
     "AzureBlobStorageSecretsConfig",
     "AzureBlobStorageSettingsConfig",
-    "AzureEventHubsSecretsConfig",
-    "AzureEventHubsSettingsConfig",
     "AzureVnetFlowLogsSecretsConfig",
     "AzureVnetFlowLogsSettingsConfig",
     "BackblazeB2SecretsConfig",
@@ -228,8 +226,6 @@ __all__ = [
     "EndorLabsAuditLogsSettingsConfig",
     "EnrichmentConnectorMeta",
     "EnrichmentSandboxRequest",
-    "EntraIdSecretsConfig",
-    "EntraIdSettingsConfig",
     "ExportTransformRequest",
     "FlattenArgumentsConfig",
     "FlattenallArgumentsConfig",
@@ -794,8 +790,6 @@ from monad.models.azure_activity_logs_secrets_config import AzureActivityLogsSec
 from monad.models.azure_activity_logs_settings_config import AzureActivityLogsSettingsConfig as AzureActivityLogsSettingsConfig
 from monad.models.azure_blob_storage_secrets_config import AzureBlobStorageSecretsConfig as AzureBlobStorageSecretsConfig
 from monad.models.azure_blob_storage_settings_config import AzureBlobStorageSettingsConfig as AzureBlobStorageSettingsConfig
-from monad.models.azure_event_hubs_secrets_config import AzureEventHubsSecretsConfig as AzureEventHubsSecretsConfig
-from monad.models.azure_event_hubs_settings_config import AzureEventHubsSettingsConfig as AzureEventHubsSettingsConfig
 from monad.models.azure_vnet_flow_logs_secrets_config import AzureVnetFlowLogsSecretsConfig as AzureVnetFlowLogsSecretsConfig
 from monad.models.azure_vnet_flow_logs_settings_config import AzureVnetFlowLogsSettingsConfig as AzureVnetFlowLogsSettingsConfig
 from monad.models.backblaze_b2_secrets_config import BackblazeB2SecretsConfig as BackblazeB2SecretsConfig
@@ -919,8 +913,6 @@ from monad.models.endor_labs_audit_logs_secrets_config import EndorLabsAuditLogs
 from monad.models.endor_labs_audit_logs_settings_config import EndorLabsAuditLogsSettingsConfig as EndorLabsAuditLogsSettingsConfig
 from monad.models.enrichment_connector_meta import EnrichmentConnectorMeta as EnrichmentConnectorMeta
 from monad.models.enrichment_sandbox_request import EnrichmentSandboxRequest as EnrichmentSandboxRequest
-from monad.models.entra_id_secrets_config import EntraIdSecretsConfig as EntraIdSecretsConfig
-from monad.models.entra_id_settings_config import EntraIdSettingsConfig as EntraIdSettingsConfig
 from monad.models.export_transform_request import ExportTransformRequest as ExportTransformRequest
 from monad.models.flatten_arguments_config import FlattenArgumentsConfig as FlattenArgumentsConfig
 from monad.models.flattenall_arguments_config import FlattenallArgumentsConfig as FlattenallArgumentsConfig

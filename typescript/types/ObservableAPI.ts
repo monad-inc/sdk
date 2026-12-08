@@ -34,8 +34,6 @@ import { AzureActivityLogsSecretsConfig } from '../models/AzureActivityLogsSecre
 import { AzureActivityLogsSettingsConfig } from '../models/AzureActivityLogsSettingsConfig';
 import { AzureBlobStorageSecretsConfig } from '../models/AzureBlobStorageSecretsConfig';
 import { AzureBlobStorageSettingsConfig } from '../models/AzureBlobStorageSettingsConfig';
-import { AzureEventHubsSecretsConfig } from '../models/AzureEventHubsSecretsConfig';
-import { AzureEventHubsSettingsConfig } from '../models/AzureEventHubsSettingsConfig';
 import { AzureVnetFlowLogsSecretsConfig } from '../models/AzureVnetFlowLogsSecretsConfig';
 import { AzureVnetFlowLogsSettingsConfig } from '../models/AzureVnetFlowLogsSettingsConfig';
 import { BackblazeB2SecretsConfig } from '../models/BackblazeB2SecretsConfig';
@@ -159,8 +157,6 @@ import { EndorLabsAuditLogsSecretsConfig } from '../models/EndorLabsAuditLogsSec
 import { EndorLabsAuditLogsSettingsConfig } from '../models/EndorLabsAuditLogsSettingsConfig';
 import { EnrichmentConnectorMeta } from '../models/EnrichmentConnectorMeta';
 import { EnrichmentSandboxRequest } from '../models/EnrichmentSandboxRequest';
-import { EntraIdSecretsConfig } from '../models/EntraIdSecretsConfig';
-import { EntraIdSettingsConfig } from '../models/EntraIdSettingsConfig';
 import { ExportTransformRequest } from '../models/ExportTransformRequest';
 import { FlattenArgumentsConfig } from '../models/FlattenArgumentsConfig';
 import { FlattenallArgumentsConfig } from '../models/FlattenallArgumentsConfig';

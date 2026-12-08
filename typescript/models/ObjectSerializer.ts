@@ -29,8 +29,6 @@ export * from '../models/AzureActivityLogsSecretsConfig';
 export * from '../models/AzureActivityLogsSettingsConfig';
 export * from '../models/AzureBlobStorageSecretsConfig';
 export * from '../models/AzureBlobStorageSettingsConfig';
-export * from '../models/AzureEventHubsSecretsConfig';
-export * from '../models/AzureEventHubsSettingsConfig';
 export * from '../models/AzureVnetFlowLogsSecretsConfig';
 export * from '../models/AzureVnetFlowLogsSettingsConfig';
 export * from '../models/BackblazeB2SecretsConfig';
@@ -154,8 +152,6 @@ export * from '../models/EndorLabsAuditLogsSecretsConfig';
 export * from '../models/EndorLabsAuditLogsSettingsConfig';
 export * from '../models/EnrichmentConnectorMeta';
 export * from '../models/EnrichmentSandboxRequest';
-export * from '../models/EntraIdSecretsConfig';
-export * from '../models/EntraIdSettingsConfig';
 export * from '../models/ExportTransformRequest';
 export * from '../models/FlattenArgumentsConfig';
 export * from '../models/FlattenallArgumentsConfig';
@@ -661,8 +657,6 @@ import { AzureActivityLogsSecretsConfig } from '../models/AzureActivityLogsSecre
 import { AzureActivityLogsSettingsConfig } from '../models/AzureActivityLogsSettingsConfig';
 import { AzureBlobStorageSecretsConfig } from '../models/AzureBlobStorageSecretsConfig';
 import { AzureBlobStorageSettingsConfig } from '../models/AzureBlobStorageSettingsConfig';
-import { AzureEventHubsSecretsConfig } from '../models/AzureEventHubsSecretsConfig';
-import { AzureEventHubsSettingsConfig } from '../models/AzureEventHubsSettingsConfig';
 import { AzureVnetFlowLogsSecretsConfig } from '../models/AzureVnetFlowLogsSecretsConfig';
 import { AzureVnetFlowLogsSettingsConfig } from '../models/AzureVnetFlowLogsSettingsConfig';
 import { BackblazeB2SecretsConfig } from '../models/BackblazeB2SecretsConfig';
@@ -786,8 +780,6 @@ import { EndorLabsAuditLogsSecretsConfig } from '../models/EndorLabsAuditLogsSec
 import { EndorLabsAuditLogsSettingsConfig } from '../models/EndorLabsAuditLogsSettingsConfig';
 import { EnrichmentConnectorMeta            } from '../models/EnrichmentConnectorMeta';
 import { EnrichmentSandboxRequestClass } from '../models/EnrichmentSandboxRequest';
-import { EntraIdSecretsConfig } from '../models/EntraIdSecretsConfig';
-import { EntraIdSettingsConfig , EntraIdSettingsConfigCategoryEnum        } from '../models/EntraIdSettingsConfig';
 import { ExportTransformRequestClass } from '../models/ExportTransformRequest';
 import { FlattenArgumentsConfig } from '../models/FlattenArgumentsConfig';
 import { FlattenallArgumentsConfig } from '../models/FlattenallArgumentsConfig';
@@ -1298,7 +1290,6 @@ let enumsMap: Set<string> = new Set<string>([
     "DatastoreResourceKind",
     "ElasticsearchAuthConfigTypeEnum",
     "ElasticsearchConnectionConfigTypeEnum",
-    "EntraIdSettingsConfigCategoryEnum",
     "FormatterType",
     "GithubActionsWorkflowLogsWebhookScopeConfigTypeEnum",
     "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfigTypeEnum",
@@ -1348,7 +1339,6 @@ let enumsMap: Set<string> = new Set<string>([
     "SecretProcessesorInputConfigSettingsFormatEnum",
     "SecretProcessesorInputConfigSettingsPartitionFormatEnum",
     "SecretProcessesorInputConfigSettingsAlertStatusEnum",
-    "SecretProcessesorInputConfigSettingsCategoryEnum",
     "SecretProcessesorInputConfigSettingsLogTypeEnum",
     "SecretProcessesorOutputConfigSettingsCompressionEnum",
     "Sentinelv2DCRConfigTypeEnum",
@@ -1399,8 +1389,6 @@ let typeMap: {[index: string]: any} = {
     "AzureActivityLogsSettingsConfig": AzureActivityLogsSettingsConfig,
     "AzureBlobStorageSecretsConfig": AzureBlobStorageSecretsConfig,
     "AzureBlobStorageSettingsConfig": AzureBlobStorageSettingsConfig,
-    "AzureEventHubsSecretsConfig": AzureEventHubsSecretsConfig,
-    "AzureEventHubsSettingsConfig": AzureEventHubsSettingsConfig,
     "AzureVnetFlowLogsSecretsConfig": AzureVnetFlowLogsSecretsConfig,
     "AzureVnetFlowLogsSettingsConfig": AzureVnetFlowLogsSettingsConfig,
     "BackblazeB2SecretsConfig": BackblazeB2SecretsConfig,
@@ -1519,8 +1507,6 @@ let typeMap: {[index: string]: any} = {
     "EndorLabsAuditLogsSettingsConfig": EndorLabsAuditLogsSettingsConfig,
     "EnrichmentConnectorMeta": EnrichmentConnectorMeta,
     "EnrichmentSandboxRequest": EnrichmentSandboxRequestClass,
-    "EntraIdSecretsConfig": EntraIdSecretsConfig,
-    "EntraIdSettingsConfig": EntraIdSettingsConfig,
     "ExportTransformRequest": ExportTransformRequestClass,
     "FlattenArgumentsConfig": FlattenArgumentsConfig,
     "FlattenallArgumentsConfig": FlattenallArgumentsConfig,

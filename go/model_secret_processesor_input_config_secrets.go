@@ -22,7 +22,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	AwsS3SecretsConfig *AwsS3SecretsConfig
 	AzureActivityLogsSecretsConfig *AzureActivityLogsSecretsConfig
 	AzureBlobStorageSecretsConfig *AzureBlobStorageSecretsConfig
-	AzureEventHubsSecretsConfig *AzureEventHubsSecretsConfig
 	AzureVnetFlowLogsSecretsConfig *AzureVnetFlowLogsSecretsConfig
 	BackblazeB2SecretsConfig *BackblazeB2SecretsConfig
 	BigqueryInputSecretsConfig *BigqueryInputSecretsConfig
@@ -42,7 +41,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	CortexXsoarManagementLogsSecretsConfig *CortexXsoarManagementLogsSecretsConfig
 	DefenderForEndpointAlertsSecretsConfig *DefenderForEndpointAlertsSecretsConfig
 	EndorLabsAuditLogsSecretsConfig *EndorLabsAuditLogsSecretsConfig
-	EntraIdSecretsConfig *EntraIdSecretsConfig
 	FullScansSecretsConfig *FullScansSecretsConfig
 	GkeAuditLogsSecretsConfig *GkeAuditLogsSecretsConfig
 	GoogleCloudStorageSecretsConfig *GoogleCloudStorageSecretsConfig
@@ -86,13 +84,6 @@ func AzureActivityLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *Azur
 func AzureBlobStorageSecretsConfigAsSecretProcessesorInputConfigSecrets(v *AzureBlobStorageSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		AzureBlobStorageSecretsConfig: v,
-	}
-}
-
-// AzureEventHubsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns AzureEventHubsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func AzureEventHubsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *AzureEventHubsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		AzureEventHubsSecretsConfig: v,
 	}
 }
 
@@ -226,13 +217,6 @@ func DefenderForEndpointAlertsSecretsConfigAsSecretProcessesorInputConfigSecrets
 func EndorLabsAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *EndorLabsAuditLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		EndorLabsAuditLogsSecretsConfig: v,
-	}
-}
-
-// EntraIdSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns EntraIdSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func EntraIdSecretsConfigAsSecretProcessesorInputConfigSecrets(v *EntraIdSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		EntraIdSecretsConfig: v,
 	}
 }
 
@@ -451,23 +435,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		}
 	} else {
 		dst.AzureBlobStorageSecretsConfig = nil
-	}
-
-	// try to unmarshal data into AzureEventHubsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.AzureEventHubsSecretsConfig)
-	if err == nil {
-		jsonAzureEventHubsSecretsConfig, _ := json.Marshal(dst.AzureEventHubsSecretsConfig)
-		if string(jsonAzureEventHubsSecretsConfig) == "{}" { // empty struct
-			dst.AzureEventHubsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.AzureEventHubsSecretsConfig); err != nil {
-				dst.AzureEventHubsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.AzureEventHubsSecretsConfig = nil
 	}
 
 	// try to unmarshal data into AzureVnetFlowLogsSecretsConfig
@@ -791,23 +758,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		}
 	} else {
 		dst.EndorLabsAuditLogsSecretsConfig = nil
-	}
-
-	// try to unmarshal data into EntraIdSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.EntraIdSecretsConfig)
-	if err == nil {
-		jsonEntraIdSecretsConfig, _ := json.Marshal(dst.EntraIdSecretsConfig)
-		if string(jsonEntraIdSecretsConfig) == "{}" { // empty struct
-			dst.EntraIdSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.EntraIdSecretsConfig); err != nil {
-				dst.EntraIdSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.EntraIdSecretsConfig = nil
 	}
 
 	// try to unmarshal data into FullScansSecretsConfig
@@ -1206,7 +1156,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.AwsS3SecretsConfig = nil
 		dst.AzureActivityLogsSecretsConfig = nil
 		dst.AzureBlobStorageSecretsConfig = nil
-		dst.AzureEventHubsSecretsConfig = nil
 		dst.AzureVnetFlowLogsSecretsConfig = nil
 		dst.BackblazeB2SecretsConfig = nil
 		dst.BigqueryInputSecretsConfig = nil
@@ -1226,7 +1175,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.CortexXsoarManagementLogsSecretsConfig = nil
 		dst.DefenderForEndpointAlertsSecretsConfig = nil
 		dst.EndorLabsAuditLogsSecretsConfig = nil
-		dst.EntraIdSecretsConfig = nil
 		dst.FullScansSecretsConfig = nil
 		dst.GkeAuditLogsSecretsConfig = nil
 		dst.GoogleCloudStorageSecretsConfig = nil
@@ -1271,10 +1219,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.AzureBlobStorageSecretsConfig != nil {
 		return json.Marshal(&src.AzureBlobStorageSecretsConfig)
-	}
-
-	if src.AzureEventHubsSecretsConfig != nil {
-		return json.Marshal(&src.AzureEventHubsSecretsConfig)
 	}
 
 	if src.AzureVnetFlowLogsSecretsConfig != nil {
@@ -1351,10 +1295,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.EndorLabsAuditLogsSecretsConfig != nil {
 		return json.Marshal(&src.EndorLabsAuditLogsSecretsConfig)
-	}
-
-	if src.EntraIdSecretsConfig != nil {
-		return json.Marshal(&src.EntraIdSecretsConfig)
 	}
 
 	if src.FullScansSecretsConfig != nil {
@@ -1469,10 +1409,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.AzureBlobStorageSecretsConfig
 	}
 
-	if obj.AzureEventHubsSecretsConfig != nil {
-		return obj.AzureEventHubsSecretsConfig
-	}
-
 	if obj.AzureVnetFlowLogsSecretsConfig != nil {
 		return obj.AzureVnetFlowLogsSecretsConfig
 	}
@@ -1547,10 +1483,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 
 	if obj.EndorLabsAuditLogsSecretsConfig != nil {
 		return obj.EndorLabsAuditLogsSecretsConfig
-	}
-
-	if obj.EntraIdSecretsConfig != nil {
-		return obj.EntraIdSecretsConfig
 	}
 
 	if obj.FullScansSecretsConfig != nil {
@@ -1663,10 +1595,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 		return *obj.AzureBlobStorageSecretsConfig
 	}
 
-	if obj.AzureEventHubsSecretsConfig != nil {
-		return *obj.AzureEventHubsSecretsConfig
-	}
-
 	if obj.AzureVnetFlowLogsSecretsConfig != nil {
 		return *obj.AzureVnetFlowLogsSecretsConfig
 	}
@@ -1741,10 +1669,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.EndorLabsAuditLogsSecretsConfig != nil {
 		return *obj.EndorLabsAuditLogsSecretsConfig
-	}
-
-	if obj.EntraIdSecretsConfig != nil {
-		return *obj.EntraIdSecretsConfig
 	}
 
 	if obj.FullScansSecretsConfig != nil {

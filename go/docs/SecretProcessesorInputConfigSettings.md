@@ -37,10 +37,6 @@ Name | Type | Description | Notes
 **AccountUrl** | Pointer to **string** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. | [optional] 
 **Container** | Pointer to **string** | A container organizes a set of blobs, similar to a directory in a file system. | [optional] 
 **PartitionFormatTemplate** | Pointer to **string** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. | [optional] 
-**ConsumerGroup** | Pointer to **string** | The consumer group name for reading events (default: &#x60;$Default&#x60;) | [optional] 
-**EventHubName** | Pointer to **string** | The name of the specific Event Hub to consume from | [optional] 
-**EventHubNamespace** | Pointer to **string** | The fully qualified namespace URL (e.g., &#x60;your-namespace.servicebus.windows.net&#x60;) | [optional] 
-**LookbackDuration** | Pointer to **string** | Initial lookback duration for first sync (e.g., \&quot;24h\&quot;, \&quot;168h\&quot;). Respects API retention limits. | [optional] 
 **StorageAccountUrl** | Pointer to **string** | The Azure storage account URL where flow logs are stored | [optional] 
 **VirtualNetworkName** | Pointer to **string** | The name of the virtual network for which flow logs are being collected | [optional] 
 **Dataset** | Pointer to **string** | The BigQuery dataset ID containing the table | [optional] 
@@ -68,6 +64,7 @@ Name | Type | Description | Notes
 **FullSnapshot** | Pointer to **bool** | Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync. | [optional] 
 **Interval** | Pointer to **int32** | Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes. | [optional] 
 **IncludeBotFields** | Pointer to **bool** | Include Bot Management fields (requires Enterprise plan with Bot Management add-on) | [optional] 
+**LookbackDuration** | Pointer to **string** | Initial lookback duration for first sync (e.g., \&quot;24h\&quot;, \&quot;168h\&quot;). Respects API retention limits. | [optional] 
 **ZoneId** | Pointer to **string** | Cloudflare Zone ID | [optional] 
 **Fields** | Pointer to **[]string** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. | [optional] 
 **FilterMyScans** | Pointer to **bool** | Filter to only show scans created by the current API token | [optional] 
@@ -76,10 +73,8 @@ Name | Type | Description | Notes
 **ParentEntityType** | Pointer to **string** | The system-generated name of the parent entity that is associated with the primary entity affected by the alert. | [optional] 
 **ApiKeyId** | **string** | API Key ID for authentication | 
 **DomainName** | **string** | Domain name of the Cortex XSOAR instance | 
-**Category** | **string** | The Category of logs to query | 
+**Category** | Pointer to **string** |  | [optional] 
 **Namespace** | **string** | Your Endor Labs organization namespace (e.g., \&quot;your-org\&quot;) | 
-**IngestionDelay** | Pointer to **int32** | The ingestion delay in seconds for the data source | [optional] 
-**WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
 **OrgSlug** | **string** | Cron expression for scheduling the input | 
 **Repo** | Pointer to **string** | A repository slug to filter full-scans by. | [optional] 
 **AuthConfig** | Pointer to [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
@@ -114,6 +109,8 @@ Name | Type | Description | Notes
 **TenantDataCenter** | **string** | DataCenter represents the tenant&#39;s data center location. Enter a tenant data center, e.g., \&quot;us1\&quot;, \&quot;us2\&quot;, \&quot;us3\&quot; | 
 **AuditLogTypes** | Pointer to **[]string** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. | [optional] 
 **BaseUrl** | **string** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
+**IngestionDelay** | Pointer to **int32** | The ingestion delay in seconds for the data source | [optional] 
+**WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
 **LogCategories** | **[]string** | The audit log categories to ingest. | 
 **LogType** | **string** | Which Redshift audit log to ingest. Must be one of the supported log types (connectionlog, userlog). | 
 **Endpoint** | **string** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) | 
@@ -149,7 +146,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId string, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, query string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, category string, namespace string, workspaceId string, orgSlug string, webhookSecret ModelsSecret, clusterName string, location string, projectId string, bucketName string, projectIds []string, tenantDataCenter string, baseUrl string, logCategories []string, logType string, endpoint string, secret ModelsSecret, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId string, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, query string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, namespace string, orgSlug string, webhookSecret ModelsSecret, clusterName string, location string, projectId string, bucketName string, projectIds []string, tenantDataCenter string, baseUrl string, workspaceId string, logCategories []string, logType string, endpoint string, secret ModelsSecret, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -934,106 +931,6 @@ SetPartitionFormatTemplate sets PartitionFormatTemplate field to given value.
 
 HasPartitionFormatTemplate returns a boolean if a field has been set.
 
-### GetConsumerGroup
-
-`func (o *SecretProcessesorInputConfigSettings) GetConsumerGroup() string`
-
-GetConsumerGroup returns the ConsumerGroup field if non-nil, zero value otherwise.
-
-### GetConsumerGroupOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetConsumerGroupOk() (*string, bool)`
-
-GetConsumerGroupOk returns a tuple with the ConsumerGroup field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetConsumerGroup
-
-`func (o *SecretProcessesorInputConfigSettings) SetConsumerGroup(v string)`
-
-SetConsumerGroup sets ConsumerGroup field to given value.
-
-### HasConsumerGroup
-
-`func (o *SecretProcessesorInputConfigSettings) HasConsumerGroup() bool`
-
-HasConsumerGroup returns a boolean if a field has been set.
-
-### GetEventHubName
-
-`func (o *SecretProcessesorInputConfigSettings) GetEventHubName() string`
-
-GetEventHubName returns the EventHubName field if non-nil, zero value otherwise.
-
-### GetEventHubNameOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetEventHubNameOk() (*string, bool)`
-
-GetEventHubNameOk returns a tuple with the EventHubName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEventHubName
-
-`func (o *SecretProcessesorInputConfigSettings) SetEventHubName(v string)`
-
-SetEventHubName sets EventHubName field to given value.
-
-### HasEventHubName
-
-`func (o *SecretProcessesorInputConfigSettings) HasEventHubName() bool`
-
-HasEventHubName returns a boolean if a field has been set.
-
-### GetEventHubNamespace
-
-`func (o *SecretProcessesorInputConfigSettings) GetEventHubNamespace() string`
-
-GetEventHubNamespace returns the EventHubNamespace field if non-nil, zero value otherwise.
-
-### GetEventHubNamespaceOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetEventHubNamespaceOk() (*string, bool)`
-
-GetEventHubNamespaceOk returns a tuple with the EventHubNamespace field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEventHubNamespace
-
-`func (o *SecretProcessesorInputConfigSettings) SetEventHubNamespace(v string)`
-
-SetEventHubNamespace sets EventHubNamespace field to given value.
-
-### HasEventHubNamespace
-
-`func (o *SecretProcessesorInputConfigSettings) HasEventHubNamespace() bool`
-
-HasEventHubNamespace returns a boolean if a field has been set.
-
-### GetLookbackDuration
-
-`func (o *SecretProcessesorInputConfigSettings) GetLookbackDuration() string`
-
-GetLookbackDuration returns the LookbackDuration field if non-nil, zero value otherwise.
-
-### GetLookbackDurationOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetLookbackDurationOk() (*string, bool)`
-
-GetLookbackDurationOk returns a tuple with the LookbackDuration field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLookbackDuration
-
-`func (o *SecretProcessesorInputConfigSettings) SetLookbackDuration(v string)`
-
-SetLookbackDuration sets LookbackDuration field to given value.
-
-### HasLookbackDuration
-
-`func (o *SecretProcessesorInputConfigSettings) HasLookbackDuration() bool`
-
-HasLookbackDuration returns a boolean if a field has been set.
-
 ### GetStorageAccountUrl
 
 `func (o *SecretProcessesorInputConfigSettings) GetStorageAccountUrl() string`
@@ -1694,6 +1591,31 @@ SetIncludeBotFields sets IncludeBotFields field to given value.
 
 HasIncludeBotFields returns a boolean if a field has been set.
 
+### GetLookbackDuration
+
+`func (o *SecretProcessesorInputConfigSettings) GetLookbackDuration() string`
+
+GetLookbackDuration returns the LookbackDuration field if non-nil, zero value otherwise.
+
+### GetLookbackDurationOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetLookbackDurationOk() (*string, bool)`
+
+GetLookbackDurationOk returns a tuple with the LookbackDuration field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLookbackDuration
+
+`func (o *SecretProcessesorInputConfigSettings) SetLookbackDuration(v string)`
+
+SetLookbackDuration sets LookbackDuration field to given value.
+
+### HasLookbackDuration
+
+`func (o *SecretProcessesorInputConfigSettings) HasLookbackDuration() bool`
+
+HasLookbackDuration returns a boolean if a field has been set.
+
 ### GetZoneId
 
 `func (o *SecretProcessesorInputConfigSettings) GetZoneId() string`
@@ -1903,6 +1825,11 @@ and a boolean to check if the value has been set.
 
 SetCategory sets Category field to given value.
 
+### HasCategory
+
+`func (o *SecretProcessesorInputConfigSettings) HasCategory() bool`
+
+HasCategory returns a boolean if a field has been set.
 
 ### GetNamespace
 
@@ -1922,51 +1849,6 @@ and a boolean to check if the value has been set.
 `func (o *SecretProcessesorInputConfigSettings) SetNamespace(v string)`
 
 SetNamespace sets Namespace field to given value.
-
-
-### GetIngestionDelay
-
-`func (o *SecretProcessesorInputConfigSettings) GetIngestionDelay() int32`
-
-GetIngestionDelay returns the IngestionDelay field if non-nil, zero value otherwise.
-
-### GetIngestionDelayOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetIngestionDelayOk() (*int32, bool)`
-
-GetIngestionDelayOk returns a tuple with the IngestionDelay field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIngestionDelay
-
-`func (o *SecretProcessesorInputConfigSettings) SetIngestionDelay(v int32)`
-
-SetIngestionDelay sets IngestionDelay field to given value.
-
-### HasIngestionDelay
-
-`func (o *SecretProcessesorInputConfigSettings) HasIngestionDelay() bool`
-
-HasIngestionDelay returns a boolean if a field has been set.
-
-### GetWorkspaceId
-
-`func (o *SecretProcessesorInputConfigSettings) GetWorkspaceId() string`
-
-GetWorkspaceId returns the WorkspaceId field if non-nil, zero value otherwise.
-
-### GetWorkspaceIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetWorkspaceIdOk() (*string, bool)`
-
-GetWorkspaceIdOk returns a tuple with the WorkspaceId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetWorkspaceId
-
-`func (o *SecretProcessesorInputConfigSettings) SetWorkspaceId(v string)`
-
-SetWorkspaceId sets WorkspaceId field to given value.
 
 
 ### GetOrgSlug
@@ -2772,6 +2654,51 @@ and a boolean to check if the value has been set.
 `func (o *SecretProcessesorInputConfigSettings) SetBaseUrl(v string)`
 
 SetBaseUrl sets BaseUrl field to given value.
+
+
+### GetIngestionDelay
+
+`func (o *SecretProcessesorInputConfigSettings) GetIngestionDelay() int32`
+
+GetIngestionDelay returns the IngestionDelay field if non-nil, zero value otherwise.
+
+### GetIngestionDelayOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetIngestionDelayOk() (*int32, bool)`
+
+GetIngestionDelayOk returns a tuple with the IngestionDelay field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIngestionDelay
+
+`func (o *SecretProcessesorInputConfigSettings) SetIngestionDelay(v int32)`
+
+SetIngestionDelay sets IngestionDelay field to given value.
+
+### HasIngestionDelay
+
+`func (o *SecretProcessesorInputConfigSettings) HasIngestionDelay() bool`
+
+HasIngestionDelay returns a boolean if a field has been set.
+
+### GetWorkspaceId
+
+`func (o *SecretProcessesorInputConfigSettings) GetWorkspaceId() string`
+
+GetWorkspaceId returns the WorkspaceId field if non-nil, zero value otherwise.
+
+### GetWorkspaceIdOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetWorkspaceIdOk() (*string, bool)`
+
+GetWorkspaceIdOk returns a tuple with the WorkspaceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkspaceId
+
+`func (o *SecretProcessesorInputConfigSettings) SetWorkspaceId(v string)`
+
+SetWorkspaceId sets WorkspaceId field to given value.
 
 
 ### GetLogCategories

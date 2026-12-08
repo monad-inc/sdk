@@ -40,10 +40,6 @@
 |**accountUrl** | **String** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. |  [optional] |
 |**container** | **String** | A container organizes a set of blobs, similar to a directory in a file system. |  [optional] |
 |**partitionFormatTemplate** | **String** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. |  [optional] |
-|**consumerGroup** | **String** | The consumer group name for reading events (default: &#x60;$Default&#x60;) |  [optional] |
-|**eventHubName** | **String** | The name of the specific Event Hub to consume from |  [optional] |
-|**eventHubNamespace** | **String** | The fully qualified namespace URL (e.g., &#x60;your-namespace.servicebus.windows.net&#x60;) |  [optional] |
-|**lookbackDuration** | **String** | Initial lookback duration for first sync (e.g., \&quot;24h\&quot;, \&quot;168h\&quot;). Respects API retention limits. |  [optional] |
 |**storageAccountUrl** | **String** | The Azure storage account URL where flow logs are stored |  [optional] |
 |**virtualNetworkName** | **String** | The name of the virtual network for which flow logs are being collected |  [optional] |
 |**dataset** | **String** | The BigQuery dataset ID containing the table |  [optional] |
@@ -71,6 +67,7 @@
 |**fullSnapshot** | **Boolean** | Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync. |  [optional] |
 |**interval** | **Integer** | Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes. |  [optional] |
 |**includeBotFields** | **Boolean** | Include Bot Management fields (requires Enterprise plan with Bot Management add-on) |  [optional] |
+|**lookbackDuration** | **String** | Initial lookback duration for first sync (e.g., \&quot;24h\&quot;, \&quot;168h\&quot;). Respects API retention limits. |  [optional] |
 |**zoneId** | **String** | Cloudflare Zone ID |  [optional] |
 |**fields** | **List&lt;String&gt;** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. |  [optional] |
 |**filterMyScans** | **Boolean** | Filter to only show scans created by the current API token |  [optional] |
@@ -79,10 +76,8 @@
 |**parentEntityType** | **String** | The system-generated name of the parent entity that is associated with the primary entity affected by the alert. |  [optional] |
 |**apiKeyId** | **String** | API Key ID for authentication |  |
 |**domainName** | **String** | Domain name of the Cortex XSOAR instance |  |
-|**category** | [**CategoryEnum**](#CategoryEnum) | The Category of logs to query |  |
+|**category** | **String** |  |  [optional] |
 |**namespace** | **String** | Your Endor Labs organization namespace (e.g., \&quot;your-org\&quot;) |  |
-|**ingestionDelay** | **Integer** | The ingestion delay in seconds for the data source |  [optional] |
-|**workspaceId** | **String** | The workspace ID of the Log Analytics workspace |  |
 |**orgSlug** | **String** | Cron expression for scheduling the input |  |
 |**repo** | **String** | A repository slug to filter full-scans by. |  [optional] |
 |**authConfig** | [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  |  [optional] |
@@ -117,6 +112,8 @@
 |**tenantDataCenter** | **String** | DataCenter represents the tenant&#39;s data center location. Enter a tenant data center, e.g., \&quot;us1\&quot;, \&quot;us2\&quot;, \&quot;us3\&quot; |  |
 |**auditLogTypes** | **List&lt;String&gt;** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. |  [optional] |
 |**baseUrl** | **String** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) |  |
+|**ingestionDelay** | **Integer** | The ingestion delay in seconds for the data source |  [optional] |
+|**workspaceId** | **String** | The workspace ID of the Log Analytics workspace |  |
 |**logCategories** | **List&lt;String&gt;** | The audit log categories to ingest. |  |
 |**logType** | [**LogTypeEnum**](#LogTypeEnum) | Which Redshift audit log to ingest. Must be one of the supported log types (connectionlog, userlog). |  |
 |**endpoint** | **String** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) |  |
@@ -195,18 +192,6 @@
 |---- | -----|
 | ACTIVE | &quot;active&quot; |
 | CLEARED | &quot;cleared&quot; |
-
-
-
-## Enum: CategoryEnum
-
-| Name | Value |
-|---- | -----|
-| AUDIT_LOGS | &quot;AuditLogs&quot; |
-| SIGNIN_LOGS | &quot;SigninLogs&quot; |
-| AAD_NON_INTERACTIVE_USER_SIGN_IN_LOGS | &quot;AADNonInteractiveUserSignInLogs&quot; |
-| AAD_SERVICE_PRINCIPAL_SIGN_IN_LOGS | &quot;AADServicePrincipalSignInLogs&quot; |
-| AAD_MANAGED_IDENTITY_SIGN_IN_LOGS | &quot;AADManagedIdentitySignInLogs&quot; |
 
 
 
