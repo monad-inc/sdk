@@ -13,7 +13,7 @@
 |**clusterResourceId** | **String** |  |  [optional] |
 |**logCategory** | [**LogCategoryEnum**](#LogCategoryEnum) |  |  |
 |**source** | [**AksAuditLogsSourceConfig**](AksAuditLogsSourceConfig.md) |  |  [optional] |
-|**tenantId** | **String** | The Azure Entra ID tenant (directory) ID |  |
+|**tenantId** | **String** | The tenant ID of the Azure AD application |  |
 |**useSyntheticData** | **Boolean** | Generate synthetic demo data instead of connecting to the real data source. |  [optional] |
 |**bucket** | **String** | Name of the S3 bucket that receives Redshift audit logs. |  |
 |**compression** | [**CompressionEnum**](#CompressionEnum) | Compression format of the objects |  |

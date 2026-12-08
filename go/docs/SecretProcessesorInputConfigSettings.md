@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **ClusterResourceId** | Pointer to **string** |  | [optional] 
 **LogCategory** | **string** |  | 
 **Source** | Pointer to [**AksAuditLogsSourceConfig**](AksAuditLogsSourceConfig.md) |  | [optional] 
-**TenantId** | **string** | The Azure Entra ID tenant (directory) ID | 
+**TenantId** | **string** | The tenant ID of the Azure AD application | 
 **UseSyntheticData** | Pointer to **bool** | Generate synthetic demo data instead of connecting to the real data source. | [optional] 
 **Bucket** | **string** | Name of the S3 bucket that receives Redshift audit logs. | 
 **Compression** | **string** | Compression format of the objects | 

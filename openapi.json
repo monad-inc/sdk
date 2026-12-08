@@ -4376,39 +4376,6 @@
                 },
                 "type": "object"
             },
-            "microsoft_365_generic.SecretsConfig": {
-                "description": "Microsoft 365 secrets",
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "microsoft_365_generic.SettingsConfig": {
-                "description": "Microsoft 365 settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "tenant_id": {
-                        "description": "The Azure Entra ID tenant (directory) ID",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
             "models.APIKey": {
                 "properties": {
                     "created_at": {
@@ -11023,9 +10990,6 @@
                                 "$ref": "#/components/schemas/looker_audit_logs.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/microsoft_365_generic.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/models.RawConfig"
                             },
                             {
@@ -11192,9 +11156,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/looker_audit_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/microsoft_365_generic.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/models.RawConfig"

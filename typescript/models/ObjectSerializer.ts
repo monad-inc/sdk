@@ -227,8 +227,6 @@ export * from '../models/MaskArgumentsConfig';
 export * from '../models/MaskDeterministicVariant';
 export * from '../models/MaskModeConfig';
 export * from '../models/MathMultiplyWithValueArgumentsConfig';
-export * from '../models/Microsoft365GenericSecretsConfig';
-export * from '../models/Microsoft365GenericSettingsConfig';
 export * from '../models/ModelsAPIKey';
 export * from '../models/ModelsAPIKeyList';
 export * from '../models/ModelsAPIKeyWithToken';
@@ -854,8 +852,6 @@ import { MaskArgumentsConfig } from '../models/MaskArgumentsConfig';
 import { MaskDeterministicVariant } from '../models/MaskDeterministicVariant';
 import { MaskModeConfig } from '../models/MaskModeConfig';
 import { MathMultiplyWithValueArgumentsConfig } from '../models/MathMultiplyWithValueArgumentsConfig';
-import { Microsoft365GenericSecretsConfig } from '../models/Microsoft365GenericSecretsConfig';
-import { Microsoft365GenericSettingsConfig } from '../models/Microsoft365GenericSettingsConfig';
 import { ModelsAPIKey } from '../models/ModelsAPIKey';
 import { ModelsAPIKeyList } from '../models/ModelsAPIKeyList';
 import { ModelsAPIKeyWithToken } from '../models/ModelsAPIKeyWithToken';
@@ -1569,8 +1565,6 @@ let typeMap: {[index: string]: any} = {
     "MaskDeterministicVariant": MaskDeterministicVariant,
     "MaskModeConfig": MaskModeConfig,
     "MathMultiplyWithValueArgumentsConfig": MathMultiplyWithValueArgumentsConfig,
-    "Microsoft365GenericSecretsConfig": Microsoft365GenericSecretsConfig,
-    "Microsoft365GenericSettingsConfig": Microsoft365GenericSettingsConfig,
     "ModelsAPIKey": ModelsAPIKey,
     "ModelsAPIKeyList": ModelsAPIKeyList,
     "ModelsAPIKeyWithToken": ModelsAPIKeyWithToken,

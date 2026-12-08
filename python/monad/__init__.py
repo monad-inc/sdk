@@ -301,8 +301,6 @@ __all__ = [
     "MaskDeterministicVariant",
     "MaskModeConfig",
     "MathMultiplyWithValueArgumentsConfig",
-    "Microsoft365GenericSecretsConfig",
-    "Microsoft365GenericSettingsConfig",
     "ModelsAPIKey",
     "ModelsAPIKeyList",
     "ModelsAPIKeyWithToken",
@@ -987,8 +985,6 @@ from monad.models.mask_arguments_config import MaskArgumentsConfig as MaskArgume
 from monad.models.mask_deterministic_variant import MaskDeterministicVariant as MaskDeterministicVariant
 from monad.models.mask_mode_config import MaskModeConfig as MaskModeConfig
 from monad.models.math_multiply_with_value_arguments_config import MathMultiplyWithValueArgumentsConfig as MathMultiplyWithValueArgumentsConfig
-from monad.models.microsoft365_generic_secrets_config import Microsoft365GenericSecretsConfig as Microsoft365GenericSecretsConfig
-from monad.models.microsoft365_generic_settings_config import Microsoft365GenericSettingsConfig as Microsoft365GenericSettingsConfig
 from monad.models.models_api_key import ModelsAPIKey as ModelsAPIKey
 from monad.models.models_api_key_list import ModelsAPIKeyList as ModelsAPIKeyList
 from monad.models.models_api_key_with_token import ModelsAPIKeyWithToken as ModelsAPIKeyWithToken

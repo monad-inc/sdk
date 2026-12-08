@@ -243,8 +243,6 @@ from monad.models.mask_arguments_config import MaskArgumentsConfig
 from monad.models.mask_deterministic_variant import MaskDeterministicVariant
 from monad.models.mask_mode_config import MaskModeConfig
 from monad.models.math_multiply_with_value_arguments_config import MathMultiplyWithValueArgumentsConfig
-from monad.models.microsoft365_generic_secrets_config import Microsoft365GenericSecretsConfig
-from monad.models.microsoft365_generic_settings_config import Microsoft365GenericSettingsConfig
 from monad.models.models_api_key import ModelsAPIKey
 from monad.models.models_api_key_list import ModelsAPIKeyList
 from monad.models.models_api_key_with_token import ModelsAPIKeyWithToken

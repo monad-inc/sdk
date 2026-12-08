@@ -50,7 +50,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	KoiAuditLogsSecretsConfig *KoiAuditLogsSecretsConfig
 	LogAnalyticsQuerySecretsConfig *LogAnalyticsQuerySecretsConfig
 	LookerAuditLogsSecretsConfig *LookerAuditLogsSecretsConfig
-	Microsoft365GenericSecretsConfig *Microsoft365GenericSecretsConfig
 	ObjectStorageInputSecretsConfig *ObjectStorageInputSecretsConfig
 	OperationLogsSecretsConfig *OperationLogsSecretsConfig
 	OrgAuditLogsSecretsConfig *OrgAuditLogsSecretsConfig
@@ -280,13 +279,6 @@ func LogAnalyticsQuerySecretsConfigAsSecretProcessesorInputConfigSecrets(v *LogA
 func LookerAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *LookerAuditLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		LookerAuditLogsSecretsConfig: v,
-	}
-}
-
-// Microsoft365GenericSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns Microsoft365GenericSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func Microsoft365GenericSecretsConfigAsSecretProcessesorInputConfigSecrets(v *Microsoft365GenericSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		Microsoft365GenericSecretsConfig: v,
 	}
 }
 
@@ -913,23 +905,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.LookerAuditLogsSecretsConfig = nil
 	}
 
-	// try to unmarshal data into Microsoft365GenericSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.Microsoft365GenericSecretsConfig)
-	if err == nil {
-		jsonMicrosoft365GenericSecretsConfig, _ := json.Marshal(dst.Microsoft365GenericSecretsConfig)
-		if string(jsonMicrosoft365GenericSecretsConfig) == "{}" { // empty struct
-			dst.Microsoft365GenericSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.Microsoft365GenericSecretsConfig); err != nil {
-				dst.Microsoft365GenericSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.Microsoft365GenericSecretsConfig = nil
-	}
-
 	// try to unmarshal data into ObjectStorageInputSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.ObjectStorageInputSecretsConfig)
 	if err == nil {
@@ -1184,7 +1159,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.KoiAuditLogsSecretsConfig = nil
 		dst.LogAnalyticsQuerySecretsConfig = nil
 		dst.LookerAuditLogsSecretsConfig = nil
-		dst.Microsoft365GenericSecretsConfig = nil
 		dst.ObjectStorageInputSecretsConfig = nil
 		dst.OperationLogsSecretsConfig = nil
 		dst.OrgAuditLogsSecretsConfig = nil
@@ -1331,10 +1305,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.LookerAuditLogsSecretsConfig != nil {
 		return json.Marshal(&src.LookerAuditLogsSecretsConfig)
-	}
-
-	if src.Microsoft365GenericSecretsConfig != nil {
-		return json.Marshal(&src.Microsoft365GenericSecretsConfig)
 	}
 
 	if src.ObjectStorageInputSecretsConfig != nil {
@@ -1521,10 +1491,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.LookerAuditLogsSecretsConfig
 	}
 
-	if obj.Microsoft365GenericSecretsConfig != nil {
-		return obj.Microsoft365GenericSecretsConfig
-	}
-
 	if obj.ObjectStorageInputSecretsConfig != nil {
 		return obj.ObjectStorageInputSecretsConfig
 	}
@@ -1705,10 +1671,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.LookerAuditLogsSecretsConfig != nil {
 		return *obj.LookerAuditLogsSecretsConfig
-	}
-
-	if obj.Microsoft365GenericSecretsConfig != nil {
-		return *obj.Microsoft365GenericSecretsConfig
 	}
 
 	if obj.ObjectStorageInputSecretsConfig != nil {
