@@ -88,6 +88,7 @@ public class TransformsRecommendationsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Transform recommendation created successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid request body </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Daily limit reached for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service unavailable (API key not configured) </td><td>  -  </td></tr>
      </table>
@@ -167,6 +168,7 @@ public class TransformsRecommendationsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Transform recommendation created successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid request body </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Daily limit reached for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service unavailable (API key not configured) </td><td>  -  </td></tr>
      </table>
@@ -189,6 +191,7 @@ public class TransformsRecommendationsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Transform recommendation created successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid request body </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Daily limit reached for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service unavailable (API key not configured) </td><td>  -  </td></tr>
      </table>
@@ -213,6 +216,7 @@ public class TransformsRecommendationsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Transform recommendation created successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid request body </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Daily limit reached for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error </td><td>  -  </td></tr>
         <tr><td> 503 </td><td> Service unavailable (API key not configured) </td><td>  -  </td></tr>
      </table>

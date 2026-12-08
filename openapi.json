@@ -28046,6 +28046,16 @@
                         },
                         "description": "Invalid request body"
                     },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/responder.ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Daily limit reached for this organization"
+                    },
                     "500": {
                         "content": {
                             "application/json": {

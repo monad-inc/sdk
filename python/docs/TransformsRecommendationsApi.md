@@ -95,6 +95,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Transform recommendation created successfully |  -  |
 **400** | Invalid request body |  -  |
+**429** | Daily limit reached for this organization |  -  |
 **500** | Internal server error |  -  |
 **503** | Service unavailable (API key not configured) |  -  |
 

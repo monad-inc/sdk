@@ -101,6 +101,7 @@ class TransformsRecommendationsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoutesV3SecurityDataAnalysis",
             '400': "ResponderErrorResponse",
+            '429': "ResponderErrorResponse",
             '500': "ResponderErrorResponse",
             '503': "ResponderErrorResponse",
         }
@@ -175,6 +176,7 @@ class TransformsRecommendationsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoutesV3SecurityDataAnalysis",
             '400': "ResponderErrorResponse",
+            '429': "ResponderErrorResponse",
             '500': "ResponderErrorResponse",
             '503': "ResponderErrorResponse",
         }
@@ -249,6 +251,7 @@ class TransformsRecommendationsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RoutesV3SecurityDataAnalysis",
             '400': "ResponderErrorResponse",
+            '429': "ResponderErrorResponse",
             '500': "ResponderErrorResponse",
             '503': "ResponderErrorResponse",
         }
