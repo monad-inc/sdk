@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BackfillStartTime** | Pointer to **string** | Date to start fetching data from, up to a maximum lookback of 180 days; older values are clamped to 180 days ago. If not specified, no past records are fetched and syncing starts from the current time. All syncs thereafter are incremental. | [optional] 
-**ClientId** | **string** | ClientID is the Plaid API client_id. | 
+**ClientId** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ClientSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ClusterResourceId** | Pointer to **string** |  | [optional] 
 **LogCategory** | **string** |  | 
@@ -121,8 +121,6 @@ Name | Type | Description | Notes
 **GithubClientId** | Pointer to **string** | GitHub Client ID (alternative to personal access token) | [optional] 
 **Include** | Pointer to **string** | Event types to include. web: Gets all web (non-git) events. git: Gets git events. all: Gets both. | [optional] 
 **Organization** | Pointer to **string** | Your GitHub organization name | [optional] 
-**Secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**WebhookTypes** | Pointer to **[]string** | WebhookTypes restricts which webhook_type values are emitted. Empty &#x3D; keep all. | [optional] 
 **Rate** | Pointer to **int32** | The rate at which to generate records (between 1 and 1000) per second | [optional] 
 **RecordType** | Pointer to **string** | The type of record to generate | [optional] 
 **CustomTemplate** | Pointer to **string** | A custom template using the functions we provide to generate demo data | [optional] 
@@ -146,7 +144,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId string, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, query string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, namespace string, orgSlug string, webhookSecret ModelsSecret, clusterName string, location string, projectId string, bucketName string, projectIds []string, tenantDataCenter string, baseUrl string, workspaceId string, logCategories []string, logType string, endpoint string, secret ModelsSecret, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, query string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, namespace string, orgSlug string, webhookSecret ModelsSecret, clusterName string, location string, projectId string, bucketName string, projectIds []string, tenantDataCenter string, baseUrl string, workspaceId string, logCategories []string, logType string, endpoint string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -188,20 +186,20 @@ HasBackfillStartTime returns a boolean if a field has been set.
 
 ### GetClientId
 
-`func (o *SecretProcessesorInputConfigSettings) GetClientId() string`
+`func (o *SecretProcessesorInputConfigSettings) GetClientId() ModelsSecret`
 
 GetClientId returns the ClientId field if non-nil, zero value otherwise.
 
 ### GetClientIdOk
 
-`func (o *SecretProcessesorInputConfigSettings) GetClientIdOk() (*string, bool)`
+`func (o *SecretProcessesorInputConfigSettings) GetClientIdOk() (*ModelsSecret, bool)`
 
 GetClientIdOk returns a tuple with the ClientId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetClientId
 
-`func (o *SecretProcessesorInputConfigSettings) SetClientId(v string)`
+`func (o *SecretProcessesorInputConfigSettings) SetClientId(v ModelsSecret)`
 
 SetClientId sets ClientId field to given value.
 
@@ -2935,51 +2933,6 @@ SetOrganization sets Organization field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasOrganization() bool`
 
 HasOrganization returns a boolean if a field has been set.
-
-### GetSecret
-
-`func (o *SecretProcessesorInputConfigSettings) GetSecret() ModelsSecret`
-
-GetSecret returns the Secret field if non-nil, zero value otherwise.
-
-### GetSecretOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetSecretOk() (*ModelsSecret, bool)`
-
-GetSecretOk returns a tuple with the Secret field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSecret
-
-`func (o *SecretProcessesorInputConfigSettings) SetSecret(v ModelsSecret)`
-
-SetSecret sets Secret field to given value.
-
-
-### GetWebhookTypes
-
-`func (o *SecretProcessesorInputConfigSettings) GetWebhookTypes() []string`
-
-GetWebhookTypes returns the WebhookTypes field if non-nil, zero value otherwise.
-
-### GetWebhookTypesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetWebhookTypesOk() (*[]string, bool)`
-
-GetWebhookTypesOk returns a tuple with the WebhookTypes field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetWebhookTypes
-
-`func (o *SecretProcessesorInputConfigSettings) SetWebhookTypes(v []string)`
-
-SetWebhookTypes sets WebhookTypes field to given value.
-
-### HasWebhookTypes
-
-`func (o *SecretProcessesorInputConfigSettings) HasWebhookTypes() bool`
-
-HasWebhookTypes returns a boolean if a field has been set.
 
 ### GetRate
 

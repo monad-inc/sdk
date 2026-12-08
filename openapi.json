@@ -7866,31 +7866,6 @@
                 ],
                 "type": "object"
             },
-            "plaid_webhooks.SettingsConfig": {
-                "description": "Plaid Webhooks settings",
-                "properties": {
-                    "client_id": {
-                        "description": "ClientID is the Plaid API client_id.",
-                        "type": "string"
-                    },
-                    "secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "webhook_types": {
-                        "description": "WebhookTypes restricts which webhook_type values are emitted. Empty = keep all.",
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    }
-                },
-                "required": [
-                    "client_id",
-                    "secret"
-                ],
-                "type": "object"
-            },
             "postgresql.SecretsConfig": {
                 "properties": {
                     "connection_string": {
@@ -11238,9 +11213,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/palo_alto_data_security_alerts.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/plaid_webhooks.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/redshift_audit_logs.SettingsConfig"

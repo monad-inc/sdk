@@ -37,7 +37,19 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
         if include_optional:
             return SecretProcessesorInputConfigSettings(
                 backfill_start_time = '',
-                client_id = '',
+                client_id = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
                 client_secret = monad.models.models/secret.models.Secret(
                     created_at = '', 
                     description = '', 
@@ -264,22 +276,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 github_client_id = '',
                 include = '',
                 organization = '',
-                secret = monad.models.models/secret.models.Secret(
-                    created_at = '', 
-                    description = '', 
-                    id = '', 
-                    name = '', 
-                    organization_id = '', 
-                    share_details = monad.models.models/share_details.models.ShareDetails(
-                        owner_organization_id = '', 
-                        owner_organization_name = '', 
-                        shared_with_children = True, 
-                        shared_with_me = True, ), 
-                    updated_at = '', 
-                    value = '', ),
-                webhook_types = [
-                    ''
-                    ],
                 rate = 56,
                 record_type = '',
                 custom_template = '',
@@ -313,7 +309,19 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
             )
         else:
             return SecretProcessesorInputConfigSettings(
-                client_id = '',
+                client_id = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
                 client_secret = monad.models.models/secret.models.Secret(
                     created_at = '', 
                     description = '', 
@@ -375,19 +383,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     ],
                 log_type = 'connectionlog',
                 endpoint = '',
-                secret = monad.models.models/secret.models.Secret(
-                    created_at = '', 
-                    description = '', 
-                    id = '', 
-                    name = '', 
-                    organization_id = '', 
-                    share_details = monad.models.models/share_details.models.ShareDetails(
-                        owner_organization_id = '', 
-                        owner_organization_name = '', 
-                        shared_with_children = True, 
-                        shared_with_me = True, ), 
-                    updated_at = '', 
-                    value = '', ),
                 tenant_domain = '',
                 tenant_url = '',
                 asset_types = [

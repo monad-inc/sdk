@@ -63,7 +63,6 @@ type SecretProcessesorInputConfigSettings struct {
 	OperationLogsSettingsConfig *OperationLogsSettingsConfig
 	OrgAuditLogsSettingsConfig *OrgAuditLogsSettingsConfig
 	PaloAltoDataSecurityAlertsSettingsConfig *PaloAltoDataSecurityAlertsSettingsConfig
-	PlaidWebhooksSettingsConfig *PlaidWebhooksSettingsConfig
 	RedshiftAuditLogsSettingsConfig *RedshiftAuditLogsSettingsConfig
 	SyntheticDataCustomSettingsConfig *SyntheticDataCustomSettingsConfig
 	SyntheticDataSettingsConfig *SyntheticDataSettingsConfig
@@ -383,13 +382,6 @@ func OrgAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *OrgAudi
 func PaloAltoDataSecurityAlertsSettingsConfigAsSecretProcessesorInputConfigSettings(v *PaloAltoDataSecurityAlertsSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		PaloAltoDataSecurityAlertsSettingsConfig: v,
-	}
-}
-
-// PlaidWebhooksSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns PlaidWebhooksSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func PlaidWebhooksSettingsConfigAsSecretProcessesorInputConfigSettings(v *PlaidWebhooksSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		PlaidWebhooksSettingsConfig: v,
 	}
 }
 
@@ -1230,23 +1222,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.PaloAltoDataSecurityAlertsSettingsConfig = nil
 	}
 
-	// try to unmarshal data into PlaidWebhooksSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.PlaidWebhooksSettingsConfig)
-	if err == nil {
-		jsonPlaidWebhooksSettingsConfig, _ := json.Marshal(dst.PlaidWebhooksSettingsConfig)
-		if string(jsonPlaidWebhooksSettingsConfig) == "{}" { // empty struct
-			dst.PlaidWebhooksSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.PlaidWebhooksSettingsConfig); err != nil {
-				dst.PlaidWebhooksSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.PlaidWebhooksSettingsConfig = nil
-	}
-
 	// try to unmarshal data into RedshiftAuditLogsSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.RedshiftAuditLogsSettingsConfig)
 	if err == nil {
@@ -1497,7 +1472,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.OperationLogsSettingsConfig = nil
 		dst.OrgAuditLogsSettingsConfig = nil
 		dst.PaloAltoDataSecurityAlertsSettingsConfig = nil
-		dst.PlaidWebhooksSettingsConfig = nil
 		dst.RedshiftAuditLogsSettingsConfig = nil
 		dst.SyntheticDataCustomSettingsConfig = nil
 		dst.SyntheticDataSettingsConfig = nil
@@ -1695,10 +1669,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.PaloAltoDataSecurityAlertsSettingsConfig != nil {
 		return json.Marshal(&src.PaloAltoDataSecurityAlertsSettingsConfig)
-	}
-
-	if src.PlaidWebhooksSettingsConfig != nil {
-		return json.Marshal(&src.PlaidWebhooksSettingsConfig)
 	}
 
 	if src.RedshiftAuditLogsSettingsConfig != nil {
@@ -1933,10 +1903,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.PaloAltoDataSecurityAlertsSettingsConfig
 	}
 
-	if obj.PlaidWebhooksSettingsConfig != nil {
-		return obj.PlaidWebhooksSettingsConfig
-	}
-
 	if obj.RedshiftAuditLogsSettingsConfig != nil {
 		return obj.RedshiftAuditLogsSettingsConfig
 	}
@@ -2165,10 +2131,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.PaloAltoDataSecurityAlertsSettingsConfig != nil {
 		return *obj.PaloAltoDataSecurityAlertsSettingsConfig
-	}
-
-	if obj.PlaidWebhooksSettingsConfig != nil {
-		return *obj.PlaidWebhooksSettingsConfig
 	}
 
 	if obj.RedshiftAuditLogsSettingsConfig != nil {

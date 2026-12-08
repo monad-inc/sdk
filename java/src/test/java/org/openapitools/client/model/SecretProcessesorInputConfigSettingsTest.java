@@ -77,7 +77,6 @@ import org.openapitools.client.model.ObjectStorageInputSettingsConfig;
 import org.openapitools.client.model.OperationLogsSettingsConfig;
 import org.openapitools.client.model.OrgAuditLogsSettingsConfig;
 import org.openapitools.client.model.PaloAltoDataSecurityAlertsSettingsConfig;
-import org.openapitools.client.model.PlaidWebhooksSettingsConfig;
 import org.openapitools.client.model.RedshiftAuditLogsSettingsConfig;
 import org.openapitools.client.model.SqsS3BaseKeyFilter;
 import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
@@ -1057,22 +1056,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void organizationTest() {
         // TODO: test organization
-    }
-
-    /**
-     * Test the property 'secret'
-     */
-    @Test
-    public void secretTest() {
-        // TODO: test secret
-    }
-
-    /**
-     * Test the property 'webhookTypes'
-     */
-    @Test
-    public void webhookTypesTest() {
-        // TODO: test webhookTypes
     }
 
     /**
