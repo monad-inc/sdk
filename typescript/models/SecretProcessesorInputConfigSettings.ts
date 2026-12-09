@@ -19,7 +19,6 @@ import { AzureActivityLogsSettingsConfig } from '../models/AzureActivityLogsSett
 import { AzureBlobStorageSettingsConfig } from '../models/AzureBlobStorageSettingsConfig';
 import { AzureVnetFlowLogsSettingsConfig } from '../models/AzureVnetFlowLogsSettingsConfig';
 import { BackblazeB2SettingsConfig } from '../models/BackblazeB2SettingsConfig';
-import { BigqueryInputSettingsConfig } from '../models/BigqueryInputSettingsConfig';
 import { BrinqaAuditLogsSettingsConfig } from '../models/BrinqaAuditLogsSettingsConfig';
 import { BuildkiteGraphqlInputSettingsConfig } from '../models/BuildkiteGraphqlInputSettingsConfig';
 import { CatoNetworksEventsSettingsConfig } from '../models/CatoNetworksEventsSettingsConfig';
@@ -43,7 +42,6 @@ import { GithubActionsWorkflowLogsWebhookSettingsConfig } from '../models/Github
 import { GkeAuditLogsSettingsConfig } from '../models/GkeAuditLogsSettingsConfig';
 import { GoogleCloudStorageSettingsConfig } from '../models/GoogleCloudStorageSettingsConfig';
 import { GoogleWorkspaceSettingsConfig } from '../models/GoogleWorkspaceSettingsConfig';
-import { IssuesSettingsConfig } from '../models/IssuesSettingsConfig';
 import { KoiAuditLogsSettingsConfig } from '../models/KoiAuditLogsSettingsConfig';
 import { LogAnalyticsQuerySettingsConfig } from '../models/LogAnalyticsQuerySettingsConfig';
 import { LookerAuditLogsSettingsConfig } from '../models/LookerAuditLogsSettingsConfig';
@@ -69,7 +67,7 @@ import { HttpFile } from '../http/http';
  * Type
  * @export
  */
-export type SecretProcessesorInputConfigSettings = AksAuditLogsSettingsConfig | AwsS3SettingsConfig | AwsSqsS3CloudtrailSettingsConfig | AwsSqsS3GuarddutySettingsConfig | Awssqss3SettingsConfig | AzureActivityLogsSettingsConfig | AzureBlobStorageSettingsConfig | AzureVnetFlowLogsSettingsConfig | BackblazeB2SettingsConfig | BigqueryInputSettingsConfig | BrinqaAuditLogsSettingsConfig | BuildkiteGraphqlInputSettingsConfig | CatoNetworksEventsSettingsConfig | CisaUserSettingsConfig | CloudConfigurationFindingsSettingsConfig | CloudLogsSettingsConfig | CloudResourceInventorySettingsConfig | CloudflareDdosAttackAnalyticsSettingsConfig | CloudflareFirewallEventsSettingsConfig | CloudflareHttpRequestsSettingsConfig | CloudflareUrlScannerSettingsConfig | CloudflareZeroTrustAccessRequestsSettingsConfig | CloudtrailSettingsConfig | ClumioAuditLogsSettingsConfig | ClumioConsolidatedAlertsSettingsConfig | CortexXsoarManagementLogsSettingsConfig | DefenderForEndpointAlertsSettingsConfig | EndorLabsAuditLogsSettingsConfig | FullScansSettingsConfig | GithubActionsWorkflowLogsWebhookSettingsConfig | GkeAuditLogsSettingsConfig | GoogleCloudStorageSettingsConfig | GoogleWorkspaceSettingsConfig | IssuesSettingsConfig | KoiAuditLogsSettingsConfig | LogAnalyticsQuerySettingsConfig | LookerAuditLogsSettingsConfig | MonadLogSettingsConfig | ObjectStorageInputSettingsConfig | OperationLogsSettingsConfig | OrgAuditLogsSettingsConfig | PaloAltoDataSecurityAlertsSettingsConfig | RedshiftAuditLogsSettingsConfig | SyntheticDataCustomSettingsConfig | SyntheticDataSettingsConfig | TaniumGraphqlInputSettingsConfig | TinesAuditLogsSettingsConfig | TinesEventsLogsSettingsConfig | TwilioEventsSettingsConfig | TwilioSendgridEmailActivitySettingsConfig | VoltioAuditLogsSettingsConfig | VulnerabilityFindingsSettingsConfig | { [key: string]: any; };
+export type SecretProcessesorInputConfigSettings = AksAuditLogsSettingsConfig | AwsS3SettingsConfig | AwsSqsS3CloudtrailSettingsConfig | AwsSqsS3GuarddutySettingsConfig | Awssqss3SettingsConfig | AzureActivityLogsSettingsConfig | AzureBlobStorageSettingsConfig | AzureVnetFlowLogsSettingsConfig | BackblazeB2SettingsConfig | BrinqaAuditLogsSettingsConfig | BuildkiteGraphqlInputSettingsConfig | CatoNetworksEventsSettingsConfig | CisaUserSettingsConfig | CloudConfigurationFindingsSettingsConfig | CloudLogsSettingsConfig | CloudResourceInventorySettingsConfig | CloudflareDdosAttackAnalyticsSettingsConfig | CloudflareFirewallEventsSettingsConfig | CloudflareHttpRequestsSettingsConfig | CloudflareUrlScannerSettingsConfig | CloudflareZeroTrustAccessRequestsSettingsConfig | CloudtrailSettingsConfig | ClumioAuditLogsSettingsConfig | ClumioConsolidatedAlertsSettingsConfig | CortexXsoarManagementLogsSettingsConfig | DefenderForEndpointAlertsSettingsConfig | EndorLabsAuditLogsSettingsConfig | FullScansSettingsConfig | GithubActionsWorkflowLogsWebhookSettingsConfig | GkeAuditLogsSettingsConfig | GoogleCloudStorageSettingsConfig | GoogleWorkspaceSettingsConfig | KoiAuditLogsSettingsConfig | LogAnalyticsQuerySettingsConfig | LookerAuditLogsSettingsConfig | MonadLogSettingsConfig | ObjectStorageInputSettingsConfig | OperationLogsSettingsConfig | OrgAuditLogsSettingsConfig | PaloAltoDataSecurityAlertsSettingsConfig | RedshiftAuditLogsSettingsConfig | SyntheticDataCustomSettingsConfig | SyntheticDataSettingsConfig | TaniumGraphqlInputSettingsConfig | TinesAuditLogsSettingsConfig | TinesEventsLogsSettingsConfig | TwilioEventsSettingsConfig | TwilioSendgridEmailActivitySettingsConfig | VoltioAuditLogsSettingsConfig | VulnerabilityFindingsSettingsConfig | { [key: string]: any; };
 
 /**
 * @type SecretProcessesorInputConfigSettingsClass
@@ -80,8 +78,6 @@ export class SecretProcessesorInputConfigSettingsClass {
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 }
-
-
 
 
 

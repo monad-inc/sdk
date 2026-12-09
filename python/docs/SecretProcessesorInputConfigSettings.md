@@ -40,11 +40,6 @@ Name | Type | Description | Notes
 **partition_format_template** | **str** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. | [optional] 
 **storage_account_url** | **str** | The Azure storage account URL where flow logs are stored | [optional] 
 **virtual_network_name** | **str** | The name of the virtual network for which flow logs are being collected | [optional] 
-**dataset** | **str** | The BigQuery dataset ID containing the table | [optional] 
-**project** | **str** | The GCP project ID containing the BigQuery dataset | [optional] 
-**query** | **str** | The query to run against the Log Analytics workspace | 
-**table** | **str** | The BigQuery table ID to query data from | [optional] 
-**timestamp_column** | **str** | The column containing timestamp values used for incremental loading | [optional] 
 **hostname** | **str** | The Brinqa environment hostname (e.g., \&quot;ssb.brinqa.net\&quot;) | [optional] 
 **enable_pagination** | **bool** | Enable pagination support | [optional] 
 **graphql_query** | **str** | The GraphQL query to execute against the endpoint to fetch data | [optional] 
@@ -88,27 +83,13 @@ Name | Type | Description | Notes
 **cron** | **str** | Optional cron schedule to control polling cadence. Blank keeps the default continuous polling. | [optional] 
 **auth_type** | [**CommonAuthType**](CommonAuthType.md) |  | [optional] 
 **email** | **str** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
-**control_ids** | **List[str]** | @Description Filter Issues created by specific control IDs | [optional] 
-**has_note** | [**WizNoteFilter**](WizNoteFilter.md) |  | [optional] 
-**has_remediation** | [**WizRemediationFilter**](WizRemediationFilter.md) |  | [optional] 
-**has_service_ticket** | [**WizServiceTicketFilter**](WizServiceTicketFilter.md) |  | [optional] 
-**issue_ids** | **List[str]** | @Description Filter only Issues that match these specific IDs | [optional] 
-**issue_types** | [**List[WizIssueType]**](WizIssueType.md) | @Description Filter by Issue type | [optional] 
-**project_ids** | **List[str]** | The GCP project IDs hosting Looker Core instances. | 
-**related_entity_id** | **str** | @Description Filter by related entity ids | [optional] 
-**resolution_reasons** | [**List[WizResolutionReason]**](WizResolutionReason.md) | @Description Filter Issues by resolution reason | [optional] 
-**risk_equals_all** | [**List[WizRiskType]**](WizRiskType.md) | @Description Filters Issues by risk type according to Wiz-defined types of risk @Description Use the risk ID and not the risk name @Description All specified risks must be present | [optional] 
-**risk_equals_any** | [**List[WizRiskType]**](WizRiskType.md) | @Description Filters Issues by risk type according to Wiz-defined types of risk @Description Use the risk ID and not the risk name | [optional] 
-**search_query** | **str** | @Description Free text search on Issue title or object name @Description Returns NULL if no match is found | [optional] 
-**security_scan** | **str** | @Description Filter by security scan source | [optional] 
-**severities** | [**List[WizIssueSeverity]**](WizIssueSeverity.md) | @Description Filter Issues according to Control severity | [optional] 
-**stack_layers** | [**List[WizStackLayer]**](WizStackLayer.md) | @Description Filter Issues from specific stack layers | [optional] 
-**tenant_data_center** | **str** | DataCenter represents the tenant&#39;s data center location @Description Enter a tenant data center, e.g., \&quot;us1\&quot;, \&quot;us2\&quot;, \&quot;us3\&quot; @Description Find your tenant data center on the Tenant Info page in Wiz, or request it from your Wiz customer contact | 
 **audit_log_types** | **List[str]** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. | [optional] 
 **base_url** | **str** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
 **ingestion_delay** | **int** | The ingestion delay in seconds for the data source | [optional] 
+**query** | **str** | The query to run against the Log Analytics workspace | 
 **workspace_id** | **str** | The workspace ID of the Log Analytics workspace | 
 **log_categories** | **List[str]** | The audit log categories to ingest. | 
+**project_ids** | **List[str]** | The GCP project IDs hosting Looker Core instances. | 
 **log_type** | **str** | Which Redshift audit log to ingest. Must be one of the supported log types (connectionlog, userlog). | 
 **endpoint** | **str** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) | 
 **skip_ssl_verification** | **bool** | Skip SSL verification for self-signed certificates | [optional] 

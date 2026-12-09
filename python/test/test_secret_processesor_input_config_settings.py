@@ -112,11 +112,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 partition_format_template = '',
                 storage_account_url = '',
                 virtual_network_name = '',
-                dataset = '',
-                project = '',
-                query = '',
-                table = '',
-                timestamp_column = '',
                 hostname = '',
                 enable_pagination = True,
                 graphql_query = '',
@@ -220,47 +215,17 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 cron = '',
                 auth_type = 'personal_access_token',
                 email = '',
-                control_ids = [
-                    ''
-                    ],
-                has_note = 'has_note',
-                has_remediation = 'has_remediation',
-                has_service_ticket = 'has_service_ticket',
-                issue_ids = [
-                    ''
-                    ],
-                issue_types = [
-                    'TOXIC_COMBINATION'
-                    ],
-                project_ids = [
-                    ''
-                    ],
-                related_entity_id = '',
-                resolution_reasons = [
-                    'CONTROL_CHANGED'
-                    ],
-                risk_equals_all = [
-                    'wct-id-1861'
-                    ],
-                risk_equals_any = [
-                    'wct-id-1861'
-                    ],
-                search_query = '',
-                security_scan = '',
-                severities = [
-                    'INFORMATIONAL'
-                    ],
-                stack_layers = [
-                    'APPLICATION_AND_DATA'
-                    ],
-                tenant_data_center = '',
                 audit_log_types = [
                     ''
                     ],
                 base_url = '',
                 ingestion_delay = 56,
+                query = '',
                 workspace_id = '',
                 log_categories = [
+                    ''
+                    ],
+                project_ids = [
                     ''
                     ],
                 log_type = 'connectionlog',
@@ -342,7 +307,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     ''
                     ],
                 queue_url = '',
-                query = '',
                 endpoint_url = '',
                 entity_type = [
                     'ACCESS_ROLE'
@@ -368,13 +332,13 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 location = '',
                 project_id = '',
                 bucket_name = '',
-                project_ids = [
-                    ''
-                    ],
-                tenant_data_center = '',
                 base_url = '',
+                query = '',
                 workspace_id = '',
                 log_categories = [
+                    ''
+                    ],
+                project_ids = [
                     ''
                     ],
                 log_type = 'connectionlog',

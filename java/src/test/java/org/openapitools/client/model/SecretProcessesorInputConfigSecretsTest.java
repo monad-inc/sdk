@@ -26,7 +26,6 @@ import org.openapitools.client.model.AzureActivityLogsSecretsConfig;
 import org.openapitools.client.model.AzureBlobStorageSecretsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSecretsConfig;
 import org.openapitools.client.model.BackblazeB2SecretsConfig;
-import org.openapitools.client.model.BigqueryInputSecretsConfig;
 import org.openapitools.client.model.BrinqaAuditLogsSecretsConfig;
 import org.openapitools.client.model.BuildkiteGraphqlInputSecretsConfig;
 import org.openapitools.client.model.CatoNetworksEventsSecretsConfig;
@@ -47,7 +46,6 @@ import org.openapitools.client.model.FullScansSecretsConfig;
 import org.openapitools.client.model.GkeAuditLogsSecretsConfig;
 import org.openapitools.client.model.GoogleCloudStorageSecretsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSecretsConfig;
-import org.openapitools.client.model.IssuesSecretsConfig;
 import org.openapitools.client.model.KoiAuditLogsSecretsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySecretsConfig;
 import org.openapitools.client.model.LookerAuditLogsSecretsConfig;
@@ -137,14 +135,6 @@ public class SecretProcessesorInputConfigSecretsTest {
     }
 
     /**
-     * Test the property 'credentialsJson'
-     */
-    @Test
-    public void credentialsJsonTest() {
-        // TODO: test credentialsJson
-    }
-
-    /**
      * Test the property 'password'
      */
     @Test
@@ -174,6 +164,14 @@ public class SecretProcessesorInputConfigSecretsTest {
     @Test
     public void apiKeyTest() {
         // TODO: test apiKey
+    }
+
+    /**
+     * Test the property 'credentialsJson'
+     */
+    @Test
+    public void credentialsJsonTest() {
+        // TODO: test credentialsJson
     }
 
     /**

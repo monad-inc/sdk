@@ -866,41 +866,6 @@
                 },
                 "type": "object"
             },
-            "bigquery_input.SecretsConfig": {
-                "description": "BigQuery Input Secrets",
-                "properties": {
-                    "credentials_json": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "bigquery_input.SettingsConfig": {
-                "description": "BigQuery Input Settings",
-                "properties": {
-                    "dataset": {
-                        "description": "The BigQuery dataset ID containing the table",
-                        "type": "string"
-                    },
-                    "project": {
-                        "description": "The GCP project ID containing the BigQuery dataset",
-                        "type": "string"
-                    },
-                    "query": {
-                        "description": "Optional custom query to use instead of table (must include timestamp_column)",
-                        "type": "string"
-                    },
-                    "table": {
-                        "description": "The BigQuery table ID to query data from",
-                        "type": "string"
-                    },
-                    "timestamp_column": {
-                        "description": "The column containing timestamp values used for incremental loading",
-                        "type": "string"
-                    }
-                },
-                "type": "object"
-            },
             "blastradius.BlastRadius": {
                 "properties": {
                     "blocking_count": {
@@ -3640,147 +3605,6 @@
                         "type": "string"
                     }
                 },
-                "type": "object"
-            },
-            "issues.SecretsConfig": {
-                "description": "Wiz Issues secrets configuration",
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "client_id",
-                    "client_secret"
-                ],
-                "type": "object"
-            },
-            "issues.SettingsConfig": {
-                "description": "Wiz Issues settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from when no saved state exists. If not specified, syncing starts from now; historical data is not backfilled.",
-                        "type": "string"
-                    },
-                    "control_ids": {
-                        "description": "@Description Filter Issues created by specific control IDs",
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "has_note": {
-                        "$ref": "#/components/schemas/wiz.NoteFilter"
-                    },
-                    "has_remediation": {
-                        "$ref": "#/components/schemas/wiz.RemediationFilter"
-                    },
-                    "has_service_ticket": {
-                        "$ref": "#/components/schemas/wiz.ServiceTicketFilter"
-                    },
-                    "issue_ids": {
-                        "description": "@Description Filter only Issues that match these specific IDs",
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "issue_types": {
-                        "description": "@Description Filter by Issue type",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.IssueType"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "project_ids": {
-                        "description": "@Description Filter Issues associated with specific project IDs",
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "related_entity_id": {
-                        "description": "@Description Filter by related entity ids",
-                        "type": "string"
-                    },
-                    "resolution_reasons": {
-                        "description": "@Description Filter Issues by resolution reason",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.ResolutionReason"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "risk_equals_all": {
-                        "description": "@Description Filters Issues by risk type according to Wiz-defined types of risk\n@Description Use the risk ID and not the risk name\n@Description All specified risks must be present",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.RiskType"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "risk_equals_any": {
-                        "description": "@Description Filters Issues by risk type according to Wiz-defined types of risk\n@Description Use the risk ID and not the risk name",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.RiskType"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "search_query": {
-                        "description": "@Description Free text search on Issue title or object name\n@Description Returns NULL if no match is found",
-                        "type": "string"
-                    },
-                    "security_scan": {
-                        "description": "@Description Filter by security scan source",
-                        "type": "string"
-                    },
-                    "severities": {
-                        "description": "@Description Filter Issues according to Control severity",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.IssueSeverity"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "stack_layers": {
-                        "description": "@Description Filter Issues from specific stack layers",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.StackLayer"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "status": {
-                        "description": "@Description Filter by Issue handling status\n@Description Default: OPEN",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.IssueStatus"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "tenant_data_center": {
-                        "description": "DataCenter represents the tenant's data center location\n@Description Enter a tenant data center, e.g., \"us1\", \"us2\", \"us3\"\n@Description Find your tenant data center on the Tenant Info page in Wiz, or request it from your Wiz customer contact",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "tenant_data_center"
-                ],
                 "type": "object"
             },
             "jq.ArgumentsConfig": {
@@ -10877,9 +10701,6 @@
                                 "$ref": "#/components/schemas/backblaze_b2.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/bigquery_input.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/brinqa_audit_logs.SecretsConfig"
                             },
                             {
@@ -10941,9 +10762,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/google_workspace.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/issues.SecretsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/koi_audit_logs.SecretsConfig"
@@ -11033,9 +10851,6 @@
                                 "$ref": "#/components/schemas/backblaze_b2.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/bigquery_input.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/brinqa_audit_logs.SettingsConfig"
                             },
                             {
@@ -11103,9 +10918,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/google_workspace.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/issues.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/koi_audit_logs.SettingsConfig"
@@ -12571,102 +12383,6 @@
                     "WebService"
                 ]
             },
-            "wiz.IssueSeverity": {
-                "enum": [
-                    "INFORMATIONAL",
-                    "LOW",
-                    "MEDIUM",
-                    "HIGH",
-                    "CRITICAL"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "IssueSeverityInformational",
-                    "IssueSeverityLow",
-                    "IssueSeverityMedium",
-                    "IssueSeverityHigh",
-                    "IssueSeverityCritical"
-                ]
-            },
-            "wiz.IssueStatus": {
-                "enum": [
-                    "OPEN",
-                    "IN_PROGRESS",
-                    "RESOLVED",
-                    "REJECTED"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "IssueStatusOpen",
-                    "IssueStatusInProgress",
-                    "IssueStatusResolved",
-                    "IssueStatusRejected"
-                ]
-            },
-            "wiz.IssueType": {
-                "enum": [
-                    "TOXIC_COMBINATION",
-                    "THREAT_DETECTION",
-                    "CLOUD_CONFIGURATION"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "IssueTypeToxicCombination",
-                    "IssueTypeThreatDetection",
-                    "IssueTypeCloudConfiguration"
-                ]
-            },
-            "wiz.NoteFilter": {
-                "description": "@Description Filter Issues with or without a note",
-                "enum": [
-                    "has_note",
-                    "does_not_have_note",
-                    "do_not_filter"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "HasNote",
-                    "DoesNotHaveNote",
-                    "DoNotFilterNote"
-                ]
-            },
-            "wiz.RemediationFilter": {
-                "description": "@Description Filter Issues with or without remediation",
-                "enum": [
-                    "has_remediation",
-                    "does_not_have_remediation",
-                    "do_not_filter"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "HasRemediation",
-                    "DoesNotHaveRemediation",
-                    "DoNotFilterRemediation"
-                ]
-            },
-            "wiz.ResolutionReason": {
-                "enum": [
-                    "CONTROL_CHANGED",
-                    "CONTROL_DISABLED",
-                    "CONTROL_DELETED",
-                    "EXCEPTION",
-                    "FALSE_POSITIVE",
-                    "WONT_FIX",
-                    "OBJECT_DELETED",
-                    "ISSUE_FIXED"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "ResolutionControlChanged",
-                    "ResolutionControlDisabled",
-                    "ResolutionControlDeleted",
-                    "ResolutionException",
-                    "ResolutionFalsePositive",
-                    "ResolutionWontFix",
-                    "ResolutionObjectDeleted",
-                    "ResolutionIssueFixed"
-                ]
-            },
             "wiz.Result": {
                 "enum": [
                     "PASS",
@@ -12680,88 +12396,6 @@
                     "Fail",
                     "Err",
                     "NotAssessed"
-                ]
-            },
-            "wiz.RiskType": {
-                "enum": [
-                    "wct-id-1861",
-                    "wct-id-1860",
-                    "wct-id-1859",
-                    "wct-id-1855",
-                    "wct-id-1856",
-                    "wct-id-5",
-                    "wct-id-907",
-                    "wct-id-1862",
-                    "wct-id-2",
-                    "wct-id-8",
-                    "wct-id-423",
-                    "wct-id-7",
-                    "wct-id-1854",
-                    "wct-id-1857",
-                    "wct-id-1858",
-                    "wct-id-940",
-                    "wct-id-1998",
-                    "wct-id-422",
-                    "wct-id-6",
-                    "wct-id-3"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "RiskTypeC2AndExfiltration",
-                    "RiskTypeCredentialAccess",
-                    "RiskTypeDefenseEvasion",
-                    "RiskTypeDiscovery",
-                    "RiskTypeExecution",
-                    "RiskTypeExternalExposure",
-                    "RiskTypeHighProfileThreat",
-                    "RiskTypeImpact",
-                    "RiskTypeInsecureApplication",
-                    "RiskTypeInsecureCICD",
-                    "RiskTypeInsecureKubernetesCluster",
-                    "RiskTypeInsecureUseOfSecrets",
-                    "RiskTypeInitialAccess",
-                    "RiskTypePersistence",
-                    "RiskTypePrivilegeEscalation",
-                    "RiskTypeReliabilityImpact",
-                    "RiskTypeUnprotectedAIModel",
-                    "RiskTypeUnprotectedData",
-                    "RiskTypeUnprotectedPrincipal",
-                    "RiskTypeVulnerability"
-                ]
-            },
-            "wiz.ServiceTicketFilter": {
-                "description": "@Description Filter Issues with or without related service ticket",
-                "enum": [
-                    "has_service_ticket",
-                    "does_not_have_service_ticket",
-                    "do_not_filter"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "HasServiceTicket",
-                    "DoesNotHaveServiceTicket",
-                    "DoNotFilterServiceTicket"
-                ]
-            },
-            "wiz.StackLayer": {
-                "enum": [
-                    "APPLICATION_AND_DATA",
-                    "CI_CD",
-                    "SECURITY_AND_IDENTITY",
-                    "COMPUTE_PLATFORMS",
-                    "CODE",
-                    "CLOUD_ENTITLEMENTS",
-                    "DATA_STORES"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "StackLayerApplicationAndData",
-                    "StackLayerCICD",
-                    "StackLayerSecurityAndIdentity",
-                    "StackLayerComputePlatforms",
-                    "StackLayerCode",
-                    "StackLayerCloudEntitlements",
-                    "StackLayerDataStores"
                 ]
             },
             "wiz.Status": {

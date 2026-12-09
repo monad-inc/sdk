@@ -11,11 +11,11 @@ Name | Type | Description | Notes
 **TenantId** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **ApplicationKey** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **ApplicationKeyId** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**CredentialsJson** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **Password** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **Username** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ApiToken** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ApiKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**CredentialsJson** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **AccessToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **ApiSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **OauthToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSecrets
 
-`func NewSecretProcessesorInputConfigSecrets(accessKey ModelsSecret, secretKey ModelsSecret, clientId ModelsSecret, clientSecret ModelsSecret, credentialsJson ModelsSecret, password ModelsSecret, username ModelsSecret, apiToken ModelsSecret, apiKey ModelsSecret, apiSecret ModelsSecret, twilioAccountSid ModelsSecret, twilioAuthToken ModelsSecret, ) *SecretProcessesorInputConfigSecrets`
+`func NewSecretProcessesorInputConfigSecrets(accessKey ModelsSecret, secretKey ModelsSecret, clientId ModelsSecret, clientSecret ModelsSecret, password ModelsSecret, username ModelsSecret, apiToken ModelsSecret, apiKey ModelsSecret, credentialsJson ModelsSecret, apiSecret ModelsSecret, twilioAccountSid ModelsSecret, twilioAuthToken ModelsSecret, ) *SecretProcessesorInputConfigSecrets`
 
 NewSecretProcessesorInputConfigSecrets instantiates a new SecretProcessesorInputConfigSecrets object
 This constructor will assign default values to properties that have it defined,
@@ -198,26 +198,6 @@ SetApplicationKeyId sets ApplicationKeyId field to given value.
 
 HasApplicationKeyId returns a boolean if a field has been set.
 
-### GetCredentialsJson
-
-`func (o *SecretProcessesorInputConfigSecrets) GetCredentialsJson() ModelsSecret`
-
-GetCredentialsJson returns the CredentialsJson field if non-nil, zero value otherwise.
-
-### GetCredentialsJsonOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetCredentialsJsonOk() (*ModelsSecret, bool)`
-
-GetCredentialsJsonOk returns a tuple with the CredentialsJson field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCredentialsJson
-
-`func (o *SecretProcessesorInputConfigSecrets) SetCredentialsJson(v ModelsSecret)`
-
-SetCredentialsJson sets CredentialsJson field to given value.
-
-
 ### GetPassword
 
 `func (o *SecretProcessesorInputConfigSecrets) GetPassword() ModelsSecret`
@@ -296,6 +276,26 @@ and a boolean to check if the value has been set.
 `func (o *SecretProcessesorInputConfigSecrets) SetApiKey(v ModelsSecret)`
 
 SetApiKey sets ApiKey field to given value.
+
+
+### GetCredentialsJson
+
+`func (o *SecretProcessesorInputConfigSecrets) GetCredentialsJson() ModelsSecret`
+
+GetCredentialsJson returns the CredentialsJson field if non-nil, zero value otherwise.
+
+### GetCredentialsJsonOk
+
+`func (o *SecretProcessesorInputConfigSecrets) GetCredentialsJsonOk() (*ModelsSecret, bool)`
+
+GetCredentialsJsonOk returns a tuple with the CredentialsJson field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCredentialsJson
+
+`func (o *SecretProcessesorInputConfigSecrets) SetCredentialsJson(v ModelsSecret)`
+
+SetCredentialsJson sets CredentialsJson field to given value.
 
 
 ### GetAccessToken

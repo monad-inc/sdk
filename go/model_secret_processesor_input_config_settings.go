@@ -28,7 +28,6 @@ type SecretProcessesorInputConfigSettings struct {
 	AzureBlobStorageSettingsConfig *AzureBlobStorageSettingsConfig
 	AzureVnetFlowLogsSettingsConfig *AzureVnetFlowLogsSettingsConfig
 	BackblazeB2SettingsConfig *BackblazeB2SettingsConfig
-	BigqueryInputSettingsConfig *BigqueryInputSettingsConfig
 	BrinqaAuditLogsSettingsConfig *BrinqaAuditLogsSettingsConfig
 	BuildkiteGraphqlInputSettingsConfig *BuildkiteGraphqlInputSettingsConfig
 	CatoNetworksEventsSettingsConfig *CatoNetworksEventsSettingsConfig
@@ -52,7 +51,6 @@ type SecretProcessesorInputConfigSettings struct {
 	GkeAuditLogsSettingsConfig *GkeAuditLogsSettingsConfig
 	GoogleCloudStorageSettingsConfig *GoogleCloudStorageSettingsConfig
 	GoogleWorkspaceSettingsConfig *GoogleWorkspaceSettingsConfig
-	IssuesSettingsConfig *IssuesSettingsConfig
 	KoiAuditLogsSettingsConfig *KoiAuditLogsSettingsConfig
 	LogAnalyticsQuerySettingsConfig *LogAnalyticsQuerySettingsConfig
 	LookerAuditLogsSettingsConfig *LookerAuditLogsSettingsConfig
@@ -134,13 +132,6 @@ func AzureVnetFlowLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *Az
 func BackblazeB2SettingsConfigAsSecretProcessesorInputConfigSettings(v *BackblazeB2SettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		BackblazeB2SettingsConfig: v,
-	}
-}
-
-// BigqueryInputSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns BigqueryInputSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func BigqueryInputSettingsConfigAsSecretProcessesorInputConfigSettings(v *BigqueryInputSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		BigqueryInputSettingsConfig: v,
 	}
 }
 
@@ -302,13 +293,6 @@ func GoogleCloudStorageSettingsConfigAsSecretProcessesorInputConfigSettings(v *G
 func GoogleWorkspaceSettingsConfigAsSecretProcessesorInputConfigSettings(v *GoogleWorkspaceSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		GoogleWorkspaceSettingsConfig: v,
-	}
-}
-
-// IssuesSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns IssuesSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func IssuesSettingsConfigAsSecretProcessesorInputConfigSettings(v *IssuesSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		IssuesSettingsConfig: v,
 	}
 }
 
@@ -601,23 +585,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		}
 	} else {
 		dst.BackblazeB2SettingsConfig = nil
-	}
-
-	// try to unmarshal data into BigqueryInputSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.BigqueryInputSettingsConfig)
-	if err == nil {
-		jsonBigqueryInputSettingsConfig, _ := json.Marshal(dst.BigqueryInputSettingsConfig)
-		if string(jsonBigqueryInputSettingsConfig) == "{}" { // empty struct
-			dst.BigqueryInputSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.BigqueryInputSettingsConfig); err != nil {
-				dst.BigqueryInputSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.BigqueryInputSettingsConfig = nil
 	}
 
 	// try to unmarshal data into BrinqaAuditLogsSettingsConfig
@@ -1011,23 +978,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.GoogleWorkspaceSettingsConfig = nil
 	}
 
-	// try to unmarshal data into IssuesSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.IssuesSettingsConfig)
-	if err == nil {
-		jsonIssuesSettingsConfig, _ := json.Marshal(dst.IssuesSettingsConfig)
-		if string(jsonIssuesSettingsConfig) == "{}" { // empty struct
-			dst.IssuesSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.IssuesSettingsConfig); err != nil {
-				dst.IssuesSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.IssuesSettingsConfig = nil
-	}
-
 	// try to unmarshal data into KoiAuditLogsSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.KoiAuditLogsSettingsConfig)
 	if err == nil {
@@ -1362,7 +1312,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.AzureBlobStorageSettingsConfig = nil
 		dst.AzureVnetFlowLogsSettingsConfig = nil
 		dst.BackblazeB2SettingsConfig = nil
-		dst.BigqueryInputSettingsConfig = nil
 		dst.BrinqaAuditLogsSettingsConfig = nil
 		dst.BuildkiteGraphqlInputSettingsConfig = nil
 		dst.CatoNetworksEventsSettingsConfig = nil
@@ -1386,7 +1335,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.GkeAuditLogsSettingsConfig = nil
 		dst.GoogleCloudStorageSettingsConfig = nil
 		dst.GoogleWorkspaceSettingsConfig = nil
-		dst.IssuesSettingsConfig = nil
 		dst.KoiAuditLogsSettingsConfig = nil
 		dst.LogAnalyticsQuerySettingsConfig = nil
 		dst.LookerAuditLogsSettingsConfig = nil
@@ -1451,10 +1399,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.BackblazeB2SettingsConfig != nil {
 		return json.Marshal(&src.BackblazeB2SettingsConfig)
-	}
-
-	if src.BigqueryInputSettingsConfig != nil {
-		return json.Marshal(&src.BigqueryInputSettingsConfig)
 	}
 
 	if src.BrinqaAuditLogsSettingsConfig != nil {
@@ -1547,10 +1491,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.GoogleWorkspaceSettingsConfig != nil {
 		return json.Marshal(&src.GoogleWorkspaceSettingsConfig)
-	}
-
-	if src.IssuesSettingsConfig != nil {
-		return json.Marshal(&src.IssuesSettingsConfig)
 	}
 
 	if src.KoiAuditLogsSettingsConfig != nil {
@@ -1673,10 +1613,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.BackblazeB2SettingsConfig
 	}
 
-	if obj.BigqueryInputSettingsConfig != nil {
-		return obj.BigqueryInputSettingsConfig
-	}
-
 	if obj.BrinqaAuditLogsSettingsConfig != nil {
 		return obj.BrinqaAuditLogsSettingsConfig
 	}
@@ -1767,10 +1703,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 
 	if obj.GoogleWorkspaceSettingsConfig != nil {
 		return obj.GoogleWorkspaceSettingsConfig
-	}
-
-	if obj.IssuesSettingsConfig != nil {
-		return obj.IssuesSettingsConfig
 	}
 
 	if obj.KoiAuditLogsSettingsConfig != nil {
@@ -1891,10 +1823,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 		return *obj.BackblazeB2SettingsConfig
 	}
 
-	if obj.BigqueryInputSettingsConfig != nil {
-		return *obj.BigqueryInputSettingsConfig
-	}
-
 	if obj.BrinqaAuditLogsSettingsConfig != nil {
 		return *obj.BrinqaAuditLogsSettingsConfig
 	}
@@ -1985,10 +1913,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.GoogleWorkspaceSettingsConfig != nil {
 		return *obj.GoogleWorkspaceSettingsConfig
-	}
-
-	if obj.IssuesSettingsConfig != nil {
-		return *obj.IssuesSettingsConfig
 	}
 
 	if obj.KoiAuditLogsSettingsConfig != nil {

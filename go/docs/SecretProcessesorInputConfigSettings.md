@@ -39,11 +39,6 @@ Name | Type | Description | Notes
 **PartitionFormatTemplate** | Pointer to **string** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. | [optional] 
 **StorageAccountUrl** | Pointer to **string** | The Azure storage account URL where flow logs are stored | [optional] 
 **VirtualNetworkName** | Pointer to **string** | The name of the virtual network for which flow logs are being collected | [optional] 
-**Dataset** | Pointer to **string** | The BigQuery dataset ID containing the table | [optional] 
-**Project** | Pointer to **string** | The GCP project ID containing the BigQuery dataset | [optional] 
-**Query** | **string** | The query to run against the Log Analytics workspace | 
-**Table** | Pointer to **string** | The BigQuery table ID to query data from | [optional] 
-**TimestampColumn** | Pointer to **string** | The column containing timestamp values used for incremental loading | [optional] 
 **Hostname** | Pointer to **string** | The Brinqa environment hostname (e.g., \&quot;ssb.brinqa.net\&quot;) | [optional] 
 **EnablePagination** | Pointer to **bool** | Enable pagination support | [optional] 
 **GraphqlQuery** | Pointer to **string** | The GraphQL query to execute against the endpoint to fetch data | [optional] 
@@ -87,27 +82,13 @@ Name | Type | Description | Notes
 **Cron** | Pointer to **string** | Optional cron schedule to control polling cadence. Blank keeps the default continuous polling. | [optional] 
 **AuthType** | Pointer to [**CommonAuthType**](CommonAuthType.md) |  | [optional] 
 **Email** | Pointer to **string** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
-**ControlIds** | Pointer to **[]string** | @Description Filter Issues created by specific control IDs | [optional] 
-**HasNote** | Pointer to [**WizNoteFilter**](WizNoteFilter.md) |  | [optional] 
-**HasRemediation** | Pointer to [**WizRemediationFilter**](WizRemediationFilter.md) |  | [optional] 
-**HasServiceTicket** | Pointer to [**WizServiceTicketFilter**](WizServiceTicketFilter.md) |  | [optional] 
-**IssueIds** | Pointer to **[]string** | @Description Filter only Issues that match these specific IDs | [optional] 
-**IssueTypes** | Pointer to [**[]WizIssueType**](WizIssueType.md) | @Description Filter by Issue type | [optional] 
-**ProjectIds** | **[]string** | The GCP project IDs hosting Looker Core instances. | 
-**RelatedEntityId** | Pointer to **string** | @Description Filter by related entity ids | [optional] 
-**ResolutionReasons** | Pointer to [**[]WizResolutionReason**](WizResolutionReason.md) | @Description Filter Issues by resolution reason | [optional] 
-**RiskEqualsAll** | Pointer to [**[]WizRiskType**](WizRiskType.md) | @Description Filters Issues by risk type according to Wiz-defined types of risk @Description Use the risk ID and not the risk name @Description All specified risks must be present | [optional] 
-**RiskEqualsAny** | Pointer to [**[]WizRiskType**](WizRiskType.md) | @Description Filters Issues by risk type according to Wiz-defined types of risk @Description Use the risk ID and not the risk name | [optional] 
-**SearchQuery** | Pointer to **string** | @Description Free text search on Issue title or object name @Description Returns NULL if no match is found | [optional] 
-**SecurityScan** | Pointer to **string** | @Description Filter by security scan source | [optional] 
-**Severities** | Pointer to [**[]WizIssueSeverity**](WizIssueSeverity.md) | @Description Filter Issues according to Control severity | [optional] 
-**StackLayers** | Pointer to [**[]WizStackLayer**](WizStackLayer.md) | @Description Filter Issues from specific stack layers | [optional] 
-**TenantDataCenter** | **string** | DataCenter represents the tenant&#39;s data center location @Description Enter a tenant data center, e.g., \&quot;us1\&quot;, \&quot;us2\&quot;, \&quot;us3\&quot; @Description Find your tenant data center on the Tenant Info page in Wiz, or request it from your Wiz customer contact | 
 **AuditLogTypes** | Pointer to **[]string** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. | [optional] 
 **BaseUrl** | **string** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
 **IngestionDelay** | Pointer to **int32** | The ingestion delay in seconds for the data source | [optional] 
+**Query** | **string** | The query to run against the Log Analytics workspace | 
 **WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
 **LogCategories** | **[]string** | The audit log categories to ingest. | 
+**ProjectIds** | **[]string** | The GCP project IDs hosting Looker Core instances. | 
 **LogType** | **string** | Which Redshift audit log to ingest. Must be one of the supported log types (connectionlog, userlog). | 
 **Endpoint** | **string** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) | 
 **SkipSslVerification** | Pointer to **bool** | Skip SSL verification for self-signed certificates | [optional] 
@@ -140,7 +121,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, query string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, namespace string, orgSlug string, webhookSecret ModelsSecret, clusterName string, location string, projectId string, bucketName string, projectIds []string, tenantDataCenter string, baseUrl string, workspaceId string, logCategories []string, logType string, endpoint string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, namespace string, orgSlug string, webhookSecret ModelsSecret, clusterName string, location string, projectId string, bucketName string, baseUrl string, query string, workspaceId string, logCategories []string, projectIds []string, logType string, endpoint string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -974,126 +955,6 @@ SetVirtualNetworkName sets VirtualNetworkName field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasVirtualNetworkName() bool`
 
 HasVirtualNetworkName returns a boolean if a field has been set.
-
-### GetDataset
-
-`func (o *SecretProcessesorInputConfigSettings) GetDataset() string`
-
-GetDataset returns the Dataset field if non-nil, zero value otherwise.
-
-### GetDatasetOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetDatasetOk() (*string, bool)`
-
-GetDatasetOk returns a tuple with the Dataset field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDataset
-
-`func (o *SecretProcessesorInputConfigSettings) SetDataset(v string)`
-
-SetDataset sets Dataset field to given value.
-
-### HasDataset
-
-`func (o *SecretProcessesorInputConfigSettings) HasDataset() bool`
-
-HasDataset returns a boolean if a field has been set.
-
-### GetProject
-
-`func (o *SecretProcessesorInputConfigSettings) GetProject() string`
-
-GetProject returns the Project field if non-nil, zero value otherwise.
-
-### GetProjectOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetProjectOk() (*string, bool)`
-
-GetProjectOk returns a tuple with the Project field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetProject
-
-`func (o *SecretProcessesorInputConfigSettings) SetProject(v string)`
-
-SetProject sets Project field to given value.
-
-### HasProject
-
-`func (o *SecretProcessesorInputConfigSettings) HasProject() bool`
-
-HasProject returns a boolean if a field has been set.
-
-### GetQuery
-
-`func (o *SecretProcessesorInputConfigSettings) GetQuery() string`
-
-GetQuery returns the Query field if non-nil, zero value otherwise.
-
-### GetQueryOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetQueryOk() (*string, bool)`
-
-GetQueryOk returns a tuple with the Query field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetQuery
-
-`func (o *SecretProcessesorInputConfigSettings) SetQuery(v string)`
-
-SetQuery sets Query field to given value.
-
-
-### GetTable
-
-`func (o *SecretProcessesorInputConfigSettings) GetTable() string`
-
-GetTable returns the Table field if non-nil, zero value otherwise.
-
-### GetTableOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetTableOk() (*string, bool)`
-
-GetTableOk returns a tuple with the Table field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTable
-
-`func (o *SecretProcessesorInputConfigSettings) SetTable(v string)`
-
-SetTable sets Table field to given value.
-
-### HasTable
-
-`func (o *SecretProcessesorInputConfigSettings) HasTable() bool`
-
-HasTable returns a boolean if a field has been set.
-
-### GetTimestampColumn
-
-`func (o *SecretProcessesorInputConfigSettings) GetTimestampColumn() string`
-
-GetTimestampColumn returns the TimestampColumn field if non-nil, zero value otherwise.
-
-### GetTimestampColumnOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetTimestampColumnOk() (*string, bool)`
-
-GetTimestampColumnOk returns a tuple with the TimestampColumn field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTimestampColumn
-
-`func (o *SecretProcessesorInputConfigSettings) SetTimestampColumn(v string)`
-
-SetTimestampColumn sets TimestampColumn field to given value.
-
-### HasTimestampColumn
-
-`func (o *SecretProcessesorInputConfigSettings) HasTimestampColumn() bool`
-
-HasTimestampColumn returns a boolean if a field has been set.
 
 ### GetHostname
 
@@ -2115,396 +1976,6 @@ SetEmail sets Email field to given value.
 
 HasEmail returns a boolean if a field has been set.
 
-### GetControlIds
-
-`func (o *SecretProcessesorInputConfigSettings) GetControlIds() []string`
-
-GetControlIds returns the ControlIds field if non-nil, zero value otherwise.
-
-### GetControlIdsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetControlIdsOk() (*[]string, bool)`
-
-GetControlIdsOk returns a tuple with the ControlIds field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetControlIds
-
-`func (o *SecretProcessesorInputConfigSettings) SetControlIds(v []string)`
-
-SetControlIds sets ControlIds field to given value.
-
-### HasControlIds
-
-`func (o *SecretProcessesorInputConfigSettings) HasControlIds() bool`
-
-HasControlIds returns a boolean if a field has been set.
-
-### GetHasNote
-
-`func (o *SecretProcessesorInputConfigSettings) GetHasNote() WizNoteFilter`
-
-GetHasNote returns the HasNote field if non-nil, zero value otherwise.
-
-### GetHasNoteOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetHasNoteOk() (*WizNoteFilter, bool)`
-
-GetHasNoteOk returns a tuple with the HasNote field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetHasNote
-
-`func (o *SecretProcessesorInputConfigSettings) SetHasNote(v WizNoteFilter)`
-
-SetHasNote sets HasNote field to given value.
-
-### HasHasNote
-
-`func (o *SecretProcessesorInputConfigSettings) HasHasNote() bool`
-
-HasHasNote returns a boolean if a field has been set.
-
-### GetHasRemediation
-
-`func (o *SecretProcessesorInputConfigSettings) GetHasRemediation() WizRemediationFilter`
-
-GetHasRemediation returns the HasRemediation field if non-nil, zero value otherwise.
-
-### GetHasRemediationOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetHasRemediationOk() (*WizRemediationFilter, bool)`
-
-GetHasRemediationOk returns a tuple with the HasRemediation field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetHasRemediation
-
-`func (o *SecretProcessesorInputConfigSettings) SetHasRemediation(v WizRemediationFilter)`
-
-SetHasRemediation sets HasRemediation field to given value.
-
-### HasHasRemediation
-
-`func (o *SecretProcessesorInputConfigSettings) HasHasRemediation() bool`
-
-HasHasRemediation returns a boolean if a field has been set.
-
-### GetHasServiceTicket
-
-`func (o *SecretProcessesorInputConfigSettings) GetHasServiceTicket() WizServiceTicketFilter`
-
-GetHasServiceTicket returns the HasServiceTicket field if non-nil, zero value otherwise.
-
-### GetHasServiceTicketOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetHasServiceTicketOk() (*WizServiceTicketFilter, bool)`
-
-GetHasServiceTicketOk returns a tuple with the HasServiceTicket field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetHasServiceTicket
-
-`func (o *SecretProcessesorInputConfigSettings) SetHasServiceTicket(v WizServiceTicketFilter)`
-
-SetHasServiceTicket sets HasServiceTicket field to given value.
-
-### HasHasServiceTicket
-
-`func (o *SecretProcessesorInputConfigSettings) HasHasServiceTicket() bool`
-
-HasHasServiceTicket returns a boolean if a field has been set.
-
-### GetIssueIds
-
-`func (o *SecretProcessesorInputConfigSettings) GetIssueIds() []string`
-
-GetIssueIds returns the IssueIds field if non-nil, zero value otherwise.
-
-### GetIssueIdsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetIssueIdsOk() (*[]string, bool)`
-
-GetIssueIdsOk returns a tuple with the IssueIds field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIssueIds
-
-`func (o *SecretProcessesorInputConfigSettings) SetIssueIds(v []string)`
-
-SetIssueIds sets IssueIds field to given value.
-
-### HasIssueIds
-
-`func (o *SecretProcessesorInputConfigSettings) HasIssueIds() bool`
-
-HasIssueIds returns a boolean if a field has been set.
-
-### GetIssueTypes
-
-`func (o *SecretProcessesorInputConfigSettings) GetIssueTypes() []WizIssueType`
-
-GetIssueTypes returns the IssueTypes field if non-nil, zero value otherwise.
-
-### GetIssueTypesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetIssueTypesOk() (*[]WizIssueType, bool)`
-
-GetIssueTypesOk returns a tuple with the IssueTypes field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIssueTypes
-
-`func (o *SecretProcessesorInputConfigSettings) SetIssueTypes(v []WizIssueType)`
-
-SetIssueTypes sets IssueTypes field to given value.
-
-### HasIssueTypes
-
-`func (o *SecretProcessesorInputConfigSettings) HasIssueTypes() bool`
-
-HasIssueTypes returns a boolean if a field has been set.
-
-### GetProjectIds
-
-`func (o *SecretProcessesorInputConfigSettings) GetProjectIds() []string`
-
-GetProjectIds returns the ProjectIds field if non-nil, zero value otherwise.
-
-### GetProjectIdsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetProjectIdsOk() (*[]string, bool)`
-
-GetProjectIdsOk returns a tuple with the ProjectIds field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetProjectIds
-
-`func (o *SecretProcessesorInputConfigSettings) SetProjectIds(v []string)`
-
-SetProjectIds sets ProjectIds field to given value.
-
-
-### GetRelatedEntityId
-
-`func (o *SecretProcessesorInputConfigSettings) GetRelatedEntityId() string`
-
-GetRelatedEntityId returns the RelatedEntityId field if non-nil, zero value otherwise.
-
-### GetRelatedEntityIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetRelatedEntityIdOk() (*string, bool)`
-
-GetRelatedEntityIdOk returns a tuple with the RelatedEntityId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRelatedEntityId
-
-`func (o *SecretProcessesorInputConfigSettings) SetRelatedEntityId(v string)`
-
-SetRelatedEntityId sets RelatedEntityId field to given value.
-
-### HasRelatedEntityId
-
-`func (o *SecretProcessesorInputConfigSettings) HasRelatedEntityId() bool`
-
-HasRelatedEntityId returns a boolean if a field has been set.
-
-### GetResolutionReasons
-
-`func (o *SecretProcessesorInputConfigSettings) GetResolutionReasons() []WizResolutionReason`
-
-GetResolutionReasons returns the ResolutionReasons field if non-nil, zero value otherwise.
-
-### GetResolutionReasonsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetResolutionReasonsOk() (*[]WizResolutionReason, bool)`
-
-GetResolutionReasonsOk returns a tuple with the ResolutionReasons field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetResolutionReasons
-
-`func (o *SecretProcessesorInputConfigSettings) SetResolutionReasons(v []WizResolutionReason)`
-
-SetResolutionReasons sets ResolutionReasons field to given value.
-
-### HasResolutionReasons
-
-`func (o *SecretProcessesorInputConfigSettings) HasResolutionReasons() bool`
-
-HasResolutionReasons returns a boolean if a field has been set.
-
-### GetRiskEqualsAll
-
-`func (o *SecretProcessesorInputConfigSettings) GetRiskEqualsAll() []WizRiskType`
-
-GetRiskEqualsAll returns the RiskEqualsAll field if non-nil, zero value otherwise.
-
-### GetRiskEqualsAllOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetRiskEqualsAllOk() (*[]WizRiskType, bool)`
-
-GetRiskEqualsAllOk returns a tuple with the RiskEqualsAll field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRiskEqualsAll
-
-`func (o *SecretProcessesorInputConfigSettings) SetRiskEqualsAll(v []WizRiskType)`
-
-SetRiskEqualsAll sets RiskEqualsAll field to given value.
-
-### HasRiskEqualsAll
-
-`func (o *SecretProcessesorInputConfigSettings) HasRiskEqualsAll() bool`
-
-HasRiskEqualsAll returns a boolean if a field has been set.
-
-### GetRiskEqualsAny
-
-`func (o *SecretProcessesorInputConfigSettings) GetRiskEqualsAny() []WizRiskType`
-
-GetRiskEqualsAny returns the RiskEqualsAny field if non-nil, zero value otherwise.
-
-### GetRiskEqualsAnyOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetRiskEqualsAnyOk() (*[]WizRiskType, bool)`
-
-GetRiskEqualsAnyOk returns a tuple with the RiskEqualsAny field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRiskEqualsAny
-
-`func (o *SecretProcessesorInputConfigSettings) SetRiskEqualsAny(v []WizRiskType)`
-
-SetRiskEqualsAny sets RiskEqualsAny field to given value.
-
-### HasRiskEqualsAny
-
-`func (o *SecretProcessesorInputConfigSettings) HasRiskEqualsAny() bool`
-
-HasRiskEqualsAny returns a boolean if a field has been set.
-
-### GetSearchQuery
-
-`func (o *SecretProcessesorInputConfigSettings) GetSearchQuery() string`
-
-GetSearchQuery returns the SearchQuery field if non-nil, zero value otherwise.
-
-### GetSearchQueryOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetSearchQueryOk() (*string, bool)`
-
-GetSearchQueryOk returns a tuple with the SearchQuery field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSearchQuery
-
-`func (o *SecretProcessesorInputConfigSettings) SetSearchQuery(v string)`
-
-SetSearchQuery sets SearchQuery field to given value.
-
-### HasSearchQuery
-
-`func (o *SecretProcessesorInputConfigSettings) HasSearchQuery() bool`
-
-HasSearchQuery returns a boolean if a field has been set.
-
-### GetSecurityScan
-
-`func (o *SecretProcessesorInputConfigSettings) GetSecurityScan() string`
-
-GetSecurityScan returns the SecurityScan field if non-nil, zero value otherwise.
-
-### GetSecurityScanOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetSecurityScanOk() (*string, bool)`
-
-GetSecurityScanOk returns a tuple with the SecurityScan field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSecurityScan
-
-`func (o *SecretProcessesorInputConfigSettings) SetSecurityScan(v string)`
-
-SetSecurityScan sets SecurityScan field to given value.
-
-### HasSecurityScan
-
-`func (o *SecretProcessesorInputConfigSettings) HasSecurityScan() bool`
-
-HasSecurityScan returns a boolean if a field has been set.
-
-### GetSeverities
-
-`func (o *SecretProcessesorInputConfigSettings) GetSeverities() []WizIssueSeverity`
-
-GetSeverities returns the Severities field if non-nil, zero value otherwise.
-
-### GetSeveritiesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetSeveritiesOk() (*[]WizIssueSeverity, bool)`
-
-GetSeveritiesOk returns a tuple with the Severities field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSeverities
-
-`func (o *SecretProcessesorInputConfigSettings) SetSeverities(v []WizIssueSeverity)`
-
-SetSeverities sets Severities field to given value.
-
-### HasSeverities
-
-`func (o *SecretProcessesorInputConfigSettings) HasSeverities() bool`
-
-HasSeverities returns a boolean if a field has been set.
-
-### GetStackLayers
-
-`func (o *SecretProcessesorInputConfigSettings) GetStackLayers() []WizStackLayer`
-
-GetStackLayers returns the StackLayers field if non-nil, zero value otherwise.
-
-### GetStackLayersOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetStackLayersOk() (*[]WizStackLayer, bool)`
-
-GetStackLayersOk returns a tuple with the StackLayers field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStackLayers
-
-`func (o *SecretProcessesorInputConfigSettings) SetStackLayers(v []WizStackLayer)`
-
-SetStackLayers sets StackLayers field to given value.
-
-### HasStackLayers
-
-`func (o *SecretProcessesorInputConfigSettings) HasStackLayers() bool`
-
-HasStackLayers returns a boolean if a field has been set.
-
-### GetTenantDataCenter
-
-`func (o *SecretProcessesorInputConfigSettings) GetTenantDataCenter() string`
-
-GetTenantDataCenter returns the TenantDataCenter field if non-nil, zero value otherwise.
-
-### GetTenantDataCenterOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetTenantDataCenterOk() (*string, bool)`
-
-GetTenantDataCenterOk returns a tuple with the TenantDataCenter field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTenantDataCenter
-
-`func (o *SecretProcessesorInputConfigSettings) SetTenantDataCenter(v string)`
-
-SetTenantDataCenter sets TenantDataCenter field to given value.
-
-
 ### GetAuditLogTypes
 
 `func (o *SecretProcessesorInputConfigSettings) GetAuditLogTypes() []string`
@@ -2575,6 +2046,26 @@ SetIngestionDelay sets IngestionDelay field to given value.
 
 HasIngestionDelay returns a boolean if a field has been set.
 
+### GetQuery
+
+`func (o *SecretProcessesorInputConfigSettings) GetQuery() string`
+
+GetQuery returns the Query field if non-nil, zero value otherwise.
+
+### GetQueryOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetQueryOk() (*string, bool)`
+
+GetQueryOk returns a tuple with the Query field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetQuery
+
+`func (o *SecretProcessesorInputConfigSettings) SetQuery(v string)`
+
+SetQuery sets Query field to given value.
+
+
 ### GetWorkspaceId
 
 `func (o *SecretProcessesorInputConfigSettings) GetWorkspaceId() string`
@@ -2613,6 +2104,26 @@ and a boolean to check if the value has been set.
 `func (o *SecretProcessesorInputConfigSettings) SetLogCategories(v []string)`
 
 SetLogCategories sets LogCategories field to given value.
+
+
+### GetProjectIds
+
+`func (o *SecretProcessesorInputConfigSettings) GetProjectIds() []string`
+
+GetProjectIds returns the ProjectIds field if non-nil, zero value otherwise.
+
+### GetProjectIdsOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetProjectIdsOk() (*[]string, bool)`
+
+GetProjectIdsOk returns a tuple with the ProjectIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectIds
+
+`func (o *SecretProcessesorInputConfigSettings) SetProjectIds(v []string)`
+
+SetProjectIds sets ProjectIds field to given value.
 
 
 ### GetLogType

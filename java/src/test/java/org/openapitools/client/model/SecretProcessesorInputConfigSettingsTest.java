@@ -36,7 +36,6 @@ import org.openapitools.client.model.AzureActivityLogsSettingsConfig;
 import org.openapitools.client.model.AzureBlobStorageSettingsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSettingsConfig;
 import org.openapitools.client.model.BackblazeB2SettingsConfig;
-import org.openapitools.client.model.BigqueryInputSettingsConfig;
 import org.openapitools.client.model.BrinqaAuditLogsSettingsConfig;
 import org.openapitools.client.model.BuildkiteGraphqlInputSettingsConfig;
 import org.openapitools.client.model.CatoNetworksEventsSettingsConfig;
@@ -63,7 +62,6 @@ import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsGithubCommo
 import org.openapitools.client.model.GkeAuditLogsSettingsConfig;
 import org.openapitools.client.model.GoogleCloudStorageSettingsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSettingsConfig;
-import org.openapitools.client.model.IssuesSettingsConfig;
 import org.openapitools.client.model.KoiAuditLogsSettingsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySettingsConfig;
 import org.openapitools.client.model.LookerAuditLogsSettingsConfig;
@@ -91,15 +89,7 @@ import org.openapitools.client.model.WizAssetType;
 import org.openapitools.client.model.WizCloudPlatform;
 import org.openapitools.client.model.WizDetectionMethod;
 import org.openapitools.client.model.WizEntityType;
-import org.openapitools.client.model.WizIssueSeverity;
-import org.openapitools.client.model.WizIssueType;
-import org.openapitools.client.model.WizNoteFilter;
-import org.openapitools.client.model.WizRemediationFilter;
-import org.openapitools.client.model.WizResolutionReason;
 import org.openapitools.client.model.WizResult;
-import org.openapitools.client.model.WizRiskType;
-import org.openapitools.client.model.WizServiceTicketFilter;
-import org.openapitools.client.model.WizStackLayer;
 import org.openapitools.client.model.WizStatus;
 import org.openapitools.client.model.WizVendorSeverity;
 import org.junit.jupiter.api.Disabled;
@@ -397,46 +387,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void virtualNetworkNameTest() {
         // TODO: test virtualNetworkName
-    }
-
-    /**
-     * Test the property 'dataset'
-     */
-    @Test
-    public void datasetTest() {
-        // TODO: test dataset
-    }
-
-    /**
-     * Test the property 'project'
-     */
-    @Test
-    public void projectTest() {
-        // TODO: test project
-    }
-
-    /**
-     * Test the property 'query'
-     */
-    @Test
-    public void queryTest() {
-        // TODO: test query
-    }
-
-    /**
-     * Test the property 'table'
-     */
-    @Test
-    public void tableTest() {
-        // TODO: test table
-    }
-
-    /**
-     * Test the property 'timestampColumn'
-     */
-    @Test
-    public void timestampColumnTest() {
-        // TODO: test timestampColumn
     }
 
     /**
@@ -784,134 +734,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'controlIds'
-     */
-    @Test
-    public void controlIdsTest() {
-        // TODO: test controlIds
-    }
-
-    /**
-     * Test the property 'hasNote'
-     */
-    @Test
-    public void hasNoteTest() {
-        // TODO: test hasNote
-    }
-
-    /**
-     * Test the property 'hasRemediation'
-     */
-    @Test
-    public void hasRemediationTest() {
-        // TODO: test hasRemediation
-    }
-
-    /**
-     * Test the property 'hasServiceTicket'
-     */
-    @Test
-    public void hasServiceTicketTest() {
-        // TODO: test hasServiceTicket
-    }
-
-    /**
-     * Test the property 'issueIds'
-     */
-    @Test
-    public void issueIdsTest() {
-        // TODO: test issueIds
-    }
-
-    /**
-     * Test the property 'issueTypes'
-     */
-    @Test
-    public void issueTypesTest() {
-        // TODO: test issueTypes
-    }
-
-    /**
-     * Test the property 'projectIds'
-     */
-    @Test
-    public void projectIdsTest() {
-        // TODO: test projectIds
-    }
-
-    /**
-     * Test the property 'relatedEntityId'
-     */
-    @Test
-    public void relatedEntityIdTest() {
-        // TODO: test relatedEntityId
-    }
-
-    /**
-     * Test the property 'resolutionReasons'
-     */
-    @Test
-    public void resolutionReasonsTest() {
-        // TODO: test resolutionReasons
-    }
-
-    /**
-     * Test the property 'riskEqualsAll'
-     */
-    @Test
-    public void riskEqualsAllTest() {
-        // TODO: test riskEqualsAll
-    }
-
-    /**
-     * Test the property 'riskEqualsAny'
-     */
-    @Test
-    public void riskEqualsAnyTest() {
-        // TODO: test riskEqualsAny
-    }
-
-    /**
-     * Test the property 'searchQuery'
-     */
-    @Test
-    public void searchQueryTest() {
-        // TODO: test searchQuery
-    }
-
-    /**
-     * Test the property 'securityScan'
-     */
-    @Test
-    public void securityScanTest() {
-        // TODO: test securityScan
-    }
-
-    /**
-     * Test the property 'severities'
-     */
-    @Test
-    public void severitiesTest() {
-        // TODO: test severities
-    }
-
-    /**
-     * Test the property 'stackLayers'
-     */
-    @Test
-    public void stackLayersTest() {
-        // TODO: test stackLayers
-    }
-
-    /**
-     * Test the property 'tenantDataCenter'
-     */
-    @Test
-    public void tenantDataCenterTest() {
-        // TODO: test tenantDataCenter
-    }
-
-    /**
      * Test the property 'auditLogTypes'
      */
     @Test
@@ -936,6 +758,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'query'
+     */
+    @Test
+    public void queryTest() {
+        // TODO: test query
+    }
+
+    /**
      * Test the property 'workspaceId'
      */
     @Test
@@ -949,6 +779,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void logCategoriesTest() {
         // TODO: test logCategories
+    }
+
+    /**
+     * Test the property 'projectIds'
+     */
+    @Test
+    public void projectIdsTest() {
+        // TODO: test projectIds
     }
 
     /**

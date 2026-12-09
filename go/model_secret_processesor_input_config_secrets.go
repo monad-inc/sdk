@@ -24,7 +24,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	AzureBlobStorageSecretsConfig *AzureBlobStorageSecretsConfig
 	AzureVnetFlowLogsSecretsConfig *AzureVnetFlowLogsSecretsConfig
 	BackblazeB2SecretsConfig *BackblazeB2SecretsConfig
-	BigqueryInputSecretsConfig *BigqueryInputSecretsConfig
 	BrinqaAuditLogsSecretsConfig *BrinqaAuditLogsSecretsConfig
 	BuildkiteGraphqlInputSecretsConfig *BuildkiteGraphqlInputSecretsConfig
 	CatoNetworksEventsSecretsConfig *CatoNetworksEventsSecretsConfig
@@ -45,7 +44,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	GkeAuditLogsSecretsConfig *GkeAuditLogsSecretsConfig
 	GoogleCloudStorageSecretsConfig *GoogleCloudStorageSecretsConfig
 	GoogleWorkspaceSecretsConfig *GoogleWorkspaceSecretsConfig
-	IssuesSecretsConfig *IssuesSecretsConfig
 	KoiAuditLogsSecretsConfig *KoiAuditLogsSecretsConfig
 	LogAnalyticsQuerySecretsConfig *LogAnalyticsQuerySecretsConfig
 	LookerAuditLogsSecretsConfig *LookerAuditLogsSecretsConfig
@@ -95,13 +93,6 @@ func AzureVnetFlowLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *Azur
 func BackblazeB2SecretsConfigAsSecretProcessesorInputConfigSecrets(v *BackblazeB2SecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		BackblazeB2SecretsConfig: v,
-	}
-}
-
-// BigqueryInputSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns BigqueryInputSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func BigqueryInputSecretsConfigAsSecretProcessesorInputConfigSecrets(v *BigqueryInputSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		BigqueryInputSecretsConfig: v,
 	}
 }
 
@@ -242,13 +233,6 @@ func GoogleCloudStorageSecretsConfigAsSecretProcessesorInputConfigSecrets(v *Goo
 func GoogleWorkspaceSecretsConfigAsSecretProcessesorInputConfigSecrets(v *GoogleWorkspaceSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		GoogleWorkspaceSecretsConfig: v,
-	}
-}
-
-// IssuesSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns IssuesSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func IssuesSecretsConfigAsSecretProcessesorInputConfigSecrets(v *IssuesSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		IssuesSecretsConfig: v,
 	}
 }
 
@@ -445,23 +429,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		}
 	} else {
 		dst.BackblazeB2SecretsConfig = nil
-	}
-
-	// try to unmarshal data into BigqueryInputSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.BigqueryInputSecretsConfig)
-	if err == nil {
-		jsonBigqueryInputSecretsConfig, _ := json.Marshal(dst.BigqueryInputSecretsConfig)
-		if string(jsonBigqueryInputSecretsConfig) == "{}" { // empty struct
-			dst.BigqueryInputSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.BigqueryInputSecretsConfig); err != nil {
-				dst.BigqueryInputSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.BigqueryInputSecretsConfig = nil
 	}
 
 	// try to unmarshal data into BrinqaAuditLogsSecretsConfig
@@ -804,23 +771,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.GoogleWorkspaceSecretsConfig = nil
 	}
 
-	// try to unmarshal data into IssuesSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.IssuesSecretsConfig)
-	if err == nil {
-		jsonIssuesSecretsConfig, _ := json.Marshal(dst.IssuesSecretsConfig)
-		if string(jsonIssuesSecretsConfig) == "{}" { // empty struct
-			dst.IssuesSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.IssuesSecretsConfig); err != nil {
-				dst.IssuesSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.IssuesSecretsConfig = nil
-	}
-
 	// try to unmarshal data into KoiAuditLogsSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.KoiAuditLogsSecretsConfig)
 	if err == nil {
@@ -1083,7 +1033,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.AzureBlobStorageSecretsConfig = nil
 		dst.AzureVnetFlowLogsSecretsConfig = nil
 		dst.BackblazeB2SecretsConfig = nil
-		dst.BigqueryInputSecretsConfig = nil
 		dst.BrinqaAuditLogsSecretsConfig = nil
 		dst.BuildkiteGraphqlInputSecretsConfig = nil
 		dst.CatoNetworksEventsSecretsConfig = nil
@@ -1104,7 +1053,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.GkeAuditLogsSecretsConfig = nil
 		dst.GoogleCloudStorageSecretsConfig = nil
 		dst.GoogleWorkspaceSecretsConfig = nil
-		dst.IssuesSecretsConfig = nil
 		dst.KoiAuditLogsSecretsConfig = nil
 		dst.LogAnalyticsQuerySecretsConfig = nil
 		dst.LookerAuditLogsSecretsConfig = nil
@@ -1149,10 +1097,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.BackblazeB2SecretsConfig != nil {
 		return json.Marshal(&src.BackblazeB2SecretsConfig)
-	}
-
-	if src.BigqueryInputSecretsConfig != nil {
-		return json.Marshal(&src.BigqueryInputSecretsConfig)
 	}
 
 	if src.BrinqaAuditLogsSecretsConfig != nil {
@@ -1233,10 +1177,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.GoogleWorkspaceSecretsConfig != nil {
 		return json.Marshal(&src.GoogleWorkspaceSecretsConfig)
-	}
-
-	if src.IssuesSecretsConfig != nil {
-		return json.Marshal(&src.IssuesSecretsConfig)
 	}
 
 	if src.KoiAuditLogsSecretsConfig != nil {
@@ -1327,10 +1267,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.BackblazeB2SecretsConfig
 	}
 
-	if obj.BigqueryInputSecretsConfig != nil {
-		return obj.BigqueryInputSecretsConfig
-	}
-
 	if obj.BrinqaAuditLogsSecretsConfig != nil {
 		return obj.BrinqaAuditLogsSecretsConfig
 	}
@@ -1409,10 +1345,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 
 	if obj.GoogleWorkspaceSecretsConfig != nil {
 		return obj.GoogleWorkspaceSecretsConfig
-	}
-
-	if obj.IssuesSecretsConfig != nil {
-		return obj.IssuesSecretsConfig
 	}
 
 	if obj.KoiAuditLogsSecretsConfig != nil {
@@ -1501,10 +1433,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 		return *obj.BackblazeB2SecretsConfig
 	}
 
-	if obj.BigqueryInputSecretsConfig != nil {
-		return *obj.BigqueryInputSecretsConfig
-	}
-
 	if obj.BrinqaAuditLogsSecretsConfig != nil {
 		return *obj.BrinqaAuditLogsSecretsConfig
 	}
@@ -1583,10 +1511,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.GoogleWorkspaceSecretsConfig != nil {
 		return *obj.GoogleWorkspaceSecretsConfig
-	}
-
-	if obj.IssuesSecretsConfig != nil {
-		return *obj.IssuesSecretsConfig
 	}
 
 	if obj.KoiAuditLogsSecretsConfig != nil {

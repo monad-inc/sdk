@@ -110,8 +110,6 @@ __all__ = [
     "BackblazeSecretsConfig",
     "BackblazeSettingsConfig",
     "BatchConfigBatchConfig",
-    "BigqueryInputSecretsConfig",
-    "BigqueryInputSettingsConfig",
     "BigquerySecretsConfig",
     "BigquerySettingsConfig",
     "BlastradiusBlastRadius",
@@ -268,8 +266,6 @@ __all__ = [
     "IbmQradarHeaderAuthVariant",
     "IbmQradarSettingsConfig",
     "InputsConnectorMeta",
-    "IssuesSecretsConfig",
-    "IssuesSettingsConfig",
     "JqArgumentsConfig",
     "JsonFormatType",
     "JsonJsonFormatter",
@@ -680,16 +676,7 @@ __all__ = [
     "WizCloudPlatform",
     "WizDetectionMethod",
     "WizEntityType",
-    "WizIssueSeverity",
-    "WizIssueStatus",
-    "WizIssueType",
-    "WizNoteFilter",
-    "WizRemediationFilter",
-    "WizResolutionReason",
     "WizResult",
-    "WizRiskType",
-    "WizServiceTicketFilter",
-    "WizStackLayer",
     "WizStatus",
     "WizVendorSeverity",
     "XsiamSettingsConfig",
@@ -791,8 +778,6 @@ from monad.models.backblaze_b2_settings_config import BackblazeB2SettingsConfig 
 from monad.models.backblaze_secrets_config import BackblazeSecretsConfig as BackblazeSecretsConfig
 from monad.models.backblaze_settings_config import BackblazeSettingsConfig as BackblazeSettingsConfig
 from monad.models.batch_config_batch_config import BatchConfigBatchConfig as BatchConfigBatchConfig
-from monad.models.bigquery_input_secrets_config import BigqueryInputSecretsConfig as BigqueryInputSecretsConfig
-from monad.models.bigquery_input_settings_config import BigqueryInputSettingsConfig as BigqueryInputSettingsConfig
 from monad.models.bigquery_secrets_config import BigquerySecretsConfig as BigquerySecretsConfig
 from monad.models.bigquery_settings_config import BigquerySettingsConfig as BigquerySettingsConfig
 from monad.models.blastradius_blast_radius import BlastradiusBlastRadius as BlastradiusBlastRadius
@@ -949,8 +934,6 @@ from monad.models.ibm_qradar_https_variant import IbmQradarHTTPSVariant as IbmQr
 from monad.models.ibm_qradar_header_auth_variant import IbmQradarHeaderAuthVariant as IbmQradarHeaderAuthVariant
 from monad.models.ibm_qradar_settings_config import IbmQradarSettingsConfig as IbmQradarSettingsConfig
 from monad.models.inputs_connector_meta import InputsConnectorMeta as InputsConnectorMeta
-from monad.models.issues_secrets_config import IssuesSecretsConfig as IssuesSecretsConfig
-from monad.models.issues_settings_config import IssuesSettingsConfig as IssuesSettingsConfig
 from monad.models.jq_arguments_config import JqArgumentsConfig as JqArgumentsConfig
 from monad.models.json_format_type import JsonFormatType as JsonFormatType
 from monad.models.json_json_formatter import JsonJsonFormatter as JsonJsonFormatter
@@ -1361,16 +1344,7 @@ from monad.models.wiz_asset_type import WizAssetType as WizAssetType
 from monad.models.wiz_cloud_platform import WizCloudPlatform as WizCloudPlatform
 from monad.models.wiz_detection_method import WizDetectionMethod as WizDetectionMethod
 from monad.models.wiz_entity_type import WizEntityType as WizEntityType
-from monad.models.wiz_issue_severity import WizIssueSeverity as WizIssueSeverity
-from monad.models.wiz_issue_status import WizIssueStatus as WizIssueStatus
-from monad.models.wiz_issue_type import WizIssueType as WizIssueType
-from monad.models.wiz_note_filter import WizNoteFilter as WizNoteFilter
-from monad.models.wiz_remediation_filter import WizRemediationFilter as WizRemediationFilter
-from monad.models.wiz_resolution_reason import WizResolutionReason as WizResolutionReason
 from monad.models.wiz_result import WizResult as WizResult
-from monad.models.wiz_risk_type import WizRiskType as WizRiskType
-from monad.models.wiz_service_ticket_filter import WizServiceTicketFilter as WizServiceTicketFilter
-from monad.models.wiz_stack_layer import WizStackLayer as WizStackLayer
 from monad.models.wiz_status import WizStatus as WizStatus
 from monad.models.wiz_vendor_severity import WizVendorSeverity as WizVendorSeverity
 from monad.models.xsiam_settings_config import XsiamSettingsConfig as XsiamSettingsConfig

@@ -12,11 +12,11 @@ Name | Type | Description | Notes
 **tenant_id** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **application_key** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **application_key_id** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**credentials_json** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **password** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **username** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **api_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **api_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**credentials_json** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **access_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **api_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **oauth_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 

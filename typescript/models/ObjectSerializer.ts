@@ -36,8 +36,6 @@ export * from '../models/BackblazeB2SettingsConfig';
 export * from '../models/BackblazeSecretsConfig';
 export * from '../models/BackblazeSettingsConfig';
 export * from '../models/BatchConfigBatchConfig';
-export * from '../models/BigqueryInputSecretsConfig';
-export * from '../models/BigqueryInputSettingsConfig';
 export * from '../models/BigquerySecretsConfig';
 export * from '../models/BigquerySettingsConfig';
 export * from '../models/BlastradiusBlastRadius';
@@ -194,8 +192,6 @@ export * from '../models/IbmQradarHTTPSVariant';
 export * from '../models/IbmQradarHeaderAuthVariant';
 export * from '../models/IbmQradarSettingsConfig';
 export * from '../models/InputsConnectorMeta';
-export * from '../models/IssuesSecretsConfig';
-export * from '../models/IssuesSettingsConfig';
 export * from '../models/JqArgumentsConfig';
 export * from '../models/JsonFormatType';
 export * from '../models/JsonJsonFormatter';
@@ -606,16 +602,7 @@ export * from '../models/WizAssetType';
 export * from '../models/WizCloudPlatform';
 export * from '../models/WizDetectionMethod';
 export * from '../models/WizEntityType';
-export * from '../models/WizIssueSeverity';
-export * from '../models/WizIssueStatus';
-export * from '../models/WizIssueType';
-export * from '../models/WizNoteFilter';
-export * from '../models/WizRemediationFilter';
-export * from '../models/WizResolutionReason';
 export * from '../models/WizResult';
-export * from '../models/WizRiskType';
-export * from '../models/WizServiceTicketFilter';
-export * from '../models/WizStackLayer';
 export * from '../models/WizStatus';
 export * from '../models/WizVendorSeverity';
 export * from '../models/XsiamSettingsConfig';
@@ -658,8 +645,6 @@ import { BackblazeB2SettingsConfig } from '../models/BackblazeB2SettingsConfig';
 import { BackblazeSecretsConfig } from '../models/BackblazeSecretsConfig';
 import { BackblazeSettingsConfig } from '../models/BackblazeSettingsConfig';
 import { BatchConfigBatchConfig } from '../models/BatchConfigBatchConfig';
-import { BigqueryInputSecretsConfig } from '../models/BigqueryInputSecretsConfig';
-import { BigqueryInputSettingsConfig } from '../models/BigqueryInputSettingsConfig';
 import { BigquerySecretsConfig } from '../models/BigquerySecretsConfig';
 import { BigquerySettingsConfig } from '../models/BigquerySettingsConfig';
 import { BlastradiusBlastRadius } from '../models/BlastradiusBlastRadius';
@@ -816,8 +801,6 @@ import { IbmQradarHTTPSVariant } from '../models/IbmQradarHTTPSVariant';
 import { IbmQradarHeaderAuthVariant } from '../models/IbmQradarHeaderAuthVariant';
 import { IbmQradarSettingsConfig } from '../models/IbmQradarSettingsConfig';
 import { InputsConnectorMeta              } from '../models/InputsConnectorMeta';
-import { IssuesSecretsConfig } from '../models/IssuesSecretsConfig';
-import { IssuesSettingsConfig                     } from '../models/IssuesSettingsConfig';
 import { JqArgumentsConfig } from '../models/JqArgumentsConfig';
 import { JsonFormatType } from '../models/JsonFormatType';
 import { JsonJsonFormatter   } from '../models/JsonJsonFormatter';
@@ -1228,16 +1211,7 @@ import { WizAssetType } from '../models/WizAssetType';
 import { WizCloudPlatform } from '../models/WizCloudPlatform';
 import { WizDetectionMethod } from '../models/WizDetectionMethod';
 import { WizEntityType } from '../models/WizEntityType';
-import { WizIssueSeverity } from '../models/WizIssueSeverity';
-import { WizIssueStatus } from '../models/WizIssueStatus';
-import { WizIssueType } from '../models/WizIssueType';
-import { WizNoteFilter } from '../models/WizNoteFilter';
-import { WizRemediationFilter } from '../models/WizRemediationFilter';
-import { WizResolutionReason } from '../models/WizResolutionReason';
 import { WizResult } from '../models/WizResult';
-import { WizRiskType } from '../models/WizRiskType';
-import { WizServiceTicketFilter } from '../models/WizServiceTicketFilter';
-import { WizStackLayer } from '../models/WizStackLayer';
 import { WizStatus } from '../models/WizStatus';
 import { WizVendorSeverity } from '../models/WizVendorSeverity';
 import { XsiamSettingsConfig } from '../models/XsiamSettingsConfig';
@@ -1336,16 +1310,7 @@ let enumsMap: Set<string> = new Set<string>([
     "WizCloudPlatform",
     "WizDetectionMethod",
     "WizEntityType",
-    "WizIssueSeverity",
-    "WizIssueStatus",
-    "WizIssueType",
-    "WizNoteFilter",
-    "WizRemediationFilter",
-    "WizResolutionReason",
     "WizResult",
-    "WizRiskType",
-    "WizServiceTicketFilter",
-    "WizStackLayer",
     "WizStatus",
     "WizVendorSeverity",
 ]);
@@ -1384,8 +1349,6 @@ let typeMap: {[index: string]: any} = {
     "BackblazeSecretsConfig": BackblazeSecretsConfig,
     "BackblazeSettingsConfig": BackblazeSettingsConfig,
     "BatchConfigBatchConfig": BatchConfigBatchConfig,
-    "BigqueryInputSecretsConfig": BigqueryInputSecretsConfig,
-    "BigqueryInputSettingsConfig": BigqueryInputSettingsConfig,
     "BigquerySecretsConfig": BigquerySecretsConfig,
     "BigquerySettingsConfig": BigquerySettingsConfig,
     "BlastradiusBlastRadius": BlastradiusBlastRadius,
@@ -1535,8 +1498,6 @@ let typeMap: {[index: string]: any} = {
     "IbmQradarHeaderAuthVariant": IbmQradarHeaderAuthVariant,
     "IbmQradarSettingsConfig": IbmQradarSettingsConfig,
     "InputsConnectorMeta": InputsConnectorMeta,
-    "IssuesSecretsConfig": IssuesSecretsConfig,
-    "IssuesSettingsConfig": IssuesSettingsConfig,
     "JqArgumentsConfig": JqArgumentsConfig,
     "JsonJsonFormatter": JsonJsonFormatter,
     "KafkaKafkaHeader": KafkaKafkaHeader,
