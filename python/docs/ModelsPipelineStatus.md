@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **progress** | [**ModelsProgressEntries**](ModelsProgressEntries.md) |  | [optional] 
 **status** | [**ModelsPipelineStatusValue**](ModelsPipelineStatusValue.md) |  | [optional] 
 **stream** | [**ModelsPipelineStreamInfo**](ModelsPipelineStreamInfo.md) |  | [optional] 
+**warning** | [**ModelsPipelineStatusWarning**](ModelsPipelineStatusWarning.md) |  | [optional] 
 
 ## Example
 

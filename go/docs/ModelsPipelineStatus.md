@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **Progress** | Pointer to [**ModelsProgressEntries**](ModelsProgressEntries.md) |  | [optional] 
 **Status** | Pointer to [**ModelsPipelineStatusValue**](ModelsPipelineStatusValue.md) |  | [optional] 
 **Stream** | Pointer to [**ModelsPipelineStreamInfo**](ModelsPipelineStreamInfo.md) |  | [optional] 
+**Warning** | Pointer to [**ModelsPipelineStatusWarning**](ModelsPipelineStatusWarning.md) |  | [optional] 
 
 ## Methods
 
@@ -413,6 +414,31 @@ SetStream sets Stream field to given value.
 `func (o *ModelsPipelineStatus) HasStream() bool`
 
 HasStream returns a boolean if a field has been set.
+
+### GetWarning
+
+`func (o *ModelsPipelineStatus) GetWarning() ModelsPipelineStatusWarning`
+
+GetWarning returns the Warning field if non-nil, zero value otherwise.
+
+### GetWarningOk
+
+`func (o *ModelsPipelineStatus) GetWarningOk() (*ModelsPipelineStatusWarning, bool)`
+
+GetWarningOk returns a tuple with the Warning field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWarning
+
+`func (o *ModelsPipelineStatus) SetWarning(v ModelsPipelineStatusWarning)`
+
+SetWarning sets Warning field to given value.
+
+### HasWarning
+
+`func (o *ModelsPipelineStatus) HasWarning() bool`
+
+HasWarning returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

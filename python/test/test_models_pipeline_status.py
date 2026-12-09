@@ -97,7 +97,12 @@ class TestModelsPipelineStatus(unittest.TestCase):
                 status = 'Unknown',
                 stream = monad.models.models/node_backpressure.models.NodeBackpressure(
                     bytes = 56, 
-                    records = 56, )
+                    records = 56, ),
+                warning = monad.models.models/pipeline_status_warning.models.PipelineStatusWarning(
+                    message = '', 
+                    metrics = [
+                        ''
+                        ], )
             )
         else:
             return ModelsPipelineStatus(

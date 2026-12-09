@@ -302,6 +302,7 @@ import { ModelsPipelinePurgeResponse } from '../models/ModelsPipelinePurgeRespon
 import { ModelsPipelineRetentionPolicy } from '../models/ModelsPipelineRetentionPolicy';
 import { ModelsPipelineStatus } from '../models/ModelsPipelineStatus';
 import { ModelsPipelineStatusValue } from '../models/ModelsPipelineStatusValue';
+import { ModelsPipelineStatusWarning } from '../models/ModelsPipelineStatusWarning';
 import { ModelsPipelineStreamInfo } from '../models/ModelsPipelineStreamInfo';
 import { ModelsPipelineWithSchemaTracked } from '../models/ModelsPipelineWithSchemaTracked';
 import { ModelsProgressEntries } from '../models/ModelsProgressEntries';

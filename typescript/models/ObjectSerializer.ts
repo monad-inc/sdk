@@ -297,6 +297,7 @@ export * from '../models/ModelsPipelinePurgeResponse';
 export * from '../models/ModelsPipelineRetentionPolicy';
 export * from '../models/ModelsPipelineStatus';
 export * from '../models/ModelsPipelineStatusValue';
+export * from '../models/ModelsPipelineStatusWarning';
 export * from '../models/ModelsPipelineStreamInfo';
 export * from '../models/ModelsPipelineWithSchemaTracked';
 export * from '../models/ModelsProgressEntries';
@@ -916,8 +917,9 @@ import { ModelsPipelineNode               } from '../models/ModelsPipelineNode';
 import { ModelsPipelineNodeStatus                } from '../models/ModelsPipelineNodeStatus';
 import { ModelsPipelinePurgeResponse } from '../models/ModelsPipelinePurgeResponse';
 import { ModelsPipelineRetentionPolicy } from '../models/ModelsPipelineRetentionPolicy';
-import { ModelsPipelineStatus                } from '../models/ModelsPipelineStatus';
+import { ModelsPipelineStatus                 } from '../models/ModelsPipelineStatus';
 import { ModelsPipelineStatusValue } from '../models/ModelsPipelineStatusValue';
+import { ModelsPipelineStatusWarning } from '../models/ModelsPipelineStatusWarning';
 import { ModelsPipelineStreamInfo } from '../models/ModelsPipelineStreamInfo';
 import { ModelsPipelineWithSchemaTracked } from '../models/ModelsPipelineWithSchemaTracked';
 import { ModelsProgressEntries } from '../models/ModelsProgressEntries';
@@ -1616,6 +1618,7 @@ let typeMap: {[index: string]: any} = {
     "ModelsPipelinePurgeResponse": ModelsPipelinePurgeResponse,
     "ModelsPipelineRetentionPolicy": ModelsPipelineRetentionPolicy,
     "ModelsPipelineStatus": ModelsPipelineStatus,
+    "ModelsPipelineStatusWarning": ModelsPipelineStatusWarning,
     "ModelsPipelineStreamInfo": ModelsPipelineStreamInfo,
     "ModelsPipelineWithSchemaTracked": ModelsPipelineWithSchemaTracked,
     "ModelsProgressEntries": ModelsProgressEntries,

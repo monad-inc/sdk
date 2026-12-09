@@ -26,6 +26,7 @@ import java.util.List;
 import org.openapitools.client.model.ModelsDataUsage;
 import org.openapitools.client.model.ModelsPipelineNodeStatus;
 import org.openapitools.client.model.ModelsPipelineStatusValue;
+import org.openapitools.client.model.ModelsPipelineStatusWarning;
 import org.openapitools.client.model.ModelsPipelineStreamInfo;
 import org.openapitools.client.model.ModelsProgressEntries;
 
@@ -131,6 +132,11 @@ public class ModelsPipelineStatus {
   @SerializedName(SERIALIZED_NAME_STREAM)
   @javax.annotation.Nullable
   private ModelsPipelineStreamInfo stream;
+
+  public static final String SERIALIZED_NAME_WARNING = "warning";
+  @SerializedName(SERIALIZED_NAME_WARNING)
+  @javax.annotation.Nullable
+  private ModelsPipelineStatusWarning warning;
 
   public ModelsPipelineStatus() {
   }
@@ -428,6 +434,25 @@ public class ModelsPipelineStatus {
   }
 
 
+  public ModelsPipelineStatus warning(@javax.annotation.Nullable ModelsPipelineStatusWarning warning) {
+    this.warning = warning;
+    return this;
+  }
+
+  /**
+   * Get warning
+   * @return warning
+   */
+  @javax.annotation.Nullable
+  public ModelsPipelineStatusWarning getWarning() {
+    return warning;
+  }
+
+  public void setWarning(@javax.annotation.Nullable ModelsPipelineStatusWarning warning) {
+    this.warning = warning;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -452,12 +477,13 @@ public class ModelsPipelineStatus {
         Objects.equals(this.pipelineName, modelsPipelineStatus.pipelineName) &&
         Objects.equals(this.progress, modelsPipelineStatus.progress) &&
         Objects.equals(this.status, modelsPipelineStatus.status) &&
-        Objects.equals(this.stream, modelsPipelineStatus.stream);
+        Objects.equals(this.stream, modelsPipelineStatus.stream) &&
+        Objects.equals(this.warning, modelsPipelineStatus.warning);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(averageSizeEgressed, averageSizeIngested, egress, errors, ingress, lastIngestedTime, lastUpdatedAt, nodes, organizationId, organizationName, pipelineId, pipelineName, progress, status, stream);
+    return Objects.hash(averageSizeEgressed, averageSizeIngested, egress, errors, ingress, lastIngestedTime, lastUpdatedAt, nodes, organizationId, organizationName, pipelineId, pipelineName, progress, status, stream, warning);
   }
 
   @Override
@@ -479,6 +505,7 @@ public class ModelsPipelineStatus {
     sb.append("    progress: ").append(toIndentedString(progress)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
+    sb.append("    warning: ").append(toIndentedString(warning)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -497,7 +524,7 @@ public class ModelsPipelineStatus {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("average_size_egressed", "average_size_ingested", "egress", "errors", "ingress", "last_ingested_time", "last_updated_at", "nodes", "organization_id", "organization_name", "pipeline_id", "pipeline_name", "progress", "status", "stream"));
+    openapiFields = new HashSet<String>(Arrays.asList("average_size_egressed", "average_size_ingested", "egress", "errors", "ingress", "last_ingested_time", "last_updated_at", "nodes", "organization_id", "organization_name", "pipeline_id", "pipeline_name", "progress", "status", "stream", "warning"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -575,6 +602,10 @@ public class ModelsPipelineStatus {
       // validate the optional field `stream`
       if (jsonObj.get("stream") != null && !jsonObj.get("stream").isJsonNull()) {
         ModelsPipelineStreamInfo.validateJsonElement(jsonObj.get("stream"));
+      }
+      // validate the optional field `warning`
+      if (jsonObj.get("warning") != null && !jsonObj.get("warning").isJsonNull()) {
+        ModelsPipelineStatusWarning.validateJsonElement(jsonObj.get("warning"));
       }
   }
 

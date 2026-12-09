@@ -371,6 +371,7 @@ __all__ = [
     "ModelsPipelineRetentionPolicy",
     "ModelsPipelineStatus",
     "ModelsPipelineStatusValue",
+    "ModelsPipelineStatusWarning",
     "ModelsPipelineStreamInfo",
     "ModelsPipelineWithSchemaTracked",
     "ModelsProgressEntries",
@@ -1051,6 +1052,7 @@ from monad.models.models_pipeline_purge_response import ModelsPipelinePurgeRespo
 from monad.models.models_pipeline_retention_policy import ModelsPipelineRetentionPolicy as ModelsPipelineRetentionPolicy
 from monad.models.models_pipeline_status import ModelsPipelineStatus as ModelsPipelineStatus
 from monad.models.models_pipeline_status_value import ModelsPipelineStatusValue as ModelsPipelineStatusValue
+from monad.models.models_pipeline_status_warning import ModelsPipelineStatusWarning as ModelsPipelineStatusWarning
 from monad.models.models_pipeline_stream_info import ModelsPipelineStreamInfo as ModelsPipelineStreamInfo
 from monad.models.models_pipeline_with_schema_tracked import ModelsPipelineWithSchemaTracked as ModelsPipelineWithSchemaTracked
 from monad.models.models_progress_entries import ModelsProgressEntries as ModelsProgressEntries

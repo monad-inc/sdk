@@ -6134,6 +6134,9 @@
                     },
                     "stream": {
                         "$ref": "#/components/schemas/models.PipelineStreamInfo"
+                    },
+                    "warning": {
+                        "$ref": "#/components/schemas/models.PipelineStatusWarning"
                     }
                 },
                 "type": "object"
@@ -6156,6 +6159,22 @@
                     "PipelineStatusErroring",
                     "PipelineStatusThrottled"
                 ]
+            },
+            "models.PipelineStatusWarning": {
+                "description": "Warning is set when the metrics could not be loaded and the status\nholds only the database fields.",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "metrics": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    }
+                },
+                "type": "object"
             },
             "models.PipelineStreamInfo": {
                 "properties": {

@@ -661,6 +661,7 @@ Class | Method | HTTP request | Description
  - [ModelsPipelineRetentionPolicy](docs/ModelsPipelineRetentionPolicy.md)
  - [ModelsPipelineStatus](docs/ModelsPipelineStatus.md)
  - [ModelsPipelineStatusValue](docs/ModelsPipelineStatusValue.md)
+ - [ModelsPipelineStatusWarning](docs/ModelsPipelineStatusWarning.md)
  - [ModelsPipelineStreamInfo](docs/ModelsPipelineStreamInfo.md)
  - [ModelsPipelineWithSchemaTracked](docs/ModelsPipelineWithSchemaTracked.md)
  - [ModelsProgressEntries](docs/ModelsProgressEntries.md)

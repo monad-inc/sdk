@@ -90,7 +90,12 @@ class TestModelsPipeline(unittest.TestCase):
                     pipeline_name = '', 
                     progress = monad.models.models/progress_entries.models.ProgressEntries(), 
                     status = 'Unknown', 
-                    stream = , ),
+                    stream = , 
+                    warning = monad.models.models/pipeline_status_warning.models.PipelineStatusWarning(
+                        message = '', 
+                        metrics = [
+                            ''
+                            ], ), ),
                 tags = [
                     ''
                     ],

@@ -25,6 +25,7 @@ import java.util.List;
 import org.openapitools.client.model.ModelsDataUsage;
 import org.openapitools.client.model.ModelsPipelineNodeStatus;
 import org.openapitools.client.model.ModelsPipelineStatusValue;
+import org.openapitools.client.model.ModelsPipelineStatusWarning;
 import org.openapitools.client.model.ModelsPipelineStreamInfo;
 import org.openapitools.client.model.ModelsProgressEntries;
 import org.junit.jupiter.api.Disabled;
@@ -162,6 +163,14 @@ public class ModelsPipelineStatusTest {
     @Test
     public void streamTest() {
         // TODO: test stream
+    }
+
+    /**
+     * Test the property 'warning'
+     */
+    @Test
+    public void warningTest() {
+        // TODO: test warning
     }
 
 }

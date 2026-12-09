@@ -13,6 +13,7 @@
 import { ModelsDataUsage } from '../models/ModelsDataUsage';
 import { ModelsPipelineNodeStatus } from '../models/ModelsPipelineNodeStatus';
 import { ModelsPipelineStatusValue } from '../models/ModelsPipelineStatusValue';
+import { ModelsPipelineStatusWarning } from '../models/ModelsPipelineStatusWarning';
 import { ModelsPipelineStreamInfo } from '../models/ModelsPipelineStreamInfo';
 import { ModelsProgressEntries } from '../models/ModelsProgressEntries';
 import { HttpFile } from '../http/http';
@@ -33,6 +34,7 @@ export class ModelsPipelineStatus {
     'progress'?: ModelsProgressEntries;
     'status'?: ModelsPipelineStatusValue;
     'stream'?: ModelsPipelineStreamInfo;
+    'warning'?: ModelsPipelineStatusWarning;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -127,6 +129,12 @@ export class ModelsPipelineStatus {
             "name": "stream",
             "baseName": "stream",
             "type": "ModelsPipelineStreamInfo",
+            "format": ""
+        },
+        {
+            "name": "warning",
+            "baseName": "warning",
+            "type": "ModelsPipelineStatusWarning",
             "format": ""
         }    ];
 

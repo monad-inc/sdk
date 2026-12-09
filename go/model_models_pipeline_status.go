@@ -35,6 +35,7 @@ type ModelsPipelineStatus struct {
 	Progress *ModelsProgressEntries `json:"progress,omitempty"`
 	Status *ModelsPipelineStatusValue `json:"status,omitempty"`
 	Stream *ModelsPipelineStreamInfo `json:"stream,omitempty"`
+	Warning *ModelsPipelineStatusWarning `json:"warning,omitempty"`
 }
 
 // NewModelsPipelineStatus instantiates a new ModelsPipelineStatus object
@@ -534,6 +535,38 @@ func (o *ModelsPipelineStatus) SetStream(v ModelsPipelineStreamInfo) {
 	o.Stream = &v
 }
 
+// GetWarning returns the Warning field value if set, zero value otherwise.
+func (o *ModelsPipelineStatus) GetWarning() ModelsPipelineStatusWarning {
+	if o == nil || IsNil(o.Warning) {
+		var ret ModelsPipelineStatusWarning
+		return ret
+	}
+	return *o.Warning
+}
+
+// GetWarningOk returns a tuple with the Warning field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelsPipelineStatus) GetWarningOk() (*ModelsPipelineStatusWarning, bool) {
+	if o == nil || IsNil(o.Warning) {
+		return nil, false
+	}
+	return o.Warning, true
+}
+
+// HasWarning returns a boolean if a field has been set.
+func (o *ModelsPipelineStatus) HasWarning() bool {
+	if o != nil && !IsNil(o.Warning) {
+		return true
+	}
+
+	return false
+}
+
+// SetWarning gets a reference to the given ModelsPipelineStatusWarning and assigns it to the Warning field.
+func (o *ModelsPipelineStatus) SetWarning(v ModelsPipelineStatusWarning) {
+	o.Warning = &v
+}
+
 func (o ModelsPipelineStatus) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -588,6 +621,9 @@ func (o ModelsPipelineStatus) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Stream) {
 		toSerialize["stream"] = o.Stream
+	}
+	if !IsNil(o.Warning) {
+		toSerialize["warning"] = o.Warning
 	}
 	return toSerialize, nil
 }

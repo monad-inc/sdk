@@ -90,7 +90,12 @@ class TestRoutesGetTransformResponse(unittest.TestCase):
                             pipeline_id = '', 
                             pipeline_name = '', 
                             progress = monad.models.models/progress_entries.models.ProgressEntries(), 
-                            stream = , ), 
+                            stream = , 
+                            warning = monad.models.models/pipeline_status_warning.models.PipelineStatusWarning(
+                                message = '', 
+                                metrics = [
+                                    ''
+                                    ], ), ), 
                         tags = [
                             ''
                             ], 
