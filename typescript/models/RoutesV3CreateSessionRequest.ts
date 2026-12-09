@@ -14,7 +14,7 @@ import { HttpFile } from '../http/http';
 
 export class RoutesV3CreateSessionRequest {
     /**
-    * OrganizationID, when set, pins the token to that single org via the `scoped_org` claim. Omit to reach the orgs the parent key can. Not verified at mint time — the org-access middleware returns 403 at request time if the parent key has no role in it.
+    * OrganizationID, when set, pins the token to that single org via the `scoped_org` claim. Omit to reach the orgs the parent key can. Must be an org the parent key has a role in, or the request is refused with 403.
     */
     'organizationId'?: string;
     /**

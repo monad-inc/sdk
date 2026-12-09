@@ -45,7 +45,8 @@ CreateSession Mint a short-lived API token, optionally scoped to a single org
 Creates a short-lived JWT off the calling API key. When
 `organization_id` is supplied, the token is pinned to that
 org via a `scoped_org` claim and the org-access middleware
-refuses any other org for this token. No new API key row
+refuses any other org for this token. The API key must have
+a role in `organization_id`. No new API key row
 is created — revoking the parent key invalidates every
 session it minted.
 
