@@ -28,6 +28,7 @@ import java.util.Set;
 import org.openapitools.client.model.AksAuditLogsSettingsConfig;
 import org.openapitools.client.model.AksAuditLogsSourceConfig;
 import org.openapitools.client.model.AwsS3SettingsConfig;
+import org.openapitools.client.model.AwsSqsS3BedrockInvocationLogsSettingsConfig;
 import org.openapitools.client.model.AwsSqsS3CloudtrailChunkingMode;
 import org.openapitools.client.model.AwsSqsS3CloudtrailSettingsConfig;
 import org.openapitools.client.model.AwsSqsS3GuarddutySettingsConfig;
@@ -254,19 +255,19 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'chunkingMode'
+     * Test the property 'disableBodyInlining'
      */
     @Test
-    public void chunkingModeTest() {
-        // TODO: test chunkingMode
+    public void disableBodyInliningTest() {
+        // TODO: test disableBodyInlining
     }
 
     /**
-     * Test the property 'excludeDigestFiles'
+     * Test the property 'maxInlineBodyBytes'
      */
     @Test
-    public void excludeDigestFilesTest() {
-        // TODO: test excludeDigestFiles
+    public void maxInlineBodyBytesTest() {
+        // TODO: test maxInlineBodyBytes
     }
 
     /**
@@ -299,6 +300,22 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void withMetadataTest() {
         // TODO: test withMetadata
+    }
+
+    /**
+     * Test the property 'chunkingMode'
+     */
+    @Test
+    public void chunkingModeTest() {
+        // TODO: test chunkingMode
+    }
+
+    /**
+     * Test the property 'excludeDigestFiles'
+     */
+    @Test
+    public void excludeDigestFilesTest() {
+        // TODO: test excludeDigestFiles
     }
 
     /**

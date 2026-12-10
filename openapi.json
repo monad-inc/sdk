@@ -393,6 +393,47 @@
                 ],
                 "type": "object"
             },
+            "aws_sqs_s3_bedrock_invocation_logs.SettingsConfig": {
+                "description": "AWS SQS S3 Bedrock invocation logs settings",
+                "properties": {
+                    "disable_body_inlining": {
+                        "description": "Off by default so a zero value inlines bodies.",
+                        "type": "boolean"
+                    },
+                    "max_inline_body_bytes": {
+                        "description": "0 means defaultMaxInlineBodyBytes.",
+                        "maximum": 4194304,
+                        "minimum": 0,
+                        "type": "integer"
+                    },
+                    "queue_url": {
+                        "type": "string"
+                    },
+                    "region": {
+                        "type": "string"
+                    },
+                    "role_arn": {
+                        "type": "string"
+                    },
+                    "use_fips": {
+                        "type": "boolean"
+                    },
+                    "use_synthetic_data": {
+                        "type": "boolean"
+                    },
+                    "uses_sns": {
+                        "type": "boolean"
+                    },
+                    "with_metadata": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "queue_url",
+                    "region"
+                ],
+                "type": "object"
+            },
             "aws_sqs_s3_cloudtrail.ChunkingMode": {
                 "description": "ChunkingMode for the Records array. Empty → by_size.",
                 "enum": [
@@ -10828,6 +10869,9 @@
                             },
                             {
                                 "$ref": "#/components/schemas/aws_s3.SettingsConfig"
+                            },
+                            {
+                                "$ref": "#/components/schemas/aws_sqs_s3_bedrock_invocation_logs.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/aws_sqs_s3_cloudtrail.SettingsConfig"

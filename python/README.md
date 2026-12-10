@@ -381,6 +381,7 @@ Class | Method | HTTP request | Description
  - [AuthenticationtypesTokenResponse](docs/AuthenticationtypesTokenResponse.md)
  - [AwsS3SecretsConfig](docs/AwsS3SecretsConfig.md)
  - [AwsS3SettingsConfig](docs/AwsS3SettingsConfig.md)
+ - [AwsSqsS3BedrockInvocationLogsSettingsConfig](docs/AwsSqsS3BedrockInvocationLogsSettingsConfig.md)
  - [AwsSqsS3CloudtrailChunkingMode](docs/AwsSqsS3CloudtrailChunkingMode.md)
  - [AwsSqsS3CloudtrailSettingsConfig](docs/AwsSqsS3CloudtrailSettingsConfig.md)
  - [AwsSqsS3GuarddutySettingsConfig](docs/AwsSqsS3GuarddutySettingsConfig.md)

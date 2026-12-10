@@ -93,12 +93,14 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 var_schema = [
                     ''
                     ],
-                chunking_mode = 'by_size',
-                exclude_digest_files = True,
+                disable_body_inlining = True,
+                max_inline_body_bytes = 0,
                 queue_url = '',
                 use_fips = True,
                 uses_sns = True,
                 with_metadata = True,
+                chunking_mode = 'by_size',
+                exclude_digest_files = True,
                 correlation_id = '',
                 rate_limit = monad.models.models/input_rate_limit.models.InputRateLimit(
                     rate = 1.337, 

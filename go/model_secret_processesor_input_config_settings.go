@@ -21,6 +21,7 @@ import (
 type SecretProcessesorInputConfigSettings struct {
 	AksAuditLogsSettingsConfig *AksAuditLogsSettingsConfig
 	AwsS3SettingsConfig *AwsS3SettingsConfig
+	AwsSqsS3BedrockInvocationLogsSettingsConfig *AwsSqsS3BedrockInvocationLogsSettingsConfig
 	AwsSqsS3CloudtrailSettingsConfig *AwsSqsS3CloudtrailSettingsConfig
 	AwsSqsS3GuarddutySettingsConfig *AwsSqsS3GuarddutySettingsConfig
 	Awssqss3SettingsConfig *Awssqss3SettingsConfig
@@ -83,6 +84,13 @@ func AksAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *AksAudi
 func AwsS3SettingsConfigAsSecretProcessesorInputConfigSettings(v *AwsS3SettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		AwsS3SettingsConfig: v,
+	}
+}
+
+// AwsSqsS3BedrockInvocationLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns AwsSqsS3BedrockInvocationLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
+func AwsSqsS3BedrockInvocationLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *AwsSqsS3BedrockInvocationLogsSettingsConfig) SecretProcessesorInputConfigSettings {
+	return SecretProcessesorInputConfigSettings{
+		AwsSqsS3BedrockInvocationLogsSettingsConfig: v,
 	}
 }
 
@@ -466,6 +474,23 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		}
 	} else {
 		dst.AwsS3SettingsConfig = nil
+	}
+
+	// try to unmarshal data into AwsSqsS3BedrockInvocationLogsSettingsConfig
+	err = newStrictDecoder(data).Decode(&dst.AwsSqsS3BedrockInvocationLogsSettingsConfig)
+	if err == nil {
+		jsonAwsSqsS3BedrockInvocationLogsSettingsConfig, _ := json.Marshal(dst.AwsSqsS3BedrockInvocationLogsSettingsConfig)
+		if string(jsonAwsSqsS3BedrockInvocationLogsSettingsConfig) == "{}" { // empty struct
+			dst.AwsSqsS3BedrockInvocationLogsSettingsConfig = nil
+		} else {
+			if err = validator.Validate(dst.AwsSqsS3BedrockInvocationLogsSettingsConfig); err != nil {
+				dst.AwsSqsS3BedrockInvocationLogsSettingsConfig = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.AwsSqsS3BedrockInvocationLogsSettingsConfig = nil
 	}
 
 	// try to unmarshal data into AwsSqsS3CloudtrailSettingsConfig
@@ -1305,6 +1330,7 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		// reset to nil
 		dst.AksAuditLogsSettingsConfig = nil
 		dst.AwsS3SettingsConfig = nil
+		dst.AwsSqsS3BedrockInvocationLogsSettingsConfig = nil
 		dst.AwsSqsS3CloudtrailSettingsConfig = nil
 		dst.AwsSqsS3GuarddutySettingsConfig = nil
 		dst.Awssqss3SettingsConfig = nil
@@ -1371,6 +1397,10 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.AwsS3SettingsConfig != nil {
 		return json.Marshal(&src.AwsS3SettingsConfig)
+	}
+
+	if src.AwsSqsS3BedrockInvocationLogsSettingsConfig != nil {
+		return json.Marshal(&src.AwsSqsS3BedrockInvocationLogsSettingsConfig)
 	}
 
 	if src.AwsSqsS3CloudtrailSettingsConfig != nil {
@@ -1585,6 +1615,10 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.AwsS3SettingsConfig
 	}
 
+	if obj.AwsSqsS3BedrockInvocationLogsSettingsConfig != nil {
+		return obj.AwsSqsS3BedrockInvocationLogsSettingsConfig
+	}
+
 	if obj.AwsSqsS3CloudtrailSettingsConfig != nil {
 		return obj.AwsSqsS3CloudtrailSettingsConfig
 	}
@@ -1793,6 +1827,10 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.AwsS3SettingsConfig != nil {
 		return *obj.AwsS3SettingsConfig
+	}
+
+	if obj.AwsSqsS3BedrockInvocationLogsSettingsConfig != nil {
+		return *obj.AwsSqsS3BedrockInvocationLogsSettingsConfig
 	}
 
 	if obj.AwsSqsS3CloudtrailSettingsConfig != nil {

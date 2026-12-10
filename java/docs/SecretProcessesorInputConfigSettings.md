@@ -25,12 +25,14 @@
 |**region** | **String** | AWS Region of your bucket. |  |
 |**roleArn** | **String** | Role ARN to assume when reading from S3. |  [optional] |
 |**schema** | **Set&lt;String&gt;** | Ordered list of column names for headerless delimited files (e.g. PSV). Applies to the \&quot;delimited\&quot; format only; the \&quot;csv\&quot; and \&quot;wsv\&quot; formats always read column names from the first row and ignore this field. |  |
-|**chunkingMode** | **AwsSqsS3CloudtrailChunkingMode** |  |  [optional] |
-|**excludeDigestFiles** | **Boolean** | ExcludeDigestFiles skips keys containing \&quot;/CloudTrail-Digest/\&quot; (hash signatures, not events). |  [optional] |
+|**disableBodyInlining** | **Boolean** | Off by default so a zero value inlines bodies. |  [optional] |
+|**maxInlineBodyBytes** | **Integer** | 0 means defaultMaxInlineBodyBytes. |  [optional] |
 |**queueUrl** | **String** |  |  |
 |**useFips** | **Boolean** |  |  [optional] |
 |**usesSns** | **Boolean** |  |  [optional] |
 |**withMetadata** | **Boolean** |  |  [optional] |
+|**chunkingMode** | **AwsSqsS3CloudtrailChunkingMode** |  |  [optional] |
+|**excludeDigestFiles** | **Boolean** | ExcludeDigestFiles skips keys containing \&quot;/CloudTrail-Digest/\&quot; (hash signatures, not events). |  [optional] |
 |**correlationId** | **String** | The correlation ID of the log |  [optional] |
 |**rateLimit** | [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  |  [optional] |
 |**resourceGroupName** | **String** | The name of the resource group containing the virtual network |  [optional] |

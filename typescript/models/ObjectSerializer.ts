@@ -17,6 +17,7 @@ export * from '../models/AuthenticationtypesMFAEnrollmentTicket';
 export * from '../models/AuthenticationtypesTokenResponse';
 export * from '../models/AwsS3SecretsConfig';
 export * from '../models/AwsS3SettingsConfig';
+export * from '../models/AwsSqsS3BedrockInvocationLogsSettingsConfig';
 export * from '../models/AwsSqsS3CloudtrailChunkingMode';
 export * from '../models/AwsSqsS3CloudtrailSettingsConfig';
 export * from '../models/AwsSqsS3GuarddutySettingsConfig';
@@ -626,6 +627,7 @@ import { AuthenticationtypesMFAEnrollmentTicket } from '../models/Authentication
 import { AuthenticationtypesTokenResponse } from '../models/AuthenticationtypesTokenResponse';
 import { AwsS3SecretsConfig } from '../models/AwsS3SecretsConfig';
 import { AwsS3SettingsConfig } from '../models/AwsS3SettingsConfig';
+import { AwsSqsS3BedrockInvocationLogsSettingsConfig } from '../models/AwsSqsS3BedrockInvocationLogsSettingsConfig';
 import { AwsSqsS3CloudtrailChunkingMode } from '../models/AwsSqsS3CloudtrailChunkingMode';
 import { AwsSqsS3CloudtrailSettingsConfig         } from '../models/AwsSqsS3CloudtrailSettingsConfig';
 import { AwsSqsS3GuarddutySettingsConfig } from '../models/AwsSqsS3GuarddutySettingsConfig';
@@ -1332,6 +1334,7 @@ let typeMap: {[index: string]: any} = {
     "AuthenticationtypesTokenResponse": AuthenticationtypesTokenResponse,
     "AwsS3SecretsConfig": AwsS3SecretsConfig,
     "AwsS3SettingsConfig": AwsS3SettingsConfig,
+    "AwsSqsS3BedrockInvocationLogsSettingsConfig": AwsSqsS3BedrockInvocationLogsSettingsConfig,
     "AwsSqsS3CloudtrailSettingsConfig": AwsSqsS3CloudtrailSettingsConfig,
     "AwsSqsS3GuarddutySettingsConfig": AwsSqsS3GuarddutySettingsConfig,
     "AwssqsoutputSettingsConfig": AwssqsoutputSettingsConfig,

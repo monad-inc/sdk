@@ -22,12 +22,14 @@ Name | Type | Description | Notes
 **Region** | **string** | AWS Region of your bucket. | 
 **RoleArn** | Pointer to **string** | Role ARN to assume when reading from S3. | [optional] 
 **Schema** | **[]string** | Ordered list of column names for headerless delimited files (e.g. PSV). Applies to the \&quot;delimited\&quot; format only; the \&quot;csv\&quot; and \&quot;wsv\&quot; formats always read column names from the first row and ignore this field. | 
-**ChunkingMode** | Pointer to [**AwsSqsS3CloudtrailChunkingMode**](AwsSqsS3CloudtrailChunkingMode.md) |  | [optional] 
-**ExcludeDigestFiles** | Pointer to **bool** | ExcludeDigestFiles skips keys containing \&quot;/CloudTrail-Digest/\&quot; (hash signatures, not events). | [optional] 
+**DisableBodyInlining** | Pointer to **bool** | Off by default so a zero value inlines bodies. | [optional] 
+**MaxInlineBodyBytes** | Pointer to **int32** | 0 means defaultMaxInlineBodyBytes. | [optional] 
 **QueueUrl** | **string** |  | 
 **UseFips** | Pointer to **bool** |  | [optional] 
 **UsesSns** | Pointer to **bool** |  | [optional] 
 **WithMetadata** | Pointer to **bool** |  | [optional] 
+**ChunkingMode** | Pointer to [**AwsSqsS3CloudtrailChunkingMode**](AwsSqsS3CloudtrailChunkingMode.md) |  | [optional] 
+**ExcludeDigestFiles** | Pointer to **bool** | ExcludeDigestFiles skips keys containing \&quot;/CloudTrail-Digest/\&quot; (hash signatures, not events). | [optional] 
 **CorrelationId** | Pointer to **string** | The correlation ID of the log | [optional] 
 **RateLimit** | Pointer to [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  | [optional] 
 **ResourceGroupName** | Pointer to **string** | The name of the resource group containing the virtual network | [optional] 
@@ -536,55 +538,55 @@ and a boolean to check if the value has been set.
 SetSchema sets Schema field to given value.
 
 
-### GetChunkingMode
+### GetDisableBodyInlining
 
-`func (o *SecretProcessesorInputConfigSettings) GetChunkingMode() AwsSqsS3CloudtrailChunkingMode`
+`func (o *SecretProcessesorInputConfigSettings) GetDisableBodyInlining() bool`
 
-GetChunkingMode returns the ChunkingMode field if non-nil, zero value otherwise.
+GetDisableBodyInlining returns the DisableBodyInlining field if non-nil, zero value otherwise.
 
-### GetChunkingModeOk
+### GetDisableBodyInliningOk
 
-`func (o *SecretProcessesorInputConfigSettings) GetChunkingModeOk() (*AwsSqsS3CloudtrailChunkingMode, bool)`
+`func (o *SecretProcessesorInputConfigSettings) GetDisableBodyInliningOk() (*bool, bool)`
 
-GetChunkingModeOk returns a tuple with the ChunkingMode field if it's non-nil, zero value otherwise
+GetDisableBodyInliningOk returns a tuple with the DisableBodyInlining field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetChunkingMode
+### SetDisableBodyInlining
 
-`func (o *SecretProcessesorInputConfigSettings) SetChunkingMode(v AwsSqsS3CloudtrailChunkingMode)`
+`func (o *SecretProcessesorInputConfigSettings) SetDisableBodyInlining(v bool)`
 
-SetChunkingMode sets ChunkingMode field to given value.
+SetDisableBodyInlining sets DisableBodyInlining field to given value.
 
-### HasChunkingMode
+### HasDisableBodyInlining
 
-`func (o *SecretProcessesorInputConfigSettings) HasChunkingMode() bool`
+`func (o *SecretProcessesorInputConfigSettings) HasDisableBodyInlining() bool`
 
-HasChunkingMode returns a boolean if a field has been set.
+HasDisableBodyInlining returns a boolean if a field has been set.
 
-### GetExcludeDigestFiles
+### GetMaxInlineBodyBytes
 
-`func (o *SecretProcessesorInputConfigSettings) GetExcludeDigestFiles() bool`
+`func (o *SecretProcessesorInputConfigSettings) GetMaxInlineBodyBytes() int32`
 
-GetExcludeDigestFiles returns the ExcludeDigestFiles field if non-nil, zero value otherwise.
+GetMaxInlineBodyBytes returns the MaxInlineBodyBytes field if non-nil, zero value otherwise.
 
-### GetExcludeDigestFilesOk
+### GetMaxInlineBodyBytesOk
 
-`func (o *SecretProcessesorInputConfigSettings) GetExcludeDigestFilesOk() (*bool, bool)`
+`func (o *SecretProcessesorInputConfigSettings) GetMaxInlineBodyBytesOk() (*int32, bool)`
 
-GetExcludeDigestFilesOk returns a tuple with the ExcludeDigestFiles field if it's non-nil, zero value otherwise
+GetMaxInlineBodyBytesOk returns a tuple with the MaxInlineBodyBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetExcludeDigestFiles
+### SetMaxInlineBodyBytes
 
-`func (o *SecretProcessesorInputConfigSettings) SetExcludeDigestFiles(v bool)`
+`func (o *SecretProcessesorInputConfigSettings) SetMaxInlineBodyBytes(v int32)`
 
-SetExcludeDigestFiles sets ExcludeDigestFiles field to given value.
+SetMaxInlineBodyBytes sets MaxInlineBodyBytes field to given value.
 
-### HasExcludeDigestFiles
+### HasMaxInlineBodyBytes
 
-`func (o *SecretProcessesorInputConfigSettings) HasExcludeDigestFiles() bool`
+`func (o *SecretProcessesorInputConfigSettings) HasMaxInlineBodyBytes() bool`
 
-HasExcludeDigestFiles returns a boolean if a field has been set.
+HasMaxInlineBodyBytes returns a boolean if a field has been set.
 
 ### GetQueueUrl
 
@@ -680,6 +682,56 @@ SetWithMetadata sets WithMetadata field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasWithMetadata() bool`
 
 HasWithMetadata returns a boolean if a field has been set.
+
+### GetChunkingMode
+
+`func (o *SecretProcessesorInputConfigSettings) GetChunkingMode() AwsSqsS3CloudtrailChunkingMode`
+
+GetChunkingMode returns the ChunkingMode field if non-nil, zero value otherwise.
+
+### GetChunkingModeOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetChunkingModeOk() (*AwsSqsS3CloudtrailChunkingMode, bool)`
+
+GetChunkingModeOk returns a tuple with the ChunkingMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChunkingMode
+
+`func (o *SecretProcessesorInputConfigSettings) SetChunkingMode(v AwsSqsS3CloudtrailChunkingMode)`
+
+SetChunkingMode sets ChunkingMode field to given value.
+
+### HasChunkingMode
+
+`func (o *SecretProcessesorInputConfigSettings) HasChunkingMode() bool`
+
+HasChunkingMode returns a boolean if a field has been set.
+
+### GetExcludeDigestFiles
+
+`func (o *SecretProcessesorInputConfigSettings) GetExcludeDigestFiles() bool`
+
+GetExcludeDigestFiles returns the ExcludeDigestFiles field if non-nil, zero value otherwise.
+
+### GetExcludeDigestFilesOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetExcludeDigestFilesOk() (*bool, bool)`
+
+GetExcludeDigestFilesOk returns a tuple with the ExcludeDigestFiles field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExcludeDigestFiles
+
+`func (o *SecretProcessesorInputConfigSettings) SetExcludeDigestFiles(v bool)`
+
+SetExcludeDigestFiles sets ExcludeDigestFiles field to given value.
+
+### HasExcludeDigestFiles
+
+`func (o *SecretProcessesorInputConfigSettings) HasExcludeDigestFiles() bool`
+
+HasExcludeDigestFiles returns a boolean if a field has been set.
 
 ### GetCorrelationId
 
