@@ -66,7 +66,6 @@ Name | Type | Description | Notes
 **api_key_id** | **str** | API Key ID for authentication | 
 **domain_name** | **str** | Domain name of the Cortex XSOAR instance | 
 **category** | **str** |  | [optional] 
-**namespace** | **str** | Your Endor Labs organization namespace (e.g., \&quot;your-org\&quot;) | 
 **org_slug** | **str** | Cron expression for scheduling the input | 
 **repo** | **str** | A repository slug to filter full-scans by. | [optional] 
 **auth_config** | [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
@@ -77,8 +76,6 @@ Name | Type | Description | Notes
 **project_id** | **str** | The Google Cloud project ID to use | 
 **auth_type** | **str** | Authentication type (service_account or oauth) | [optional] 
 **email** | **str** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
-**audit_log_types** | **List[str]** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. | [optional] 
-**base_url** | **str** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
 **ingestion_delay** | **int** | The ingestion delay in seconds for the data source | [optional] 
 **query** | **str** | The query to run against the Log Analytics workspace | 
 **workspace_id** | **str** | The workspace ID of the Log Analytics workspace | 
@@ -87,6 +84,7 @@ Name | Type | Description | Notes
 **skip_ssl_verification** | **bool** | Skip SSL verification for self-signed certificates | [optional] 
 **use_path_style** | **bool** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. | [optional] 
 **category_type** | **str** | The category of logs to pull | [optional] 
+**base_url** | **str** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
 **rate** | **int** | The rate at which to generate records (between 1 and 1000) per second | [optional] 
 **record_type** | **str** | The type of record to generate | [optional] 
 **custom_template** | **str** | A custom template using the functions we provide to generate demo data | [optional] 

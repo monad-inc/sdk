@@ -152,7 +152,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 api_key_id = '',
                 domain_name = '',
                 category = '',
-                namespace = '',
                 org_slug = '',
                 repo = '',
                 auth_config = monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common/auth_config.github_com_monad-inc_inputs_pkg_inputs_github_common.AuthConfig(
@@ -207,10 +206,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 project_id = '',
                 auth_type = '',
                 email = '',
-                audit_log_types = [
-                    ''
-                    ],
-                base_url = '',
                 ingestion_delay = 56,
                 query = '',
                 workspace_id = '',
@@ -219,6 +214,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 skip_ssl_verification = True,
                 use_path_style = True,
                 category_type = '',
+                base_url = '',
                 rate = 56,
                 record_type = '',
                 custom_template = '',
@@ -295,7 +291,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     ],
                 api_key_id = '',
                 domain_name = '',
-                namespace = '',
                 org_slug = '',
                 webhook_secret = monad.models.models/secret.models.Secret(
                     created_at = '', 
@@ -312,11 +307,11 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     value = '', ),
                 bucket_name = '',
                 project_id = '',
-                base_url = '',
                 query = '',
                 workspace_id = '',
                 log_type = 'connectionlog',
                 endpoint = '',
+                base_url = '',
                 tenant_domain = '',
                 tenant_url = '',
                 asset_types = [

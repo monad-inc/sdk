@@ -36,11 +36,9 @@ type SecretProcessesorInputConfigSecrets struct {
 	CloudflareZeroTrustAccessRequestsSecretsConfig *CloudflareZeroTrustAccessRequestsSecretsConfig
 	CortexXsoarManagementLogsSecretsConfig *CortexXsoarManagementLogsSecretsConfig
 	DefenderForEndpointAlertsSecretsConfig *DefenderForEndpointAlertsSecretsConfig
-	EndorLabsAuditLogsSecretsConfig *EndorLabsAuditLogsSecretsConfig
 	FullScansSecretsConfig *FullScansSecretsConfig
 	GoogleCloudStorageSecretsConfig *GoogleCloudStorageSecretsConfig
 	GoogleWorkspaceSecretsConfig *GoogleWorkspaceSecretsConfig
-	KoiAuditLogsSecretsConfig *KoiAuditLogsSecretsConfig
 	LogAnalyticsQuerySecretsConfig *LogAnalyticsQuerySecretsConfig
 	ObjectStorageInputSecretsConfig *ObjectStorageInputSecretsConfig
 	OperationLogsSecretsConfig *OperationLogsSecretsConfig
@@ -174,13 +172,6 @@ func DefenderForEndpointAlertsSecretsConfigAsSecretProcessesorInputConfigSecrets
 	}
 }
 
-// EndorLabsAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns EndorLabsAuditLogsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func EndorLabsAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *EndorLabsAuditLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		EndorLabsAuditLogsSecretsConfig: v,
-	}
-}
-
 // FullScansSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns FullScansSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
 func FullScansSecretsConfigAsSecretProcessesorInputConfigSecrets(v *FullScansSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
@@ -199,13 +190,6 @@ func GoogleCloudStorageSecretsConfigAsSecretProcessesorInputConfigSecrets(v *Goo
 func GoogleWorkspaceSecretsConfigAsSecretProcessesorInputConfigSecrets(v *GoogleWorkspaceSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		GoogleWorkspaceSecretsConfig: v,
-	}
-}
-
-// KoiAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns KoiAuditLogsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func KoiAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *KoiAuditLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		KoiAuditLogsSecretsConfig: v,
 	}
 }
 
@@ -587,23 +571,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.DefenderForEndpointAlertsSecretsConfig = nil
 	}
 
-	// try to unmarshal data into EndorLabsAuditLogsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.EndorLabsAuditLogsSecretsConfig)
-	if err == nil {
-		jsonEndorLabsAuditLogsSecretsConfig, _ := json.Marshal(dst.EndorLabsAuditLogsSecretsConfig)
-		if string(jsonEndorLabsAuditLogsSecretsConfig) == "{}" { // empty struct
-			dst.EndorLabsAuditLogsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.EndorLabsAuditLogsSecretsConfig); err != nil {
-				dst.EndorLabsAuditLogsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.EndorLabsAuditLogsSecretsConfig = nil
-	}
-
 	// try to unmarshal data into FullScansSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.FullScansSecretsConfig)
 	if err == nil {
@@ -653,23 +620,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		}
 	} else {
 		dst.GoogleWorkspaceSecretsConfig = nil
-	}
-
-	// try to unmarshal data into KoiAuditLogsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.KoiAuditLogsSecretsConfig)
-	if err == nil {
-		jsonKoiAuditLogsSecretsConfig, _ := json.Marshal(dst.KoiAuditLogsSecretsConfig)
-		if string(jsonKoiAuditLogsSecretsConfig) == "{}" { // empty struct
-			dst.KoiAuditLogsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.KoiAuditLogsSecretsConfig); err != nil {
-				dst.KoiAuditLogsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.KoiAuditLogsSecretsConfig = nil
 	}
 
 	// try to unmarshal data into LogAnalyticsQuerySecretsConfig
@@ -895,11 +845,9 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.CloudflareZeroTrustAccessRequestsSecretsConfig = nil
 		dst.CortexXsoarManagementLogsSecretsConfig = nil
 		dst.DefenderForEndpointAlertsSecretsConfig = nil
-		dst.EndorLabsAuditLogsSecretsConfig = nil
 		dst.FullScansSecretsConfig = nil
 		dst.GoogleCloudStorageSecretsConfig = nil
 		dst.GoogleWorkspaceSecretsConfig = nil
-		dst.KoiAuditLogsSecretsConfig = nil
 		dst.LogAnalyticsQuerySecretsConfig = nil
 		dst.ObjectStorageInputSecretsConfig = nil
 		dst.OperationLogsSecretsConfig = nil
@@ -991,10 +939,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.DefenderForEndpointAlertsSecretsConfig)
 	}
 
-	if src.EndorLabsAuditLogsSecretsConfig != nil {
-		return json.Marshal(&src.EndorLabsAuditLogsSecretsConfig)
-	}
-
 	if src.FullScansSecretsConfig != nil {
 		return json.Marshal(&src.FullScansSecretsConfig)
 	}
@@ -1005,10 +949,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.GoogleWorkspaceSecretsConfig != nil {
 		return json.Marshal(&src.GoogleWorkspaceSecretsConfig)
-	}
-
-	if src.KoiAuditLogsSecretsConfig != nil {
-		return json.Marshal(&src.KoiAuditLogsSecretsConfig)
 	}
 
 	if src.LogAnalyticsQuerySecretsConfig != nil {
@@ -1135,10 +1075,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.DefenderForEndpointAlertsSecretsConfig
 	}
 
-	if obj.EndorLabsAuditLogsSecretsConfig != nil {
-		return obj.EndorLabsAuditLogsSecretsConfig
-	}
-
 	if obj.FullScansSecretsConfig != nil {
 		return obj.FullScansSecretsConfig
 	}
@@ -1149,10 +1085,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 
 	if obj.GoogleWorkspaceSecretsConfig != nil {
 		return obj.GoogleWorkspaceSecretsConfig
-	}
-
-	if obj.KoiAuditLogsSecretsConfig != nil {
-		return obj.KoiAuditLogsSecretsConfig
 	}
 
 	if obj.LogAnalyticsQuerySecretsConfig != nil {
@@ -1277,10 +1209,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 		return *obj.DefenderForEndpointAlertsSecretsConfig
 	}
 
-	if obj.EndorLabsAuditLogsSecretsConfig != nil {
-		return *obj.EndorLabsAuditLogsSecretsConfig
-	}
-
 	if obj.FullScansSecretsConfig != nil {
 		return *obj.FullScansSecretsConfig
 	}
@@ -1291,10 +1219,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.GoogleWorkspaceSecretsConfig != nil {
 		return *obj.GoogleWorkspaceSecretsConfig
-	}
-
-	if obj.KoiAuditLogsSecretsConfig != nil {
-		return *obj.KoiAuditLogsSecretsConfig
 	}
 
 	if obj.LogAnalyticsQuerySecretsConfig != nil {

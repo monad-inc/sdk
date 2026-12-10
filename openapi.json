@@ -2639,46 +2639,6 @@
                 },
                 "type": "object"
             },
-            "endor_labs_audit_logs.SecretsConfig": {
-                "description": "Endor Labs Audit Logs secrets",
-                "properties": {
-                    "api_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "api_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "api_key",
-                    "api_secret"
-                ],
-                "type": "object"
-            },
-            "endor_labs_audit_logs.SettingsConfig": {
-                "description": "Endor Labs Audit Logs settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "namespace": {
-                        "description": "Your Endor Labs organization namespace (e.g., \"your-org\")",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "namespace"
-                ],
-                "type": "object"
-            },
             "enrichment.ConnectorMeta": {
                 "properties": {
                     "config": {},
@@ -3666,9 +3626,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
+                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray",
-                    "defaultPayloadFormat"
+                    "payloadFormatJSONArray"
                 ]
             },
             "kafka.saslMechanism": {
@@ -3754,47 +3714,6 @@
                     "KeyFilterTypeNone",
                     "KeyFilterTypeFilter"
                 ]
-            },
-            "koi_audit_logs.SecretsConfig": {
-                "description": "Koi audit logs secrets",
-                "properties": {
-                    "api_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "api_token"
-                ],
-                "type": "object"
-            },
-            "koi_audit_logs.SettingsConfig": {
-                "description": "Koi audit logs settings",
-                "properties": {
-                    "audit_log_types": {
-                        "description": "Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types.",
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "backfill_start_time": {
-                        "description": "BackfillStartTime is an optional ISO8601 timestamp to start fetching from. If not set, the input starts from the current time (no historical backfill). Example: \"2024-01-01T00:00:00Z\"",
-                        "type": "string"
-                    },
-                    "base_url": {
-                        "description": "Base URL for the Koi API (default: https://api.prod.koi.security)",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
             },
             "kv_lookup.SecretsConfig": {
                 "description": "KVLookup enrichment settings",
@@ -10538,9 +10457,6 @@
                                 "$ref": "#/components/schemas/defender_for_endpoint_alerts.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/endor_labs_audit_logs.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/full_scans.SecretsConfig"
                             },
                             {
@@ -10548,9 +10464,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/google_workspace.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/koi_audit_logs.SecretsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/log_analytics_query.SecretsConfig"
@@ -10676,9 +10589,6 @@
                                 "$ref": "#/components/schemas/defender_for_endpoint_alerts.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/endor_labs_audit_logs.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/full_scans.SettingsConfig"
                             },
                             {
@@ -10689,9 +10599,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/google_workspace.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/koi_audit_logs.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/log_analytics_query.SettingsConfig"

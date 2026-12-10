@@ -65,7 +65,6 @@ Name | Type | Description | Notes
 **ApiKeyId** | **string** | API Key ID for authentication | 
 **DomainName** | **string** | Domain name of the Cortex XSOAR instance | 
 **Category** | Pointer to **string** |  | [optional] 
-**Namespace** | **string** | Your Endor Labs organization namespace (e.g., \&quot;your-org\&quot;) | 
 **OrgSlug** | **string** | Cron expression for scheduling the input | 
 **Repo** | Pointer to **string** | A repository slug to filter full-scans by. | [optional] 
 **AuthConfig** | Pointer to [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
@@ -76,8 +75,6 @@ Name | Type | Description | Notes
 **ProjectId** | **string** | The Google Cloud project ID to use | 
 **AuthType** | Pointer to **string** | Authentication type (service_account or oauth) | [optional] 
 **Email** | Pointer to **string** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
-**AuditLogTypes** | Pointer to **[]string** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. | [optional] 
-**BaseUrl** | **string** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
 **IngestionDelay** | Pointer to **int32** | The ingestion delay in seconds for the data source | [optional] 
 **Query** | **string** | The query to run against the Log Analytics workspace | 
 **WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
@@ -86,6 +83,7 @@ Name | Type | Description | Notes
 **SkipSslVerification** | Pointer to **bool** | Skip SSL verification for self-signed certificates | [optional] 
 **UsePathStyle** | Pointer to **bool** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. | [optional] 
 **CategoryType** | Pointer to **string** | The category of logs to pull | [optional] 
+**BaseUrl** | **string** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
 **Rate** | Pointer to **int32** | The rate at which to generate records (between 1 and 1000) per second | [optional] 
 **RecordType** | Pointer to **string** | The type of record to generate | [optional] 
 **CustomTemplate** | Pointer to **string** | A custom template using the functions we provide to generate demo data | [optional] 
@@ -109,7 +107,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, namespace string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, baseUrl string, query string, workspaceId string, logType string, endpoint string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, logType string, endpoint string, baseUrl string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -1574,26 +1572,6 @@ SetCategory sets Category field to given value.
 
 HasCategory returns a boolean if a field has been set.
 
-### GetNamespace
-
-`func (o *SecretProcessesorInputConfigSettings) GetNamespace() string`
-
-GetNamespace returns the Namespace field if non-nil, zero value otherwise.
-
-### GetNamespaceOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetNamespaceOk() (*string, bool)`
-
-GetNamespaceOk returns a tuple with the Namespace field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetNamespace
-
-`func (o *SecretProcessesorInputConfigSettings) SetNamespace(v string)`
-
-SetNamespace sets Namespace field to given value.
-
-
 ### GetOrgSlug
 
 `func (o *SecretProcessesorInputConfigSettings) GetOrgSlug() string`
@@ -1824,51 +1802,6 @@ SetEmail sets Email field to given value.
 
 HasEmail returns a boolean if a field has been set.
 
-### GetAuditLogTypes
-
-`func (o *SecretProcessesorInputConfigSettings) GetAuditLogTypes() []string`
-
-GetAuditLogTypes returns the AuditLogTypes field if non-nil, zero value otherwise.
-
-### GetAuditLogTypesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetAuditLogTypesOk() (*[]string, bool)`
-
-GetAuditLogTypesOk returns a tuple with the AuditLogTypes field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAuditLogTypes
-
-`func (o *SecretProcessesorInputConfigSettings) SetAuditLogTypes(v []string)`
-
-SetAuditLogTypes sets AuditLogTypes field to given value.
-
-### HasAuditLogTypes
-
-`func (o *SecretProcessesorInputConfigSettings) HasAuditLogTypes() bool`
-
-HasAuditLogTypes returns a boolean if a field has been set.
-
-### GetBaseUrl
-
-`func (o *SecretProcessesorInputConfigSettings) GetBaseUrl() string`
-
-GetBaseUrl returns the BaseUrl field if non-nil, zero value otherwise.
-
-### GetBaseUrlOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetBaseUrlOk() (*string, bool)`
-
-GetBaseUrlOk returns a tuple with the BaseUrl field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBaseUrl
-
-`func (o *SecretProcessesorInputConfigSettings) SetBaseUrl(v string)`
-
-SetBaseUrl sets BaseUrl field to given value.
-
-
 ### GetIngestionDelay
 
 `func (o *SecretProcessesorInputConfigSettings) GetIngestionDelay() int32`
@@ -2048,6 +1981,26 @@ SetCategoryType sets CategoryType field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasCategoryType() bool`
 
 HasCategoryType returns a boolean if a field has been set.
+
+### GetBaseUrl
+
+`func (o *SecretProcessesorInputConfigSettings) GetBaseUrl() string`
+
+GetBaseUrl returns the BaseUrl field if non-nil, zero value otherwise.
+
+### GetBaseUrlOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetBaseUrlOk() (*string, bool)`
+
+GetBaseUrlOk returns a tuple with the BaseUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBaseUrl
+
+`func (o *SecretProcessesorInputConfigSettings) SetBaseUrl(v string)`
+
+SetBaseUrl sets BaseUrl field to given value.
+
 
 ### GetRate
 

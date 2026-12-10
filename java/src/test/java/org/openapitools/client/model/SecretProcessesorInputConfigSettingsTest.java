@@ -51,14 +51,12 @@ import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSettingsCo
 import org.openapitools.client.model.CloudtrailSettingsConfig;
 import org.openapitools.client.model.CortexXsoarManagementLogsSettingsConfig;
 import org.openapitools.client.model.DefenderForEndpointAlertsSettingsConfig;
-import org.openapitools.client.model.EndorLabsAuditLogsSettingsConfig;
 import org.openapitools.client.model.FullScansSettingsConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookScopeConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookSettingsConfig;
 import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig;
 import org.openapitools.client.model.GoogleCloudStorageSettingsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSettingsConfig;
-import org.openapitools.client.model.KoiAuditLogsSettingsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySettingsConfig;
 import org.openapitools.client.model.ModelsInputRateLimit;
 import org.openapitools.client.model.ModelsSecret;
@@ -592,14 +590,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'namespace'
-     */
-    @Test
-    public void namespaceTest() {
-        // TODO: test namespace
-    }
-
-    /**
      * Test the property 'orgSlug'
      */
     @Test
@@ -680,22 +670,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'auditLogTypes'
-     */
-    @Test
-    public void auditLogTypesTest() {
-        // TODO: test auditLogTypes
-    }
-
-    /**
-     * Test the property 'baseUrl'
-     */
-    @Test
-    public void baseUrlTest() {
-        // TODO: test baseUrl
-    }
-
-    /**
      * Test the property 'ingestionDelay'
      */
     @Test
@@ -757,6 +731,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void categoryTypeTest() {
         // TODO: test categoryType
+    }
+
+    /**
+     * Test the property 'baseUrl'
+     */
+    @Test
+    public void baseUrlTest() {
+        // TODO: test baseUrl
     }
 
     /**

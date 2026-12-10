@@ -214,8 +214,6 @@ __all__ = [
     "EncryptAgeVariant",
     "EncryptAlgorithmConfig",
     "EncryptArgumentsConfig",
-    "EndorLabsAuditLogsSecretsConfig",
-    "EndorLabsAuditLogsSettingsConfig",
     "EnrichmentConnectorMeta",
     "EnrichmentSandboxRequest",
     "ExportTransformRequest",
@@ -273,8 +271,6 @@ __all__ = [
     "KeyFilterKeyFilterMode",
     "KeyFilterKeyFilterOperator",
     "KeyFilterKeyFilterType",
-    "KoiAuditLogsSecretsConfig",
-    "KoiAuditLogsSettingsConfig",
     "KvLookupOutputSettingsConfig",
     "KvLookupSettingsConfig",
     "KvlookupGetMetadataResponse",
@@ -870,8 +866,6 @@ from monad.models.encrypt_aes_variant import EncryptAESVariant as EncryptAESVari
 from monad.models.encrypt_age_variant import EncryptAgeVariant as EncryptAgeVariant
 from monad.models.encrypt_algorithm_config import EncryptAlgorithmConfig as EncryptAlgorithmConfig
 from monad.models.encrypt_arguments_config import EncryptArgumentsConfig as EncryptArgumentsConfig
-from monad.models.endor_labs_audit_logs_secrets_config import EndorLabsAuditLogsSecretsConfig as EndorLabsAuditLogsSecretsConfig
-from monad.models.endor_labs_audit_logs_settings_config import EndorLabsAuditLogsSettingsConfig as EndorLabsAuditLogsSettingsConfig
 from monad.models.enrichment_connector_meta import EnrichmentConnectorMeta as EnrichmentConnectorMeta
 from monad.models.enrichment_sandbox_request import EnrichmentSandboxRequest as EnrichmentSandboxRequest
 from monad.models.export_transform_request import ExportTransformRequest as ExportTransformRequest
@@ -929,8 +923,6 @@ from monad.models.key_filter_filter_variant import KeyFilterFilterVariant as Key
 from monad.models.key_filter_key_filter_mode import KeyFilterKeyFilterMode as KeyFilterKeyFilterMode
 from monad.models.key_filter_key_filter_operator import KeyFilterKeyFilterOperator as KeyFilterKeyFilterOperator
 from monad.models.key_filter_key_filter_type import KeyFilterKeyFilterType as KeyFilterKeyFilterType
-from monad.models.koi_audit_logs_secrets_config import KoiAuditLogsSecretsConfig as KoiAuditLogsSecretsConfig
-from monad.models.koi_audit_logs_settings_config import KoiAuditLogsSettingsConfig as KoiAuditLogsSettingsConfig
 from monad.models.kv_lookup_output_settings_config import KvLookupOutputSettingsConfig as KvLookupOutputSettingsConfig
 from monad.models.kv_lookup_settings_config import KvLookupSettingsConfig as KvLookupSettingsConfig
 from monad.models.kvlookup_get_metadata_response import KvlookupGetMetadataResponse as KvlookupGetMetadataResponse

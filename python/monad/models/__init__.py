@@ -156,8 +156,6 @@ from monad.models.encrypt_aes_variant import EncryptAESVariant
 from monad.models.encrypt_age_variant import EncryptAgeVariant
 from monad.models.encrypt_algorithm_config import EncryptAlgorithmConfig
 from monad.models.encrypt_arguments_config import EncryptArgumentsConfig
-from monad.models.endor_labs_audit_logs_secrets_config import EndorLabsAuditLogsSecretsConfig
-from monad.models.endor_labs_audit_logs_settings_config import EndorLabsAuditLogsSettingsConfig
 from monad.models.enrichment_connector_meta import EnrichmentConnectorMeta
 from monad.models.enrichment_sandbox_request import EnrichmentSandboxRequest
 from monad.models.export_transform_request import ExportTransformRequest
@@ -215,8 +213,6 @@ from monad.models.key_filter_filter_variant import KeyFilterFilterVariant
 from monad.models.key_filter_key_filter_mode import KeyFilterKeyFilterMode
 from monad.models.key_filter_key_filter_operator import KeyFilterKeyFilterOperator
 from monad.models.key_filter_key_filter_type import KeyFilterKeyFilterType
-from monad.models.koi_audit_logs_secrets_config import KoiAuditLogsSecretsConfig
-from monad.models.koi_audit_logs_settings_config import KoiAuditLogsSettingsConfig
 from monad.models.kv_lookup_output_settings_config import KvLookupOutputSettingsConfig
 from monad.models.kv_lookup_settings_config import KvLookupSettingsConfig
 from monad.models.kvlookup_get_metadata_response import KvlookupGetMetadataResponse

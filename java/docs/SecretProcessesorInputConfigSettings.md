@@ -68,7 +68,6 @@
 |**apiKeyId** | **String** | API Key ID for authentication |  |
 |**domainName** | **String** | Domain name of the Cortex XSOAR instance |  |
 |**category** | **String** |  |  [optional] |
-|**namespace** | **String** | Your Endor Labs organization namespace (e.g., \&quot;your-org\&quot;) |  |
 |**orgSlug** | **String** | Cron expression for scheduling the input |  |
 |**repo** | **String** | A repository slug to filter full-scans by. |  [optional] |
 |**authConfig** | [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  |  [optional] |
@@ -79,8 +78,6 @@
 |**projectId** | **String** | The Google Cloud project ID to use |  |
 |**authType** | **String** | Authentication type (service_account or oauth) |  [optional] |
 |**email** | **String** | Email address to use for authenticating with Google Cloud (required for service_account auth). |  [optional] |
-|**auditLogTypes** | **List&lt;String&gt;** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. |  [optional] |
-|**baseUrl** | **String** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) |  |
 |**ingestionDelay** | **Integer** | The ingestion delay in seconds for the data source |  [optional] |
 |**query** | **String** | The query to run against the Log Analytics workspace |  |
 |**workspaceId** | **String** | The workspace ID of the Log Analytics workspace |  |
@@ -89,6 +86,7 @@
 |**skipSslVerification** | **Boolean** | Skip SSL verification for self-signed certificates |  [optional] |
 |**usePathStyle** | **Boolean** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. |  [optional] |
 |**categoryType** | **String** | The category of logs to pull |  [optional] |
+|**baseUrl** | **String** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) |  |
 |**rate** | **Integer** | The rate at which to generate records (between 1 and 1000) per second |  [optional] |
 |**recordType** | **String** | The type of record to generate |  [optional] |
 |**customTemplate** | **String** | A custom template using the functions we provide to generate demo data |  [optional] |

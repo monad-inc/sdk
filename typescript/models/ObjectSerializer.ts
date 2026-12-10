@@ -140,8 +140,6 @@ export * from '../models/EncryptAESVariant';
 export * from '../models/EncryptAgeVariant';
 export * from '../models/EncryptAlgorithmConfig';
 export * from '../models/EncryptArgumentsConfig';
-export * from '../models/EndorLabsAuditLogsSecretsConfig';
-export * from '../models/EndorLabsAuditLogsSettingsConfig';
 export * from '../models/EnrichmentConnectorMeta';
 export * from '../models/EnrichmentSandboxRequest';
 export * from '../models/ExportTransformRequest';
@@ -199,8 +197,6 @@ export * from '../models/KeyFilterFilterVariant';
 export * from '../models/KeyFilterKeyFilterMode';
 export * from '../models/KeyFilterKeyFilterOperator';
 export * from '../models/KeyFilterKeyFilterType';
-export * from '../models/KoiAuditLogsSecretsConfig';
-export * from '../models/KoiAuditLogsSettingsConfig';
 export * from '../models/KvLookupOutputSettingsConfig';
 export * from '../models/KvLookupSettingsConfig';
 export * from '../models/KvlookupGetMetadataResponse';
@@ -737,8 +733,6 @@ import { EncryptAESVariant } from '../models/EncryptAESVariant';
 import { EncryptAgeVariant } from '../models/EncryptAgeVariant';
 import { EncryptAlgorithmConfig } from '../models/EncryptAlgorithmConfig';
 import { EncryptArgumentsConfig } from '../models/EncryptArgumentsConfig';
-import { EndorLabsAuditLogsSecretsConfig } from '../models/EndorLabsAuditLogsSecretsConfig';
-import { EndorLabsAuditLogsSettingsConfig } from '../models/EndorLabsAuditLogsSettingsConfig';
 import { EnrichmentConnectorMeta            } from '../models/EnrichmentConnectorMeta';
 import { EnrichmentSandboxRequestClass } from '../models/EnrichmentSandboxRequest';
 import { ExportTransformRequestClass } from '../models/ExportTransformRequest';
@@ -796,8 +790,6 @@ import { KeyFilterFilterVariant    } from '../models/KeyFilterFilterVariant';
 import { KeyFilterKeyFilterMode } from '../models/KeyFilterKeyFilterMode';
 import { KeyFilterKeyFilterOperator } from '../models/KeyFilterKeyFilterOperator';
 import { KeyFilterKeyFilterType } from '../models/KeyFilterKeyFilterType';
-import { KoiAuditLogsSecretsConfig } from '../models/KoiAuditLogsSecretsConfig';
-import { KoiAuditLogsSettingsConfig } from '../models/KoiAuditLogsSettingsConfig';
 import { KvLookupOutputSettingsConfig } from '../models/KvLookupOutputSettingsConfig';
 import { KvLookupSettingsConfig } from '../models/KvLookupSettingsConfig';
 import { KvlookupGetMetadataResponse } from '../models/KvlookupGetMetadataResponse';
@@ -1422,8 +1414,6 @@ let typeMap: {[index: string]: any} = {
     "EncryptAgeVariant": EncryptAgeVariant,
     "EncryptAlgorithmConfig": EncryptAlgorithmConfig,
     "EncryptArgumentsConfig": EncryptArgumentsConfig,
-    "EndorLabsAuditLogsSecretsConfig": EndorLabsAuditLogsSecretsConfig,
-    "EndorLabsAuditLogsSettingsConfig": EndorLabsAuditLogsSettingsConfig,
     "EnrichmentConnectorMeta": EnrichmentConnectorMeta,
     "EnrichmentSandboxRequest": EnrichmentSandboxRequestClass,
     "ExportTransformRequest": ExportTransformRequestClass,
@@ -1470,8 +1460,6 @@ let typeMap: {[index: string]: any} = {
     "KafkaSecretsConfig": KafkaSecretsConfig,
     "KafkaSettingsConfig": KafkaSettingsConfig,
     "KeyFilterFilterVariant": KeyFilterFilterVariant,
-    "KoiAuditLogsSecretsConfig": KoiAuditLogsSecretsConfig,
-    "KoiAuditLogsSettingsConfig": KoiAuditLogsSettingsConfig,
     "KvLookupOutputSettingsConfig": KvLookupOutputSettingsConfig,
     "KvLookupSettingsConfig": KvLookupSettingsConfig,
     "KvlookupGetMetadataResponse": KvlookupGetMetadataResponse,

@@ -13,9 +13,8 @@ Name | Type | Description | Notes
 **ApplicationKeyId** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **Password** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **Username** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**ApiToken** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**ApiToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **ApiKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**ApiSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **CredentialsJson** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **OauthToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **TwilioAccountSid** | [**ModelsSecret**](ModelsSecret.md) |  | 
@@ -25,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSecrets
 
-`func NewSecretProcessesorInputConfigSecrets(accessKey ModelsSecret, secretKey ModelsSecret, clientId ModelsSecret, clientSecret ModelsSecret, password ModelsSecret, username ModelsSecret, apiToken ModelsSecret, apiKey ModelsSecret, apiSecret ModelsSecret, twilioAccountSid ModelsSecret, twilioAuthToken ModelsSecret, ) *SecretProcessesorInputConfigSecrets`
+`func NewSecretProcessesorInputConfigSecrets(accessKey ModelsSecret, secretKey ModelsSecret, clientId ModelsSecret, clientSecret ModelsSecret, password ModelsSecret, username ModelsSecret, apiKey ModelsSecret, twilioAccountSid ModelsSecret, twilioAuthToken ModelsSecret, ) *SecretProcessesorInputConfigSecrets`
 
 NewSecretProcessesorInputConfigSecrets instantiates a new SecretProcessesorInputConfigSecrets object
 This constructor will assign default values to properties that have it defined,
@@ -254,6 +253,11 @@ and a boolean to check if the value has been set.
 
 SetApiToken sets ApiToken field to given value.
 
+### HasApiToken
+
+`func (o *SecretProcessesorInputConfigSecrets) HasApiToken() bool`
+
+HasApiToken returns a boolean if a field has been set.
 
 ### GetApiKey
 
@@ -273,26 +277,6 @@ and a boolean to check if the value has been set.
 `func (o *SecretProcessesorInputConfigSecrets) SetApiKey(v ModelsSecret)`
 
 SetApiKey sets ApiKey field to given value.
-
-
-### GetApiSecret
-
-`func (o *SecretProcessesorInputConfigSecrets) GetApiSecret() ModelsSecret`
-
-GetApiSecret returns the ApiSecret field if non-nil, zero value otherwise.
-
-### GetApiSecretOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetApiSecretOk() (*ModelsSecret, bool)`
-
-GetApiSecretOk returns a tuple with the ApiSecret field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetApiSecret
-
-`func (o *SecretProcessesorInputConfigSecrets) SetApiSecret(v ModelsSecret)`
-
-SetApiSecret sets ApiSecret field to given value.
 
 
 ### GetCredentialsJson
