@@ -37,8 +37,6 @@ import org.openapitools.client.model.CloudflareFirewallEventsSecretsConfig;
 import org.openapitools.client.model.CloudflareHttpRequestsSecretsConfig;
 import org.openapitools.client.model.CloudflareUrlScannerSecretsConfig;
 import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSecretsConfig;
-import org.openapitools.client.model.ClumioAuditLogsSecretsConfig;
-import org.openapitools.client.model.ClumioConsolidatedAlertsSecretsConfig;
 import org.openapitools.client.model.CortexXsoarManagementLogsSecretsConfig;
 import org.openapitools.client.model.DefenderForEndpointAlertsSecretsConfig;
 import org.openapitools.client.model.EndorLabsAuditLogsSecretsConfig;
@@ -172,14 +170,6 @@ public class SecretProcessesorInputConfigSecretsTest {
     @Test
     public void credentialsJsonTest() {
         // TODO: test credentialsJson
-    }
-
-    /**
-     * Test the property 'accessToken'
-     */
-    @Test
-    public void accessTokenTest() {
-        // TODO: test accessToken
     }
 
     /**

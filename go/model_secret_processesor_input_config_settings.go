@@ -42,8 +42,6 @@ type SecretProcessesorInputConfigSettings struct {
 	CloudflareUrlScannerSettingsConfig *CloudflareUrlScannerSettingsConfig
 	CloudflareZeroTrustAccessRequestsSettingsConfig *CloudflareZeroTrustAccessRequestsSettingsConfig
 	CloudtrailSettingsConfig *CloudtrailSettingsConfig
-	ClumioAuditLogsSettingsConfig *ClumioAuditLogsSettingsConfig
-	ClumioConsolidatedAlertsSettingsConfig *ClumioConsolidatedAlertsSettingsConfig
 	CortexXsoarManagementLogsSettingsConfig *CortexXsoarManagementLogsSettingsConfig
 	DefenderForEndpointAlertsSettingsConfig *DefenderForEndpointAlertsSettingsConfig
 	EndorLabsAuditLogsSettingsConfig *EndorLabsAuditLogsSettingsConfig
@@ -231,20 +229,6 @@ func CloudflareZeroTrustAccessRequestsSettingsConfigAsSecretProcessesorInputConf
 func CloudtrailSettingsConfigAsSecretProcessesorInputConfigSettings(v *CloudtrailSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		CloudtrailSettingsConfig: v,
-	}
-}
-
-// ClumioAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns ClumioAuditLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func ClumioAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *ClumioAuditLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		ClumioAuditLogsSettingsConfig: v,
-	}
-}
-
-// ClumioConsolidatedAlertsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns ClumioConsolidatedAlertsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func ClumioConsolidatedAlertsSettingsConfigAsSecretProcessesorInputConfigSettings(v *ClumioConsolidatedAlertsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		ClumioConsolidatedAlertsSettingsConfig: v,
 	}
 }
 
@@ -833,40 +817,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.CloudtrailSettingsConfig = nil
 	}
 
-	// try to unmarshal data into ClumioAuditLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.ClumioAuditLogsSettingsConfig)
-	if err == nil {
-		jsonClumioAuditLogsSettingsConfig, _ := json.Marshal(dst.ClumioAuditLogsSettingsConfig)
-		if string(jsonClumioAuditLogsSettingsConfig) == "{}" { // empty struct
-			dst.ClumioAuditLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.ClumioAuditLogsSettingsConfig); err != nil {
-				dst.ClumioAuditLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.ClumioAuditLogsSettingsConfig = nil
-	}
-
-	// try to unmarshal data into ClumioConsolidatedAlertsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.ClumioConsolidatedAlertsSettingsConfig)
-	if err == nil {
-		jsonClumioConsolidatedAlertsSettingsConfig, _ := json.Marshal(dst.ClumioConsolidatedAlertsSettingsConfig)
-		if string(jsonClumioConsolidatedAlertsSettingsConfig) == "{}" { // empty struct
-			dst.ClumioConsolidatedAlertsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.ClumioConsolidatedAlertsSettingsConfig); err != nil {
-				dst.ClumioConsolidatedAlertsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.ClumioConsolidatedAlertsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into CortexXsoarManagementLogsSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.CortexXsoarManagementLogsSettingsConfig)
 	if err == nil {
@@ -1351,8 +1301,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.CloudflareUrlScannerSettingsConfig = nil
 		dst.CloudflareZeroTrustAccessRequestsSettingsConfig = nil
 		dst.CloudtrailSettingsConfig = nil
-		dst.ClumioAuditLogsSettingsConfig = nil
-		dst.ClumioConsolidatedAlertsSettingsConfig = nil
 		dst.CortexXsoarManagementLogsSettingsConfig = nil
 		dst.DefenderForEndpointAlertsSettingsConfig = nil
 		dst.EndorLabsAuditLogsSettingsConfig = nil
@@ -1481,14 +1429,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.CloudtrailSettingsConfig != nil {
 		return json.Marshal(&src.CloudtrailSettingsConfig)
-	}
-
-	if src.ClumioAuditLogsSettingsConfig != nil {
-		return json.Marshal(&src.ClumioAuditLogsSettingsConfig)
-	}
-
-	if src.ClumioConsolidatedAlertsSettingsConfig != nil {
-		return json.Marshal(&src.ClumioConsolidatedAlertsSettingsConfig)
 	}
 
 	if src.CortexXsoarManagementLogsSettingsConfig != nil {
@@ -1699,14 +1639,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.CloudtrailSettingsConfig
 	}
 
-	if obj.ClumioAuditLogsSettingsConfig != nil {
-		return obj.ClumioAuditLogsSettingsConfig
-	}
-
-	if obj.ClumioConsolidatedAlertsSettingsConfig != nil {
-		return obj.ClumioConsolidatedAlertsSettingsConfig
-	}
-
 	if obj.CortexXsoarManagementLogsSettingsConfig != nil {
 		return obj.CortexXsoarManagementLogsSettingsConfig
 	}
@@ -1911,14 +1843,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.CloudtrailSettingsConfig != nil {
 		return *obj.CloudtrailSettingsConfig
-	}
-
-	if obj.ClumioAuditLogsSettingsConfig != nil {
-		return *obj.ClumioAuditLogsSettingsConfig
-	}
-
-	if obj.ClumioConsolidatedAlertsSettingsConfig != nil {
-		return *obj.ClumioConsolidatedAlertsSettingsConfig
 	}
 
 	if obj.CortexXsoarManagementLogsSettingsConfig != nil {

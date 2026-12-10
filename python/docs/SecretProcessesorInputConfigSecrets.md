@@ -17,7 +17,6 @@ Name | Type | Description | Notes
 **api_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **api_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **credentials_json** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**access_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **api_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **oauth_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **github_app_private_key** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 

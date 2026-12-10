@@ -154,9 +154,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     ''
                     ],
                 filter_my_scans = True,
-                alert_status = 'active',
-                parent_entity_id = '',
-                parent_entity_type = '',
                 api_key_id = '',
                 domain_name = '',
                 category = '',

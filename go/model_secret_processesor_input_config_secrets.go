@@ -35,8 +35,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	CloudflareHttpRequestsSecretsConfig *CloudflareHttpRequestsSecretsConfig
 	CloudflareUrlScannerSecretsConfig *CloudflareUrlScannerSecretsConfig
 	CloudflareZeroTrustAccessRequestsSecretsConfig *CloudflareZeroTrustAccessRequestsSecretsConfig
-	ClumioAuditLogsSecretsConfig *ClumioAuditLogsSecretsConfig
-	ClumioConsolidatedAlertsSecretsConfig *ClumioConsolidatedAlertsSecretsConfig
 	CortexXsoarManagementLogsSecretsConfig *CortexXsoarManagementLogsSecretsConfig
 	DefenderForEndpointAlertsSecretsConfig *DefenderForEndpointAlertsSecretsConfig
 	EndorLabsAuditLogsSecretsConfig *EndorLabsAuditLogsSecretsConfig
@@ -170,20 +168,6 @@ func CloudflareUrlScannerSecretsConfigAsSecretProcessesorInputConfigSecrets(v *C
 func CloudflareZeroTrustAccessRequestsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *CloudflareZeroTrustAccessRequestsSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		CloudflareZeroTrustAccessRequestsSecretsConfig: v,
-	}
-}
-
-// ClumioAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns ClumioAuditLogsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func ClumioAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *ClumioAuditLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		ClumioAuditLogsSecretsConfig: v,
-	}
-}
-
-// ClumioConsolidatedAlertsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns ClumioConsolidatedAlertsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func ClumioConsolidatedAlertsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *ClumioConsolidatedAlertsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		ClumioConsolidatedAlertsSecretsConfig: v,
 	}
 }
 
@@ -618,40 +602,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.CloudflareZeroTrustAccessRequestsSecretsConfig = nil
 	}
 
-	// try to unmarshal data into ClumioAuditLogsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.ClumioAuditLogsSecretsConfig)
-	if err == nil {
-		jsonClumioAuditLogsSecretsConfig, _ := json.Marshal(dst.ClumioAuditLogsSecretsConfig)
-		if string(jsonClumioAuditLogsSecretsConfig) == "{}" { // empty struct
-			dst.ClumioAuditLogsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.ClumioAuditLogsSecretsConfig); err != nil {
-				dst.ClumioAuditLogsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.ClumioAuditLogsSecretsConfig = nil
-	}
-
-	// try to unmarshal data into ClumioConsolidatedAlertsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.ClumioConsolidatedAlertsSecretsConfig)
-	if err == nil {
-		jsonClumioConsolidatedAlertsSecretsConfig, _ := json.Marshal(dst.ClumioConsolidatedAlertsSecretsConfig)
-		if string(jsonClumioConsolidatedAlertsSecretsConfig) == "{}" { // empty struct
-			dst.ClumioConsolidatedAlertsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.ClumioConsolidatedAlertsSecretsConfig); err != nil {
-				dst.ClumioConsolidatedAlertsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.ClumioConsolidatedAlertsSecretsConfig = nil
-	}
-
 	// try to unmarshal data into CortexXsoarManagementLogsSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.CortexXsoarManagementLogsSecretsConfig)
 	if err == nil {
@@ -1044,8 +994,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.CloudflareHttpRequestsSecretsConfig = nil
 		dst.CloudflareUrlScannerSecretsConfig = nil
 		dst.CloudflareZeroTrustAccessRequestsSecretsConfig = nil
-		dst.ClumioAuditLogsSecretsConfig = nil
-		dst.ClumioConsolidatedAlertsSecretsConfig = nil
 		dst.CortexXsoarManagementLogsSecretsConfig = nil
 		dst.DefenderForEndpointAlertsSecretsConfig = nil
 		dst.EndorLabsAuditLogsSecretsConfig = nil
@@ -1141,14 +1089,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.CloudflareZeroTrustAccessRequestsSecretsConfig != nil {
 		return json.Marshal(&src.CloudflareZeroTrustAccessRequestsSecretsConfig)
-	}
-
-	if src.ClumioAuditLogsSecretsConfig != nil {
-		return json.Marshal(&src.ClumioAuditLogsSecretsConfig)
-	}
-
-	if src.ClumioConsolidatedAlertsSecretsConfig != nil {
-		return json.Marshal(&src.ClumioConsolidatedAlertsSecretsConfig)
 	}
 
 	if src.CortexXsoarManagementLogsSecretsConfig != nil {
@@ -1311,14 +1251,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.CloudflareZeroTrustAccessRequestsSecretsConfig
 	}
 
-	if obj.ClumioAuditLogsSecretsConfig != nil {
-		return obj.ClumioAuditLogsSecretsConfig
-	}
-
-	if obj.ClumioConsolidatedAlertsSecretsConfig != nil {
-		return obj.ClumioConsolidatedAlertsSecretsConfig
-	}
-
 	if obj.CortexXsoarManagementLogsSecretsConfig != nil {
 		return obj.CortexXsoarManagementLogsSecretsConfig
 	}
@@ -1475,14 +1407,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.CloudflareZeroTrustAccessRequestsSecretsConfig != nil {
 		return *obj.CloudflareZeroTrustAccessRequestsSecretsConfig
-	}
-
-	if obj.ClumioAuditLogsSecretsConfig != nil {
-		return *obj.ClumioAuditLogsSecretsConfig
-	}
-
-	if obj.ClumioConsolidatedAlertsSecretsConfig != nil {
-		return *obj.ClumioConsolidatedAlertsSecretsConfig
 	}
 
 	if obj.CortexXsoarManagementLogsSecretsConfig != nil {

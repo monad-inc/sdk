@@ -16,7 +16,6 @@ Name | Type | Description | Notes
 **ApiToken** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ApiKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **CredentialsJson** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**AccessToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **ApiSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **OauthToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **GithubAppPrivateKey** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
@@ -297,31 +296,6 @@ and a boolean to check if the value has been set.
 
 SetCredentialsJson sets CredentialsJson field to given value.
 
-
-### GetAccessToken
-
-`func (o *SecretProcessesorInputConfigSecrets) GetAccessToken() ModelsSecret`
-
-GetAccessToken returns the AccessToken field if non-nil, zero value otherwise.
-
-### GetAccessTokenOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetAccessTokenOk() (*ModelsSecret, bool)`
-
-GetAccessTokenOk returns a tuple with the AccessToken field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAccessToken
-
-`func (o *SecretProcessesorInputConfigSecrets) SetAccessToken(v ModelsSecret)`
-
-SetAccessToken sets AccessToken field to given value.
-
-### HasAccessToken
-
-`func (o *SecretProcessesorInputConfigSecrets) HasAccessToken() bool`
-
-HasAccessToken returns a boolean if a field has been set.
 
 ### GetApiSecret
 

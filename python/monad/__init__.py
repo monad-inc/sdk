@@ -141,10 +141,6 @@ __all__ = [
     "CloudflareZeroTrustAccessRequestsSecretsConfig",
     "CloudflareZeroTrustAccessRequestsSettingsConfig",
     "CloudtrailSettingsConfig",
-    "ClumioAuditLogsSecretsConfig",
-    "ClumioAuditLogsSettingsConfig",
-    "ClumioConsolidatedAlertsSecretsConfig",
-    "ClumioConsolidatedAlertsSettingsConfig",
     "CommonAuthType",
     "CommonGitHubAppVariant",
     "CommonPersonalAccessTokenVariant",
@@ -810,10 +806,6 @@ from monad.models.cloudflare_url_scanner_settings_config import CloudflareUrlSca
 from monad.models.cloudflare_zero_trust_access_requests_secrets_config import CloudflareZeroTrustAccessRequestsSecretsConfig as CloudflareZeroTrustAccessRequestsSecretsConfig
 from monad.models.cloudflare_zero_trust_access_requests_settings_config import CloudflareZeroTrustAccessRequestsSettingsConfig as CloudflareZeroTrustAccessRequestsSettingsConfig
 from monad.models.cloudtrail_settings_config import CloudtrailSettingsConfig as CloudtrailSettingsConfig
-from monad.models.clumio_audit_logs_secrets_config import ClumioAuditLogsSecretsConfig as ClumioAuditLogsSecretsConfig
-from monad.models.clumio_audit_logs_settings_config import ClumioAuditLogsSettingsConfig as ClumioAuditLogsSettingsConfig
-from monad.models.clumio_consolidated_alerts_secrets_config import ClumioConsolidatedAlertsSecretsConfig as ClumioConsolidatedAlertsSecretsConfig
-from monad.models.clumio_consolidated_alerts_settings_config import ClumioConsolidatedAlertsSettingsConfig as ClumioConsolidatedAlertsSettingsConfig
 from monad.models.common_auth_type import CommonAuthType as CommonAuthType
 from monad.models.common_git_hub_app_variant import CommonGitHubAppVariant as CommonGitHubAppVariant
 from monad.models.common_personal_access_token_variant import CommonPersonalAccessTokenVariant as CommonPersonalAccessTokenVariant

@@ -1480,76 +1480,6 @@
                 },
                 "type": "object"
             },
-            "clumio_audit_logs.SecretsConfig": {
-                "description": "Clumio Audit Trails secrets",
-                "properties": {
-                    "access_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "clumio_audit_logs.SettingsConfig": {
-                "description": "Clumio Audit Trails settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "region": {
-                        "description": "The region associated with your Clumio account",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
-            "clumio_consolidated_alerts.SecretsConfig": {
-                "description": "Clumio Alerts secrets",
-                "properties": {
-                    "access_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "clumio_consolidated_alerts.SettingsConfig": {
-                "description": "Clumio Alerts settings",
-                "properties": {
-                    "alert_status": {
-                        "description": "Filter by alert status (active, cleared)",
-                        "enum": [
-                            "active",
-                            "cleared"
-                        ],
-                        "type": "string"
-                    },
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "parent_entity_id": {
-                        "description": "The system-generated ID of the parent entity that is associated with the primary entity affected by the alert.",
-                        "type": "string"
-                    },
-                    "parent_entity_type": {
-                        "description": "The system-generated name of the parent entity that is associated with the primary entity affected by the alert.",
-                        "type": "string"
-                    },
-                    "region": {
-                        "description": "The region associated with your Clumio account",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
             "common.AuthType": {
                 "description": "Authentication type to use",
                 "enum": [
@@ -10778,12 +10708,6 @@
                                 "$ref": "#/components/schemas/cloudflare_zero_trust_access_requests.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/clumio_audit_logs.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/clumio_consolidated_alerts.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/cortex_xsoar_management_logs.SecretsConfig"
                             },
                             {
@@ -10932,12 +10856,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/cloudtrail.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/clumio_audit_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/clumio_consolidated_alerts.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/cortex_xsoar_management_logs.SettingsConfig"

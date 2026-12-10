@@ -67,10 +67,6 @@ export * from '../models/CloudflareUrlScannerSettingsConfig';
 export * from '../models/CloudflareZeroTrustAccessRequestsSecretsConfig';
 export * from '../models/CloudflareZeroTrustAccessRequestsSettingsConfig';
 export * from '../models/CloudtrailSettingsConfig';
-export * from '../models/ClumioAuditLogsSecretsConfig';
-export * from '../models/ClumioAuditLogsSettingsConfig';
-export * from '../models/ClumioConsolidatedAlertsSecretsConfig';
-export * from '../models/ClumioConsolidatedAlertsSettingsConfig';
 export * from '../models/CommonAuthType';
 export * from '../models/CommonGitHubAppVariant';
 export * from '../models/CommonPersonalAccessTokenVariant';
@@ -677,10 +673,6 @@ import { CloudflareUrlScannerSettingsConfig } from '../models/CloudflareUrlScann
 import { CloudflareZeroTrustAccessRequestsSecretsConfig } from '../models/CloudflareZeroTrustAccessRequestsSecretsConfig';
 import { CloudflareZeroTrustAccessRequestsSettingsConfig } from '../models/CloudflareZeroTrustAccessRequestsSettingsConfig';
 import { CloudtrailSettingsConfig } from '../models/CloudtrailSettingsConfig';
-import { ClumioAuditLogsSecretsConfig } from '../models/ClumioAuditLogsSecretsConfig';
-import { ClumioAuditLogsSettingsConfig } from '../models/ClumioAuditLogsSettingsConfig';
-import { ClumioConsolidatedAlertsSecretsConfig } from '../models/ClumioConsolidatedAlertsSecretsConfig';
-import { ClumioConsolidatedAlertsSettingsConfig, ClumioConsolidatedAlertsSettingsConfigAlertStatusEnum        } from '../models/ClumioConsolidatedAlertsSettingsConfig';
 import { CommonAuthType } from '../models/CommonAuthType';
 import { CommonGitHubAppVariant } from '../models/CommonGitHubAppVariant';
 import { CommonPersonalAccessTokenVariant } from '../models/CommonPersonalAccessTokenVariant';
@@ -1241,7 +1233,6 @@ let enumsMap: Set<string> = new Set<string>([
     "Awssqss3SettingsConfigCompressionEnum",
     "Awssqss3SettingsConfigFormatEnum",
     "BlastradiusSeverity",
-    "ClumioConsolidatedAlertsSettingsConfigAlertStatusEnum",
     "CommonAuthType",
     "ConvertTimestampParseErrorMode",
     "ConvertTimestampTimestampFormat",
@@ -1302,7 +1293,6 @@ let enumsMap: Set<string> = new Set<string>([
     "SecretProcessesorInputConfigSettingsCompressionEnum",
     "SecretProcessesorInputConfigSettingsFormatEnum",
     "SecretProcessesorInputConfigSettingsPartitionFormatEnum",
-    "SecretProcessesorInputConfigSettingsAlertStatusEnum",
     "SecretProcessesorInputConfigSettingsLogTypeEnum",
     "SecretProcessesorOutputConfigSettingsCompressionEnum",
     "Sentinelv2DCRConfigTypeEnum",
@@ -1381,10 +1371,6 @@ let typeMap: {[index: string]: any} = {
     "CloudflareZeroTrustAccessRequestsSecretsConfig": CloudflareZeroTrustAccessRequestsSecretsConfig,
     "CloudflareZeroTrustAccessRequestsSettingsConfig": CloudflareZeroTrustAccessRequestsSettingsConfig,
     "CloudtrailSettingsConfig": CloudtrailSettingsConfig,
-    "ClumioAuditLogsSecretsConfig": ClumioAuditLogsSecretsConfig,
-    "ClumioAuditLogsSettingsConfig": ClumioAuditLogsSettingsConfig,
-    "ClumioConsolidatedAlertsSecretsConfig": ClumioConsolidatedAlertsSecretsConfig,
-    "ClumioConsolidatedAlertsSettingsConfig": ClumioConsolidatedAlertsSettingsConfig,
     "CommonGitHubAppVariant": CommonGitHubAppVariant,
     "CommonPersonalAccessTokenVariant": CommonPersonalAccessTokenVariant,
     "CommunityEditionSecretsConfig": CommunityEditionSecretsConfig,

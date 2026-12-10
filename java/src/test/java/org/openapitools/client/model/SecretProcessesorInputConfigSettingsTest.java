@@ -50,8 +50,6 @@ import org.openapitools.client.model.CloudflareHttpRequestsSettingsConfig;
 import org.openapitools.client.model.CloudflareUrlScannerSettingsConfig;
 import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSettingsConfig;
 import org.openapitools.client.model.CloudtrailSettingsConfig;
-import org.openapitools.client.model.ClumioAuditLogsSettingsConfig;
-import org.openapitools.client.model.ClumioConsolidatedAlertsSettingsConfig;
 import org.openapitools.client.model.CommonAuthType;
 import org.openapitools.client.model.CortexXsoarManagementLogsSettingsConfig;
 import org.openapitools.client.model.DefenderForEndpointAlertsSettingsConfig;
@@ -596,30 +594,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void filterMyScansTest() {
         // TODO: test filterMyScans
-    }
-
-    /**
-     * Test the property 'alertStatus'
-     */
-    @Test
-    public void alertStatusTest() {
-        // TODO: test alertStatus
-    }
-
-    /**
-     * Test the property 'parentEntityId'
-     */
-    @Test
-    public void parentEntityIdTest() {
-        // TODO: test parentEntityId
-    }
-
-    /**
-     * Test the property 'parentEntityType'
-     */
-    @Test
-    public void parentEntityTypeTest() {
-        // TODO: test parentEntityType
     }
 
     /**

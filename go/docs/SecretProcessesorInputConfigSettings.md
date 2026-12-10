@@ -65,9 +65,6 @@ Name | Type | Description | Notes
 **ZoneId** | Pointer to **string** | Cloudflare Zone ID | [optional] 
 **Fields** | Pointer to **[]string** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. | [optional] 
 **FilterMyScans** | Pointer to **bool** | Filter to only show scans created by the current API token | [optional] 
-**AlertStatus** | Pointer to **string** | Filter by alert status (active, cleared) | [optional] 
-**ParentEntityId** | Pointer to **string** | The system-generated ID of the parent entity that is associated with the primary entity affected by the alert. | [optional] 
-**ParentEntityType** | Pointer to **string** | The system-generated name of the parent entity that is associated with the primary entity affected by the alert. | [optional] 
 **ApiKeyId** | **string** | API Key ID for authentication | 
 **DomainName** | **string** | Domain name of the Cortex XSOAR instance | 
 **Category** | Pointer to **string** |  | [optional] 
@@ -1597,81 +1594,6 @@ SetFilterMyScans sets FilterMyScans field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasFilterMyScans() bool`
 
 HasFilterMyScans returns a boolean if a field has been set.
-
-### GetAlertStatus
-
-`func (o *SecretProcessesorInputConfigSettings) GetAlertStatus() string`
-
-GetAlertStatus returns the AlertStatus field if non-nil, zero value otherwise.
-
-### GetAlertStatusOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetAlertStatusOk() (*string, bool)`
-
-GetAlertStatusOk returns a tuple with the AlertStatus field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAlertStatus
-
-`func (o *SecretProcessesorInputConfigSettings) SetAlertStatus(v string)`
-
-SetAlertStatus sets AlertStatus field to given value.
-
-### HasAlertStatus
-
-`func (o *SecretProcessesorInputConfigSettings) HasAlertStatus() bool`
-
-HasAlertStatus returns a boolean if a field has been set.
-
-### GetParentEntityId
-
-`func (o *SecretProcessesorInputConfigSettings) GetParentEntityId() string`
-
-GetParentEntityId returns the ParentEntityId field if non-nil, zero value otherwise.
-
-### GetParentEntityIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetParentEntityIdOk() (*string, bool)`
-
-GetParentEntityIdOk returns a tuple with the ParentEntityId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetParentEntityId
-
-`func (o *SecretProcessesorInputConfigSettings) SetParentEntityId(v string)`
-
-SetParentEntityId sets ParentEntityId field to given value.
-
-### HasParentEntityId
-
-`func (o *SecretProcessesorInputConfigSettings) HasParentEntityId() bool`
-
-HasParentEntityId returns a boolean if a field has been set.
-
-### GetParentEntityType
-
-`func (o *SecretProcessesorInputConfigSettings) GetParentEntityType() string`
-
-GetParentEntityType returns the ParentEntityType field if non-nil, zero value otherwise.
-
-### GetParentEntityTypeOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetParentEntityTypeOk() (*string, bool)`
-
-GetParentEntityTypeOk returns a tuple with the ParentEntityType field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetParentEntityType
-
-`func (o *SecretProcessesorInputConfigSettings) SetParentEntityType(v string)`
-
-SetParentEntityType sets ParentEntityType field to given value.
-
-### HasParentEntityType
-
-`func (o *SecretProcessesorInputConfigSettings) HasParentEntityType() bool`
-
-HasParentEntityType returns a boolean if a field has been set.
 
 ### GetApiKeyId
 
