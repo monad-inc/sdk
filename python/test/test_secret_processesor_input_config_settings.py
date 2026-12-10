@@ -213,7 +213,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 endpoint = '',
                 skip_ssl_verification = True,
                 use_path_style = True,
-                category_type = '',
                 base_url = '',
                 rate = 56,
                 record_type = '',

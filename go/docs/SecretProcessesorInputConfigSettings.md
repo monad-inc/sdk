@@ -48,7 +48,7 @@ Name | Type | Description | Notes
 **IntervalSeconds** | Pointer to **int32** | Time interval in seconds between consecutive GraphQL API calls | [optional] 
 **PaginationCursorPath** | Pointer to **string** | JSONPath location for pagination cursor/token | [optional] 
 **Variables** | Pointer to [**[]MonadGraphqlInputVariable**](MonadGraphqlInputVariable.md) | GraphQL query variables to pass with each request | [optional] 
-**AccountId** | Pointer to **string** | Account ID for the input | [optional] 
+**AccountId** | Pointer to **string** | Cloudflare Account ID | [optional] 
 **EndpointUrl** | **string** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. | 
 **Result** | Pointer to [**[]WizResult**](WizResult.md) | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. | [optional] 
 **Severity** | Pointer to **string** |  | [optional] 
@@ -82,7 +82,6 @@ Name | Type | Description | Notes
 **Endpoint** | **string** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) | 
 **SkipSslVerification** | Pointer to **bool** | Skip SSL verification for self-signed certificates | [optional] 
 **UsePathStyle** | Pointer to **bool** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. | [optional] 
-**CategoryType** | Pointer to **string** | The category of logs to pull | [optional] 
 **BaseUrl** | **string** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
 **Rate** | Pointer to **int32** | The rate at which to generate records (between 1 and 1000) per second | [optional] 
 **RecordType** | Pointer to **string** | The type of record to generate | [optional] 
@@ -1956,31 +1955,6 @@ SetUsePathStyle sets UsePathStyle field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasUsePathStyle() bool`
 
 HasUsePathStyle returns a boolean if a field has been set.
-
-### GetCategoryType
-
-`func (o *SecretProcessesorInputConfigSettings) GetCategoryType() string`
-
-GetCategoryType returns the CategoryType field if non-nil, zero value otherwise.
-
-### GetCategoryTypeOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetCategoryTypeOk() (*string, bool)`
-
-GetCategoryTypeOk returns a tuple with the CategoryType field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCategoryType
-
-`func (o *SecretProcessesorInputConfigSettings) SetCategoryType(v string)`
-
-SetCategoryType sets CategoryType field to given value.
-
-### HasCategoryType
-
-`func (o *SecretProcessesorInputConfigSettings) HasCategoryType() bool`
-
-HasCategoryType returns a boolean if a field has been set.
 
 ### GetBaseUrl
 

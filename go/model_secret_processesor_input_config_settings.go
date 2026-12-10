@@ -50,7 +50,6 @@ type SecretProcessesorInputConfigSettings struct {
 	LogAnalyticsQuerySettingsConfig *LogAnalyticsQuerySettingsConfig
 	MonadLogSettingsConfig *MonadLogSettingsConfig
 	ObjectStorageInputSettingsConfig *ObjectStorageInputSettingsConfig
-	OperationLogsSettingsConfig *OperationLogsSettingsConfig
 	PaloAltoDataSecurityAlertsSettingsConfig *PaloAltoDataSecurityAlertsSettingsConfig
 	RedshiftAuditLogsSettingsConfig *RedshiftAuditLogsSettingsConfig
 	SyntheticDataCustomSettingsConfig *SyntheticDataCustomSettingsConfig
@@ -279,13 +278,6 @@ func MonadLogSettingsConfigAsSecretProcessesorInputConfigSettings(v *MonadLogSet
 func ObjectStorageInputSettingsConfigAsSecretProcessesorInputConfigSettings(v *ObjectStorageInputSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		ObjectStorageInputSettingsConfig: v,
-	}
-}
-
-// OperationLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns OperationLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func OperationLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *OperationLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		OperationLogsSettingsConfig: v,
 	}
 }
 
@@ -905,23 +897,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.ObjectStorageInputSettingsConfig = nil
 	}
 
-	// try to unmarshal data into OperationLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.OperationLogsSettingsConfig)
-	if err == nil {
-		jsonOperationLogsSettingsConfig, _ := json.Marshal(dst.OperationLogsSettingsConfig)
-		if string(jsonOperationLogsSettingsConfig) == "{}" { // empty struct
-			dst.OperationLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.OperationLogsSettingsConfig); err != nil {
-				dst.OperationLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.OperationLogsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into PaloAltoDataSecurityAlertsSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.PaloAltoDataSecurityAlertsSettingsConfig)
 	if err == nil {
@@ -1159,7 +1134,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.LogAnalyticsQuerySettingsConfig = nil
 		dst.MonadLogSettingsConfig = nil
 		dst.ObjectStorageInputSettingsConfig = nil
-		dst.OperationLogsSettingsConfig = nil
 		dst.PaloAltoDataSecurityAlertsSettingsConfig = nil
 		dst.RedshiftAuditLogsSettingsConfig = nil
 		dst.SyntheticDataCustomSettingsConfig = nil
@@ -1305,10 +1279,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.ObjectStorageInputSettingsConfig != nil {
 		return json.Marshal(&src.ObjectStorageInputSettingsConfig)
-	}
-
-	if src.OperationLogsSettingsConfig != nil {
-		return json.Marshal(&src.OperationLogsSettingsConfig)
 	}
 
 	if src.PaloAltoDataSecurityAlertsSettingsConfig != nil {
@@ -1491,10 +1461,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.ObjectStorageInputSettingsConfig
 	}
 
-	if obj.OperationLogsSettingsConfig != nil {
-		return obj.OperationLogsSettingsConfig
-	}
-
 	if obj.PaloAltoDataSecurityAlertsSettingsConfig != nil {
 		return obj.PaloAltoDataSecurityAlertsSettingsConfig
 	}
@@ -1671,10 +1637,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.ObjectStorageInputSettingsConfig != nil {
 		return *obj.ObjectStorageInputSettingsConfig
-	}
-
-	if obj.OperationLogsSettingsConfig != nil {
-		return *obj.OperationLogsSettingsConfig
 	}
 
 	if obj.PaloAltoDataSecurityAlertsSettingsConfig != nil {

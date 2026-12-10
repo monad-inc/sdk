@@ -419,8 +419,6 @@ __all__ = [
     "OpensearchSecretsConfig",
     "OpensearchSettingsConfig",
     "OperationInformation",
-    "OperationLogsSecretsConfig",
-    "OperationLogsSettingsConfig",
     "OutputsConnectorMeta",
     "PagerdutyAlertsConfig",
     "PagerdutyEventType",
@@ -1071,8 +1069,6 @@ from monad.models.opensearch_auth_mode import OpensearchAuthMode as OpensearchAu
 from monad.models.opensearch_secrets_config import OpensearchSecretsConfig as OpensearchSecretsConfig
 from monad.models.opensearch_settings_config import OpensearchSettingsConfig as OpensearchSettingsConfig
 from monad.models.operation_information import OperationInformation as OperationInformation
-from monad.models.operation_logs_secrets_config import OperationLogsSecretsConfig as OperationLogsSecretsConfig
-from monad.models.operation_logs_settings_config import OperationLogsSettingsConfig as OperationLogsSettingsConfig
 from monad.models.outputs_connector_meta import OutputsConnectorMeta as OutputsConnectorMeta
 from monad.models.pagerduty_alerts_config import PagerdutyAlertsConfig as PagerdutyAlertsConfig
 from monad.models.pagerduty_event_type import PagerdutyEventType as PagerdutyEventType

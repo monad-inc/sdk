@@ -361,8 +361,6 @@ from monad.models.opensearch_auth_mode import OpensearchAuthMode
 from monad.models.opensearch_secrets_config import OpensearchSecretsConfig
 from monad.models.opensearch_settings_config import OpensearchSettingsConfig
 from monad.models.operation_information import OperationInformation
-from monad.models.operation_logs_secrets_config import OperationLogsSecretsConfig
-from monad.models.operation_logs_settings_config import OperationLogsSettingsConfig
 from monad.models.outputs_connector_meta import OutputsConnectorMeta
 from monad.models.pagerduty_alerts_config import PagerdutyAlertsConfig
 from monad.models.pagerduty_event_type import PagerdutyEventType

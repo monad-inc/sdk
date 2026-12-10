@@ -63,7 +63,6 @@ import org.openapitools.client.model.ModelsSecret;
 import org.openapitools.client.model.MonadGraphqlInputVariable;
 import org.openapitools.client.model.MonadLogSettingsConfig;
 import org.openapitools.client.model.ObjectStorageInputSettingsConfig;
-import org.openapitools.client.model.OperationLogsSettingsConfig;
 import org.openapitools.client.model.PaloAltoDataSecurityAlertsSettingsConfig;
 import org.openapitools.client.model.RedshiftAuditLogsSettingsConfig;
 import org.openapitools.client.model.SqsS3BaseKeyFilter;
@@ -723,14 +722,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void usePathStyleTest() {
         // TODO: test usePathStyle
-    }
-
-    /**
-     * Test the property 'categoryType'
-     */
-    @Test
-    public void categoryTypeTest() {
-        // TODO: test categoryType
     }
 
     /**

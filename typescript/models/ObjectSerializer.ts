@@ -345,8 +345,6 @@ export * from '../models/OpensearchAuthMode';
 export * from '../models/OpensearchSecretsConfig';
 export * from '../models/OpensearchSettingsConfig';
 export * from '../models/OperationInformation';
-export * from '../models/OperationLogsSecretsConfig';
-export * from '../models/OperationLogsSettingsConfig';
 export * from '../models/OutputsConnectorMeta';
 export * from '../models/PagerdutyAlertsConfig';
 export * from '../models/PagerdutyEventType';
@@ -938,8 +936,6 @@ import { OpensearchAuthMode } from '../models/OpensearchAuthMode';
 import { OpensearchSecretsConfig } from '../models/OpensearchSecretsConfig';
 import { OpensearchSettingsConfig        } from '../models/OpensearchSettingsConfig';
 import { OperationInformation } from '../models/OperationInformation';
-import { OperationLogsSecretsConfig } from '../models/OperationLogsSecretsConfig';
-import { OperationLogsSettingsConfig } from '../models/OperationLogsSettingsConfig';
 import { OutputsConnectorMeta             } from '../models/OutputsConnectorMeta';
 import { PagerdutyAlertsConfig } from '../models/PagerdutyAlertsConfig';
 import { PagerdutyEventType } from '../models/PagerdutyEventType';
@@ -1590,8 +1586,6 @@ let typeMap: {[index: string]: any} = {
     "OpensearchSecretsConfig": OpensearchSecretsConfig,
     "OpensearchSettingsConfig": OpensearchSettingsConfig,
     "OperationInformation": OperationInformation,
-    "OperationLogsSecretsConfig": OperationLogsSecretsConfig,
-    "OperationLogsSettingsConfig": OperationLogsSettingsConfig,
     "OutputsConnectorMeta": OutputsConnectorMeta,
     "PagerdutyAlertsConfig": PagerdutyAlertsConfig,
     "PagerdutySecretsConfig": PagerdutySecretsConfig,
