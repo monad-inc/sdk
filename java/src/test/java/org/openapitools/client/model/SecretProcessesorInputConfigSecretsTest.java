@@ -50,7 +50,6 @@ import org.openapitools.client.model.LookerAuditLogsSecretsConfig;
 import org.openapitools.client.model.ModelsSecret;
 import org.openapitools.client.model.ObjectStorageInputSecretsConfig;
 import org.openapitools.client.model.OperationLogsSecretsConfig;
-import org.openapitools.client.model.OrgAuditLogsSecretsConfig;
 import org.openapitools.client.model.PaloAltoDataSecurityAlertsSecretsConfig;
 import org.openapitools.client.model.TaniumGraphqlInputSecretsConfig;
 import org.openapitools.client.model.TinesAuditLogsSecretsConfig;
@@ -186,22 +185,6 @@ public class SecretProcessesorInputConfigSecretsTest {
     @Test
     public void oauthTokenTest() {
         // TODO: test oauthToken
-    }
-
-    /**
-     * Test the property 'githubAppPrivateKey'
-     */
-    @Test
-    public void githubAppPrivateKeyTest() {
-        // TODO: test githubAppPrivateKey
-    }
-
-    /**
-     * Test the property 'personalAccessToken'
-     */
-    @Test
-    public void personalAccessTokenTest() {
-        // TODO: test personalAccessToken
     }
 
     /**

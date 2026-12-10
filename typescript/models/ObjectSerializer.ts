@@ -67,7 +67,6 @@ export * from '../models/CloudflareUrlScannerSettingsConfig';
 export * from '../models/CloudflareZeroTrustAccessRequestsSecretsConfig';
 export * from '../models/CloudflareZeroTrustAccessRequestsSettingsConfig';
 export * from '../models/CloudtrailSettingsConfig';
-export * from '../models/CommonAuthType';
 export * from '../models/CommonGitHubAppVariant';
 export * from '../models/CommonPersonalAccessTokenVariant';
 export * from '../models/CommunityEditionSecretsConfig';
@@ -358,8 +357,6 @@ export * from '../models/OpensearchSettingsConfig';
 export * from '../models/OperationInformation';
 export * from '../models/OperationLogsSecretsConfig';
 export * from '../models/OperationLogsSettingsConfig';
-export * from '../models/OrgAuditLogsSecretsConfig';
-export * from '../models/OrgAuditLogsSettingsConfig';
 export * from '../models/OutputsConnectorMeta';
 export * from '../models/PagerdutyAlertsConfig';
 export * from '../models/PagerdutyEventType';
@@ -673,7 +670,6 @@ import { CloudflareUrlScannerSettingsConfig } from '../models/CloudflareUrlScann
 import { CloudflareZeroTrustAccessRequestsSecretsConfig } from '../models/CloudflareZeroTrustAccessRequestsSecretsConfig';
 import { CloudflareZeroTrustAccessRequestsSettingsConfig } from '../models/CloudflareZeroTrustAccessRequestsSettingsConfig';
 import { CloudtrailSettingsConfig } from '../models/CloudtrailSettingsConfig';
-import { CommonAuthType } from '../models/CommonAuthType';
 import { CommonGitHubAppVariant } from '../models/CommonGitHubAppVariant';
 import { CommonPersonalAccessTokenVariant } from '../models/CommonPersonalAccessTokenVariant';
 import { CommunityEditionSecretsConfig } from '../models/CommunityEditionSecretsConfig';
@@ -964,8 +960,6 @@ import { OpensearchSettingsConfig        } from '../models/OpensearchSettingsCon
 import { OperationInformation } from '../models/OperationInformation';
 import { OperationLogsSecretsConfig } from '../models/OperationLogsSecretsConfig';
 import { OperationLogsSettingsConfig } from '../models/OperationLogsSettingsConfig';
-import { OrgAuditLogsSecretsConfig } from '../models/OrgAuditLogsSecretsConfig';
-import { OrgAuditLogsSettingsConfig         } from '../models/OrgAuditLogsSettingsConfig';
 import { OutputsConnectorMeta             } from '../models/OutputsConnectorMeta';
 import { PagerdutyAlertsConfig } from '../models/PagerdutyAlertsConfig';
 import { PagerdutyEventType } from '../models/PagerdutyEventType';
@@ -1233,7 +1227,6 @@ let enumsMap: Set<string> = new Set<string>([
     "Awssqss3SettingsConfigCompressionEnum",
     "Awssqss3SettingsConfigFormatEnum",
     "BlastradiusSeverity",
-    "CommonAuthType",
     "ConvertTimestampParseErrorMode",
     "ConvertTimestampTimestampFormat",
     "CoralogixCommunicationConfigTypeEnum",
@@ -1629,8 +1622,6 @@ let typeMap: {[index: string]: any} = {
     "OperationInformation": OperationInformation,
     "OperationLogsSecretsConfig": OperationLogsSecretsConfig,
     "OperationLogsSettingsConfig": OperationLogsSettingsConfig,
-    "OrgAuditLogsSecretsConfig": OrgAuditLogsSecretsConfig,
-    "OrgAuditLogsSettingsConfig": OrgAuditLogsSettingsConfig,
     "OutputsConnectorMeta": OutputsConnectorMeta,
     "PagerdutyAlertsConfig": PagerdutyAlertsConfig,
     "PagerdutySecretsConfig": PagerdutySecretsConfig,

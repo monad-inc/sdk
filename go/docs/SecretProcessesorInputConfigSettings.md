@@ -79,7 +79,7 @@ Name | Type | Description | Notes
 **ProjectId** | **string** | The Google Cloud project ID to use | 
 **BucketName** | **string** | The name of the Google Cloud Storage bucket to use | 
 **Cron** | Pointer to **string** | Optional cron schedule to control polling cadence. Blank keeps the default continuous polling. | [optional] 
-**AuthType** | Pointer to [**CommonAuthType**](CommonAuthType.md) |  | [optional] 
+**AuthType** | Pointer to **string** | Authentication type (service_account or oauth) | [optional] 
 **Email** | Pointer to **string** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
 **AuditLogTypes** | Pointer to **[]string** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. | [optional] 
 **BaseUrl** | **string** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
@@ -93,10 +93,6 @@ Name | Type | Description | Notes
 **SkipSslVerification** | Pointer to **bool** | Skip SSL verification for self-signed certificates | [optional] 
 **UsePathStyle** | Pointer to **bool** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. | [optional] 
 **CategoryType** | Pointer to **string** | The category of logs to pull | [optional] 
-**GithubAppInstallationId** | Pointer to **string** | GitHub App Installation ID (required when using GitHub App authentication) | [optional] 
-**GithubClientId** | Pointer to **string** | GitHub Client ID (alternative to personal access token) | [optional] 
-**Include** | Pointer to **string** | Event types to include. web: Gets all web (non-git) events. git: Gets git events. all: Gets both. | [optional] 
-**Organization** | Pointer to **string** | Your GitHub organization name | [optional] 
 **Rate** | Pointer to **int32** | The rate at which to generate records (between 1 and 1000) per second | [optional] 
 **RecordType** | Pointer to **string** | The type of record to generate | [optional] 
 **CustomTemplate** | Pointer to **string** | A custom template using the functions we provide to generate demo data | [optional] 
@@ -1902,20 +1898,20 @@ HasCron returns a boolean if a field has been set.
 
 ### GetAuthType
 
-`func (o *SecretProcessesorInputConfigSettings) GetAuthType() CommonAuthType`
+`func (o *SecretProcessesorInputConfigSettings) GetAuthType() string`
 
 GetAuthType returns the AuthType field if non-nil, zero value otherwise.
 
 ### GetAuthTypeOk
 
-`func (o *SecretProcessesorInputConfigSettings) GetAuthTypeOk() (*CommonAuthType, bool)`
+`func (o *SecretProcessesorInputConfigSettings) GetAuthTypeOk() (*string, bool)`
 
 GetAuthTypeOk returns a tuple with the AuthType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthType
 
-`func (o *SecretProcessesorInputConfigSettings) SetAuthType(v CommonAuthType)`
+`func (o *SecretProcessesorInputConfigSettings) SetAuthType(v string)`
 
 SetAuthType sets AuthType field to given value.
 
@@ -2214,106 +2210,6 @@ SetCategoryType sets CategoryType field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasCategoryType() bool`
 
 HasCategoryType returns a boolean if a field has been set.
-
-### GetGithubAppInstallationId
-
-`func (o *SecretProcessesorInputConfigSettings) GetGithubAppInstallationId() string`
-
-GetGithubAppInstallationId returns the GithubAppInstallationId field if non-nil, zero value otherwise.
-
-### GetGithubAppInstallationIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetGithubAppInstallationIdOk() (*string, bool)`
-
-GetGithubAppInstallationIdOk returns a tuple with the GithubAppInstallationId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetGithubAppInstallationId
-
-`func (o *SecretProcessesorInputConfigSettings) SetGithubAppInstallationId(v string)`
-
-SetGithubAppInstallationId sets GithubAppInstallationId field to given value.
-
-### HasGithubAppInstallationId
-
-`func (o *SecretProcessesorInputConfigSettings) HasGithubAppInstallationId() bool`
-
-HasGithubAppInstallationId returns a boolean if a field has been set.
-
-### GetGithubClientId
-
-`func (o *SecretProcessesorInputConfigSettings) GetGithubClientId() string`
-
-GetGithubClientId returns the GithubClientId field if non-nil, zero value otherwise.
-
-### GetGithubClientIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetGithubClientIdOk() (*string, bool)`
-
-GetGithubClientIdOk returns a tuple with the GithubClientId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetGithubClientId
-
-`func (o *SecretProcessesorInputConfigSettings) SetGithubClientId(v string)`
-
-SetGithubClientId sets GithubClientId field to given value.
-
-### HasGithubClientId
-
-`func (o *SecretProcessesorInputConfigSettings) HasGithubClientId() bool`
-
-HasGithubClientId returns a boolean if a field has been set.
-
-### GetInclude
-
-`func (o *SecretProcessesorInputConfigSettings) GetInclude() string`
-
-GetInclude returns the Include field if non-nil, zero value otherwise.
-
-### GetIncludeOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetIncludeOk() (*string, bool)`
-
-GetIncludeOk returns a tuple with the Include field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetInclude
-
-`func (o *SecretProcessesorInputConfigSettings) SetInclude(v string)`
-
-SetInclude sets Include field to given value.
-
-### HasInclude
-
-`func (o *SecretProcessesorInputConfigSettings) HasInclude() bool`
-
-HasInclude returns a boolean if a field has been set.
-
-### GetOrganization
-
-`func (o *SecretProcessesorInputConfigSettings) GetOrganization() string`
-
-GetOrganization returns the Organization field if non-nil, zero value otherwise.
-
-### GetOrganizationOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetOrganizationOk() (*string, bool)`
-
-GetOrganizationOk returns a tuple with the Organization field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetOrganization
-
-`func (o *SecretProcessesorInputConfigSettings) SetOrganization(v string)`
-
-SetOrganization sets Organization field to given value.
-
-### HasOrganization
-
-`func (o *SecretProcessesorInputConfigSettings) HasOrganization() bool`
-
-HasOrganization returns a boolean if a field has been set.
 
 ### GetRate
 

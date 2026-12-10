@@ -141,7 +141,6 @@ __all__ = [
     "CloudflareZeroTrustAccessRequestsSecretsConfig",
     "CloudflareZeroTrustAccessRequestsSettingsConfig",
     "CloudtrailSettingsConfig",
-    "CommonAuthType",
     "CommonGitHubAppVariant",
     "CommonPersonalAccessTokenVariant",
     "CommunityEditionSecretsConfig",
@@ -432,8 +431,6 @@ __all__ = [
     "OperationInformation",
     "OperationLogsSecretsConfig",
     "OperationLogsSettingsConfig",
-    "OrgAuditLogsSecretsConfig",
-    "OrgAuditLogsSettingsConfig",
     "OutputsConnectorMeta",
     "PagerdutyAlertsConfig",
     "PagerdutyEventType",
@@ -806,7 +803,6 @@ from monad.models.cloudflare_url_scanner_settings_config import CloudflareUrlSca
 from monad.models.cloudflare_zero_trust_access_requests_secrets_config import CloudflareZeroTrustAccessRequestsSecretsConfig as CloudflareZeroTrustAccessRequestsSecretsConfig
 from monad.models.cloudflare_zero_trust_access_requests_settings_config import CloudflareZeroTrustAccessRequestsSettingsConfig as CloudflareZeroTrustAccessRequestsSettingsConfig
 from monad.models.cloudtrail_settings_config import CloudtrailSettingsConfig as CloudtrailSettingsConfig
-from monad.models.common_auth_type import CommonAuthType as CommonAuthType
 from monad.models.common_git_hub_app_variant import CommonGitHubAppVariant as CommonGitHubAppVariant
 from monad.models.common_personal_access_token_variant import CommonPersonalAccessTokenVariant as CommonPersonalAccessTokenVariant
 from monad.models.community_edition_secrets_config import CommunityEditionSecretsConfig as CommunityEditionSecretsConfig
@@ -1097,8 +1093,6 @@ from monad.models.opensearch_settings_config import OpensearchSettingsConfig as 
 from monad.models.operation_information import OperationInformation as OperationInformation
 from monad.models.operation_logs_secrets_config import OperationLogsSecretsConfig as OperationLogsSecretsConfig
 from monad.models.operation_logs_settings_config import OperationLogsSettingsConfig as OperationLogsSettingsConfig
-from monad.models.org_audit_logs_secrets_config import OrgAuditLogsSecretsConfig as OrgAuditLogsSecretsConfig
-from monad.models.org_audit_logs_settings_config import OrgAuditLogsSettingsConfig as OrgAuditLogsSettingsConfig
 from monad.models.outputs_connector_meta import OutputsConnectorMeta as OutputsConnectorMeta
 from monad.models.pagerduty_alerts_config import PagerdutyAlertsConfig as PagerdutyAlertsConfig
 from monad.models.pagerduty_event_type import PagerdutyEventType as PagerdutyEventType

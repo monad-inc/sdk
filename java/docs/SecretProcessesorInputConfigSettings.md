@@ -82,7 +82,7 @@
 |**projectId** | **String** | The Google Cloud project ID to use |  |
 |**bucketName** | **String** | The name of the Google Cloud Storage bucket to use |  |
 |**cron** | **String** | Optional cron schedule to control polling cadence. Blank keeps the default continuous polling. |  [optional] |
-|**authType** | **CommonAuthType** |  |  [optional] |
+|**authType** | **String** | Authentication type (service_account or oauth) |  [optional] |
 |**email** | **String** | Email address to use for authenticating with Google Cloud (required for service_account auth). |  [optional] |
 |**auditLogTypes** | **List&lt;String&gt;** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. |  [optional] |
 |**baseUrl** | **String** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) |  |
@@ -96,10 +96,6 @@
 |**skipSslVerification** | **Boolean** | Skip SSL verification for self-signed certificates |  [optional] |
 |**usePathStyle** | **Boolean** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. |  [optional] |
 |**categoryType** | **String** | The category of logs to pull |  [optional] |
-|**githubAppInstallationId** | **String** | GitHub App Installation ID (required when using GitHub App authentication) |  [optional] |
-|**githubClientId** | **String** | GitHub Client ID (alternative to personal access token) |  [optional] |
-|**include** | **String** | Event types to include. web: Gets all web (non-git) events. git: Gets git events. all: Gets both. |  [optional] |
-|**organization** | **String** | Your GitHub organization name |  [optional] |
 |**rate** | **Integer** | The rate at which to generate records (between 1 and 1000) per second |  [optional] |
 |**recordType** | **String** | The type of record to generate |  [optional] |
 |**customTemplate** | **String** | A custom template using the functions we provide to generate demo data |  [optional] |

@@ -18,8 +18,6 @@ Name | Type | Description | Notes
 **CredentialsJson** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ApiSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **OauthToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**GithubAppPrivateKey** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**PersonalAccessToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **TwilioAccountSid** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **TwilioAuthToken** | [**ModelsSecret**](ModelsSecret.md) |  | 
 
@@ -341,56 +339,6 @@ SetOauthToken sets OauthToken field to given value.
 `func (o *SecretProcessesorInputConfigSecrets) HasOauthToken() bool`
 
 HasOauthToken returns a boolean if a field has been set.
-
-### GetGithubAppPrivateKey
-
-`func (o *SecretProcessesorInputConfigSecrets) GetGithubAppPrivateKey() ModelsSecret`
-
-GetGithubAppPrivateKey returns the GithubAppPrivateKey field if non-nil, zero value otherwise.
-
-### GetGithubAppPrivateKeyOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetGithubAppPrivateKeyOk() (*ModelsSecret, bool)`
-
-GetGithubAppPrivateKeyOk returns a tuple with the GithubAppPrivateKey field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetGithubAppPrivateKey
-
-`func (o *SecretProcessesorInputConfigSecrets) SetGithubAppPrivateKey(v ModelsSecret)`
-
-SetGithubAppPrivateKey sets GithubAppPrivateKey field to given value.
-
-### HasGithubAppPrivateKey
-
-`func (o *SecretProcessesorInputConfigSecrets) HasGithubAppPrivateKey() bool`
-
-HasGithubAppPrivateKey returns a boolean if a field has been set.
-
-### GetPersonalAccessToken
-
-`func (o *SecretProcessesorInputConfigSecrets) GetPersonalAccessToken() ModelsSecret`
-
-GetPersonalAccessToken returns the PersonalAccessToken field if non-nil, zero value otherwise.
-
-### GetPersonalAccessTokenOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetPersonalAccessTokenOk() (*ModelsSecret, bool)`
-
-GetPersonalAccessTokenOk returns a tuple with the PersonalAccessToken field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPersonalAccessToken
-
-`func (o *SecretProcessesorInputConfigSecrets) SetPersonalAccessToken(v ModelsSecret)`
-
-SetPersonalAccessToken sets PersonalAccessToken field to given value.
-
-### HasPersonalAccessToken
-
-`func (o *SecretProcessesorInputConfigSecrets) HasPersonalAccessToken() bool`
-
-HasPersonalAccessToken returns a boolean if a field has been set.
 
 ### GetTwilioAccountSid
 

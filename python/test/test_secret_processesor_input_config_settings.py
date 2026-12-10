@@ -212,7 +212,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 project_id = '',
                 bucket_name = '',
                 cron = '',
-                auth_type = 'personal_access_token',
+                auth_type = '',
                 email = '',
                 audit_log_types = [
                     ''
@@ -232,10 +232,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 skip_ssl_verification = True,
                 use_path_style = True,
                 category_type = '',
-                github_app_installation_id = '',
-                github_client_id = '',
-                include = '',
-                organization = '',
                 rate = 56,
                 record_type = '',
                 custom_template = '',

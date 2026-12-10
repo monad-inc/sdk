@@ -50,7 +50,6 @@ import org.openapitools.client.model.CloudflareHttpRequestsSettingsConfig;
 import org.openapitools.client.model.CloudflareUrlScannerSettingsConfig;
 import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSettingsConfig;
 import org.openapitools.client.model.CloudtrailSettingsConfig;
-import org.openapitools.client.model.CommonAuthType;
 import org.openapitools.client.model.CortexXsoarManagementLogsSettingsConfig;
 import org.openapitools.client.model.DefenderForEndpointAlertsSettingsConfig;
 import org.openapitools.client.model.EndorLabsAuditLogsSettingsConfig;
@@ -70,7 +69,6 @@ import org.openapitools.client.model.MonadGraphqlInputVariable;
 import org.openapitools.client.model.MonadLogSettingsConfig;
 import org.openapitools.client.model.ObjectStorageInputSettingsConfig;
 import org.openapitools.client.model.OperationLogsSettingsConfig;
-import org.openapitools.client.model.OrgAuditLogsSettingsConfig;
 import org.openapitools.client.model.PaloAltoDataSecurityAlertsSettingsConfig;
 import org.openapitools.client.model.RedshiftAuditLogsSettingsConfig;
 import org.openapitools.client.model.SqsS3BaseKeyFilter;
@@ -818,38 +816,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void categoryTypeTest() {
         // TODO: test categoryType
-    }
-
-    /**
-     * Test the property 'githubAppInstallationId'
-     */
-    @Test
-    public void githubAppInstallationIdTest() {
-        // TODO: test githubAppInstallationId
-    }
-
-    /**
-     * Test the property 'githubClientId'
-     */
-    @Test
-    public void githubClientIdTest() {
-        // TODO: test githubClientId
-    }
-
-    /**
-     * Test the property 'include'
-     */
-    @Test
-    public void includeTest() {
-        // TODO: test include
-    }
-
-    /**
-     * Test the property 'organization'
-     */
-    @Test
-    public void organizationTest() {
-        // TODO: test organization
     }
 
     /**

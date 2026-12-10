@@ -47,7 +47,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	LookerAuditLogsSecretsConfig *LookerAuditLogsSecretsConfig
 	ObjectStorageInputSecretsConfig *ObjectStorageInputSecretsConfig
 	OperationLogsSecretsConfig *OperationLogsSecretsConfig
-	OrgAuditLogsSecretsConfig *OrgAuditLogsSecretsConfig
 	PaloAltoDataSecurityAlertsSecretsConfig *PaloAltoDataSecurityAlertsSecretsConfig
 	TaniumGraphqlInputSecretsConfig *TaniumGraphqlInputSecretsConfig
 	TinesAuditLogsSecretsConfig *TinesAuditLogsSecretsConfig
@@ -252,13 +251,6 @@ func ObjectStorageInputSecretsConfigAsSecretProcessesorInputConfigSecrets(v *Obj
 func OperationLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *OperationLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		OperationLogsSecretsConfig: v,
-	}
-}
-
-// OrgAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns OrgAuditLogsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func OrgAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *OrgAuditLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		OrgAuditLogsSecretsConfig: v,
 	}
 }
 
@@ -806,23 +798,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.OperationLogsSecretsConfig = nil
 	}
 
-	// try to unmarshal data into OrgAuditLogsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.OrgAuditLogsSecretsConfig)
-	if err == nil {
-		jsonOrgAuditLogsSecretsConfig, _ := json.Marshal(dst.OrgAuditLogsSecretsConfig)
-		if string(jsonOrgAuditLogsSecretsConfig) == "{}" { // empty struct
-			dst.OrgAuditLogsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.OrgAuditLogsSecretsConfig); err != nil {
-				dst.OrgAuditLogsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.OrgAuditLogsSecretsConfig = nil
-	}
-
 	// try to unmarshal data into PaloAltoDataSecurityAlertsSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.PaloAltoDataSecurityAlertsSecretsConfig)
 	if err == nil {
@@ -1006,7 +981,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.LookerAuditLogsSecretsConfig = nil
 		dst.ObjectStorageInputSecretsConfig = nil
 		dst.OperationLogsSecretsConfig = nil
-		dst.OrgAuditLogsSecretsConfig = nil
 		dst.PaloAltoDataSecurityAlertsSecretsConfig = nil
 		dst.TaniumGraphqlInputSecretsConfig = nil
 		dst.TinesAuditLogsSecretsConfig = nil
@@ -1137,10 +1111,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.OperationLogsSecretsConfig != nil {
 		return json.Marshal(&src.OperationLogsSecretsConfig)
-	}
-
-	if src.OrgAuditLogsSecretsConfig != nil {
-		return json.Marshal(&src.OrgAuditLogsSecretsConfig)
 	}
 
 	if src.PaloAltoDataSecurityAlertsSecretsConfig != nil {
@@ -1299,10 +1269,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.OperationLogsSecretsConfig
 	}
 
-	if obj.OrgAuditLogsSecretsConfig != nil {
-		return obj.OrgAuditLogsSecretsConfig
-	}
-
 	if obj.PaloAltoDataSecurityAlertsSecretsConfig != nil {
 		return obj.PaloAltoDataSecurityAlertsSecretsConfig
 	}
@@ -1455,10 +1421,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.OperationLogsSecretsConfig != nil {
 		return *obj.OperationLogsSecretsConfig
-	}
-
-	if obj.OrgAuditLogsSecretsConfig != nil {
-		return *obj.OrgAuditLogsSecretsConfig
 	}
 
 	if obj.PaloAltoDataSecurityAlertsSecretsConfig != nil {

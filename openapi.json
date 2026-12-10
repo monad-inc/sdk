@@ -1480,18 +1480,6 @@
                 },
                 "type": "object"
             },
-            "common.AuthType": {
-                "description": "Authentication type to use",
-                "enum": [
-                    "personal_access_token",
-                    "github_app"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "AuthTypePersonalAccessToken",
-                    "AuthTypeGitHubApp"
-                ]
-            },
             "common.GitHubAppVariant": {
                 "properties": {
                     "client_id": {
@@ -7366,54 +7354,6 @@
                 },
                 "type": "object"
             },
-            "org_audit_logs.SecretsConfig": {
-                "description": "GitHub organization audit logs secrets",
-                "properties": {
-                    "github_app_private_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "personal_access_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "org_audit_logs.SettingsConfig": {
-                "description": "GitHub organization audit logs settings",
-                "properties": {
-                    "auth_type": {
-                        "$ref": "#/components/schemas/common.AuthType"
-                    },
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "github_app_installation_id": {
-                        "description": "GitHub App Installation ID (required when using GitHub App authentication)",
-                        "type": "string"
-                    },
-                    "github_client_id": {
-                        "description": "GitHub Client ID (alternative to personal access token)",
-                        "type": "string"
-                    },
-                    "include": {
-                        "description": "Event types to include. web: Gets all web (non-git) events. git: Gets git events. all: Gets both.",
-                        "type": "string"
-                    },
-                    "organization": {
-                        "description": "Your GitHub organization name",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
             "outputs.ConnectorMeta": {
                 "properties": {
                     "billing_type": {
@@ -10750,9 +10690,6 @@
                                 "$ref": "#/components/schemas/operation_logs.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/org_audit_logs.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/palo_alto_data_security_alerts.SecretsConfig"
                             },
                             {
@@ -10901,9 +10838,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/operation_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/org_audit_logs.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/palo_alto_data_security_alerts.SettingsConfig"
