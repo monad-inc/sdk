@@ -54,9 +54,6 @@ Name | Type | Description | Notes
 **result** | [**List[WizResult]**](WizResult.md) | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. | [optional] 
 **severity** | **str** |  | [optional] 
 **status** | [**List[WizStatus]**](WizStatus.md) | Status types for Wiz. Ex: &#39;OPEN&#39;, &#39;RESOLVED&#39;. | [optional] 
-**enable_proto_payload_parsing** | **bool** | Enables automatic parsing of embedded protocol buffer payloads within the input. | [optional] 
-**filter** | **str** | The filter to apply to the logs. | [optional] 
-**resource_names** | **List[str]** | The resources to query logs from. | [optional] 
 **cloud_platform** | [**List[WizCloudPlatform]**](WizCloudPlatform.md) | Cloud Platform types for Wiz. Ex: &#39;AWS&#39;, &#39;AZURE&#39;, &#39;GCP&#39;. | [optional] 
 **entity_type** | [**List[WizEntityType]**](WizEntityType.md) | Entity types for Wiz. | 
 **full_snapshot** | **bool** | Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync. | [optional] 
@@ -75,11 +72,9 @@ Name | Type | Description | Notes
 **auth_config** | [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
 **scope** | [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  | [optional] 
 **webhook_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**cluster_name** | **str** | The name of the GKE cluster. | 
-**location** | **str** | The GCP location (region or zone) where the GKE cluster runs, e.g. us-central1. | 
-**project_id** | **str** | The Google Cloud project ID to use | 
 **bucket_name** | **str** | The name of the Google Cloud Storage bucket to use | 
 **cron** | **str** | Optional cron schedule to control polling cadence. Blank keeps the default continuous polling. | [optional] 
+**project_id** | **str** | The Google Cloud project ID to use | 
 **auth_type** | **str** | Authentication type (service_account or oauth) | [optional] 
 **email** | **str** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
 **audit_log_types** | **List[str]** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. | [optional] 
@@ -87,8 +82,6 @@ Name | Type | Description | Notes
 **ingestion_delay** | **int** | The ingestion delay in seconds for the data source | [optional] 
 **query** | **str** | The query to run against the Log Analytics workspace | 
 **workspace_id** | **str** | The workspace ID of the Log Analytics workspace | 
-**log_categories** | **List[str]** | The audit log categories to ingest. | 
-**project_ids** | **List[str]** | The GCP project IDs hosting Looker Core instances. | 
 **log_type** | **str** | Which Redshift audit log to ingest. Must be one of the supported log types (connectionlog, userlog). | 
 **endpoint** | **str** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) | 
 **skip_ssl_verification** | **bool** | Skip SSL verification for self-signed certificates | [optional] 

@@ -30,7 +30,6 @@ import org.openapitools.client.model.BrinqaAuditLogsSecretsConfig;
 import org.openapitools.client.model.BuildkiteGraphqlInputSecretsConfig;
 import org.openapitools.client.model.CatoNetworksEventsSecretsConfig;
 import org.openapitools.client.model.CloudConfigurationFindingsSecretsConfig;
-import org.openapitools.client.model.CloudLogsSecretsConfig;
 import org.openapitools.client.model.CloudResourceInventorySecretsConfig;
 import org.openapitools.client.model.CloudflareDdosAttackAnalyticsSecretsConfig;
 import org.openapitools.client.model.CloudflareFirewallEventsSecretsConfig;
@@ -41,12 +40,10 @@ import org.openapitools.client.model.CortexXsoarManagementLogsSecretsConfig;
 import org.openapitools.client.model.DefenderForEndpointAlertsSecretsConfig;
 import org.openapitools.client.model.EndorLabsAuditLogsSecretsConfig;
 import org.openapitools.client.model.FullScansSecretsConfig;
-import org.openapitools.client.model.GkeAuditLogsSecretsConfig;
 import org.openapitools.client.model.GoogleCloudStorageSecretsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSecretsConfig;
 import org.openapitools.client.model.KoiAuditLogsSecretsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySecretsConfig;
-import org.openapitools.client.model.LookerAuditLogsSecretsConfig;
 import org.openapitools.client.model.ModelsSecret;
 import org.openapitools.client.model.ObjectStorageInputSecretsConfig;
 import org.openapitools.client.model.OperationLogsSecretsConfig;
@@ -164,19 +161,19 @@ public class SecretProcessesorInputConfigSecretsTest {
     }
 
     /**
-     * Test the property 'credentialsJson'
-     */
-    @Test
-    public void credentialsJsonTest() {
-        // TODO: test credentialsJson
-    }
-
-    /**
      * Test the property 'apiSecret'
      */
     @Test
     public void apiSecretTest() {
         // TODO: test apiSecret
+    }
+
+    /**
+     * Test the property 'credentialsJson'
+     */
+    @Test
+    public void credentialsJsonTest() {
+        // TODO: test credentialsJson
     }
 
     /**

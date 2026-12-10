@@ -56,8 +56,6 @@ import { CatoNetworksEventsSettingsConfig } from '../models/CatoNetworksEventsSe
 import { CisaUserSettingsConfig } from '../models/CisaUserSettingsConfig';
 import { CloudConfigurationFindingsSecretsConfig } from '../models/CloudConfigurationFindingsSecretsConfig';
 import { CloudConfigurationFindingsSettingsConfig } from '../models/CloudConfigurationFindingsSettingsConfig';
-import { CloudLogsSecretsConfig } from '../models/CloudLogsSecretsConfig';
-import { CloudLogsSettingsConfig } from '../models/CloudLogsSettingsConfig';
 import { CloudResourceInventorySecretsConfig } from '../models/CloudResourceInventorySecretsConfig';
 import { CloudResourceInventorySettingsConfig } from '../models/CloudResourceInventorySettingsConfig';
 import { CloudflareDdosAttackAnalyticsSecretsConfig } from '../models/CloudflareDdosAttackAnalyticsSecretsConfig';
@@ -165,8 +163,6 @@ import { GithubActionsWorkflowLogsWebhookRepositoryScope } from '../models/Githu
 import { GithubActionsWorkflowLogsWebhookScopeConfig } from '../models/GithubActionsWorkflowLogsWebhookScopeConfig';
 import { GithubActionsWorkflowLogsWebhookSettingsConfig } from '../models/GithubActionsWorkflowLogsWebhookSettingsConfig';
 import { GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig } from '../models/GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig';
-import { GkeAuditLogsSecretsConfig } from '../models/GkeAuditLogsSecretsConfig';
-import { GkeAuditLogsSettingsConfig } from '../models/GkeAuditLogsSettingsConfig';
 import { GoogleCloudStorageOutputSecretsConfig } from '../models/GoogleCloudStorageOutputSecretsConfig';
 import { GoogleCloudStorageOutputSettingsConfig } from '../models/GoogleCloudStorageOutputSettingsConfig';
 import { GoogleCloudStorageSecretsConfig } from '../models/GoogleCloudStorageSecretsConfig';
@@ -215,8 +211,6 @@ import { KvlookupGetMetadataResponse } from '../models/KvlookupGetMetadataRespon
 import { LeafconditionsInfo } from '../models/LeafconditionsInfo';
 import { LogAnalyticsQuerySecretsConfig } from '../models/LogAnalyticsQuerySecretsConfig';
 import { LogAnalyticsQuerySettingsConfig } from '../models/LogAnalyticsQuerySettingsConfig';
-import { LookerAuditLogsSecretsConfig } from '../models/LookerAuditLogsSecretsConfig';
-import { LookerAuditLogsSettingsConfig } from '../models/LookerAuditLogsSettingsConfig';
 import { MaskArgumentsConfig } from '../models/MaskArgumentsConfig';
 import { MaskDeterministicVariant } from '../models/MaskDeterministicVariant';
 import { MaskModeConfig } from '../models/MaskModeConfig';

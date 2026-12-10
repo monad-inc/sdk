@@ -34,7 +34,6 @@ type SecretProcessesorInputConfigSettings struct {
 	CatoNetworksEventsSettingsConfig *CatoNetworksEventsSettingsConfig
 	CisaUserSettingsConfig *CisaUserSettingsConfig
 	CloudConfigurationFindingsSettingsConfig *CloudConfigurationFindingsSettingsConfig
-	CloudLogsSettingsConfig *CloudLogsSettingsConfig
 	CloudResourceInventorySettingsConfig *CloudResourceInventorySettingsConfig
 	CloudflareDdosAttackAnalyticsSettingsConfig *CloudflareDdosAttackAnalyticsSettingsConfig
 	CloudflareFirewallEventsSettingsConfig *CloudflareFirewallEventsSettingsConfig
@@ -47,12 +46,10 @@ type SecretProcessesorInputConfigSettings struct {
 	EndorLabsAuditLogsSettingsConfig *EndorLabsAuditLogsSettingsConfig
 	FullScansSettingsConfig *FullScansSettingsConfig
 	GithubActionsWorkflowLogsWebhookSettingsConfig *GithubActionsWorkflowLogsWebhookSettingsConfig
-	GkeAuditLogsSettingsConfig *GkeAuditLogsSettingsConfig
 	GoogleCloudStorageSettingsConfig *GoogleCloudStorageSettingsConfig
 	GoogleWorkspaceSettingsConfig *GoogleWorkspaceSettingsConfig
 	KoiAuditLogsSettingsConfig *KoiAuditLogsSettingsConfig
 	LogAnalyticsQuerySettingsConfig *LogAnalyticsQuerySettingsConfig
-	LookerAuditLogsSettingsConfig *LookerAuditLogsSettingsConfig
 	MonadLogSettingsConfig *MonadLogSettingsConfig
 	ObjectStorageInputSettingsConfig *ObjectStorageInputSettingsConfig
 	OperationLogsSettingsConfig *OperationLogsSettingsConfig
@@ -175,13 +172,6 @@ func CloudConfigurationFindingsSettingsConfigAsSecretProcessesorInputConfigSetti
 	}
 }
 
-// CloudLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns CloudLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func CloudLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *CloudLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		CloudLogsSettingsConfig: v,
-	}
-}
-
 // CloudResourceInventorySettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns CloudResourceInventorySettingsConfig wrapped in SecretProcessesorInputConfigSettings
 func CloudResourceInventorySettingsConfigAsSecretProcessesorInputConfigSettings(v *CloudResourceInventorySettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
@@ -266,13 +256,6 @@ func GithubActionsWorkflowLogsWebhookSettingsConfigAsSecretProcessesorInputConfi
 	}
 }
 
-// GkeAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns GkeAuditLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func GkeAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *GkeAuditLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		GkeAuditLogsSettingsConfig: v,
-	}
-}
-
 // GoogleCloudStorageSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns GoogleCloudStorageSettingsConfig wrapped in SecretProcessesorInputConfigSettings
 func GoogleCloudStorageSettingsConfigAsSecretProcessesorInputConfigSettings(v *GoogleCloudStorageSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
@@ -298,13 +281,6 @@ func KoiAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *KoiAudi
 func LogAnalyticsQuerySettingsConfigAsSecretProcessesorInputConfigSettings(v *LogAnalyticsQuerySettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		LogAnalyticsQuerySettingsConfig: v,
-	}
-}
-
-// LookerAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns LookerAuditLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func LookerAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *LookerAuditLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		LookerAuditLogsSettingsConfig: v,
 	}
 }
 
@@ -673,23 +649,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.CloudConfigurationFindingsSettingsConfig = nil
 	}
 
-	// try to unmarshal data into CloudLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.CloudLogsSettingsConfig)
-	if err == nil {
-		jsonCloudLogsSettingsConfig, _ := json.Marshal(dst.CloudLogsSettingsConfig)
-		if string(jsonCloudLogsSettingsConfig) == "{}" { // empty struct
-			dst.CloudLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CloudLogsSettingsConfig); err != nil {
-				dst.CloudLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CloudLogsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into CloudResourceInventorySettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.CloudResourceInventorySettingsConfig)
 	if err == nil {
@@ -894,23 +853,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.GithubActionsWorkflowLogsWebhookSettingsConfig = nil
 	}
 
-	// try to unmarshal data into GkeAuditLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.GkeAuditLogsSettingsConfig)
-	if err == nil {
-		jsonGkeAuditLogsSettingsConfig, _ := json.Marshal(dst.GkeAuditLogsSettingsConfig)
-		if string(jsonGkeAuditLogsSettingsConfig) == "{}" { // empty struct
-			dst.GkeAuditLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.GkeAuditLogsSettingsConfig); err != nil {
-				dst.GkeAuditLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.GkeAuditLogsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into GoogleCloudStorageSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.GoogleCloudStorageSettingsConfig)
 	if err == nil {
@@ -977,23 +919,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		}
 	} else {
 		dst.LogAnalyticsQuerySettingsConfig = nil
-	}
-
-	// try to unmarshal data into LookerAuditLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.LookerAuditLogsSettingsConfig)
-	if err == nil {
-		jsonLookerAuditLogsSettingsConfig, _ := json.Marshal(dst.LookerAuditLogsSettingsConfig)
-		if string(jsonLookerAuditLogsSettingsConfig) == "{}" { // empty struct
-			dst.LookerAuditLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.LookerAuditLogsSettingsConfig); err != nil {
-				dst.LookerAuditLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.LookerAuditLogsSettingsConfig = nil
 	}
 
 	// try to unmarshal data into MonadLogSettingsConfig
@@ -1268,7 +1193,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.CatoNetworksEventsSettingsConfig = nil
 		dst.CisaUserSettingsConfig = nil
 		dst.CloudConfigurationFindingsSettingsConfig = nil
-		dst.CloudLogsSettingsConfig = nil
 		dst.CloudResourceInventorySettingsConfig = nil
 		dst.CloudflareDdosAttackAnalyticsSettingsConfig = nil
 		dst.CloudflareFirewallEventsSettingsConfig = nil
@@ -1281,12 +1205,10 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.EndorLabsAuditLogsSettingsConfig = nil
 		dst.FullScansSettingsConfig = nil
 		dst.GithubActionsWorkflowLogsWebhookSettingsConfig = nil
-		dst.GkeAuditLogsSettingsConfig = nil
 		dst.GoogleCloudStorageSettingsConfig = nil
 		dst.GoogleWorkspaceSettingsConfig = nil
 		dst.KoiAuditLogsSettingsConfig = nil
 		dst.LogAnalyticsQuerySettingsConfig = nil
-		dst.LookerAuditLogsSettingsConfig = nil
 		dst.MonadLogSettingsConfig = nil
 		dst.ObjectStorageInputSettingsConfig = nil
 		dst.OperationLogsSettingsConfig = nil
@@ -1373,10 +1295,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.CloudConfigurationFindingsSettingsConfig)
 	}
 
-	if src.CloudLogsSettingsConfig != nil {
-		return json.Marshal(&src.CloudLogsSettingsConfig)
-	}
-
 	if src.CloudResourceInventorySettingsConfig != nil {
 		return json.Marshal(&src.CloudResourceInventorySettingsConfig)
 	}
@@ -1425,10 +1343,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.GithubActionsWorkflowLogsWebhookSettingsConfig)
 	}
 
-	if src.GkeAuditLogsSettingsConfig != nil {
-		return json.Marshal(&src.GkeAuditLogsSettingsConfig)
-	}
-
 	if src.GoogleCloudStorageSettingsConfig != nil {
 		return json.Marshal(&src.GoogleCloudStorageSettingsConfig)
 	}
@@ -1443,10 +1357,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.LogAnalyticsQuerySettingsConfig != nil {
 		return json.Marshal(&src.LogAnalyticsQuerySettingsConfig)
-	}
-
-	if src.LookerAuditLogsSettingsConfig != nil {
-		return json.Marshal(&src.LookerAuditLogsSettingsConfig)
 	}
 
 	if src.MonadLogSettingsConfig != nil {
@@ -1577,10 +1487,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.CloudConfigurationFindingsSettingsConfig
 	}
 
-	if obj.CloudLogsSettingsConfig != nil {
-		return obj.CloudLogsSettingsConfig
-	}
-
 	if obj.CloudResourceInventorySettingsConfig != nil {
 		return obj.CloudResourceInventorySettingsConfig
 	}
@@ -1629,10 +1535,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.GithubActionsWorkflowLogsWebhookSettingsConfig
 	}
 
-	if obj.GkeAuditLogsSettingsConfig != nil {
-		return obj.GkeAuditLogsSettingsConfig
-	}
-
 	if obj.GoogleCloudStorageSettingsConfig != nil {
 		return obj.GoogleCloudStorageSettingsConfig
 	}
@@ -1647,10 +1549,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 
 	if obj.LogAnalyticsQuerySettingsConfig != nil {
 		return obj.LogAnalyticsQuerySettingsConfig
-	}
-
-	if obj.LookerAuditLogsSettingsConfig != nil {
-		return obj.LookerAuditLogsSettingsConfig
 	}
 
 	if obj.MonadLogSettingsConfig != nil {
@@ -1779,10 +1677,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 		return *obj.CloudConfigurationFindingsSettingsConfig
 	}
 
-	if obj.CloudLogsSettingsConfig != nil {
-		return *obj.CloudLogsSettingsConfig
-	}
-
 	if obj.CloudResourceInventorySettingsConfig != nil {
 		return *obj.CloudResourceInventorySettingsConfig
 	}
@@ -1831,10 +1725,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 		return *obj.GithubActionsWorkflowLogsWebhookSettingsConfig
 	}
 
-	if obj.GkeAuditLogsSettingsConfig != nil {
-		return *obj.GkeAuditLogsSettingsConfig
-	}
-
 	if obj.GoogleCloudStorageSettingsConfig != nil {
 		return *obj.GoogleCloudStorageSettingsConfig
 	}
@@ -1849,10 +1739,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.LogAnalyticsQuerySettingsConfig != nil {
 		return *obj.LogAnalyticsQuerySettingsConfig
-	}
-
-	if obj.LookerAuditLogsSettingsConfig != nil {
-		return *obj.LookerAuditLogsSettingsConfig
 	}
 
 	if obj.MonadLogSettingsConfig != nil {

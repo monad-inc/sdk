@@ -1183,41 +1183,6 @@
                 ],
                 "type": "object"
             },
-            "cloud_logs.SecretsConfig": {
-                "description": "Google Cloud Logs secrets",
-                "properties": {
-                    "credentials_json": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "cloud_logs.SettingsConfig": {
-                "description": "Google Cloud Logs settings",
-                "properties": {
-                    "enable_proto_payload_parsing": {
-                        "description": "Enables automatic parsing of embedded protocol buffer payloads within the input.",
-                        "type": "boolean"
-                    },
-                    "filter": {
-                        "description": "The filter to apply to the logs.",
-                        "type": "string"
-                    },
-                    "resource_names": {
-                        "description": "The resources to query logs from.",
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
             "cloud_resource_inventory.SecretsConfig": {
                 "description": "Wiz cloud resource inventory secrets",
                 "properties": {
@@ -2957,41 +2922,6 @@
                 ],
                 "type": "object"
             },
-            "gke_audit_logs.SecretsConfig": {
-                "description": "GKE Audit Logs secrets",
-                "properties": {
-                    "credentials_json": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "credentials_json"
-                ],
-                "type": "object"
-            },
-            "gke_audit_logs.SettingsConfig": {
-                "description": "GKE Audit Logs settings",
-                "properties": {
-                    "cluster_name": {
-                        "description": "The name of the GKE cluster.",
-                        "type": "string"
-                    },
-                    "location": {
-                        "description": "The GCP location (region or zone) where the GKE cluster runs, e.g. us-central1.",
-                        "type": "string"
-                    },
-                    "project_id": {
-                        "description": "The GCP project ID that contains the GKE cluster.",
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "cluster_name",
-                    "location",
-                    "project_id"
-                ],
-                "type": "object"
-            },
             "google_cloud_storage.SecretsConfig": {
                 "description": "Google Cloud Storage secrets",
                 "properties": {
@@ -3736,9 +3666,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
-                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray"
+                    "payloadFormatJSONArray",
+                    "defaultPayloadFormat"
                 ]
             },
             "kafka.saslMechanism": {
@@ -4007,49 +3937,6 @@
                     "query",
                     "tenant_id",
                     "workspace_id"
-                ],
-                "type": "object"
-            },
-            "looker_audit_logs.SecretsConfig": {
-                "description": "Looker Core Audit Logs secrets",
-                "properties": {
-                    "credentials_json": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "credentials_json"
-                ],
-                "type": "object"
-            },
-            "looker_audit_logs.SettingsConfig": {
-                "description": "Looker Core Audit Logs settings",
-                "properties": {
-                    "log_categories": {
-                        "description": "The audit log categories to ingest.",
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "project_ids": {
-                        "description": "The GCP project IDs hosting Looker Core instances.",
-                        "items": {
-                            "type": "string"
-                        },
-                        "minItems": 1,
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic data instead of reading Cloud Logging.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "log_categories",
-                    "project_ids"
                 ],
                 "type": "object"
             },
@@ -10627,9 +10514,6 @@
                                 "$ref": "#/components/schemas/cloud_configuration_findings.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/cloud_logs.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/cloud_resource_inventory.SecretsConfig"
                             },
                             {
@@ -10660,9 +10544,6 @@
                                 "$ref": "#/components/schemas/full_scans.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/gke_audit_logs.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/google_cloud_storage.SecretsConfig"
                             },
                             {
@@ -10673,9 +10554,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/log_analytics_query.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/looker_audit_logs.SecretsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/models.RawConfig"
@@ -10771,9 +10649,6 @@
                                 "$ref": "#/components/schemas/cloud_configuration_findings.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/cloud_logs.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/cloud_resource_inventory.SettingsConfig"
                             },
                             {
@@ -10810,9 +10685,6 @@
                                 "$ref": "#/components/schemas/github_actions_workflow_logs_webhook.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/gke_audit_logs.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/google_cloud_storage.SettingsConfig"
                             },
                             {
@@ -10823,9 +10695,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/log_analytics_query.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/looker_audit_logs.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/models.RawConfig"

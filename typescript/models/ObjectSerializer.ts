@@ -52,8 +52,6 @@ export * from '../models/CatoNetworksEventsSettingsConfig';
 export * from '../models/CisaUserSettingsConfig';
 export * from '../models/CloudConfigurationFindingsSecretsConfig';
 export * from '../models/CloudConfigurationFindingsSettingsConfig';
-export * from '../models/CloudLogsSecretsConfig';
-export * from '../models/CloudLogsSettingsConfig';
 export * from '../models/CloudResourceInventorySecretsConfig';
 export * from '../models/CloudResourceInventorySettingsConfig';
 export * from '../models/CloudflareDdosAttackAnalyticsSecretsConfig';
@@ -161,8 +159,6 @@ export * from '../models/GithubActionsWorkflowLogsWebhookRepositoryScope';
 export * from '../models/GithubActionsWorkflowLogsWebhookScopeConfig';
 export * from '../models/GithubActionsWorkflowLogsWebhookSettingsConfig';
 export * from '../models/GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig';
-export * from '../models/GkeAuditLogsSecretsConfig';
-export * from '../models/GkeAuditLogsSettingsConfig';
 export * from '../models/GoogleCloudStorageOutputSecretsConfig';
 export * from '../models/GoogleCloudStorageOutputSettingsConfig';
 export * from '../models/GoogleCloudStorageSecretsConfig';
@@ -211,8 +207,6 @@ export * from '../models/KvlookupGetMetadataResponse';
 export * from '../models/LeafconditionsInfo';
 export * from '../models/LogAnalyticsQuerySecretsConfig';
 export * from '../models/LogAnalyticsQuerySettingsConfig';
-export * from '../models/LookerAuditLogsSecretsConfig';
-export * from '../models/LookerAuditLogsSettingsConfig';
 export * from '../models/MaskArgumentsConfig';
 export * from '../models/MaskDeterministicVariant';
 export * from '../models/MaskModeConfig';
@@ -655,8 +649,6 @@ import { CatoNetworksEventsSettingsConfig } from '../models/CatoNetworksEventsSe
 import { CisaUserSettingsConfig } from '../models/CisaUserSettingsConfig';
 import { CloudConfigurationFindingsSecretsConfig } from '../models/CloudConfigurationFindingsSecretsConfig';
 import { CloudConfigurationFindingsSettingsConfig } from '../models/CloudConfigurationFindingsSettingsConfig';
-import { CloudLogsSecretsConfig } from '../models/CloudLogsSecretsConfig';
-import { CloudLogsSettingsConfig } from '../models/CloudLogsSettingsConfig';
 import { CloudResourceInventorySecretsConfig } from '../models/CloudResourceInventorySecretsConfig';
 import { CloudResourceInventorySettingsConfig } from '../models/CloudResourceInventorySettingsConfig';
 import { CloudflareDdosAttackAnalyticsSecretsConfig } from '../models/CloudflareDdosAttackAnalyticsSecretsConfig';
@@ -764,8 +756,6 @@ import { GithubActionsWorkflowLogsWebhookRepositoryScope } from '../models/Githu
 import { GithubActionsWorkflowLogsWebhookScopeConfig  , GithubActionsWorkflowLogsWebhookScopeConfigTypeEnum   } from '../models/GithubActionsWorkflowLogsWebhookScopeConfig';
 import { GithubActionsWorkflowLogsWebhookSettingsConfig } from '../models/GithubActionsWorkflowLogsWebhookSettingsConfig';
 import { GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig  , GithubComMonadIncInputsPkgInputsGithubCommonAuthConfigTypeEnum   } from '../models/GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig';
-import { GkeAuditLogsSecretsConfig } from '../models/GkeAuditLogsSecretsConfig';
-import { GkeAuditLogsSettingsConfig } from '../models/GkeAuditLogsSettingsConfig';
 import { GoogleCloudStorageOutputSecretsConfig } from '../models/GoogleCloudStorageOutputSecretsConfig';
 import { GoogleCloudStorageOutputSettingsConfig } from '../models/GoogleCloudStorageOutputSettingsConfig';
 import { GoogleCloudStorageSecretsConfig } from '../models/GoogleCloudStorageSecretsConfig';
@@ -814,8 +804,6 @@ import { KvlookupGetMetadataResponse } from '../models/KvlookupGetMetadataRespon
 import { LeafconditionsInfo } from '../models/LeafconditionsInfo';
 import { LogAnalyticsQuerySecretsConfig } from '../models/LogAnalyticsQuerySecretsConfig';
 import { LogAnalyticsQuerySettingsConfig } from '../models/LogAnalyticsQuerySettingsConfig';
-import { LookerAuditLogsSecretsConfig } from '../models/LookerAuditLogsSecretsConfig';
-import { LookerAuditLogsSettingsConfig } from '../models/LookerAuditLogsSettingsConfig';
 import { MaskArgumentsConfig } from '../models/MaskArgumentsConfig';
 import { MaskDeterministicVariant } from '../models/MaskDeterministicVariant';
 import { MaskModeConfig } from '../models/MaskModeConfig';
@@ -1349,8 +1337,6 @@ let typeMap: {[index: string]: any} = {
     "CisaUserSettingsConfig": CisaUserSettingsConfig,
     "CloudConfigurationFindingsSecretsConfig": CloudConfigurationFindingsSecretsConfig,
     "CloudConfigurationFindingsSettingsConfig": CloudConfigurationFindingsSettingsConfig,
-    "CloudLogsSecretsConfig": CloudLogsSecretsConfig,
-    "CloudLogsSettingsConfig": CloudLogsSettingsConfig,
     "CloudResourceInventorySecretsConfig": CloudResourceInventorySecretsConfig,
     "CloudResourceInventorySettingsConfig": CloudResourceInventorySettingsConfig,
     "CloudflareDdosAttackAnalyticsSecretsConfig": CloudflareDdosAttackAnalyticsSecretsConfig,
@@ -1454,8 +1440,6 @@ let typeMap: {[index: string]: any} = {
     "GithubActionsWorkflowLogsWebhookScopeConfig": GithubActionsWorkflowLogsWebhookScopeConfig,
     "GithubActionsWorkflowLogsWebhookSettingsConfig": GithubActionsWorkflowLogsWebhookSettingsConfig,
     "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig": GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig,
-    "GkeAuditLogsSecretsConfig": GkeAuditLogsSecretsConfig,
-    "GkeAuditLogsSettingsConfig": GkeAuditLogsSettingsConfig,
     "GoogleCloudStorageOutputSecretsConfig": GoogleCloudStorageOutputSecretsConfig,
     "GoogleCloudStorageOutputSettingsConfig": GoogleCloudStorageOutputSettingsConfig,
     "GoogleCloudStorageSecretsConfig": GoogleCloudStorageSecretsConfig,
@@ -1494,8 +1478,6 @@ let typeMap: {[index: string]: any} = {
     "LeafconditionsInfo": LeafconditionsInfo,
     "LogAnalyticsQuerySecretsConfig": LogAnalyticsQuerySecretsConfig,
     "LogAnalyticsQuerySettingsConfig": LogAnalyticsQuerySettingsConfig,
-    "LookerAuditLogsSecretsConfig": LookerAuditLogsSecretsConfig,
-    "LookerAuditLogsSettingsConfig": LookerAuditLogsSettingsConfig,
     "MaskArgumentsConfig": MaskArgumentsConfig,
     "MaskDeterministicVariant": MaskDeterministicVariant,
     "MaskModeConfig": MaskModeConfig,

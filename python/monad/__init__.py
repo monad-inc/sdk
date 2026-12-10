@@ -126,8 +126,6 @@ __all__ = [
     "CisaUserSettingsConfig",
     "CloudConfigurationFindingsSecretsConfig",
     "CloudConfigurationFindingsSettingsConfig",
-    "CloudLogsSecretsConfig",
-    "CloudLogsSettingsConfig",
     "CloudResourceInventorySecretsConfig",
     "CloudResourceInventorySettingsConfig",
     "CloudflareDdosAttackAnalyticsSecretsConfig",
@@ -235,8 +233,6 @@ __all__ = [
     "GithubActionsWorkflowLogsWebhookScopeConfig",
     "GithubActionsWorkflowLogsWebhookSettingsConfig",
     "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig",
-    "GkeAuditLogsSecretsConfig",
-    "GkeAuditLogsSettingsConfig",
     "GoogleCloudStorageOutputSecretsConfig",
     "GoogleCloudStorageOutputSettingsConfig",
     "GoogleCloudStorageSecretsConfig",
@@ -285,8 +281,6 @@ __all__ = [
     "LeafconditionsInfo",
     "LogAnalyticsQuerySecretsConfig",
     "LogAnalyticsQuerySettingsConfig",
-    "LookerAuditLogsSecretsConfig",
-    "LookerAuditLogsSettingsConfig",
     "MaskArgumentsConfig",
     "MaskDeterministicVariant",
     "MaskModeConfig",
@@ -788,8 +782,6 @@ from monad.models.cato_networks_events_settings_config import CatoNetworksEvents
 from monad.models.cisa_user_settings_config import CisaUserSettingsConfig as CisaUserSettingsConfig
 from monad.models.cloud_configuration_findings_secrets_config import CloudConfigurationFindingsSecretsConfig as CloudConfigurationFindingsSecretsConfig
 from monad.models.cloud_configuration_findings_settings_config import CloudConfigurationFindingsSettingsConfig as CloudConfigurationFindingsSettingsConfig
-from monad.models.cloud_logs_secrets_config import CloudLogsSecretsConfig as CloudLogsSecretsConfig
-from monad.models.cloud_logs_settings_config import CloudLogsSettingsConfig as CloudLogsSettingsConfig
 from monad.models.cloud_resource_inventory_secrets_config import CloudResourceInventorySecretsConfig as CloudResourceInventorySecretsConfig
 from monad.models.cloud_resource_inventory_settings_config import CloudResourceInventorySettingsConfig as CloudResourceInventorySettingsConfig
 from monad.models.cloudflare_ddos_attack_analytics_secrets_config import CloudflareDdosAttackAnalyticsSecretsConfig as CloudflareDdosAttackAnalyticsSecretsConfig
@@ -897,8 +889,6 @@ from monad.models.github_actions_workflow_logs_webhook_repository_scope import G
 from monad.models.github_actions_workflow_logs_webhook_scope_config import GithubActionsWorkflowLogsWebhookScopeConfig as GithubActionsWorkflowLogsWebhookScopeConfig
 from monad.models.github_actions_workflow_logs_webhook_settings_config import GithubActionsWorkflowLogsWebhookSettingsConfig as GithubActionsWorkflowLogsWebhookSettingsConfig
 from monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common_auth_config import GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig as GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
-from monad.models.gke_audit_logs_secrets_config import GkeAuditLogsSecretsConfig as GkeAuditLogsSecretsConfig
-from monad.models.gke_audit_logs_settings_config import GkeAuditLogsSettingsConfig as GkeAuditLogsSettingsConfig
 from monad.models.google_cloud_storage_output_secrets_config import GoogleCloudStorageOutputSecretsConfig as GoogleCloudStorageOutputSecretsConfig
 from monad.models.google_cloud_storage_output_settings_config import GoogleCloudStorageOutputSettingsConfig as GoogleCloudStorageOutputSettingsConfig
 from monad.models.google_cloud_storage_secrets_config import GoogleCloudStorageSecretsConfig as GoogleCloudStorageSecretsConfig
@@ -947,8 +937,6 @@ from monad.models.kvlookup_get_metadata_response import KvlookupGetMetadataRespo
 from monad.models.leafconditions_info import LeafconditionsInfo as LeafconditionsInfo
 from monad.models.log_analytics_query_secrets_config import LogAnalyticsQuerySecretsConfig as LogAnalyticsQuerySecretsConfig
 from monad.models.log_analytics_query_settings_config import LogAnalyticsQuerySettingsConfig as LogAnalyticsQuerySettingsConfig
-from monad.models.looker_audit_logs_secrets_config import LookerAuditLogsSecretsConfig as LookerAuditLogsSecretsConfig
-from monad.models.looker_audit_logs_settings_config import LookerAuditLogsSettingsConfig as LookerAuditLogsSettingsConfig
 from monad.models.mask_arguments_config import MaskArgumentsConfig as MaskArgumentsConfig
 from monad.models.mask_deterministic_variant import MaskDeterministicVariant as MaskDeterministicVariant
 from monad.models.mask_mode_config import MaskModeConfig as MaskModeConfig

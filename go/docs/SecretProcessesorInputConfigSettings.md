@@ -53,9 +53,6 @@ Name | Type | Description | Notes
 **Result** | Pointer to [**[]WizResult**](WizResult.md) | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. | [optional] 
 **Severity** | Pointer to **string** |  | [optional] 
 **Status** | Pointer to [**[]WizStatus**](WizStatus.md) | Status types for Wiz. Ex: &#39;OPEN&#39;, &#39;RESOLVED&#39;. | [optional] 
-**EnableProtoPayloadParsing** | Pointer to **bool** | Enables automatic parsing of embedded protocol buffer payloads within the input. | [optional] 
-**Filter** | Pointer to **string** | The filter to apply to the logs. | [optional] 
-**ResourceNames** | Pointer to **[]string** | The resources to query logs from. | [optional] 
 **CloudPlatform** | Pointer to [**[]WizCloudPlatform**](WizCloudPlatform.md) | Cloud Platform types for Wiz. Ex: &#39;AWS&#39;, &#39;AZURE&#39;, &#39;GCP&#39;. | [optional] 
 **EntityType** | [**[]WizEntityType**](WizEntityType.md) | Entity types for Wiz. | 
 **FullSnapshot** | Pointer to **bool** | Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync. | [optional] 
@@ -74,11 +71,9 @@ Name | Type | Description | Notes
 **AuthConfig** | Pointer to [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
 **Scope** | Pointer to [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  | [optional] 
 **WebhookSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**ClusterName** | **string** | The name of the GKE cluster. | 
-**Location** | **string** | The GCP location (region or zone) where the GKE cluster runs, e.g. us-central1. | 
-**ProjectId** | **string** | The Google Cloud project ID to use | 
 **BucketName** | **string** | The name of the Google Cloud Storage bucket to use | 
 **Cron** | Pointer to **string** | Optional cron schedule to control polling cadence. Blank keeps the default continuous polling. | [optional] 
+**ProjectId** | **string** | The Google Cloud project ID to use | 
 **AuthType** | Pointer to **string** | Authentication type (service_account or oauth) | [optional] 
 **Email** | Pointer to **string** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
 **AuditLogTypes** | Pointer to **[]string** | Filter audit logs by type(s). Available types: approval_requests, devices, endpoints, extensions, firewall. Leave empty to fetch all types. | [optional] 
@@ -86,8 +81,6 @@ Name | Type | Description | Notes
 **IngestionDelay** | Pointer to **int32** | The ingestion delay in seconds for the data source | [optional] 
 **Query** | **string** | The query to run against the Log Analytics workspace | 
 **WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
-**LogCategories** | **[]string** | The audit log categories to ingest. | 
-**ProjectIds** | **[]string** | The GCP project IDs hosting Looker Core instances. | 
 **LogType** | **string** | Which Redshift audit log to ingest. Must be one of the supported log types (connectionlog, userlog). | 
 **Endpoint** | **string** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) | 
 **SkipSslVerification** | Pointer to **bool** | Skip SSL verification for self-signed certificates | [optional] 
@@ -116,7 +109,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, namespace string, orgSlug string, webhookSecret ModelsSecret, clusterName string, location string, projectId string, bucketName string, baseUrl string, query string, workspaceId string, logCategories []string, projectIds []string, logType string, endpoint string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, namespace string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, baseUrl string, query string, workspaceId string, logType string, endpoint string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -1296,81 +1289,6 @@ SetStatus sets Status field to given value.
 
 HasStatus returns a boolean if a field has been set.
 
-### GetEnableProtoPayloadParsing
-
-`func (o *SecretProcessesorInputConfigSettings) GetEnableProtoPayloadParsing() bool`
-
-GetEnableProtoPayloadParsing returns the EnableProtoPayloadParsing field if non-nil, zero value otherwise.
-
-### GetEnableProtoPayloadParsingOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetEnableProtoPayloadParsingOk() (*bool, bool)`
-
-GetEnableProtoPayloadParsingOk returns a tuple with the EnableProtoPayloadParsing field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEnableProtoPayloadParsing
-
-`func (o *SecretProcessesorInputConfigSettings) SetEnableProtoPayloadParsing(v bool)`
-
-SetEnableProtoPayloadParsing sets EnableProtoPayloadParsing field to given value.
-
-### HasEnableProtoPayloadParsing
-
-`func (o *SecretProcessesorInputConfigSettings) HasEnableProtoPayloadParsing() bool`
-
-HasEnableProtoPayloadParsing returns a boolean if a field has been set.
-
-### GetFilter
-
-`func (o *SecretProcessesorInputConfigSettings) GetFilter() string`
-
-GetFilter returns the Filter field if non-nil, zero value otherwise.
-
-### GetFilterOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetFilterOk() (*string, bool)`
-
-GetFilterOk returns a tuple with the Filter field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetFilter
-
-`func (o *SecretProcessesorInputConfigSettings) SetFilter(v string)`
-
-SetFilter sets Filter field to given value.
-
-### HasFilter
-
-`func (o *SecretProcessesorInputConfigSettings) HasFilter() bool`
-
-HasFilter returns a boolean if a field has been set.
-
-### GetResourceNames
-
-`func (o *SecretProcessesorInputConfigSettings) GetResourceNames() []string`
-
-GetResourceNames returns the ResourceNames field if non-nil, zero value otherwise.
-
-### GetResourceNamesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetResourceNamesOk() (*[]string, bool)`
-
-GetResourceNamesOk returns a tuple with the ResourceNames field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetResourceNames
-
-`func (o *SecretProcessesorInputConfigSettings) SetResourceNames(v []string)`
-
-SetResourceNames sets ResourceNames field to given value.
-
-### HasResourceNames
-
-`func (o *SecretProcessesorInputConfigSettings) HasResourceNames() bool`
-
-HasResourceNames returns a boolean if a field has been set.
-
 ### GetCloudPlatform
 
 `func (o *SecretProcessesorInputConfigSettings) GetCloudPlatform() []WizCloudPlatform`
@@ -1791,66 +1709,6 @@ and a boolean to check if the value has been set.
 SetWebhookSecret sets WebhookSecret field to given value.
 
 
-### GetClusterName
-
-`func (o *SecretProcessesorInputConfigSettings) GetClusterName() string`
-
-GetClusterName returns the ClusterName field if non-nil, zero value otherwise.
-
-### GetClusterNameOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetClusterNameOk() (*string, bool)`
-
-GetClusterNameOk returns a tuple with the ClusterName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetClusterName
-
-`func (o *SecretProcessesorInputConfigSettings) SetClusterName(v string)`
-
-SetClusterName sets ClusterName field to given value.
-
-
-### GetLocation
-
-`func (o *SecretProcessesorInputConfigSettings) GetLocation() string`
-
-GetLocation returns the Location field if non-nil, zero value otherwise.
-
-### GetLocationOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetLocationOk() (*string, bool)`
-
-GetLocationOk returns a tuple with the Location field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLocation
-
-`func (o *SecretProcessesorInputConfigSettings) SetLocation(v string)`
-
-SetLocation sets Location field to given value.
-
-
-### GetProjectId
-
-`func (o *SecretProcessesorInputConfigSettings) GetProjectId() string`
-
-GetProjectId returns the ProjectId field if non-nil, zero value otherwise.
-
-### GetProjectIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetProjectIdOk() (*string, bool)`
-
-GetProjectIdOk returns a tuple with the ProjectId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetProjectId
-
-`func (o *SecretProcessesorInputConfigSettings) SetProjectId(v string)`
-
-SetProjectId sets ProjectId field to given value.
-
-
 ### GetBucketName
 
 `func (o *SecretProcessesorInputConfigSettings) GetBucketName() string`
@@ -1895,6 +1753,26 @@ SetCron sets Cron field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasCron() bool`
 
 HasCron returns a boolean if a field has been set.
+
+### GetProjectId
+
+`func (o *SecretProcessesorInputConfigSettings) GetProjectId() string`
+
+GetProjectId returns the ProjectId field if non-nil, zero value otherwise.
+
+### GetProjectIdOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetProjectIdOk() (*string, bool)`
+
+GetProjectIdOk returns a tuple with the ProjectId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectId
+
+`func (o *SecretProcessesorInputConfigSettings) SetProjectId(v string)`
+
+SetProjectId sets ProjectId field to given value.
+
 
 ### GetAuthType
 
@@ -2054,46 +1932,6 @@ and a boolean to check if the value has been set.
 `func (o *SecretProcessesorInputConfigSettings) SetWorkspaceId(v string)`
 
 SetWorkspaceId sets WorkspaceId field to given value.
-
-
-### GetLogCategories
-
-`func (o *SecretProcessesorInputConfigSettings) GetLogCategories() []string`
-
-GetLogCategories returns the LogCategories field if non-nil, zero value otherwise.
-
-### GetLogCategoriesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetLogCategoriesOk() (*[]string, bool)`
-
-GetLogCategoriesOk returns a tuple with the LogCategories field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLogCategories
-
-`func (o *SecretProcessesorInputConfigSettings) SetLogCategories(v []string)`
-
-SetLogCategories sets LogCategories field to given value.
-
-
-### GetProjectIds
-
-`func (o *SecretProcessesorInputConfigSettings) GetProjectIds() []string`
-
-GetProjectIds returns the ProjectIds field if non-nil, zero value otherwise.
-
-### GetProjectIdsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetProjectIdsOk() (*[]string, bool)`
-
-GetProjectIdsOk returns a tuple with the ProjectIds field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetProjectIds
-
-`func (o *SecretProcessesorInputConfigSettings) SetProjectIds(v []string)`
-
-SetProjectIds sets ProjectIds field to given value.
 
 
 ### GetLogType

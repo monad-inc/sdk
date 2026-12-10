@@ -134,11 +134,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 status = [
                     'OPEN'
                     ],
-                enable_proto_payload_parsing = True,
-                filter = '',
-                resource_names = [
-                    ''
-                    ],
                 cloud_platform = [
                     'Alibaba'
                     ],
@@ -207,11 +202,9 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                         shared_with_me = True, ), 
                     updated_at = '', 
                     value = '', ),
-                cluster_name = '',
-                location = '',
-                project_id = '',
                 bucket_name = '',
                 cron = '',
+                project_id = '',
                 auth_type = '',
                 email = '',
                 audit_log_types = [
@@ -221,12 +214,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 ingestion_delay = 56,
                 query = '',
                 workspace_id = '',
-                log_categories = [
-                    ''
-                    ],
-                project_ids = [
-                    ''
-                    ],
                 log_type = 'connectionlog',
                 endpoint = '',
                 skip_ssl_verification = True,
@@ -323,19 +310,11 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                         shared_with_me = True, ), 
                     updated_at = '', 
                     value = '', ),
-                cluster_name = '',
-                location = '',
-                project_id = '',
                 bucket_name = '',
+                project_id = '',
                 base_url = '',
                 query = '',
                 workspace_id = '',
-                log_categories = [
-                    ''
-                    ],
-                project_ids = [
-                    ''
-                    ],
                 log_type = 'connectionlog',
                 endpoint = '',
                 tenant_domain = '',

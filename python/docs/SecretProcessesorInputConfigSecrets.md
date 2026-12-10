@@ -16,8 +16,8 @@ Name | Type | Description | Notes
 **username** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **api_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **api_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**credentials_json** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **api_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**credentials_json** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **oauth_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **twilio_account_sid** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **twilio_auth_token** | [**ModelsSecret**](ModelsSecret.md) |  | 

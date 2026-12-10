@@ -42,7 +42,6 @@ import org.openapitools.client.model.BuildkiteGraphqlInputSettingsConfig;
 import org.openapitools.client.model.CatoNetworksEventsSettingsConfig;
 import org.openapitools.client.model.CisaUserSettingsConfig;
 import org.openapitools.client.model.CloudConfigurationFindingsSettingsConfig;
-import org.openapitools.client.model.CloudLogsSettingsConfig;
 import org.openapitools.client.model.CloudResourceInventorySettingsConfig;
 import org.openapitools.client.model.CloudflareDdosAttackAnalyticsSettingsConfig;
 import org.openapitools.client.model.CloudflareFirewallEventsSettingsConfig;
@@ -57,12 +56,10 @@ import org.openapitools.client.model.FullScansSettingsConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookScopeConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookSettingsConfig;
 import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig;
-import org.openapitools.client.model.GkeAuditLogsSettingsConfig;
 import org.openapitools.client.model.GoogleCloudStorageSettingsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSettingsConfig;
 import org.openapitools.client.model.KoiAuditLogsSettingsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySettingsConfig;
-import org.openapitools.client.model.LookerAuditLogsSettingsConfig;
 import org.openapitools.client.model.ModelsInputRateLimit;
 import org.openapitools.client.model.ModelsSecret;
 import org.openapitools.client.model.MonadGraphqlInputVariable;
@@ -499,30 +496,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'enableProtoPayloadParsing'
-     */
-    @Test
-    public void enableProtoPayloadParsingTest() {
-        // TODO: test enableProtoPayloadParsing
-    }
-
-    /**
-     * Test the property 'filter'
-     */
-    @Test
-    public void filterTest() {
-        // TODO: test filter
-    }
-
-    /**
-     * Test the property 'resourceNames'
-     */
-    @Test
-    public void resourceNamesTest() {
-        // TODO: test resourceNames
-    }
-
-    /**
      * Test the property 'cloudPlatform'
      */
     @Test
@@ -667,30 +640,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'clusterName'
-     */
-    @Test
-    public void clusterNameTest() {
-        // TODO: test clusterName
-    }
-
-    /**
-     * Test the property 'location'
-     */
-    @Test
-    public void locationTest() {
-        // TODO: test location
-    }
-
-    /**
-     * Test the property 'projectId'
-     */
-    @Test
-    public void projectIdTest() {
-        // TODO: test projectId
-    }
-
-    /**
      * Test the property 'bucketName'
      */
     @Test
@@ -704,6 +653,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void cronTest() {
         // TODO: test cron
+    }
+
+    /**
+     * Test the property 'projectId'
+     */
+    @Test
+    public void projectIdTest() {
+        // TODO: test projectId
     }
 
     /**
@@ -760,22 +717,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void workspaceIdTest() {
         // TODO: test workspaceId
-    }
-
-    /**
-     * Test the property 'logCategories'
-     */
-    @Test
-    public void logCategoriesTest() {
-        // TODO: test logCategories
-    }
-
-    /**
-     * Test the property 'projectIds'
-     */
-    @Test
-    public void projectIdsTest() {
-        // TODO: test projectIds
     }
 
     /**

@@ -28,7 +28,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	BuildkiteGraphqlInputSecretsConfig *BuildkiteGraphqlInputSecretsConfig
 	CatoNetworksEventsSecretsConfig *CatoNetworksEventsSecretsConfig
 	CloudConfigurationFindingsSecretsConfig *CloudConfigurationFindingsSecretsConfig
-	CloudLogsSecretsConfig *CloudLogsSecretsConfig
 	CloudResourceInventorySecretsConfig *CloudResourceInventorySecretsConfig
 	CloudflareDdosAttackAnalyticsSecretsConfig *CloudflareDdosAttackAnalyticsSecretsConfig
 	CloudflareFirewallEventsSecretsConfig *CloudflareFirewallEventsSecretsConfig
@@ -39,12 +38,10 @@ type SecretProcessesorInputConfigSecrets struct {
 	DefenderForEndpointAlertsSecretsConfig *DefenderForEndpointAlertsSecretsConfig
 	EndorLabsAuditLogsSecretsConfig *EndorLabsAuditLogsSecretsConfig
 	FullScansSecretsConfig *FullScansSecretsConfig
-	GkeAuditLogsSecretsConfig *GkeAuditLogsSecretsConfig
 	GoogleCloudStorageSecretsConfig *GoogleCloudStorageSecretsConfig
 	GoogleWorkspaceSecretsConfig *GoogleWorkspaceSecretsConfig
 	KoiAuditLogsSecretsConfig *KoiAuditLogsSecretsConfig
 	LogAnalyticsQuerySecretsConfig *LogAnalyticsQuerySecretsConfig
-	LookerAuditLogsSecretsConfig *LookerAuditLogsSecretsConfig
 	ObjectStorageInputSecretsConfig *ObjectStorageInputSecretsConfig
 	OperationLogsSecretsConfig *OperationLogsSecretsConfig
 	PaloAltoDataSecurityAlertsSecretsConfig *PaloAltoDataSecurityAlertsSecretsConfig
@@ -121,13 +118,6 @@ func CloudConfigurationFindingsSecretsConfigAsSecretProcessesorInputConfigSecret
 	}
 }
 
-// CloudLogsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns CloudLogsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func CloudLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *CloudLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		CloudLogsSecretsConfig: v,
-	}
-}
-
 // CloudResourceInventorySecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns CloudResourceInventorySecretsConfig wrapped in SecretProcessesorInputConfigSecrets
 func CloudResourceInventorySecretsConfigAsSecretProcessesorInputConfigSecrets(v *CloudResourceInventorySecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
@@ -198,13 +188,6 @@ func FullScansSecretsConfigAsSecretProcessesorInputConfigSecrets(v *FullScansSec
 	}
 }
 
-// GkeAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns GkeAuditLogsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func GkeAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *GkeAuditLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		GkeAuditLogsSecretsConfig: v,
-	}
-}
-
 // GoogleCloudStorageSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns GoogleCloudStorageSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
 func GoogleCloudStorageSecretsConfigAsSecretProcessesorInputConfigSecrets(v *GoogleCloudStorageSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
@@ -230,13 +213,6 @@ func KoiAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *KoiAuditL
 func LogAnalyticsQuerySecretsConfigAsSecretProcessesorInputConfigSecrets(v *LogAnalyticsQuerySecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		LogAnalyticsQuerySecretsConfig: v,
-	}
-}
-
-// LookerAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns LookerAuditLogsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func LookerAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *LookerAuditLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		LookerAuditLogsSecretsConfig: v,
 	}
 }
 
@@ -475,23 +451,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.CloudConfigurationFindingsSecretsConfig = nil
 	}
 
-	// try to unmarshal data into CloudLogsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.CloudLogsSecretsConfig)
-	if err == nil {
-		jsonCloudLogsSecretsConfig, _ := json.Marshal(dst.CloudLogsSecretsConfig)
-		if string(jsonCloudLogsSecretsConfig) == "{}" { // empty struct
-			dst.CloudLogsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CloudLogsSecretsConfig); err != nil {
-				dst.CloudLogsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CloudLogsSecretsConfig = nil
-	}
-
 	// try to unmarshal data into CloudResourceInventorySecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.CloudResourceInventorySecretsConfig)
 	if err == nil {
@@ -662,23 +621,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.FullScansSecretsConfig = nil
 	}
 
-	// try to unmarshal data into GkeAuditLogsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.GkeAuditLogsSecretsConfig)
-	if err == nil {
-		jsonGkeAuditLogsSecretsConfig, _ := json.Marshal(dst.GkeAuditLogsSecretsConfig)
-		if string(jsonGkeAuditLogsSecretsConfig) == "{}" { // empty struct
-			dst.GkeAuditLogsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.GkeAuditLogsSecretsConfig); err != nil {
-				dst.GkeAuditLogsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.GkeAuditLogsSecretsConfig = nil
-	}
-
 	// try to unmarshal data into GoogleCloudStorageSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.GoogleCloudStorageSecretsConfig)
 	if err == nil {
@@ -745,23 +687,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		}
 	} else {
 		dst.LogAnalyticsQuerySecretsConfig = nil
-	}
-
-	// try to unmarshal data into LookerAuditLogsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.LookerAuditLogsSecretsConfig)
-	if err == nil {
-		jsonLookerAuditLogsSecretsConfig, _ := json.Marshal(dst.LookerAuditLogsSecretsConfig)
-		if string(jsonLookerAuditLogsSecretsConfig) == "{}" { // empty struct
-			dst.LookerAuditLogsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.LookerAuditLogsSecretsConfig); err != nil {
-				dst.LookerAuditLogsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.LookerAuditLogsSecretsConfig = nil
 	}
 
 	// try to unmarshal data into ObjectStorageInputSecretsConfig
@@ -962,7 +887,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.BuildkiteGraphqlInputSecretsConfig = nil
 		dst.CatoNetworksEventsSecretsConfig = nil
 		dst.CloudConfigurationFindingsSecretsConfig = nil
-		dst.CloudLogsSecretsConfig = nil
 		dst.CloudResourceInventorySecretsConfig = nil
 		dst.CloudflareDdosAttackAnalyticsSecretsConfig = nil
 		dst.CloudflareFirewallEventsSecretsConfig = nil
@@ -973,12 +897,10 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.DefenderForEndpointAlertsSecretsConfig = nil
 		dst.EndorLabsAuditLogsSecretsConfig = nil
 		dst.FullScansSecretsConfig = nil
-		dst.GkeAuditLogsSecretsConfig = nil
 		dst.GoogleCloudStorageSecretsConfig = nil
 		dst.GoogleWorkspaceSecretsConfig = nil
 		dst.KoiAuditLogsSecretsConfig = nil
 		dst.LogAnalyticsQuerySecretsConfig = nil
-		dst.LookerAuditLogsSecretsConfig = nil
 		dst.ObjectStorageInputSecretsConfig = nil
 		dst.OperationLogsSecretsConfig = nil
 		dst.PaloAltoDataSecurityAlertsSecretsConfig = nil
@@ -1037,10 +959,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.CloudConfigurationFindingsSecretsConfig)
 	}
 
-	if src.CloudLogsSecretsConfig != nil {
-		return json.Marshal(&src.CloudLogsSecretsConfig)
-	}
-
 	if src.CloudResourceInventorySecretsConfig != nil {
 		return json.Marshal(&src.CloudResourceInventorySecretsConfig)
 	}
@@ -1081,10 +999,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.FullScansSecretsConfig)
 	}
 
-	if src.GkeAuditLogsSecretsConfig != nil {
-		return json.Marshal(&src.GkeAuditLogsSecretsConfig)
-	}
-
 	if src.GoogleCloudStorageSecretsConfig != nil {
 		return json.Marshal(&src.GoogleCloudStorageSecretsConfig)
 	}
@@ -1099,10 +1013,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.LogAnalyticsQuerySecretsConfig != nil {
 		return json.Marshal(&src.LogAnalyticsQuerySecretsConfig)
-	}
-
-	if src.LookerAuditLogsSecretsConfig != nil {
-		return json.Marshal(&src.LookerAuditLogsSecretsConfig)
 	}
 
 	if src.ObjectStorageInputSecretsConfig != nil {
@@ -1193,10 +1103,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.CloudConfigurationFindingsSecretsConfig
 	}
 
-	if obj.CloudLogsSecretsConfig != nil {
-		return obj.CloudLogsSecretsConfig
-	}
-
 	if obj.CloudResourceInventorySecretsConfig != nil {
 		return obj.CloudResourceInventorySecretsConfig
 	}
@@ -1237,10 +1143,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.FullScansSecretsConfig
 	}
 
-	if obj.GkeAuditLogsSecretsConfig != nil {
-		return obj.GkeAuditLogsSecretsConfig
-	}
-
 	if obj.GoogleCloudStorageSecretsConfig != nil {
 		return obj.GoogleCloudStorageSecretsConfig
 	}
@@ -1255,10 +1157,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 
 	if obj.LogAnalyticsQuerySecretsConfig != nil {
 		return obj.LogAnalyticsQuerySecretsConfig
-	}
-
-	if obj.LookerAuditLogsSecretsConfig != nil {
-		return obj.LookerAuditLogsSecretsConfig
 	}
 
 	if obj.ObjectStorageInputSecretsConfig != nil {
@@ -1347,10 +1245,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 		return *obj.CloudConfigurationFindingsSecretsConfig
 	}
 
-	if obj.CloudLogsSecretsConfig != nil {
-		return *obj.CloudLogsSecretsConfig
-	}
-
 	if obj.CloudResourceInventorySecretsConfig != nil {
 		return *obj.CloudResourceInventorySecretsConfig
 	}
@@ -1391,10 +1285,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 		return *obj.FullScansSecretsConfig
 	}
 
-	if obj.GkeAuditLogsSecretsConfig != nil {
-		return *obj.GkeAuditLogsSecretsConfig
-	}
-
 	if obj.GoogleCloudStorageSecretsConfig != nil {
 		return *obj.GoogleCloudStorageSecretsConfig
 	}
@@ -1409,10 +1299,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.LogAnalyticsQuerySecretsConfig != nil {
 		return *obj.LogAnalyticsQuerySecretsConfig
-	}
-
-	if obj.LookerAuditLogsSecretsConfig != nil {
-		return *obj.LookerAuditLogsSecretsConfig
 	}
 
 	if obj.ObjectStorageInputSecretsConfig != nil {
