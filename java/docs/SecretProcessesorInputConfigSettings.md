@@ -60,10 +60,9 @@
 |**entityType** | **List&lt;WizEntityType&gt;** | Entity types for Wiz. |  |
 |**fullSnapshot** | **Boolean** | Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync. |  [optional] |
 |**interval** | **Integer** | Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes. |  [optional] |
-|**includeBotFields** | **Boolean** | Include Bot Management fields (requires Enterprise plan with Bot Management add-on) |  [optional] |
+|**fields** | **List&lt;String&gt;** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. |  [optional] |
 |**lookbackDuration** | **String** | Initial lookback duration for first sync (e.g., \&quot;24h\&quot;, \&quot;168h\&quot;). Respects API retention limits. |  [optional] |
 |**zoneId** | **String** | Cloudflare Zone ID |  [optional] |
-|**fields** | **List&lt;String&gt;** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. |  [optional] |
 |**filterMyScans** | **Boolean** | Filter to only show scans created by the current API token |  [optional] |
 |**apiKeyId** | **String** | API Key ID for authentication |  |
 |**domainName** | **String** | Domain name of the Cortex XSOAR instance |  |

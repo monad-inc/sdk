@@ -44,8 +44,6 @@ import org.openapitools.client.model.CatoNetworksEventsSettingsConfig;
 import org.openapitools.client.model.CisaUserSettingsConfig;
 import org.openapitools.client.model.CloudConfigurationFindingsSettingsConfig;
 import org.openapitools.client.model.CloudResourceInventorySettingsConfig;
-import org.openapitools.client.model.CloudflareDdosAttackAnalyticsSettingsConfig;
-import org.openapitools.client.model.CloudflareFirewallEventsSettingsConfig;
 import org.openapitools.client.model.CloudflareHttpRequestsSettingsConfig;
 import org.openapitools.client.model.CloudflareUrlScannerSettingsConfig;
 import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSettingsConfig;
@@ -148,8 +146,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             final TypeAdapter<CisaUserSettingsConfig> adapterCisaUserSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CisaUserSettingsConfig.class));
             final TypeAdapter<CloudConfigurationFindingsSettingsConfig> adapterCloudConfigurationFindingsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudConfigurationFindingsSettingsConfig.class));
             final TypeAdapter<CloudResourceInventorySettingsConfig> adapterCloudResourceInventorySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudResourceInventorySettingsConfig.class));
-            final TypeAdapter<CloudflareDdosAttackAnalyticsSettingsConfig> adapterCloudflareDdosAttackAnalyticsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareDdosAttackAnalyticsSettingsConfig.class));
-            final TypeAdapter<CloudflareFirewallEventsSettingsConfig> adapterCloudflareFirewallEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareFirewallEventsSettingsConfig.class));
             final TypeAdapter<CloudflareHttpRequestsSettingsConfig> adapterCloudflareHttpRequestsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareHttpRequestsSettingsConfig.class));
             final TypeAdapter<CloudflareUrlScannerSettingsConfig> adapterCloudflareUrlScannerSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareUrlScannerSettingsConfig.class));
             final TypeAdapter<CloudflareZeroTrustAccessRequestsSettingsConfig> adapterCloudflareZeroTrustAccessRequestsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareZeroTrustAccessRequestsSettingsConfig.class));
@@ -278,18 +274,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                     // check if the actual instance is of the type `CloudResourceInventorySettingsConfig`
                     if (value.getActualInstance() instanceof CloudResourceInventorySettingsConfig) {
                         JsonElement element = adapterCloudResourceInventorySettingsConfig.toJsonTree((CloudResourceInventorySettingsConfig)value.getActualInstance());
-                        elementAdapter.write(out, element);
-                        return;
-                    }
-                    // check if the actual instance is of the type `CloudflareDdosAttackAnalyticsSettingsConfig`
-                    if (value.getActualInstance() instanceof CloudflareDdosAttackAnalyticsSettingsConfig) {
-                        JsonElement element = adapterCloudflareDdosAttackAnalyticsSettingsConfig.toJsonTree((CloudflareDdosAttackAnalyticsSettingsConfig)value.getActualInstance());
-                        elementAdapter.write(out, element);
-                        return;
-                    }
-                    // check if the actual instance is of the type `CloudflareFirewallEventsSettingsConfig`
-                    if (value.getActualInstance() instanceof CloudflareFirewallEventsSettingsConfig) {
-                        JsonElement element = adapterCloudflareFirewallEventsSettingsConfig.toJsonTree((CloudflareFirewallEventsSettingsConfig)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -443,7 +427,7 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig");
                 }
 
                 @Override
@@ -646,30 +630,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudResourceInventorySettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'CloudResourceInventorySettingsConfig'", e);
-                    }
-                    // deserialize CloudflareDdosAttackAnalyticsSettingsConfig
-                    try {
-                        // validate the JSON object to see if any exception is thrown
-                        CloudflareDdosAttackAnalyticsSettingsConfig.validateJsonElement(jsonElement);
-                        actualAdapter = adapterCloudflareDdosAttackAnalyticsSettingsConfig;
-                        match++;
-                        log.log(Level.FINER, "Input data matches schema 'CloudflareDdosAttackAnalyticsSettingsConfig'");
-                    } catch (Exception e) {
-                        // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareDdosAttackAnalyticsSettingsConfig failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'CloudflareDdosAttackAnalyticsSettingsConfig'", e);
-                    }
-                    // deserialize CloudflareFirewallEventsSettingsConfig
-                    try {
-                        // validate the JSON object to see if any exception is thrown
-                        CloudflareFirewallEventsSettingsConfig.validateJsonElement(jsonElement);
-                        actualAdapter = adapterCloudflareFirewallEventsSettingsConfig;
-                        match++;
-                        log.log(Level.FINER, "Input data matches schema 'CloudflareFirewallEventsSettingsConfig'");
-                    } catch (Exception e) {
-                        // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareFirewallEventsSettingsConfig failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'CloudflareFirewallEventsSettingsConfig'", e);
                     }
                     // deserialize CloudflareHttpRequestsSettingsConfig
                     try {
@@ -1016,8 +976,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
         schemas.put("CisaUserSettingsConfig", CisaUserSettingsConfig.class);
         schemas.put("CloudConfigurationFindingsSettingsConfig", CloudConfigurationFindingsSettingsConfig.class);
         schemas.put("CloudResourceInventorySettingsConfig", CloudResourceInventorySettingsConfig.class);
-        schemas.put("CloudflareDdosAttackAnalyticsSettingsConfig", CloudflareDdosAttackAnalyticsSettingsConfig.class);
-        schemas.put("CloudflareFirewallEventsSettingsConfig", CloudflareFirewallEventsSettingsConfig.class);
         schemas.put("CloudflareHttpRequestsSettingsConfig", CloudflareHttpRequestsSettingsConfig.class);
         schemas.put("CloudflareUrlScannerSettingsConfig", CloudflareUrlScannerSettingsConfig.class);
         schemas.put("CloudflareZeroTrustAccessRequestsSettingsConfig", CloudflareZeroTrustAccessRequestsSettingsConfig.class);
@@ -1053,7 +1011,7 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig
+     * AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -1135,16 +1093,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
         }
 
         if (instance instanceof CloudResourceInventorySettingsConfig) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (instance instanceof CloudflareDdosAttackAnalyticsSettingsConfig) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (instance instanceof CloudflareFirewallEventsSettingsConfig) {
             super.setActualInstance(instance);
             return;
         }
@@ -1274,14 +1222,14 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig");
+        throw new RuntimeException("Invalid instance type. Must be AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig
+     * AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig
      *
-     * @return The actual instance (AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig)
+     * @return The actual instance (AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -1479,30 +1427,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     @SuppressWarnings("unchecked")
     public CloudResourceInventorySettingsConfig getCloudResourceInventorySettingsConfig() throws ClassCastException {
         return (CloudResourceInventorySettingsConfig)super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `CloudflareDdosAttackAnalyticsSettingsConfig`. If the actual instance is not `CloudflareDdosAttackAnalyticsSettingsConfig`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `CloudflareDdosAttackAnalyticsSettingsConfig`
-     * @throws ClassCastException if the instance is not `CloudflareDdosAttackAnalyticsSettingsConfig`
-     */
-    @SuppressWarnings("unchecked")
-    public CloudflareDdosAttackAnalyticsSettingsConfig getCloudflareDdosAttackAnalyticsSettingsConfig() throws ClassCastException {
-        return (CloudflareDdosAttackAnalyticsSettingsConfig)super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `CloudflareFirewallEventsSettingsConfig`. If the actual instance is not `CloudflareFirewallEventsSettingsConfig`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `CloudflareFirewallEventsSettingsConfig`
-     * @throws ClassCastException if the instance is not `CloudflareFirewallEventsSettingsConfig`
-     */
-    @SuppressWarnings("unchecked")
-    public CloudflareFirewallEventsSettingsConfig getCloudflareFirewallEventsSettingsConfig() throws ClassCastException {
-        return (CloudflareFirewallEventsSettingsConfig)super.getActualInstance();
     }
 
     /**
@@ -1943,22 +1867,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudResourceInventorySettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with CloudflareDdosAttackAnalyticsSettingsConfig
-        try {
-            CloudflareDdosAttackAnalyticsSettingsConfig.validateJsonElement(jsonElement);
-            validCount++;
-        } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareDdosAttackAnalyticsSettingsConfig failed with `%s`.", e.getMessage()));
-            // continue to the next one
-        }
-        // validate the json string with CloudflareFirewallEventsSettingsConfig
-        try {
-            CloudflareFirewallEventsSettingsConfig.validateJsonElement(jsonElement);
-            validCount++;
-        } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareFirewallEventsSettingsConfig failed with `%s`.", e.getMessage()));
-            // continue to the next one
-        }
         // validate the json string with CloudflareHttpRequestsSettingsConfig
         try {
             CloudflareHttpRequestsSettingsConfig.validateJsonElement(jsonElement);
@@ -2163,7 +2071,7 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

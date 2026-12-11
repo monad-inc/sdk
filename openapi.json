@@ -1249,70 +1249,6 @@
                 ],
                 "type": "object"
             },
-            "cloudflare_ddos_attack_analytics.SecretsConfig": {
-                "description": "Cloudflare DDoS Attack Analytics secrets",
-                "properties": {
-                    "api_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "cloudflare_ddos_attack_analytics.SettingsConfig": {
-                "description": "Cloudflare DDoS Attack Analytics settings",
-                "properties": {
-                    "account_id": {
-                        "description": "Cloudflare Account ID",
-                        "type": "string"
-                    },
-                    "backfill_start_time": {
-                        "description": "The date to start fetching data from (RFC3339 format). If not specified, fetches all available data within API retention limits.",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
-            "cloudflare_firewall_events.SecretsConfig": {
-                "description": "Cloudflare Firewall Events secrets",
-                "properties": {
-                    "api_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "cloudflare_firewall_events.SettingsConfig": {
-                "description": "Cloudflare Firewall Events settings",
-                "properties": {
-                    "include_bot_fields": {
-                        "description": "Include Bot Management fields (requires Enterprise plan with Bot Management add-on)",
-                        "type": "boolean"
-                    },
-                    "lookback_duration": {
-                        "description": "Initial lookback duration for first sync (e.g., \"24h\", \"168h\"). Respects API retention limits.",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    },
-                    "zone_id": {
-                        "description": "Cloudflare Zone ID",
-                        "type": "string"
-                    }
-                },
-                "type": "object"
-            },
             "cloudflare_http_requests.SecretsConfig": {
                 "description": "Cloudflare HTTP Requests secrets",
                 "properties": {
@@ -10399,12 +10335,6 @@
                                 "$ref": "#/components/schemas/cloud_resource_inventory.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/cloudflare_ddos_attack_analytics.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloudflare_firewall_events.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/cloudflare_http_requests.SecretsConfig"
                             },
                             {
@@ -10523,12 +10453,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/cloud_resource_inventory.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloudflare_ddos_attack_analytics.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloudflare_firewall_events.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/cloudflare_http_requests.SettingsConfig"

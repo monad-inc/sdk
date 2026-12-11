@@ -57,10 +57,9 @@ Name | Type | Description | Notes
 **EntityType** | [**[]WizEntityType**](WizEntityType.md) | Entity types for Wiz. | 
 **FullSnapshot** | Pointer to **bool** | Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync. | [optional] 
 **Interval** | Pointer to **int32** | Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes. | [optional] 
-**IncludeBotFields** | Pointer to **bool** | Include Bot Management fields (requires Enterprise plan with Bot Management add-on) | [optional] 
+**Fields** | Pointer to **[]string** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. | [optional] 
 **LookbackDuration** | Pointer to **string** | Initial lookback duration for first sync (e.g., \&quot;24h\&quot;, \&quot;168h\&quot;). Respects API retention limits. | [optional] 
 **ZoneId** | Pointer to **string** | Cloudflare Zone ID | [optional] 
-**Fields** | Pointer to **[]string** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. | [optional] 
 **FilterMyScans** | Pointer to **bool** | Filter to only show scans created by the current API token | [optional] 
 **ApiKeyId** | **string** | API Key ID for authentication | 
 **DomainName** | **string** | Domain name of the Cortex XSOAR instance | 
@@ -1381,30 +1380,30 @@ SetInterval sets Interval field to given value.
 
 HasInterval returns a boolean if a field has been set.
 
-### GetIncludeBotFields
+### GetFields
 
-`func (o *SecretProcessesorInputConfigSettings) GetIncludeBotFields() bool`
+`func (o *SecretProcessesorInputConfigSettings) GetFields() []string`
 
-GetIncludeBotFields returns the IncludeBotFields field if non-nil, zero value otherwise.
+GetFields returns the Fields field if non-nil, zero value otherwise.
 
-### GetIncludeBotFieldsOk
+### GetFieldsOk
 
-`func (o *SecretProcessesorInputConfigSettings) GetIncludeBotFieldsOk() (*bool, bool)`
+`func (o *SecretProcessesorInputConfigSettings) GetFieldsOk() (*[]string, bool)`
 
-GetIncludeBotFieldsOk returns a tuple with the IncludeBotFields field if it's non-nil, zero value otherwise
+GetFieldsOk returns a tuple with the Fields field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetIncludeBotFields
+### SetFields
 
-`func (o *SecretProcessesorInputConfigSettings) SetIncludeBotFields(v bool)`
+`func (o *SecretProcessesorInputConfigSettings) SetFields(v []string)`
 
-SetIncludeBotFields sets IncludeBotFields field to given value.
+SetFields sets Fields field to given value.
 
-### HasIncludeBotFields
+### HasFields
 
-`func (o *SecretProcessesorInputConfigSettings) HasIncludeBotFields() bool`
+`func (o *SecretProcessesorInputConfigSettings) HasFields() bool`
 
-HasIncludeBotFields returns a boolean if a field has been set.
+HasFields returns a boolean if a field has been set.
 
 ### GetLookbackDuration
 
@@ -1455,31 +1454,6 @@ SetZoneId sets ZoneId field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasZoneId() bool`
 
 HasZoneId returns a boolean if a field has been set.
-
-### GetFields
-
-`func (o *SecretProcessesorInputConfigSettings) GetFields() []string`
-
-GetFields returns the Fields field if non-nil, zero value otherwise.
-
-### GetFieldsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetFieldsOk() (*[]string, bool)`
-
-GetFieldsOk returns a tuple with the Fields field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetFields
-
-`func (o *SecretProcessesorInputConfigSettings) SetFields(v []string)`
-
-SetFields sets Fields field to given value.
-
-### HasFields
-
-`func (o *SecretProcessesorInputConfigSettings) HasFields() bool`
-
-HasFields returns a boolean if a field has been set.
 
 ### GetFilterMyScans
 

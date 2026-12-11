@@ -43,8 +43,6 @@ import org.openapitools.client.model.CatoNetworksEventsSettingsConfig;
 import org.openapitools.client.model.CisaUserSettingsConfig;
 import org.openapitools.client.model.CloudConfigurationFindingsSettingsConfig;
 import org.openapitools.client.model.CloudResourceInventorySettingsConfig;
-import org.openapitools.client.model.CloudflareDdosAttackAnalyticsSettingsConfig;
-import org.openapitools.client.model.CloudflareFirewallEventsSettingsConfig;
 import org.openapitools.client.model.CloudflareHttpRequestsSettingsConfig;
 import org.openapitools.client.model.CloudflareUrlScannerSettingsConfig;
 import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSettingsConfig;
@@ -525,11 +523,11 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'includeBotFields'
+     * Test the property 'fields'
      */
     @Test
-    public void includeBotFieldsTest() {
-        // TODO: test includeBotFields
+    public void fieldsTest() {
+        // TODO: test fields
     }
 
     /**
@@ -546,14 +544,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void zoneIdTest() {
         // TODO: test zoneId
-    }
-
-    /**
-     * Test the property 'fields'
-     */
-    @Test
-    public void fieldsTest() {
-        // TODO: test fields
     }
 
     /**

@@ -142,12 +142,11 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     ],
                 full_snapshot = True,
                 interval = 56,
-                include_bot_fields = True,
-                lookback_duration = '',
-                zone_id = '',
                 fields = [
                     ''
                     ],
+                lookback_duration = '',
+                zone_id = '',
                 filter_my_scans = True,
                 api_key_id = '',
                 domain_name = '',

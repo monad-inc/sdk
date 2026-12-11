@@ -35,8 +35,6 @@ type SecretProcessesorInputConfigSettings struct {
 	CisaUserSettingsConfig *CisaUserSettingsConfig
 	CloudConfigurationFindingsSettingsConfig *CloudConfigurationFindingsSettingsConfig
 	CloudResourceInventorySettingsConfig *CloudResourceInventorySettingsConfig
-	CloudflareDdosAttackAnalyticsSettingsConfig *CloudflareDdosAttackAnalyticsSettingsConfig
-	CloudflareFirewallEventsSettingsConfig *CloudflareFirewallEventsSettingsConfig
 	CloudflareHttpRequestsSettingsConfig *CloudflareHttpRequestsSettingsConfig
 	CloudflareUrlScannerSettingsConfig *CloudflareUrlScannerSettingsConfig
 	CloudflareZeroTrustAccessRequestsSettingsConfig *CloudflareZeroTrustAccessRequestsSettingsConfig
@@ -173,20 +171,6 @@ func CloudConfigurationFindingsSettingsConfigAsSecretProcessesorInputConfigSetti
 func CloudResourceInventorySettingsConfigAsSecretProcessesorInputConfigSettings(v *CloudResourceInventorySettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		CloudResourceInventorySettingsConfig: v,
-	}
-}
-
-// CloudflareDdosAttackAnalyticsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns CloudflareDdosAttackAnalyticsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func CloudflareDdosAttackAnalyticsSettingsConfigAsSecretProcessesorInputConfigSettings(v *CloudflareDdosAttackAnalyticsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		CloudflareDdosAttackAnalyticsSettingsConfig: v,
-	}
-}
-
-// CloudflareFirewallEventsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns CloudflareFirewallEventsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func CloudflareFirewallEventsSettingsConfigAsSecretProcessesorInputConfigSettings(v *CloudflareFirewallEventsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		CloudflareFirewallEventsSettingsConfig: v,
 	}
 }
 
@@ -642,40 +626,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.CloudResourceInventorySettingsConfig = nil
 	}
 
-	// try to unmarshal data into CloudflareDdosAttackAnalyticsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.CloudflareDdosAttackAnalyticsSettingsConfig)
-	if err == nil {
-		jsonCloudflareDdosAttackAnalyticsSettingsConfig, _ := json.Marshal(dst.CloudflareDdosAttackAnalyticsSettingsConfig)
-		if string(jsonCloudflareDdosAttackAnalyticsSettingsConfig) == "{}" { // empty struct
-			dst.CloudflareDdosAttackAnalyticsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CloudflareDdosAttackAnalyticsSettingsConfig); err != nil {
-				dst.CloudflareDdosAttackAnalyticsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CloudflareDdosAttackAnalyticsSettingsConfig = nil
-	}
-
-	// try to unmarshal data into CloudflareFirewallEventsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.CloudflareFirewallEventsSettingsConfig)
-	if err == nil {
-		jsonCloudflareFirewallEventsSettingsConfig, _ := json.Marshal(dst.CloudflareFirewallEventsSettingsConfig)
-		if string(jsonCloudflareFirewallEventsSettingsConfig) == "{}" { // empty struct
-			dst.CloudflareFirewallEventsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CloudflareFirewallEventsSettingsConfig); err != nil {
-				dst.CloudflareFirewallEventsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CloudflareFirewallEventsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into CloudflareHttpRequestsSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.CloudflareHttpRequestsSettingsConfig)
 	if err == nil {
@@ -1119,8 +1069,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.CisaUserSettingsConfig = nil
 		dst.CloudConfigurationFindingsSettingsConfig = nil
 		dst.CloudResourceInventorySettingsConfig = nil
-		dst.CloudflareDdosAttackAnalyticsSettingsConfig = nil
-		dst.CloudflareFirewallEventsSettingsConfig = nil
 		dst.CloudflareHttpRequestsSettingsConfig = nil
 		dst.CloudflareUrlScannerSettingsConfig = nil
 		dst.CloudflareZeroTrustAccessRequestsSettingsConfig = nil
@@ -1219,14 +1167,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.CloudResourceInventorySettingsConfig != nil {
 		return json.Marshal(&src.CloudResourceInventorySettingsConfig)
-	}
-
-	if src.CloudflareDdosAttackAnalyticsSettingsConfig != nil {
-		return json.Marshal(&src.CloudflareDdosAttackAnalyticsSettingsConfig)
-	}
-
-	if src.CloudflareFirewallEventsSettingsConfig != nil {
-		return json.Marshal(&src.CloudflareFirewallEventsSettingsConfig)
 	}
 
 	if src.CloudflareHttpRequestsSettingsConfig != nil {
@@ -1401,14 +1341,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.CloudResourceInventorySettingsConfig
 	}
 
-	if obj.CloudflareDdosAttackAnalyticsSettingsConfig != nil {
-		return obj.CloudflareDdosAttackAnalyticsSettingsConfig
-	}
-
-	if obj.CloudflareFirewallEventsSettingsConfig != nil {
-		return obj.CloudflareFirewallEventsSettingsConfig
-	}
-
 	if obj.CloudflareHttpRequestsSettingsConfig != nil {
 		return obj.CloudflareHttpRequestsSettingsConfig
 	}
@@ -1577,14 +1509,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.CloudResourceInventorySettingsConfig != nil {
 		return *obj.CloudResourceInventorySettingsConfig
-	}
-
-	if obj.CloudflareDdosAttackAnalyticsSettingsConfig != nil {
-		return *obj.CloudflareDdosAttackAnalyticsSettingsConfig
-	}
-
-	if obj.CloudflareFirewallEventsSettingsConfig != nil {
-		return *obj.CloudflareFirewallEventsSettingsConfig
 	}
 
 	if obj.CloudflareHttpRequestsSettingsConfig != nil {

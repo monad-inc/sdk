@@ -128,10 +128,6 @@ __all__ = [
     "CloudConfigurationFindingsSettingsConfig",
     "CloudResourceInventorySecretsConfig",
     "CloudResourceInventorySettingsConfig",
-    "CloudflareDdosAttackAnalyticsSecretsConfig",
-    "CloudflareDdosAttackAnalyticsSettingsConfig",
-    "CloudflareFirewallEventsSecretsConfig",
-    "CloudflareFirewallEventsSettingsConfig",
     "CloudflareHttpRequestsSecretsConfig",
     "CloudflareHttpRequestsSettingsConfig",
     "CloudflareUrlScannerSecretsConfig",
@@ -778,10 +774,6 @@ from monad.models.cloud_configuration_findings_secrets_config import CloudConfig
 from monad.models.cloud_configuration_findings_settings_config import CloudConfigurationFindingsSettingsConfig as CloudConfigurationFindingsSettingsConfig
 from monad.models.cloud_resource_inventory_secrets_config import CloudResourceInventorySecretsConfig as CloudResourceInventorySecretsConfig
 from monad.models.cloud_resource_inventory_settings_config import CloudResourceInventorySettingsConfig as CloudResourceInventorySettingsConfig
-from monad.models.cloudflare_ddos_attack_analytics_secrets_config import CloudflareDdosAttackAnalyticsSecretsConfig as CloudflareDdosAttackAnalyticsSecretsConfig
-from monad.models.cloudflare_ddos_attack_analytics_settings_config import CloudflareDdosAttackAnalyticsSettingsConfig as CloudflareDdosAttackAnalyticsSettingsConfig
-from monad.models.cloudflare_firewall_events_secrets_config import CloudflareFirewallEventsSecretsConfig as CloudflareFirewallEventsSecretsConfig
-from monad.models.cloudflare_firewall_events_settings_config import CloudflareFirewallEventsSettingsConfig as CloudflareFirewallEventsSettingsConfig
 from monad.models.cloudflare_http_requests_secrets_config import CloudflareHttpRequestsSecretsConfig as CloudflareHttpRequestsSecretsConfig
 from monad.models.cloudflare_http_requests_settings_config import CloudflareHttpRequestsSettingsConfig as CloudflareHttpRequestsSettingsConfig
 from monad.models.cloudflare_url_scanner_secrets_config import CloudflareUrlScannerSecretsConfig as CloudflareUrlScannerSecretsConfig

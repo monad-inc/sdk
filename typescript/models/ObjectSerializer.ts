@@ -54,10 +54,6 @@ export * from '../models/CloudConfigurationFindingsSecretsConfig';
 export * from '../models/CloudConfigurationFindingsSettingsConfig';
 export * from '../models/CloudResourceInventorySecretsConfig';
 export * from '../models/CloudResourceInventorySettingsConfig';
-export * from '../models/CloudflareDdosAttackAnalyticsSecretsConfig';
-export * from '../models/CloudflareDdosAttackAnalyticsSettingsConfig';
-export * from '../models/CloudflareFirewallEventsSecretsConfig';
-export * from '../models/CloudflareFirewallEventsSettingsConfig';
 export * from '../models/CloudflareHttpRequestsSecretsConfig';
 export * from '../models/CloudflareHttpRequestsSettingsConfig';
 export * from '../models/CloudflareUrlScannerSecretsConfig';
@@ -645,10 +641,6 @@ import { CloudConfigurationFindingsSecretsConfig } from '../models/CloudConfigur
 import { CloudConfigurationFindingsSettingsConfig } from '../models/CloudConfigurationFindingsSettingsConfig';
 import { CloudResourceInventorySecretsConfig } from '../models/CloudResourceInventorySecretsConfig';
 import { CloudResourceInventorySettingsConfig } from '../models/CloudResourceInventorySettingsConfig';
-import { CloudflareDdosAttackAnalyticsSecretsConfig } from '../models/CloudflareDdosAttackAnalyticsSecretsConfig';
-import { CloudflareDdosAttackAnalyticsSettingsConfig } from '../models/CloudflareDdosAttackAnalyticsSettingsConfig';
-import { CloudflareFirewallEventsSecretsConfig } from '../models/CloudflareFirewallEventsSecretsConfig';
-import { CloudflareFirewallEventsSettingsConfig } from '../models/CloudflareFirewallEventsSettingsConfig';
 import { CloudflareHttpRequestsSecretsConfig } from '../models/CloudflareHttpRequestsSecretsConfig';
 import { CloudflareHttpRequestsSettingsConfig } from '../models/CloudflareHttpRequestsSettingsConfig';
 import { CloudflareUrlScannerSecretsConfig } from '../models/CloudflareUrlScannerSecretsConfig';
@@ -1327,10 +1319,6 @@ let typeMap: {[index: string]: any} = {
     "CloudConfigurationFindingsSettingsConfig": CloudConfigurationFindingsSettingsConfig,
     "CloudResourceInventorySecretsConfig": CloudResourceInventorySecretsConfig,
     "CloudResourceInventorySettingsConfig": CloudResourceInventorySettingsConfig,
-    "CloudflareDdosAttackAnalyticsSecretsConfig": CloudflareDdosAttackAnalyticsSecretsConfig,
-    "CloudflareDdosAttackAnalyticsSettingsConfig": CloudflareDdosAttackAnalyticsSettingsConfig,
-    "CloudflareFirewallEventsSecretsConfig": CloudflareFirewallEventsSecretsConfig,
-    "CloudflareFirewallEventsSettingsConfig": CloudflareFirewallEventsSettingsConfig,
     "CloudflareHttpRequestsSecretsConfig": CloudflareHttpRequestsSecretsConfig,
     "CloudflareHttpRequestsSettingsConfig": CloudflareHttpRequestsSettingsConfig,
     "CloudflareUrlScannerSecretsConfig": CloudflareUrlScannerSecretsConfig,

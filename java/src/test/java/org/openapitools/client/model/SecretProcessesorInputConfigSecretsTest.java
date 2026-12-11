@@ -31,8 +31,6 @@ import org.openapitools.client.model.BuildkiteGraphqlInputSecretsConfig;
 import org.openapitools.client.model.CatoNetworksEventsSecretsConfig;
 import org.openapitools.client.model.CloudConfigurationFindingsSecretsConfig;
 import org.openapitools.client.model.CloudResourceInventorySecretsConfig;
-import org.openapitools.client.model.CloudflareDdosAttackAnalyticsSecretsConfig;
-import org.openapitools.client.model.CloudflareFirewallEventsSecretsConfig;
 import org.openapitools.client.model.CloudflareHttpRequestsSecretsConfig;
 import org.openapitools.client.model.CloudflareUrlScannerSecretsConfig;
 import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSecretsConfig;
