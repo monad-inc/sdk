@@ -22,17 +22,9 @@
 |**partitionFormat** | [**PartitionFormatEnum**](#PartitionFormatEnum) | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). |  |
 |**prefix** | **String** | Prefix of the audit log keys, up to (but not including) the date partition — e.g. \&quot;AWSLogs/123456789012/redshift/us-east-1\&quot;. If you configured a custom S3 key prefix for audit logging, include it here. |  [optional] |
 |**recordLocation** | **String** | JSONPath location of the records array in the GraphQL response |  [optional] |
-|**region** | **String** | AWS Region of your bucket. |  |
+|**region** | **String** | AWS Region of your bucket. |  [optional] |
 |**roleArn** | **String** | Role ARN to assume when reading from S3. |  [optional] |
 |**schema** | **Set&lt;String&gt;** | Ordered list of column names for headerless delimited files (e.g. PSV). Applies to the \&quot;delimited\&quot; format only; the \&quot;csv\&quot; and \&quot;wsv\&quot; formats always read column names from the first row and ignore this field. |  |
-|**disableBodyInlining** | **Boolean** | Off by default so a zero value inlines bodies. |  [optional] |
-|**maxInlineBodyBytes** | **Integer** | 0 means defaultMaxInlineBodyBytes. |  [optional] |
-|**queueUrl** | **String** |  |  |
-|**useFips** | **Boolean** |  |  [optional] |
-|**usesSns** | **Boolean** |  |  [optional] |
-|**withMetadata** | **Boolean** |  |  [optional] |
-|**chunkingMode** | **AwsSqsS3CloudtrailChunkingMode** |  |  [optional] |
-|**excludeDigestFiles** | **Boolean** | ExcludeDigestFiles skips keys containing \&quot;/CloudTrail-Digest/\&quot; (hash signatures, not events). |  [optional] |
 |**correlationId** | **String** | The correlation ID of the log |  [optional] |
 |**rateLimit** | [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  |  [optional] |
 |**resourceGroupName** | **String** | The name of the resource group containing the virtual network |  [optional] |

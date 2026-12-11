@@ -28,7 +28,7 @@ from pydantic_core import to_jsonable_python
 
 class SqsS3BaseKeyFilter(BaseModel):
     """
-    Optional S3 key filter. nil pointer = no filtering.
+    Optional filter applied to each S3 object key. Useful when a single prefix holds multiple object types distinguished by a token in the file name (e.g. Redshift audit logs: \"connectionlog\" vs \"useractivitylog\"). The \"none\" variant processes every key.
     """ # noqa: E501
     filter: Optional[KeyFilterFilterVariant] = None
     type: KeyFilterKeyFilterType

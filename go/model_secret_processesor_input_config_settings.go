@@ -21,10 +21,6 @@ import (
 type SecretProcessesorInputConfigSettings struct {
 	AksAuditLogsSettingsConfig *AksAuditLogsSettingsConfig
 	AwsS3SettingsConfig *AwsS3SettingsConfig
-	AwsSqsS3BedrockInvocationLogsSettingsConfig *AwsSqsS3BedrockInvocationLogsSettingsConfig
-	AwsSqsS3CloudtrailSettingsConfig *AwsSqsS3CloudtrailSettingsConfig
-	AwsSqsS3GuarddutySettingsConfig *AwsSqsS3GuarddutySettingsConfig
-	Awssqss3SettingsConfig *Awssqss3SettingsConfig
 	AzureActivityLogsSettingsConfig *AzureActivityLogsSettingsConfig
 	AzureBlobStorageSettingsConfig *AzureBlobStorageSettingsConfig
 	AzureVnetFlowLogsSettingsConfig *AzureVnetFlowLogsSettingsConfig
@@ -73,34 +69,6 @@ func AksAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *AksAudi
 func AwsS3SettingsConfigAsSecretProcessesorInputConfigSettings(v *AwsS3SettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		AwsS3SettingsConfig: v,
-	}
-}
-
-// AwsSqsS3BedrockInvocationLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns AwsSqsS3BedrockInvocationLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func AwsSqsS3BedrockInvocationLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *AwsSqsS3BedrockInvocationLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		AwsSqsS3BedrockInvocationLogsSettingsConfig: v,
-	}
-}
-
-// AwsSqsS3CloudtrailSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns AwsSqsS3CloudtrailSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func AwsSqsS3CloudtrailSettingsConfigAsSecretProcessesorInputConfigSettings(v *AwsSqsS3CloudtrailSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		AwsSqsS3CloudtrailSettingsConfig: v,
-	}
-}
-
-// AwsSqsS3GuarddutySettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns AwsSqsS3GuarddutySettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func AwsSqsS3GuarddutySettingsConfigAsSecretProcessesorInputConfigSettings(v *AwsSqsS3GuarddutySettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		AwsSqsS3GuarddutySettingsConfig: v,
-	}
-}
-
-// Awssqss3SettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns Awssqss3SettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func Awssqss3SettingsConfigAsSecretProcessesorInputConfigSettings(v *Awssqss3SettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		Awssqss3SettingsConfig: v,
 	}
 }
 
@@ -386,74 +354,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		}
 	} else {
 		dst.AwsS3SettingsConfig = nil
-	}
-
-	// try to unmarshal data into AwsSqsS3BedrockInvocationLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.AwsSqsS3BedrockInvocationLogsSettingsConfig)
-	if err == nil {
-		jsonAwsSqsS3BedrockInvocationLogsSettingsConfig, _ := json.Marshal(dst.AwsSqsS3BedrockInvocationLogsSettingsConfig)
-		if string(jsonAwsSqsS3BedrockInvocationLogsSettingsConfig) == "{}" { // empty struct
-			dst.AwsSqsS3BedrockInvocationLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.AwsSqsS3BedrockInvocationLogsSettingsConfig); err != nil {
-				dst.AwsSqsS3BedrockInvocationLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.AwsSqsS3BedrockInvocationLogsSettingsConfig = nil
-	}
-
-	// try to unmarshal data into AwsSqsS3CloudtrailSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.AwsSqsS3CloudtrailSettingsConfig)
-	if err == nil {
-		jsonAwsSqsS3CloudtrailSettingsConfig, _ := json.Marshal(dst.AwsSqsS3CloudtrailSettingsConfig)
-		if string(jsonAwsSqsS3CloudtrailSettingsConfig) == "{}" { // empty struct
-			dst.AwsSqsS3CloudtrailSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.AwsSqsS3CloudtrailSettingsConfig); err != nil {
-				dst.AwsSqsS3CloudtrailSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.AwsSqsS3CloudtrailSettingsConfig = nil
-	}
-
-	// try to unmarshal data into AwsSqsS3GuarddutySettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.AwsSqsS3GuarddutySettingsConfig)
-	if err == nil {
-		jsonAwsSqsS3GuarddutySettingsConfig, _ := json.Marshal(dst.AwsSqsS3GuarddutySettingsConfig)
-		if string(jsonAwsSqsS3GuarddutySettingsConfig) == "{}" { // empty struct
-			dst.AwsSqsS3GuarddutySettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.AwsSqsS3GuarddutySettingsConfig); err != nil {
-				dst.AwsSqsS3GuarddutySettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.AwsSqsS3GuarddutySettingsConfig = nil
-	}
-
-	// try to unmarshal data into Awssqss3SettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.Awssqss3SettingsConfig)
-	if err == nil {
-		jsonAwssqss3SettingsConfig, _ := json.Marshal(dst.Awssqss3SettingsConfig)
-		if string(jsonAwssqss3SettingsConfig) == "{}" { // empty struct
-			dst.Awssqss3SettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.Awssqss3SettingsConfig); err != nil {
-				dst.Awssqss3SettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.Awssqss3SettingsConfig = nil
 	}
 
 	// try to unmarshal data into AzureActivityLogsSettingsConfig
@@ -1055,10 +955,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		// reset to nil
 		dst.AksAuditLogsSettingsConfig = nil
 		dst.AwsS3SettingsConfig = nil
-		dst.AwsSqsS3BedrockInvocationLogsSettingsConfig = nil
-		dst.AwsSqsS3CloudtrailSettingsConfig = nil
-		dst.AwsSqsS3GuarddutySettingsConfig = nil
-		dst.Awssqss3SettingsConfig = nil
 		dst.AzureActivityLogsSettingsConfig = nil
 		dst.AzureBlobStorageSettingsConfig = nil
 		dst.AzureVnetFlowLogsSettingsConfig = nil
@@ -1111,22 +1007,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.AwsS3SettingsConfig != nil {
 		return json.Marshal(&src.AwsS3SettingsConfig)
-	}
-
-	if src.AwsSqsS3BedrockInvocationLogsSettingsConfig != nil {
-		return json.Marshal(&src.AwsSqsS3BedrockInvocationLogsSettingsConfig)
-	}
-
-	if src.AwsSqsS3CloudtrailSettingsConfig != nil {
-		return json.Marshal(&src.AwsSqsS3CloudtrailSettingsConfig)
-	}
-
-	if src.AwsSqsS3GuarddutySettingsConfig != nil {
-		return json.Marshal(&src.AwsSqsS3GuarddutySettingsConfig)
-	}
-
-	if src.Awssqss3SettingsConfig != nil {
-		return json.Marshal(&src.Awssqss3SettingsConfig)
 	}
 
 	if src.AzureActivityLogsSettingsConfig != nil {
@@ -1285,22 +1165,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.AwsS3SettingsConfig
 	}
 
-	if obj.AwsSqsS3BedrockInvocationLogsSettingsConfig != nil {
-		return obj.AwsSqsS3BedrockInvocationLogsSettingsConfig
-	}
-
-	if obj.AwsSqsS3CloudtrailSettingsConfig != nil {
-		return obj.AwsSqsS3CloudtrailSettingsConfig
-	}
-
-	if obj.AwsSqsS3GuarddutySettingsConfig != nil {
-		return obj.AwsSqsS3GuarddutySettingsConfig
-	}
-
-	if obj.Awssqss3SettingsConfig != nil {
-		return obj.Awssqss3SettingsConfig
-	}
-
 	if obj.AzureActivityLogsSettingsConfig != nil {
 		return obj.AzureActivityLogsSettingsConfig
 	}
@@ -1453,22 +1317,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.AwsS3SettingsConfig != nil {
 		return *obj.AwsS3SettingsConfig
-	}
-
-	if obj.AwsSqsS3BedrockInvocationLogsSettingsConfig != nil {
-		return *obj.AwsSqsS3BedrockInvocationLogsSettingsConfig
-	}
-
-	if obj.AwsSqsS3CloudtrailSettingsConfig != nil {
-		return *obj.AwsSqsS3CloudtrailSettingsConfig
-	}
-
-	if obj.AwsSqsS3GuarddutySettingsConfig != nil {
-		return *obj.AwsSqsS3GuarddutySettingsConfig
-	}
-
-	if obj.Awssqss3SettingsConfig != nil {
-		return *obj.Awssqss3SettingsConfig
 	}
 
 	if obj.AzureActivityLogsSettingsConfig != nil {

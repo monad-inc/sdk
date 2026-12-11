@@ -19,17 +19,9 @@ Name | Type | Description | Notes
 **PartitionFormat** | **string** | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). | 
 **Prefix** | Pointer to **string** | Prefix of the audit log keys, up to (but not including) the date partition — e.g. \&quot;AWSLogs/123456789012/redshift/us-east-1\&quot;. If you configured a custom S3 key prefix for audit logging, include it here. | [optional] 
 **RecordLocation** | Pointer to **string** | JSONPath location of the records array in the GraphQL response | [optional] 
-**Region** | **string** | AWS Region of your bucket. | 
+**Region** | Pointer to **string** | AWS Region of your bucket. | [optional] 
 **RoleArn** | Pointer to **string** | Role ARN to assume when reading from S3. | [optional] 
 **Schema** | **[]string** | Ordered list of column names for headerless delimited files (e.g. PSV). Applies to the \&quot;delimited\&quot; format only; the \&quot;csv\&quot; and \&quot;wsv\&quot; formats always read column names from the first row and ignore this field. | 
-**DisableBodyInlining** | Pointer to **bool** | Off by default so a zero value inlines bodies. | [optional] 
-**MaxInlineBodyBytes** | Pointer to **int32** | 0 means defaultMaxInlineBodyBytes. | [optional] 
-**QueueUrl** | **string** |  | 
-**UseFips** | Pointer to **bool** |  | [optional] 
-**UsesSns** | Pointer to **bool** |  | [optional] 
-**WithMetadata** | Pointer to **bool** |  | [optional] 
-**ChunkingMode** | Pointer to [**AwsSqsS3CloudtrailChunkingMode**](AwsSqsS3CloudtrailChunkingMode.md) |  | [optional] 
-**ExcludeDigestFiles** | Pointer to **bool** | ExcludeDigestFiles skips keys containing \&quot;/CloudTrail-Digest/\&quot; (hash signatures, not events). | [optional] 
 **CorrelationId** | Pointer to **string** | The correlation ID of the log | [optional] 
 **RateLimit** | Pointer to [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  | [optional] 
 **ResourceGroupName** | Pointer to **string** | The name of the resource group containing the virtual network | [optional] 
@@ -105,7 +97,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, region string, schema []string, queueUrl string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, logType string, endpoint string, baseUrl string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, schema []string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, logType string, endpoint string, baseUrl string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -474,6 +466,11 @@ and a boolean to check if the value has been set.
 
 SetRegion sets Region field to given value.
 
+### HasRegion
+
+`func (o *SecretProcessesorInputConfigSettings) HasRegion() bool`
+
+HasRegion returns a boolean if a field has been set.
 
 ### GetRoleArn
 
@@ -519,201 +516,6 @@ and a boolean to check if the value has been set.
 
 SetSchema sets Schema field to given value.
 
-
-### GetDisableBodyInlining
-
-`func (o *SecretProcessesorInputConfigSettings) GetDisableBodyInlining() bool`
-
-GetDisableBodyInlining returns the DisableBodyInlining field if non-nil, zero value otherwise.
-
-### GetDisableBodyInliningOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetDisableBodyInliningOk() (*bool, bool)`
-
-GetDisableBodyInliningOk returns a tuple with the DisableBodyInlining field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDisableBodyInlining
-
-`func (o *SecretProcessesorInputConfigSettings) SetDisableBodyInlining(v bool)`
-
-SetDisableBodyInlining sets DisableBodyInlining field to given value.
-
-### HasDisableBodyInlining
-
-`func (o *SecretProcessesorInputConfigSettings) HasDisableBodyInlining() bool`
-
-HasDisableBodyInlining returns a boolean if a field has been set.
-
-### GetMaxInlineBodyBytes
-
-`func (o *SecretProcessesorInputConfigSettings) GetMaxInlineBodyBytes() int32`
-
-GetMaxInlineBodyBytes returns the MaxInlineBodyBytes field if non-nil, zero value otherwise.
-
-### GetMaxInlineBodyBytesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetMaxInlineBodyBytesOk() (*int32, bool)`
-
-GetMaxInlineBodyBytesOk returns a tuple with the MaxInlineBodyBytes field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetMaxInlineBodyBytes
-
-`func (o *SecretProcessesorInputConfigSettings) SetMaxInlineBodyBytes(v int32)`
-
-SetMaxInlineBodyBytes sets MaxInlineBodyBytes field to given value.
-
-### HasMaxInlineBodyBytes
-
-`func (o *SecretProcessesorInputConfigSettings) HasMaxInlineBodyBytes() bool`
-
-HasMaxInlineBodyBytes returns a boolean if a field has been set.
-
-### GetQueueUrl
-
-`func (o *SecretProcessesorInputConfigSettings) GetQueueUrl() string`
-
-GetQueueUrl returns the QueueUrl field if non-nil, zero value otherwise.
-
-### GetQueueUrlOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetQueueUrlOk() (*string, bool)`
-
-GetQueueUrlOk returns a tuple with the QueueUrl field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetQueueUrl
-
-`func (o *SecretProcessesorInputConfigSettings) SetQueueUrl(v string)`
-
-SetQueueUrl sets QueueUrl field to given value.
-
-
-### GetUseFips
-
-`func (o *SecretProcessesorInputConfigSettings) GetUseFips() bool`
-
-GetUseFips returns the UseFips field if non-nil, zero value otherwise.
-
-### GetUseFipsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetUseFipsOk() (*bool, bool)`
-
-GetUseFipsOk returns a tuple with the UseFips field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUseFips
-
-`func (o *SecretProcessesorInputConfigSettings) SetUseFips(v bool)`
-
-SetUseFips sets UseFips field to given value.
-
-### HasUseFips
-
-`func (o *SecretProcessesorInputConfigSettings) HasUseFips() bool`
-
-HasUseFips returns a boolean if a field has been set.
-
-### GetUsesSns
-
-`func (o *SecretProcessesorInputConfigSettings) GetUsesSns() bool`
-
-GetUsesSns returns the UsesSns field if non-nil, zero value otherwise.
-
-### GetUsesSnsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetUsesSnsOk() (*bool, bool)`
-
-GetUsesSnsOk returns a tuple with the UsesSns field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUsesSns
-
-`func (o *SecretProcessesorInputConfigSettings) SetUsesSns(v bool)`
-
-SetUsesSns sets UsesSns field to given value.
-
-### HasUsesSns
-
-`func (o *SecretProcessesorInputConfigSettings) HasUsesSns() bool`
-
-HasUsesSns returns a boolean if a field has been set.
-
-### GetWithMetadata
-
-`func (o *SecretProcessesorInputConfigSettings) GetWithMetadata() bool`
-
-GetWithMetadata returns the WithMetadata field if non-nil, zero value otherwise.
-
-### GetWithMetadataOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetWithMetadataOk() (*bool, bool)`
-
-GetWithMetadataOk returns a tuple with the WithMetadata field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetWithMetadata
-
-`func (o *SecretProcessesorInputConfigSettings) SetWithMetadata(v bool)`
-
-SetWithMetadata sets WithMetadata field to given value.
-
-### HasWithMetadata
-
-`func (o *SecretProcessesorInputConfigSettings) HasWithMetadata() bool`
-
-HasWithMetadata returns a boolean if a field has been set.
-
-### GetChunkingMode
-
-`func (o *SecretProcessesorInputConfigSettings) GetChunkingMode() AwsSqsS3CloudtrailChunkingMode`
-
-GetChunkingMode returns the ChunkingMode field if non-nil, zero value otherwise.
-
-### GetChunkingModeOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetChunkingModeOk() (*AwsSqsS3CloudtrailChunkingMode, bool)`
-
-GetChunkingModeOk returns a tuple with the ChunkingMode field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetChunkingMode
-
-`func (o *SecretProcessesorInputConfigSettings) SetChunkingMode(v AwsSqsS3CloudtrailChunkingMode)`
-
-SetChunkingMode sets ChunkingMode field to given value.
-
-### HasChunkingMode
-
-`func (o *SecretProcessesorInputConfigSettings) HasChunkingMode() bool`
-
-HasChunkingMode returns a boolean if a field has been set.
-
-### GetExcludeDigestFiles
-
-`func (o *SecretProcessesorInputConfigSettings) GetExcludeDigestFiles() bool`
-
-GetExcludeDigestFiles returns the ExcludeDigestFiles field if non-nil, zero value otherwise.
-
-### GetExcludeDigestFilesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetExcludeDigestFilesOk() (*bool, bool)`
-
-GetExcludeDigestFilesOk returns a tuple with the ExcludeDigestFiles field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetExcludeDigestFiles
-
-`func (o *SecretProcessesorInputConfigSettings) SetExcludeDigestFiles(v bool)`
-
-SetExcludeDigestFiles sets ExcludeDigestFiles field to given value.
-
-### HasExcludeDigestFiles
-
-`func (o *SecretProcessesorInputConfigSettings) HasExcludeDigestFiles() bool`
-
-HasExcludeDigestFiles returns a boolean if a field has been set.
 
 ### GetCorrelationId
 

@@ -20,10 +20,6 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, f
 from typing import Any, Dict, List, Optional
 from monad.models.aks_audit_logs_settings_config import AksAuditLogsSettingsConfig
 from monad.models.aws_s3_settings_config import AwsS3SettingsConfig
-from monad.models.aws_sqs_s3_bedrock_invocation_logs_settings_config import AwsSqsS3BedrockInvocationLogsSettingsConfig
-from monad.models.aws_sqs_s3_cloudtrail_settings_config import AwsSqsS3CloudtrailSettingsConfig
-from monad.models.aws_sqs_s3_guardduty_settings_config import AwsSqsS3GuarddutySettingsConfig
-from monad.models.awssqss3_settings_config import Awssqss3SettingsConfig
 from monad.models.azure_activity_logs_settings_config import AzureActivityLogsSettingsConfig
 from monad.models.azure_blob_storage_settings_config import AzureBlobStorageSettingsConfig
 from monad.models.azure_vnet_flow_logs_settings_config import AzureVnetFlowLogsSettingsConfig
@@ -62,7 +58,7 @@ from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-SECRETPROCESSESORINPUTCONFIGSETTINGS_ONE_OF_SCHEMAS = ["AksAuditLogsSettingsConfig", "AwsS3SettingsConfig", "AwsSqsS3BedrockInvocationLogsSettingsConfig", "AwsSqsS3CloudtrailSettingsConfig", "AwsSqsS3GuarddutySettingsConfig", "Awssqss3SettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "BackblazeB2SettingsConfig", "BrinqaAuditLogsSettingsConfig", "BuildkiteGraphqlInputSettingsConfig", "CatoNetworksEventsSettingsConfig", "CisaUserSettingsConfig", "CloudConfigurationFindingsSettingsConfig", "CloudResourceInventorySettingsConfig", "CloudflareHttpRequestsSettingsConfig", "CloudflareUrlScannerSettingsConfig", "CloudflareZeroTrustAccessRequestsSettingsConfig", "CloudtrailSettingsConfig", "CortexXsoarManagementLogsSettingsConfig", "DefenderForEndpointAlertsSettingsConfig", "Dict[str, object]", "FullScansSettingsConfig", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleCloudStorageSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "ObjectStorageInputSettingsConfig", "PaloAltoDataSecurityAlertsSettingsConfig", "RedshiftAuditLogsSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TaniumGraphqlInputSettingsConfig", "TinesAuditLogsSettingsConfig", "TinesEventsLogsSettingsConfig", "TwilioEventsSettingsConfig", "TwilioSendgridEmailActivitySettingsConfig", "VoltioAuditLogsSettingsConfig", "VulnerabilityFindingsSettingsConfig"]
+SECRETPROCESSESORINPUTCONFIGSETTINGS_ONE_OF_SCHEMAS = ["AksAuditLogsSettingsConfig", "AwsS3SettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "BackblazeB2SettingsConfig", "BrinqaAuditLogsSettingsConfig", "BuildkiteGraphqlInputSettingsConfig", "CatoNetworksEventsSettingsConfig", "CisaUserSettingsConfig", "CloudConfigurationFindingsSettingsConfig", "CloudResourceInventorySettingsConfig", "CloudflareHttpRequestsSettingsConfig", "CloudflareUrlScannerSettingsConfig", "CloudflareZeroTrustAccessRequestsSettingsConfig", "CloudtrailSettingsConfig", "CortexXsoarManagementLogsSettingsConfig", "DefenderForEndpointAlertsSettingsConfig", "Dict[str, object]", "FullScansSettingsConfig", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleCloudStorageSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "ObjectStorageInputSettingsConfig", "PaloAltoDataSecurityAlertsSettingsConfig", "RedshiftAuditLogsSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TaniumGraphqlInputSettingsConfig", "TinesAuditLogsSettingsConfig", "TinesEventsLogsSettingsConfig", "TwilioEventsSettingsConfig", "TwilioSendgridEmailActivitySettingsConfig", "VoltioAuditLogsSettingsConfig", "VulnerabilityFindingsSettingsConfig"]
 
 class SecretProcessesorInputConfigSettings(BaseModel):
     """
@@ -72,86 +68,78 @@ class SecretProcessesorInputConfigSettings(BaseModel):
     oneof_schema_1_validator: Optional[AksAuditLogsSettingsConfig] = None
     # data type: AwsS3SettingsConfig
     oneof_schema_2_validator: Optional[AwsS3SettingsConfig] = None
-    # data type: AwsSqsS3BedrockInvocationLogsSettingsConfig
-    oneof_schema_3_validator: Optional[AwsSqsS3BedrockInvocationLogsSettingsConfig] = None
-    # data type: AwsSqsS3CloudtrailSettingsConfig
-    oneof_schema_4_validator: Optional[AwsSqsS3CloudtrailSettingsConfig] = None
-    # data type: AwsSqsS3GuarddutySettingsConfig
-    oneof_schema_5_validator: Optional[AwsSqsS3GuarddutySettingsConfig] = None
-    # data type: Awssqss3SettingsConfig
-    oneof_schema_6_validator: Optional[Awssqss3SettingsConfig] = None
     # data type: AzureActivityLogsSettingsConfig
-    oneof_schema_7_validator: Optional[AzureActivityLogsSettingsConfig] = None
+    oneof_schema_3_validator: Optional[AzureActivityLogsSettingsConfig] = None
     # data type: AzureBlobStorageSettingsConfig
-    oneof_schema_8_validator: Optional[AzureBlobStorageSettingsConfig] = None
+    oneof_schema_4_validator: Optional[AzureBlobStorageSettingsConfig] = None
     # data type: AzureVnetFlowLogsSettingsConfig
-    oneof_schema_9_validator: Optional[AzureVnetFlowLogsSettingsConfig] = None
+    oneof_schema_5_validator: Optional[AzureVnetFlowLogsSettingsConfig] = None
     # data type: BackblazeB2SettingsConfig
-    oneof_schema_10_validator: Optional[BackblazeB2SettingsConfig] = None
+    oneof_schema_6_validator: Optional[BackblazeB2SettingsConfig] = None
     # data type: BrinqaAuditLogsSettingsConfig
-    oneof_schema_11_validator: Optional[BrinqaAuditLogsSettingsConfig] = None
+    oneof_schema_7_validator: Optional[BrinqaAuditLogsSettingsConfig] = None
     # data type: BuildkiteGraphqlInputSettingsConfig
-    oneof_schema_12_validator: Optional[BuildkiteGraphqlInputSettingsConfig] = None
+    oneof_schema_8_validator: Optional[BuildkiteGraphqlInputSettingsConfig] = None
     # data type: CatoNetworksEventsSettingsConfig
-    oneof_schema_13_validator: Optional[CatoNetworksEventsSettingsConfig] = None
+    oneof_schema_9_validator: Optional[CatoNetworksEventsSettingsConfig] = None
     # data type: CisaUserSettingsConfig
-    oneof_schema_14_validator: Optional[CisaUserSettingsConfig] = None
+    oneof_schema_10_validator: Optional[CisaUserSettingsConfig] = None
     # data type: CloudConfigurationFindingsSettingsConfig
-    oneof_schema_15_validator: Optional[CloudConfigurationFindingsSettingsConfig] = None
+    oneof_schema_11_validator: Optional[CloudConfigurationFindingsSettingsConfig] = None
     # data type: CloudResourceInventorySettingsConfig
-    oneof_schema_16_validator: Optional[CloudResourceInventorySettingsConfig] = None
+    oneof_schema_12_validator: Optional[CloudResourceInventorySettingsConfig] = None
     # data type: CloudflareHttpRequestsSettingsConfig
-    oneof_schema_17_validator: Optional[CloudflareHttpRequestsSettingsConfig] = None
+    oneof_schema_13_validator: Optional[CloudflareHttpRequestsSettingsConfig] = None
     # data type: CloudflareUrlScannerSettingsConfig
-    oneof_schema_18_validator: Optional[CloudflareUrlScannerSettingsConfig] = None
+    oneof_schema_14_validator: Optional[CloudflareUrlScannerSettingsConfig] = None
     # data type: CloudflareZeroTrustAccessRequestsSettingsConfig
-    oneof_schema_19_validator: Optional[CloudflareZeroTrustAccessRequestsSettingsConfig] = None
+    oneof_schema_15_validator: Optional[CloudflareZeroTrustAccessRequestsSettingsConfig] = None
     # data type: CloudtrailSettingsConfig
-    oneof_schema_20_validator: Optional[CloudtrailSettingsConfig] = None
+    oneof_schema_16_validator: Optional[CloudtrailSettingsConfig] = None
     # data type: CortexXsoarManagementLogsSettingsConfig
-    oneof_schema_21_validator: Optional[CortexXsoarManagementLogsSettingsConfig] = None
+    oneof_schema_17_validator: Optional[CortexXsoarManagementLogsSettingsConfig] = None
     # data type: DefenderForEndpointAlertsSettingsConfig
-    oneof_schema_22_validator: Optional[DefenderForEndpointAlertsSettingsConfig] = None
+    oneof_schema_18_validator: Optional[DefenderForEndpointAlertsSettingsConfig] = None
     # data type: FullScansSettingsConfig
-    oneof_schema_23_validator: Optional[FullScansSettingsConfig] = None
+    oneof_schema_19_validator: Optional[FullScansSettingsConfig] = None
     # data type: GithubActionsWorkflowLogsWebhookSettingsConfig
-    oneof_schema_24_validator: Optional[GithubActionsWorkflowLogsWebhookSettingsConfig] = None
+    oneof_schema_20_validator: Optional[GithubActionsWorkflowLogsWebhookSettingsConfig] = None
     # data type: GoogleCloudStorageSettingsConfig
-    oneof_schema_25_validator: Optional[GoogleCloudStorageSettingsConfig] = None
+    oneof_schema_21_validator: Optional[GoogleCloudStorageSettingsConfig] = None
     # data type: GoogleWorkspaceSettingsConfig
-    oneof_schema_26_validator: Optional[GoogleWorkspaceSettingsConfig] = None
+    oneof_schema_22_validator: Optional[GoogleWorkspaceSettingsConfig] = None
     # data type: LogAnalyticsQuerySettingsConfig
-    oneof_schema_27_validator: Optional[LogAnalyticsQuerySettingsConfig] = None
+    oneof_schema_23_validator: Optional[LogAnalyticsQuerySettingsConfig] = None
     # data type: Dict[str, object]
-    oneof_schema_28_validator: Optional[Dict[str, Any]] = None
+    oneof_schema_24_validator: Optional[Dict[str, Any]] = None
     # data type: MonadLogSettingsConfig
-    oneof_schema_29_validator: Optional[MonadLogSettingsConfig] = None
+    oneof_schema_25_validator: Optional[MonadLogSettingsConfig] = None
     # data type: ObjectStorageInputSettingsConfig
-    oneof_schema_30_validator: Optional[ObjectStorageInputSettingsConfig] = None
+    oneof_schema_26_validator: Optional[ObjectStorageInputSettingsConfig] = None
     # data type: PaloAltoDataSecurityAlertsSettingsConfig
-    oneof_schema_31_validator: Optional[PaloAltoDataSecurityAlertsSettingsConfig] = None
+    oneof_schema_27_validator: Optional[PaloAltoDataSecurityAlertsSettingsConfig] = None
     # data type: RedshiftAuditLogsSettingsConfig
-    oneof_schema_32_validator: Optional[RedshiftAuditLogsSettingsConfig] = None
+    oneof_schema_28_validator: Optional[RedshiftAuditLogsSettingsConfig] = None
     # data type: SyntheticDataSettingsConfig
-    oneof_schema_33_validator: Optional[SyntheticDataSettingsConfig] = None
+    oneof_schema_29_validator: Optional[SyntheticDataSettingsConfig] = None
     # data type: SyntheticDataCustomSettingsConfig
-    oneof_schema_34_validator: Optional[SyntheticDataCustomSettingsConfig] = None
+    oneof_schema_30_validator: Optional[SyntheticDataCustomSettingsConfig] = None
     # data type: TaniumGraphqlInputSettingsConfig
-    oneof_schema_35_validator: Optional[TaniumGraphqlInputSettingsConfig] = None
+    oneof_schema_31_validator: Optional[TaniumGraphqlInputSettingsConfig] = None
     # data type: TinesAuditLogsSettingsConfig
-    oneof_schema_36_validator: Optional[TinesAuditLogsSettingsConfig] = None
+    oneof_schema_32_validator: Optional[TinesAuditLogsSettingsConfig] = None
     # data type: TinesEventsLogsSettingsConfig
-    oneof_schema_37_validator: Optional[TinesEventsLogsSettingsConfig] = None
+    oneof_schema_33_validator: Optional[TinesEventsLogsSettingsConfig] = None
     # data type: TwilioEventsSettingsConfig
-    oneof_schema_38_validator: Optional[TwilioEventsSettingsConfig] = None
+    oneof_schema_34_validator: Optional[TwilioEventsSettingsConfig] = None
     # data type: TwilioSendgridEmailActivitySettingsConfig
-    oneof_schema_39_validator: Optional[TwilioSendgridEmailActivitySettingsConfig] = None
+    oneof_schema_35_validator: Optional[TwilioSendgridEmailActivitySettingsConfig] = None
     # data type: VoltioAuditLogsSettingsConfig
-    oneof_schema_40_validator: Optional[VoltioAuditLogsSettingsConfig] = None
+    oneof_schema_36_validator: Optional[VoltioAuditLogsSettingsConfig] = None
     # data type: VulnerabilityFindingsSettingsConfig
-    oneof_schema_41_validator: Optional[VulnerabilityFindingsSettingsConfig] = None
-    actual_instance: Optional[Union[AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig]] = None
-    one_of_schemas: Set[str] = { "AksAuditLogsSettingsConfig", "AwsS3SettingsConfig", "AwsSqsS3BedrockInvocationLogsSettingsConfig", "AwsSqsS3CloudtrailSettingsConfig", "AwsSqsS3GuarddutySettingsConfig", "Awssqss3SettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "BackblazeB2SettingsConfig", "BrinqaAuditLogsSettingsConfig", "BuildkiteGraphqlInputSettingsConfig", "CatoNetworksEventsSettingsConfig", "CisaUserSettingsConfig", "CloudConfigurationFindingsSettingsConfig", "CloudResourceInventorySettingsConfig", "CloudflareHttpRequestsSettingsConfig", "CloudflareUrlScannerSettingsConfig", "CloudflareZeroTrustAccessRequestsSettingsConfig", "CloudtrailSettingsConfig", "CortexXsoarManagementLogsSettingsConfig", "DefenderForEndpointAlertsSettingsConfig", "Dict[str, object]", "FullScansSettingsConfig", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleCloudStorageSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "ObjectStorageInputSettingsConfig", "PaloAltoDataSecurityAlertsSettingsConfig", "RedshiftAuditLogsSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TaniumGraphqlInputSettingsConfig", "TinesAuditLogsSettingsConfig", "TinesEventsLogsSettingsConfig", "TwilioEventsSettingsConfig", "TwilioSendgridEmailActivitySettingsConfig", "VoltioAuditLogsSettingsConfig", "VulnerabilityFindingsSettingsConfig" }
+    oneof_schema_37_validator: Optional[VulnerabilityFindingsSettingsConfig] = None
+    actual_instance: Optional[Union[AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig]] = None
+    one_of_schemas: Set[str] = { "AksAuditLogsSettingsConfig", "AwsS3SettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "BackblazeB2SettingsConfig", "BrinqaAuditLogsSettingsConfig", "BuildkiteGraphqlInputSettingsConfig", "CatoNetworksEventsSettingsConfig", "CisaUserSettingsConfig", "CloudConfigurationFindingsSettingsConfig", "CloudResourceInventorySettingsConfig", "CloudflareHttpRequestsSettingsConfig", "CloudflareUrlScannerSettingsConfig", "CloudflareZeroTrustAccessRequestsSettingsConfig", "CloudtrailSettingsConfig", "CortexXsoarManagementLogsSettingsConfig", "DefenderForEndpointAlertsSettingsConfig", "Dict[str, object]", "FullScansSettingsConfig", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleCloudStorageSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "ObjectStorageInputSettingsConfig", "PaloAltoDataSecurityAlertsSettingsConfig", "RedshiftAuditLogsSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TaniumGraphqlInputSettingsConfig", "TinesAuditLogsSettingsConfig", "TinesEventsLogsSettingsConfig", "TwilioEventsSettingsConfig", "TwilioSendgridEmailActivitySettingsConfig", "VoltioAuditLogsSettingsConfig", "VulnerabilityFindingsSettingsConfig" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -182,26 +170,6 @@ class SecretProcessesorInputConfigSettings(BaseModel):
         # validate data type: AwsS3SettingsConfig
         if not isinstance(v, AwsS3SettingsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `AwsS3SettingsConfig`")
-        else:
-            match += 1
-        # validate data type: AwsSqsS3BedrockInvocationLogsSettingsConfig
-        if not isinstance(v, AwsSqsS3BedrockInvocationLogsSettingsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsSqsS3BedrockInvocationLogsSettingsConfig`")
-        else:
-            match += 1
-        # validate data type: AwsSqsS3CloudtrailSettingsConfig
-        if not isinstance(v, AwsSqsS3CloudtrailSettingsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsSqsS3CloudtrailSettingsConfig`")
-        else:
-            match += 1
-        # validate data type: AwsSqsS3GuarddutySettingsConfig
-        if not isinstance(v, AwsSqsS3GuarddutySettingsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsSqsS3GuarddutySettingsConfig`")
-        else:
-            match += 1
-        # validate data type: Awssqss3SettingsConfig
-        if not isinstance(v, Awssqss3SettingsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `Awssqss3SettingsConfig`")
         else:
             match += 1
         # validate data type: AzureActivityLogsSettingsConfig
@@ -311,7 +279,7 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             match += 1
         # validate data type: Dict[str, object]
         try:
-            instance.oneof_schema_28_validator = v
+            instance.oneof_schema_24_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -382,10 +350,10 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -409,30 +377,6 @@ class SecretProcessesorInputConfigSettings(BaseModel):
         # deserialize data into AwsS3SettingsConfig
         try:
             instance.actual_instance = AwsS3SettingsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into AwsSqsS3BedrockInvocationLogsSettingsConfig
-        try:
-            instance.actual_instance = AwsSqsS3BedrockInvocationLogsSettingsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into AwsSqsS3CloudtrailSettingsConfig
-        try:
-            instance.actual_instance = AwsSqsS3CloudtrailSettingsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into AwsSqsS3GuarddutySettingsConfig
-        try:
-            instance.actual_instance = AwsSqsS3GuarddutySettingsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into Awssqss3SettingsConfig
-        try:
-            instance.actual_instance = Awssqss3SettingsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -565,9 +509,9 @@ class SecretProcessesorInputConfigSettings(BaseModel):
         # deserialize data into Dict[str, object]
         try:
             # validation
-            instance.oneof_schema_28_validator = json.loads(json_str)
+            instance.oneof_schema_24_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_28_validator
+            instance.actual_instance = instance.oneof_schema_24_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -652,10 +596,10 @@ class SecretProcessesorInputConfigSettings(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -669,7 +613,7 @@ class SecretProcessesorInputConfigSettings(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AksAuditLogsSettingsConfig, AwsS3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudtrailSettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, RedshiftAuditLogsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

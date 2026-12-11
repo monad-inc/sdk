@@ -393,122 +393,6 @@
                 ],
                 "type": "object"
             },
-            "aws_sqs_s3_bedrock_invocation_logs.SettingsConfig": {
-                "description": "AWS SQS S3 Bedrock invocation logs settings",
-                "properties": {
-                    "disable_body_inlining": {
-                        "description": "Off by default so a zero value inlines bodies.",
-                        "type": "boolean"
-                    },
-                    "max_inline_body_bytes": {
-                        "description": "0 means defaultMaxInlineBodyBytes.",
-                        "maximum": 4194304,
-                        "minimum": 0,
-                        "type": "integer"
-                    },
-                    "queue_url": {
-                        "type": "string"
-                    },
-                    "region": {
-                        "type": "string"
-                    },
-                    "role_arn": {
-                        "type": "string"
-                    },
-                    "use_fips": {
-                        "type": "boolean"
-                    },
-                    "use_synthetic_data": {
-                        "type": "boolean"
-                    },
-                    "uses_sns": {
-                        "type": "boolean"
-                    },
-                    "with_metadata": {
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "queue_url",
-                    "region"
-                ],
-                "type": "object"
-            },
-            "aws_sqs_s3_cloudtrail.ChunkingMode": {
-                "description": "ChunkingMode for the Records array. Empty → by_size.",
-                "enum": [
-                    "by_size",
-                    "per_record"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "ChunkingModeBySize",
-                    "ChunkingModePerRecord"
-                ]
-            },
-            "aws_sqs_s3_cloudtrail.SettingsConfig": {
-                "description": "AWS SQS S3 CloudTrail settings",
-                "properties": {
-                    "chunking_mode": {
-                        "$ref": "#/components/schemas/aws_sqs_s3_cloudtrail.ChunkingMode"
-                    },
-                    "exclude_digest_files": {
-                        "description": "ExcludeDigestFiles skips keys containing \"/CloudTrail-Digest/\" (hash\nsignatures, not events).",
-                        "type": "boolean"
-                    },
-                    "queue_url": {
-                        "type": "string"
-                    },
-                    "region": {
-                        "type": "string"
-                    },
-                    "role_arn": {
-                        "type": "string"
-                    },
-                    "use_fips": {
-                        "type": "boolean"
-                    },
-                    "uses_sns": {
-                        "type": "boolean"
-                    },
-                    "with_metadata": {
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "queue_url",
-                    "region"
-                ],
-                "type": "object"
-            },
-            "aws_sqs_s3_guardduty.SettingsConfig": {
-                "description": "AWS SQS S3 GuardDuty settings",
-                "properties": {
-                    "queue_url": {
-                        "type": "string"
-                    },
-                    "region": {
-                        "type": "string"
-                    },
-                    "role_arn": {
-                        "type": "string"
-                    },
-                    "use_fips": {
-                        "type": "boolean"
-                    },
-                    "uses_sns": {
-                        "type": "boolean"
-                    },
-                    "with_metadata": {
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "queue_url",
-                    "region"
-                ],
-                "type": "object"
-            },
             "awssqsoutput.QueueType": {
                 "description": "The type of SQS queue to use. Can be either \"standard\" or \"fifo\".",
                 "enum": [
@@ -544,63 +428,6 @@
                         "type": "string"
                     }
                 },
-                "type": "object"
-            },
-            "awssqss3.SettingsConfig": {
-                "description": "AWS SQS S3 settings",
-                "properties": {
-                    "compression": {
-                        "description": "Compression of S3 objects. oneof must mirror\ncompression_handlers.ListCompressions(); TestCompressionFormatTagDrift\nguards drift.",
-                        "enum": [
-                            "auto",
-                            "gzip",
-                            "none"
-                        ],
-                        "type": "string"
-                    },
-                    "format": {
-                        "description": "Format of S3 objects. oneof must mirror format_handlers.ListFormats();\nTestCompressionFormatTagDrift guards drift. csv is omitted because\nformat_handlers' package init wipes its Formats map after per-file\ninits register, so ListFormats() doesn't include csv today.",
-                        "enum": [
-                            "csv",
-                            "delimited",
-                            "json",
-                            "jsonl",
-                            "wsv"
-                        ],
-                        "type": "string"
-                    },
-                    "key_filter": {
-                        "$ref": "#/components/schemas/sqs_s3_base.KeyFilter"
-                    },
-                    "queue_url": {
-                        "type": "string"
-                    },
-                    "record_location": {
-                        "description": "Record location within each parsed object. JSON only; empty = whole record.",
-                        "type": "string"
-                    },
-                    "region": {
-                        "type": "string"
-                    },
-                    "role_arn": {
-                        "type": "string"
-                    },
-                    "use_fips": {
-                        "type": "boolean"
-                    },
-                    "uses_sns": {
-                        "type": "boolean"
-                    },
-                    "with_metadata": {
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "compression",
-                    "format",
-                    "queue_url",
-                    "region"
-                ],
                 "type": "object"
             },
             "axiom.SecretsConfig": {
@@ -10413,18 +10240,6 @@
                                 "$ref": "#/components/schemas/aws_s3.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/aws_sqs_s3_bedrock_invocation_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/aws_sqs_s3_cloudtrail.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/aws_sqs_s3_guardduty.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/awssqss3.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/azure_activity_logs.SettingsConfig"
                             },
                             {
@@ -11117,7 +10932,7 @@
                 "type": "object"
             },
             "sqs_s3_base.KeyFilter": {
-                "description": "Optional S3 key filter. nil pointer = no filtering.",
+                "description": "Optional filter applied to each S3 object key. Useful when a single prefix holds multiple object types distinguished by a token in the file name (e.g. Redshift audit logs: \"connectionlog\" vs \"useractivitylog\"). The \"none\" variant processes every key.",
                 "properties": {
                     "filter": {
                         "$ref": "#/components/schemas/key_filter.FilterVariant"

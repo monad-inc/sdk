@@ -28,11 +28,6 @@ import java.util.Set;
 import org.openapitools.client.model.AksAuditLogsSettingsConfig;
 import org.openapitools.client.model.AksAuditLogsSourceConfig;
 import org.openapitools.client.model.AwsS3SettingsConfig;
-import org.openapitools.client.model.AwsSqsS3BedrockInvocationLogsSettingsConfig;
-import org.openapitools.client.model.AwsSqsS3CloudtrailChunkingMode;
-import org.openapitools.client.model.AwsSqsS3CloudtrailSettingsConfig;
-import org.openapitools.client.model.AwsSqsS3GuarddutySettingsConfig;
-import org.openapitools.client.model.Awssqss3SettingsConfig;
 import org.openapitools.client.model.AzureActivityLogsSettingsConfig;
 import org.openapitools.client.model.AzureBlobStorageSettingsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSettingsConfig;
@@ -240,70 +235,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void schemaTest() {
         // TODO: test schema
-    }
-
-    /**
-     * Test the property 'disableBodyInlining'
-     */
-    @Test
-    public void disableBodyInliningTest() {
-        // TODO: test disableBodyInlining
-    }
-
-    /**
-     * Test the property 'maxInlineBodyBytes'
-     */
-    @Test
-    public void maxInlineBodyBytesTest() {
-        // TODO: test maxInlineBodyBytes
-    }
-
-    /**
-     * Test the property 'queueUrl'
-     */
-    @Test
-    public void queueUrlTest() {
-        // TODO: test queueUrl
-    }
-
-    /**
-     * Test the property 'useFips'
-     */
-    @Test
-    public void useFipsTest() {
-        // TODO: test useFips
-    }
-
-    /**
-     * Test the property 'usesSns'
-     */
-    @Test
-    public void usesSnsTest() {
-        // TODO: test usesSns
-    }
-
-    /**
-     * Test the property 'withMetadata'
-     */
-    @Test
-    public void withMetadataTest() {
-        // TODO: test withMetadata
-    }
-
-    /**
-     * Test the property 'chunkingMode'
-     */
-    @Test
-    public void chunkingModeTest() {
-        // TODO: test chunkingMode
-    }
-
-    /**
-     * Test the property 'excludeDigestFiles'
-     */
-    @Test
-    public void excludeDigestFilesTest() {
-        // TODO: test excludeDigestFiles
     }
 
     /**

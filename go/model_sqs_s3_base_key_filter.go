@@ -20,7 +20,7 @@ import (
 // checks if the SqsS3BaseKeyFilter type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SqsS3BaseKeyFilter{}
 
-// SqsS3BaseKeyFilter Optional S3 key filter. nil pointer = no filtering.
+// SqsS3BaseKeyFilter Optional filter applied to each S3 object key. Useful when a single prefix holds multiple object types distinguished by a token in the file name (e.g. Redshift audit logs: \"connectionlog\" vs \"useractivitylog\"). The \"none\" variant processes every key.
 type SqsS3BaseKeyFilter struct {
 	Filter *KeyFilterFilterVariant `json:"filter,omitempty"`
 	Type KeyFilterKeyFilterType `json:"type"`

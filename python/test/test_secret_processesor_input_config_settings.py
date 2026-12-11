@@ -93,14 +93,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 var_schema = [
                     ''
                     ],
-                disable_body_inlining = True,
-                max_inline_body_bytes = 0,
-                queue_url = '',
-                use_fips = True,
-                uses_sns = True,
-                with_metadata = True,
-                chunking_mode = 'by_size',
-                exclude_digest_files = True,
                 correlation_id = '',
                 rate_limit = monad.models.models/input_rate_limit.models.InputRateLimit(
                     rate = 1.337, 
@@ -278,11 +270,9 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 compression = 'auto',
                 format = 'json',
                 partition_format = 'flat hive compliant',
-                region = '',
                 var_schema = [
                     ''
                     ],
-                queue_url = '',
                 endpoint_url = '',
                 entity_type = [
                     'ACCESS_ROLE'

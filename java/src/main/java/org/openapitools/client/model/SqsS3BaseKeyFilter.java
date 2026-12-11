@@ -48,7 +48,7 @@ import java.util.Set;
 import org.openapitools.client.JSON;
 
 /**
- * Optional S3 key filter. nil pointer &#x3D; no filtering.
+ * Optional filter applied to each S3 object key. Useful when a single prefix holds multiple object types distinguished by a token in the file name (e.g. Redshift audit logs: \&quot;connectionlog\&quot; vs \&quot;useractivitylog\&quot;). The \&quot;none\&quot; variant processes every key.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0")
 public class SqsS3BaseKeyFilter {

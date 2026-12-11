@@ -20,17 +20,9 @@ Name | Type | Description | Notes
 **partition_format** | **str** | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). | 
 **prefix** | **str** | Prefix of the audit log keys, up to (but not including) the date partition — e.g. \&quot;AWSLogs/123456789012/redshift/us-east-1\&quot;. If you configured a custom S3 key prefix for audit logging, include it here. | [optional] 
 **record_location** | **str** | JSONPath location of the records array in the GraphQL response | [optional] 
-**region** | **str** | AWS Region of your bucket. | 
+**region** | **str** | AWS Region of your bucket. | [optional] 
 **role_arn** | **str** | Role ARN to assume when reading from S3. | [optional] 
 **var_schema** | **List[str]** | Ordered list of column names for headerless delimited files (e.g. PSV). Applies to the \&quot;delimited\&quot; format only; the \&quot;csv\&quot; and \&quot;wsv\&quot; formats always read column names from the first row and ignore this field. | 
-**disable_body_inlining** | **bool** | Off by default so a zero value inlines bodies. | [optional] 
-**max_inline_body_bytes** | **int** | 0 means defaultMaxInlineBodyBytes. | [optional] 
-**queue_url** | **str** |  | 
-**use_fips** | **bool** |  | [optional] 
-**uses_sns** | **bool** |  | [optional] 
-**with_metadata** | **bool** |  | [optional] 
-**chunking_mode** | [**AwsSqsS3CloudtrailChunkingMode**](AwsSqsS3CloudtrailChunkingMode.md) |  | [optional] 
-**exclude_digest_files** | **bool** | ExcludeDigestFiles skips keys containing \&quot;/CloudTrail-Digest/\&quot; (hash signatures, not events). | [optional] 
 **correlation_id** | **str** | The correlation ID of the log | [optional] 
 **rate_limit** | [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  | [optional] 
 **resource_group_name** | **str** | The name of the resource group containing the virtual network | [optional] 

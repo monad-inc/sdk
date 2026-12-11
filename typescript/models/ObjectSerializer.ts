@@ -17,13 +17,8 @@ export * from '../models/AuthenticationtypesMFAEnrollmentTicket';
 export * from '../models/AuthenticationtypesTokenResponse';
 export * from '../models/AwsS3SecretsConfig';
 export * from '../models/AwsS3SettingsConfig';
-export * from '../models/AwsSqsS3BedrockInvocationLogsSettingsConfig';
-export * from '../models/AwsSqsS3CloudtrailChunkingMode';
-export * from '../models/AwsSqsS3CloudtrailSettingsConfig';
-export * from '../models/AwsSqsS3GuarddutySettingsConfig';
 export * from '../models/AwssqsoutputQueueType';
 export * from '../models/AwssqsoutputSettingsConfig';
-export * from '../models/Awssqss3SettingsConfig';
 export * from '../models/AxiomSecretsConfig';
 export * from '../models/AxiomSettingsConfig';
 export * from '../models/AzureActivityLogsSecretsConfig';
@@ -604,13 +599,8 @@ import { AuthenticationtypesMFAEnrollmentTicket } from '../models/Authentication
 import { AuthenticationtypesTokenResponse } from '../models/AuthenticationtypesTokenResponse';
 import { AwsS3SecretsConfig } from '../models/AwsS3SecretsConfig';
 import { AwsS3SettingsConfig } from '../models/AwsS3SettingsConfig';
-import { AwsSqsS3BedrockInvocationLogsSettingsConfig } from '../models/AwsSqsS3BedrockInvocationLogsSettingsConfig';
-import { AwsSqsS3CloudtrailChunkingMode } from '../models/AwsSqsS3CloudtrailChunkingMode';
-import { AwsSqsS3CloudtrailSettingsConfig         } from '../models/AwsSqsS3CloudtrailSettingsConfig';
-import { AwsSqsS3GuarddutySettingsConfig } from '../models/AwsSqsS3GuarddutySettingsConfig';
 import { AwssqsoutputQueueType } from '../models/AwssqsoutputQueueType';
 import { AwssqsoutputSettingsConfig      } from '../models/AwssqsoutputSettingsConfig';
-import { Awssqss3SettingsConfig, Awssqss3SettingsConfigCompressionEnum  , Awssqss3SettingsConfigFormatEnum           } from '../models/Awssqss3SettingsConfig';
 import { AxiomSecretsConfig } from '../models/AxiomSecretsConfig';
 import { AxiomSettingsConfig } from '../models/AxiomSettingsConfig';
 import { AzureActivityLogsSecretsConfig } from '../models/AzureActivityLogsSecretsConfig';
@@ -1190,10 +1180,7 @@ let enumsMap: Set<string> = new Set<string>([
     "AlertsAlertCategory",
     "AlertsAlertGranularity",
     "AlertsAlertHouse",
-    "AwsSqsS3CloudtrailChunkingMode",
     "AwssqsoutputQueueType",
-    "Awssqss3SettingsConfigCompressionEnum",
-    "Awssqss3SettingsConfigFormatEnum",
     "BlastradiusSeverity",
     "ConvertTimestampParseErrorMode",
     "ConvertTimestampTimestampFormat",
@@ -1285,11 +1272,7 @@ let typeMap: {[index: string]: any} = {
     "AuthenticationtypesTokenResponse": AuthenticationtypesTokenResponse,
     "AwsS3SecretsConfig": AwsS3SecretsConfig,
     "AwsS3SettingsConfig": AwsS3SettingsConfig,
-    "AwsSqsS3BedrockInvocationLogsSettingsConfig": AwsSqsS3BedrockInvocationLogsSettingsConfig,
-    "AwsSqsS3CloudtrailSettingsConfig": AwsSqsS3CloudtrailSettingsConfig,
-    "AwsSqsS3GuarddutySettingsConfig": AwsSqsS3GuarddutySettingsConfig,
     "AwssqsoutputSettingsConfig": AwssqsoutputSettingsConfig,
-    "Awssqss3SettingsConfig": Awssqss3SettingsConfig,
     "AxiomSecretsConfig": AxiomSecretsConfig,
     "AxiomSettingsConfig": AxiomSettingsConfig,
     "AzureActivityLogsSecretsConfig": AzureActivityLogsSecretsConfig,
