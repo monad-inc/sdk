@@ -43,7 +43,7 @@
 |**intervalSeconds** | **Integer** | Time interval in seconds between consecutive GraphQL API calls |  [optional] |
 |**paginationCursorPath** | **String** | JSONPath location for pagination cursor/token |  [optional] |
 |**variables** | [**List&lt;MonadGraphqlInputVariable&gt;**](MonadGraphqlInputVariable.md) | GraphQL query variables to pass with each request |  [optional] |
-|**accountId** | **String** | Cloudflare Account ID |  [optional] |
+|**accountId** | **String** | ID of account for which the events need to be fetched |  [optional] |
 |**endpointUrl** | **String** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. |  |
 |**result** | **List&lt;WizResult&gt;** | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. |  [optional] |
 |**severity** | **String** |  |  [optional] |
@@ -52,10 +52,6 @@
 |**entityType** | **List&lt;WizEntityType&gt;** | Entity types for Wiz. |  |
 |**fullSnapshot** | **Boolean** | Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync. |  [optional] |
 |**interval** | **Integer** | Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes. |  [optional] |
-|**fields** | **List&lt;String&gt;** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. |  [optional] |
-|**lookbackDuration** | **String** | Initial lookback duration for first sync (e.g., \&quot;24h\&quot;, \&quot;168h\&quot;). Respects API retention limits. |  [optional] |
-|**zoneId** | **String** | Cloudflare Zone ID |  [optional] |
-|**filterMyScans** | **Boolean** | Filter to only show scans created by the current API token |  [optional] |
 |**apiKeyId** | **String** | API Key ID for authentication |  |
 |**domainName** | **String** | Domain name of the Cortex XSOAR instance |  |
 |**category** | **String** |  |  [optional] |

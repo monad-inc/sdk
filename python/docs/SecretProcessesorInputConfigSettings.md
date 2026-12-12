@@ -41,7 +41,7 @@ Name | Type | Description | Notes
 **interval_seconds** | **int** | Time interval in seconds between consecutive GraphQL API calls | [optional] 
 **pagination_cursor_path** | **str** | JSONPath location for pagination cursor/token | [optional] 
 **variables** | [**List[MonadGraphqlInputVariable]**](MonadGraphqlInputVariable.md) | GraphQL query variables to pass with each request | [optional] 
-**account_id** | **str** | Cloudflare Account ID | [optional] 
+**account_id** | **str** | ID of account for which the events need to be fetched | [optional] 
 **endpoint_url** | **str** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. | 
 **result** | [**List[WizResult]**](WizResult.md) | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. | [optional] 
 **severity** | **str** |  | [optional] 
@@ -50,10 +50,6 @@ Name | Type | Description | Notes
 **entity_type** | [**List[WizEntityType]**](WizEntityType.md) | Entity types for Wiz. | 
 **full_snapshot** | **bool** | Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync. | [optional] 
 **interval** | **int** | Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes. | [optional] 
-**fields** | **List[str]** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. | [optional] 
-**lookback_duration** | **str** | Initial lookback duration for first sync (e.g., \&quot;24h\&quot;, \&quot;168h\&quot;). Respects API retention limits. | [optional] 
-**zone_id** | **str** | Cloudflare Zone ID | [optional] 
-**filter_my_scans** | **bool** | Filter to only show scans created by the current API token | [optional] 
 **api_key_id** | **str** | API Key ID for authentication | 
 **domain_name** | **str** | Domain name of the Cortex XSOAR instance | 
 **category** | **str** |  | [optional] 

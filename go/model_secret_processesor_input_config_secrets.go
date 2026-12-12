@@ -29,9 +29,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	CatoNetworksEventsSecretsConfig *CatoNetworksEventsSecretsConfig
 	CloudConfigurationFindingsSecretsConfig *CloudConfigurationFindingsSecretsConfig
 	CloudResourceInventorySecretsConfig *CloudResourceInventorySecretsConfig
-	CloudflareHttpRequestsSecretsConfig *CloudflareHttpRequestsSecretsConfig
-	CloudflareUrlScannerSecretsConfig *CloudflareUrlScannerSecretsConfig
-	CloudflareZeroTrustAccessRequestsSecretsConfig *CloudflareZeroTrustAccessRequestsSecretsConfig
 	CortexXsoarManagementLogsSecretsConfig *CortexXsoarManagementLogsSecretsConfig
 	DefenderForEndpointAlertsSecretsConfig *DefenderForEndpointAlertsSecretsConfig
 	FullScansSecretsConfig *FullScansSecretsConfig
@@ -117,27 +114,6 @@ func CloudConfigurationFindingsSecretsConfigAsSecretProcessesorInputConfigSecret
 func CloudResourceInventorySecretsConfigAsSecretProcessesorInputConfigSecrets(v *CloudResourceInventorySecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		CloudResourceInventorySecretsConfig: v,
-	}
-}
-
-// CloudflareHttpRequestsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns CloudflareHttpRequestsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func CloudflareHttpRequestsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *CloudflareHttpRequestsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		CloudflareHttpRequestsSecretsConfig: v,
-	}
-}
-
-// CloudflareUrlScannerSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns CloudflareUrlScannerSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func CloudflareUrlScannerSecretsConfigAsSecretProcessesorInputConfigSecrets(v *CloudflareUrlScannerSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		CloudflareUrlScannerSecretsConfig: v,
-	}
-}
-
-// CloudflareZeroTrustAccessRequestsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns CloudflareZeroTrustAccessRequestsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func CloudflareZeroTrustAccessRequestsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *CloudflareZeroTrustAccessRequestsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		CloudflareZeroTrustAccessRequestsSecretsConfig: v,
 	}
 }
 
@@ -428,57 +404,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.CloudResourceInventorySecretsConfig = nil
 	}
 
-	// try to unmarshal data into CloudflareHttpRequestsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.CloudflareHttpRequestsSecretsConfig)
-	if err == nil {
-		jsonCloudflareHttpRequestsSecretsConfig, _ := json.Marshal(dst.CloudflareHttpRequestsSecretsConfig)
-		if string(jsonCloudflareHttpRequestsSecretsConfig) == "{}" { // empty struct
-			dst.CloudflareHttpRequestsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CloudflareHttpRequestsSecretsConfig); err != nil {
-				dst.CloudflareHttpRequestsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CloudflareHttpRequestsSecretsConfig = nil
-	}
-
-	// try to unmarshal data into CloudflareUrlScannerSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.CloudflareUrlScannerSecretsConfig)
-	if err == nil {
-		jsonCloudflareUrlScannerSecretsConfig, _ := json.Marshal(dst.CloudflareUrlScannerSecretsConfig)
-		if string(jsonCloudflareUrlScannerSecretsConfig) == "{}" { // empty struct
-			dst.CloudflareUrlScannerSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CloudflareUrlScannerSecretsConfig); err != nil {
-				dst.CloudflareUrlScannerSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CloudflareUrlScannerSecretsConfig = nil
-	}
-
-	// try to unmarshal data into CloudflareZeroTrustAccessRequestsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.CloudflareZeroTrustAccessRequestsSecretsConfig)
-	if err == nil {
-		jsonCloudflareZeroTrustAccessRequestsSecretsConfig, _ := json.Marshal(dst.CloudflareZeroTrustAccessRequestsSecretsConfig)
-		if string(jsonCloudflareZeroTrustAccessRequestsSecretsConfig) == "{}" { // empty struct
-			dst.CloudflareZeroTrustAccessRequestsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CloudflareZeroTrustAccessRequestsSecretsConfig); err != nil {
-				dst.CloudflareZeroTrustAccessRequestsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CloudflareZeroTrustAccessRequestsSecretsConfig = nil
-	}
-
 	// try to unmarshal data into CortexXsoarManagementLogsSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.CortexXsoarManagementLogsSecretsConfig)
 	if err == nil {
@@ -763,9 +688,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.CatoNetworksEventsSecretsConfig = nil
 		dst.CloudConfigurationFindingsSecretsConfig = nil
 		dst.CloudResourceInventorySecretsConfig = nil
-		dst.CloudflareHttpRequestsSecretsConfig = nil
-		dst.CloudflareUrlScannerSecretsConfig = nil
-		dst.CloudflareZeroTrustAccessRequestsSecretsConfig = nil
 		dst.CortexXsoarManagementLogsSecretsConfig = nil
 		dst.DefenderForEndpointAlertsSecretsConfig = nil
 		dst.FullScansSecretsConfig = nil
@@ -831,18 +753,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.CloudResourceInventorySecretsConfig != nil {
 		return json.Marshal(&src.CloudResourceInventorySecretsConfig)
-	}
-
-	if src.CloudflareHttpRequestsSecretsConfig != nil {
-		return json.Marshal(&src.CloudflareHttpRequestsSecretsConfig)
-	}
-
-	if src.CloudflareUrlScannerSecretsConfig != nil {
-		return json.Marshal(&src.CloudflareUrlScannerSecretsConfig)
-	}
-
-	if src.CloudflareZeroTrustAccessRequestsSecretsConfig != nil {
-		return json.Marshal(&src.CloudflareZeroTrustAccessRequestsSecretsConfig)
 	}
 
 	if src.CortexXsoarManagementLogsSecretsConfig != nil {
@@ -957,18 +867,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.CloudResourceInventorySecretsConfig
 	}
 
-	if obj.CloudflareHttpRequestsSecretsConfig != nil {
-		return obj.CloudflareHttpRequestsSecretsConfig
-	}
-
-	if obj.CloudflareUrlScannerSecretsConfig != nil {
-		return obj.CloudflareUrlScannerSecretsConfig
-	}
-
-	if obj.CloudflareZeroTrustAccessRequestsSecretsConfig != nil {
-		return obj.CloudflareZeroTrustAccessRequestsSecretsConfig
-	}
-
 	if obj.CortexXsoarManagementLogsSecretsConfig != nil {
 		return obj.CortexXsoarManagementLogsSecretsConfig
 	}
@@ -1077,18 +975,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.CloudResourceInventorySecretsConfig != nil {
 		return *obj.CloudResourceInventorySecretsConfig
-	}
-
-	if obj.CloudflareHttpRequestsSecretsConfig != nil {
-		return *obj.CloudflareHttpRequestsSecretsConfig
-	}
-
-	if obj.CloudflareUrlScannerSecretsConfig != nil {
-		return *obj.CloudflareUrlScannerSecretsConfig
-	}
-
-	if obj.CloudflareZeroTrustAccessRequestsSecretsConfig != nil {
-		return *obj.CloudflareZeroTrustAccessRequestsSecretsConfig
 	}
 
 	if obj.CortexXsoarManagementLogsSecretsConfig != nil {

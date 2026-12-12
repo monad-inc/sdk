@@ -49,12 +49,6 @@ export * from '../models/CloudConfigurationFindingsSecretsConfig';
 export * from '../models/CloudConfigurationFindingsSettingsConfig';
 export * from '../models/CloudResourceInventorySecretsConfig';
 export * from '../models/CloudResourceInventorySettingsConfig';
-export * from '../models/CloudflareHttpRequestsSecretsConfig';
-export * from '../models/CloudflareHttpRequestsSettingsConfig';
-export * from '../models/CloudflareUrlScannerSecretsConfig';
-export * from '../models/CloudflareUrlScannerSettingsConfig';
-export * from '../models/CloudflareZeroTrustAccessRequestsSecretsConfig';
-export * from '../models/CloudflareZeroTrustAccessRequestsSettingsConfig';
 export * from '../models/CommonGitHubAppVariant';
 export * from '../models/CommonPersonalAccessTokenVariant';
 export * from '../models/CommunityEditionSecretsConfig';
@@ -630,12 +624,6 @@ import { CloudConfigurationFindingsSecretsConfig } from '../models/CloudConfigur
 import { CloudConfigurationFindingsSettingsConfig } from '../models/CloudConfigurationFindingsSettingsConfig';
 import { CloudResourceInventorySecretsConfig } from '../models/CloudResourceInventorySecretsConfig';
 import { CloudResourceInventorySettingsConfig } from '../models/CloudResourceInventorySettingsConfig';
-import { CloudflareHttpRequestsSecretsConfig } from '../models/CloudflareHttpRequestsSecretsConfig';
-import { CloudflareHttpRequestsSettingsConfig } from '../models/CloudflareHttpRequestsSettingsConfig';
-import { CloudflareUrlScannerSecretsConfig } from '../models/CloudflareUrlScannerSecretsConfig';
-import { CloudflareUrlScannerSettingsConfig } from '../models/CloudflareUrlScannerSettingsConfig';
-import { CloudflareZeroTrustAccessRequestsSecretsConfig } from '../models/CloudflareZeroTrustAccessRequestsSecretsConfig';
-import { CloudflareZeroTrustAccessRequestsSettingsConfig } from '../models/CloudflareZeroTrustAccessRequestsSettingsConfig';
 import { CommonGitHubAppVariant } from '../models/CommonGitHubAppVariant';
 import { CommonPersonalAccessTokenVariant } from '../models/CommonPersonalAccessTokenVariant';
 import { CommunityEditionSecretsConfig } from '../models/CommunityEditionSecretsConfig';
@@ -1300,12 +1288,6 @@ let typeMap: {[index: string]: any} = {
     "CloudConfigurationFindingsSettingsConfig": CloudConfigurationFindingsSettingsConfig,
     "CloudResourceInventorySecretsConfig": CloudResourceInventorySecretsConfig,
     "CloudResourceInventorySettingsConfig": CloudResourceInventorySettingsConfig,
-    "CloudflareHttpRequestsSecretsConfig": CloudflareHttpRequestsSecretsConfig,
-    "CloudflareHttpRequestsSettingsConfig": CloudflareHttpRequestsSettingsConfig,
-    "CloudflareUrlScannerSecretsConfig": CloudflareUrlScannerSecretsConfig,
-    "CloudflareUrlScannerSettingsConfig": CloudflareUrlScannerSettingsConfig,
-    "CloudflareZeroTrustAccessRequestsSecretsConfig": CloudflareZeroTrustAccessRequestsSecretsConfig,
-    "CloudflareZeroTrustAccessRequestsSettingsConfig": CloudflareZeroTrustAccessRequestsSettingsConfig,
     "CommonGitHubAppVariant": CommonGitHubAppVariant,
     "CommonPersonalAccessTokenVariant": CommonPersonalAccessTokenVariant,
     "CommunityEditionSecretsConfig": CommunityEditionSecretsConfig,

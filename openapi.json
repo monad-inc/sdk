@@ -1076,108 +1076,6 @@
                 ],
                 "type": "object"
             },
-            "cloudflare_http_requests.SecretsConfig": {
-                "description": "Cloudflare HTTP Requests secrets",
-                "properties": {
-                    "api_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "cloudflare_http_requests.SettingsConfig": {
-                "description": "Cloudflare HTTP Requests settings",
-                "properties": {
-                    "fields": {
-                        "description": "Fields to include in the query. Leave empty to use default curated list.\nOnly fields available to your account will be included (validated against API).\nMaximum 50 fields due to API constraints.",
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "lookback_duration": {
-                        "description": "Initial lookback duration for first sync (e.g., \"24h\", \"168h\"). Respects API retention limits.",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    },
-                    "zone_id": {
-                        "description": "Cloudflare Zone ID",
-                        "type": "string"
-                    }
-                },
-                "type": "object"
-            },
-            "cloudflare_url_scanner.SecretsConfig": {
-                "description": "Cloudflare URL Scanner secrets",
-                "properties": {
-                    "api_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "cloudflare_url_scanner.SettingsConfig": {
-                "description": "Cloudflare URL Scanner settings",
-                "properties": {
-                    "account_id": {
-                        "description": "Cloudflare Account ID",
-                        "type": "string"
-                    },
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from (RFC3339 format). Note: Historical data availability depends on your Cloudflare plan (Free: last 50 scans, Self Serve: 30 days, Enterprise: 12 months, Cloudforce One: unlimited)",
-                        "type": "string"
-                    },
-                    "filter_my_scans": {
-                        "description": "Filter to only show scans created by the current API token",
-                        "type": "boolean"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
-            "cloudflare_zero_trust_access_requests.SecretsConfig": {
-                "description": "Cloudflare Zero Trust Access Requests secrets",
-                "properties": {
-                    "api_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "cloudflare_zero_trust_access_requests.SettingsConfig": {
-                "description": "Cloudflare Zero Trust Access Requests settings",
-                "properties": {
-                    "account_id": {
-                        "description": "Cloudflare Account ID",
-                        "type": "string"
-                    },
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from (RFC3339 format)",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
             "common.GitHubAppVariant": {
                 "properties": {
                     "client_id": {
@@ -10132,15 +10030,6 @@
                                 "$ref": "#/components/schemas/cloud_resource_inventory.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/cloudflare_http_requests.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloudflare_url_scanner.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloudflare_zero_trust_access_requests.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/cortex_xsoar_management_logs.SecretsConfig"
                             },
                             {
@@ -10238,15 +10127,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/cloud_resource_inventory.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloudflare_http_requests.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloudflare_url_scanner.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloudflare_zero_trust_access_requests.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/cortex_xsoar_management_logs.SettingsConfig"

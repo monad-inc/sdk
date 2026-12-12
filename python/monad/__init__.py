@@ -123,12 +123,6 @@ __all__ = [
     "CloudConfigurationFindingsSettingsConfig",
     "CloudResourceInventorySecretsConfig",
     "CloudResourceInventorySettingsConfig",
-    "CloudflareHttpRequestsSecretsConfig",
-    "CloudflareHttpRequestsSettingsConfig",
-    "CloudflareUrlScannerSecretsConfig",
-    "CloudflareUrlScannerSettingsConfig",
-    "CloudflareZeroTrustAccessRequestsSecretsConfig",
-    "CloudflareZeroTrustAccessRequestsSettingsConfig",
     "CommonGitHubAppVariant",
     "CommonPersonalAccessTokenVariant",
     "CommunityEditionSecretsConfig",
@@ -763,12 +757,6 @@ from monad.models.cloud_configuration_findings_secrets_config import CloudConfig
 from monad.models.cloud_configuration_findings_settings_config import CloudConfigurationFindingsSettingsConfig as CloudConfigurationFindingsSettingsConfig
 from monad.models.cloud_resource_inventory_secrets_config import CloudResourceInventorySecretsConfig as CloudResourceInventorySecretsConfig
 from monad.models.cloud_resource_inventory_settings_config import CloudResourceInventorySettingsConfig as CloudResourceInventorySettingsConfig
-from monad.models.cloudflare_http_requests_secrets_config import CloudflareHttpRequestsSecretsConfig as CloudflareHttpRequestsSecretsConfig
-from monad.models.cloudflare_http_requests_settings_config import CloudflareHttpRequestsSettingsConfig as CloudflareHttpRequestsSettingsConfig
-from monad.models.cloudflare_url_scanner_secrets_config import CloudflareUrlScannerSecretsConfig as CloudflareUrlScannerSecretsConfig
-from monad.models.cloudflare_url_scanner_settings_config import CloudflareUrlScannerSettingsConfig as CloudflareUrlScannerSettingsConfig
-from monad.models.cloudflare_zero_trust_access_requests_secrets_config import CloudflareZeroTrustAccessRequestsSecretsConfig as CloudflareZeroTrustAccessRequestsSecretsConfig
-from monad.models.cloudflare_zero_trust_access_requests_settings_config import CloudflareZeroTrustAccessRequestsSettingsConfig as CloudflareZeroTrustAccessRequestsSettingsConfig
 from monad.models.common_git_hub_app_variant import CommonGitHubAppVariant as CommonGitHubAppVariant
 from monad.models.common_personal_access_token_variant import CommonPersonalAccessTokenVariant as CommonPersonalAccessTokenVariant
 from monad.models.community_edition_secrets_config import CommunityEditionSecretsConfig as CommunityEditionSecretsConfig

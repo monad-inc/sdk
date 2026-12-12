@@ -38,9 +38,6 @@ import org.openapitools.client.model.CatoNetworksEventsSettingsConfig;
 import org.openapitools.client.model.CisaUserSettingsConfig;
 import org.openapitools.client.model.CloudConfigurationFindingsSettingsConfig;
 import org.openapitools.client.model.CloudResourceInventorySettingsConfig;
-import org.openapitools.client.model.CloudflareHttpRequestsSettingsConfig;
-import org.openapitools.client.model.CloudflareUrlScannerSettingsConfig;
-import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSettingsConfig;
 import org.openapitools.client.model.CortexXsoarManagementLogsSettingsConfig;
 import org.openapitools.client.model.DefenderForEndpointAlertsSettingsConfig;
 import org.openapitools.client.model.FullScansSettingsConfig;
@@ -450,38 +447,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void intervalTest() {
         // TODO: test interval
-    }
-
-    /**
-     * Test the property 'fields'
-     */
-    @Test
-    public void fieldsTest() {
-        // TODO: test fields
-    }
-
-    /**
-     * Test the property 'lookbackDuration'
-     */
-    @Test
-    public void lookbackDurationTest() {
-        // TODO: test lookbackDuration
-    }
-
-    /**
-     * Test the property 'zoneId'
-     */
-    @Test
-    public void zoneIdTest() {
-        // TODO: test zoneId
-    }
-
-    /**
-     * Test the property 'filterMyScans'
-     */
-    @Test
-    public void filterMyScansTest() {
-        // TODO: test filterMyScans
     }
 
     /**

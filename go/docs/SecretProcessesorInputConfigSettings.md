@@ -40,7 +40,7 @@ Name | Type | Description | Notes
 **IntervalSeconds** | Pointer to **int32** | Time interval in seconds between consecutive GraphQL API calls | [optional] 
 **PaginationCursorPath** | Pointer to **string** | JSONPath location for pagination cursor/token | [optional] 
 **Variables** | Pointer to [**[]MonadGraphqlInputVariable**](MonadGraphqlInputVariable.md) | GraphQL query variables to pass with each request | [optional] 
-**AccountId** | Pointer to **string** | Cloudflare Account ID | [optional] 
+**AccountId** | Pointer to **string** | ID of account for which the events need to be fetched | [optional] 
 **EndpointUrl** | **string** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. | 
 **Result** | Pointer to [**[]WizResult**](WizResult.md) | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. | [optional] 
 **Severity** | Pointer to **string** |  | [optional] 
@@ -49,10 +49,6 @@ Name | Type | Description | Notes
 **EntityType** | [**[]WizEntityType**](WizEntityType.md) | Entity types for Wiz. | 
 **FullSnapshot** | Pointer to **bool** | Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync. | [optional] 
 **Interval** | Pointer to **int32** | Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes. | [optional] 
-**Fields** | Pointer to **[]string** | Fields to include in the query. Leave empty to use default curated list. Only fields available to your account will be included (validated against API). Maximum 50 fields due to API constraints. | [optional] 
-**LookbackDuration** | Pointer to **string** | Initial lookback duration for first sync (e.g., \&quot;24h\&quot;, \&quot;168h\&quot;). Respects API retention limits. | [optional] 
-**ZoneId** | Pointer to **string** | Cloudflare Zone ID | [optional] 
-**FilterMyScans** | Pointer to **bool** | Filter to only show scans created by the current API token | [optional] 
 **ApiKeyId** | **string** | API Key ID for authentication | 
 **DomainName** | **string** | Domain name of the Cortex XSOAR instance | 
 **Category** | Pointer to **string** |  | [optional] 
@@ -1181,106 +1177,6 @@ SetInterval sets Interval field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasInterval() bool`
 
 HasInterval returns a boolean if a field has been set.
-
-### GetFields
-
-`func (o *SecretProcessesorInputConfigSettings) GetFields() []string`
-
-GetFields returns the Fields field if non-nil, zero value otherwise.
-
-### GetFieldsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetFieldsOk() (*[]string, bool)`
-
-GetFieldsOk returns a tuple with the Fields field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetFields
-
-`func (o *SecretProcessesorInputConfigSettings) SetFields(v []string)`
-
-SetFields sets Fields field to given value.
-
-### HasFields
-
-`func (o *SecretProcessesorInputConfigSettings) HasFields() bool`
-
-HasFields returns a boolean if a field has been set.
-
-### GetLookbackDuration
-
-`func (o *SecretProcessesorInputConfigSettings) GetLookbackDuration() string`
-
-GetLookbackDuration returns the LookbackDuration field if non-nil, zero value otherwise.
-
-### GetLookbackDurationOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetLookbackDurationOk() (*string, bool)`
-
-GetLookbackDurationOk returns a tuple with the LookbackDuration field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLookbackDuration
-
-`func (o *SecretProcessesorInputConfigSettings) SetLookbackDuration(v string)`
-
-SetLookbackDuration sets LookbackDuration field to given value.
-
-### HasLookbackDuration
-
-`func (o *SecretProcessesorInputConfigSettings) HasLookbackDuration() bool`
-
-HasLookbackDuration returns a boolean if a field has been set.
-
-### GetZoneId
-
-`func (o *SecretProcessesorInputConfigSettings) GetZoneId() string`
-
-GetZoneId returns the ZoneId field if non-nil, zero value otherwise.
-
-### GetZoneIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetZoneIdOk() (*string, bool)`
-
-GetZoneIdOk returns a tuple with the ZoneId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetZoneId
-
-`func (o *SecretProcessesorInputConfigSettings) SetZoneId(v string)`
-
-SetZoneId sets ZoneId field to given value.
-
-### HasZoneId
-
-`func (o *SecretProcessesorInputConfigSettings) HasZoneId() bool`
-
-HasZoneId returns a boolean if a field has been set.
-
-### GetFilterMyScans
-
-`func (o *SecretProcessesorInputConfigSettings) GetFilterMyScans() bool`
-
-GetFilterMyScans returns the FilterMyScans field if non-nil, zero value otherwise.
-
-### GetFilterMyScansOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetFilterMyScansOk() (*bool, bool)`
-
-GetFilterMyScansOk returns a tuple with the FilterMyScans field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetFilterMyScans
-
-`func (o *SecretProcessesorInputConfigSettings) SetFilterMyScans(v bool)`
-
-SetFilterMyScans sets FilterMyScans field to given value.
-
-### HasFilterMyScans
-
-`func (o *SecretProcessesorInputConfigSettings) HasFilterMyScans() bool`
-
-HasFilterMyScans returns a boolean if a field has been set.
 
 ### GetApiKeyId
 
