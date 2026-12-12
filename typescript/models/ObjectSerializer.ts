@@ -55,7 +55,6 @@ export * from '../models/CloudflareUrlScannerSecretsConfig';
 export * from '../models/CloudflareUrlScannerSettingsConfig';
 export * from '../models/CloudflareZeroTrustAccessRequestsSecretsConfig';
 export * from '../models/CloudflareZeroTrustAccessRequestsSettingsConfig';
-export * from '../models/CloudtrailSettingsConfig';
 export * from '../models/CommonGitHubAppVariant';
 export * from '../models/CommonPersonalAccessTokenVariant';
 export * from '../models/CommunityEditionSecretsConfig';
@@ -637,7 +636,6 @@ import { CloudflareUrlScannerSecretsConfig } from '../models/CloudflareUrlScanne
 import { CloudflareUrlScannerSettingsConfig } from '../models/CloudflareUrlScannerSettingsConfig';
 import { CloudflareZeroTrustAccessRequestsSecretsConfig } from '../models/CloudflareZeroTrustAccessRequestsSecretsConfig';
 import { CloudflareZeroTrustAccessRequestsSettingsConfig } from '../models/CloudflareZeroTrustAccessRequestsSettingsConfig';
-import { CloudtrailSettingsConfig } from '../models/CloudtrailSettingsConfig';
 import { CommonGitHubAppVariant } from '../models/CommonGitHubAppVariant';
 import { CommonPersonalAccessTokenVariant } from '../models/CommonPersonalAccessTokenVariant';
 import { CommunityEditionSecretsConfig } from '../models/CommunityEditionSecretsConfig';
@@ -1308,7 +1306,6 @@ let typeMap: {[index: string]: any} = {
     "CloudflareUrlScannerSettingsConfig": CloudflareUrlScannerSettingsConfig,
     "CloudflareZeroTrustAccessRequestsSecretsConfig": CloudflareZeroTrustAccessRequestsSecretsConfig,
     "CloudflareZeroTrustAccessRequestsSettingsConfig": CloudflareZeroTrustAccessRequestsSettingsConfig,
-    "CloudtrailSettingsConfig": CloudtrailSettingsConfig,
     "CommonGitHubAppVariant": CommonGitHubAppVariant,
     "CommonPersonalAccessTokenVariant": CommonPersonalAccessTokenVariant,
     "CommunityEditionSecretsConfig": CommunityEditionSecretsConfig,

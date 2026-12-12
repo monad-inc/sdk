@@ -60,7 +60,6 @@ import { CloudflareUrlScannerSecretsConfig } from '../models/CloudflareUrlScanne
 import { CloudflareUrlScannerSettingsConfig } from '../models/CloudflareUrlScannerSettingsConfig';
 import { CloudflareZeroTrustAccessRequestsSecretsConfig } from '../models/CloudflareZeroTrustAccessRequestsSecretsConfig';
 import { CloudflareZeroTrustAccessRequestsSettingsConfig } from '../models/CloudflareZeroTrustAccessRequestsSettingsConfig';
-import { CloudtrailSettingsConfig } from '../models/CloudtrailSettingsConfig';
 import { CommonGitHubAppVariant } from '../models/CommonGitHubAppVariant';
 import { CommonPersonalAccessTokenVariant } from '../models/CommonPersonalAccessTokenVariant';
 import { CommunityEditionSecretsConfig } from '../models/CommunityEditionSecretsConfig';

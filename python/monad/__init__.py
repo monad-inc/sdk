@@ -129,7 +129,6 @@ __all__ = [
     "CloudflareUrlScannerSettingsConfig",
     "CloudflareZeroTrustAccessRequestsSecretsConfig",
     "CloudflareZeroTrustAccessRequestsSettingsConfig",
-    "CloudtrailSettingsConfig",
     "CommonGitHubAppVariant",
     "CommonPersonalAccessTokenVariant",
     "CommunityEditionSecretsConfig",
@@ -770,7 +769,6 @@ from monad.models.cloudflare_url_scanner_secrets_config import CloudflareUrlScan
 from monad.models.cloudflare_url_scanner_settings_config import CloudflareUrlScannerSettingsConfig as CloudflareUrlScannerSettingsConfig
 from monad.models.cloudflare_zero_trust_access_requests_secrets_config import CloudflareZeroTrustAccessRequestsSecretsConfig as CloudflareZeroTrustAccessRequestsSecretsConfig
 from monad.models.cloudflare_zero_trust_access_requests_settings_config import CloudflareZeroTrustAccessRequestsSettingsConfig as CloudflareZeroTrustAccessRequestsSettingsConfig
-from monad.models.cloudtrail_settings_config import CloudtrailSettingsConfig as CloudtrailSettingsConfig
 from monad.models.common_git_hub_app_variant import CommonGitHubAppVariant as CommonGitHubAppVariant
 from monad.models.common_personal_access_token_variant import CommonPersonalAccessTokenVariant as CommonPersonalAccessTokenVariant
 from monad.models.community_edition_secrets_config import CommunityEditionSecretsConfig as CommunityEditionSecretsConfig

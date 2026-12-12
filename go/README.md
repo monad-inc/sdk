@@ -394,7 +394,6 @@ Class | Method | HTTP request | Description
  - [CloudflareUrlScannerSettingsConfig](docs/CloudflareUrlScannerSettingsConfig.md)
  - [CloudflareZeroTrustAccessRequestsSecretsConfig](docs/CloudflareZeroTrustAccessRequestsSecretsConfig.md)
  - [CloudflareZeroTrustAccessRequestsSettingsConfig](docs/CloudflareZeroTrustAccessRequestsSettingsConfig.md)
- - [CloudtrailSettingsConfig](docs/CloudtrailSettingsConfig.md)
  - [CommonGitHubAppVariant](docs/CommonGitHubAppVariant.md)
  - [CommonPersonalAccessTokenVariant](docs/CommonPersonalAccessTokenVariant.md)
  - [CommunityEditionSecretsConfig](docs/CommunityEditionSecretsConfig.md)

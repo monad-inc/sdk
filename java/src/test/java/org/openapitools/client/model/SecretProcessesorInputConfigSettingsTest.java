@@ -41,7 +41,6 @@ import org.openapitools.client.model.CloudResourceInventorySettingsConfig;
 import org.openapitools.client.model.CloudflareHttpRequestsSettingsConfig;
 import org.openapitools.client.model.CloudflareUrlScannerSettingsConfig;
 import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSettingsConfig;
-import org.openapitools.client.model.CloudtrailSettingsConfig;
 import org.openapitools.client.model.CortexXsoarManagementLogsSettingsConfig;
 import org.openapitools.client.model.DefenderForEndpointAlertsSettingsConfig;
 import org.openapitools.client.model.FullScansSettingsConfig;

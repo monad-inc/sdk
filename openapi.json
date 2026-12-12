@@ -1178,36 +1178,6 @@
                 },
                 "type": "object"
             },
-            "cloudtrail.SettingsConfig": {
-                "description": "AWS Cloudtrail settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of data upto now would be performed on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "bucket": {
-                        "description": "The name of the S3 bucket",
-                        "type": "string"
-                    },
-                    "prefix": {
-                        "description": "Prefix of the S3 object keys to read.",
-                        "type": "string"
-                    },
-                    "region": {
-                        "description": "The region of the S3 bucket",
-                        "type": "string"
-                    },
-                    "role_arn": {
-                        "description": "The ARN of the role to assume to access the bucket",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
             "common.GitHubAppVariant": {
                 "properties": {
                     "client_id": {
@@ -10277,9 +10247,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/cloudflare_zero_trust_access_requests.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloudtrail.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/cortex_xsoar_management_logs.SettingsConfig"
