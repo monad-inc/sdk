@@ -19,8 +19,6 @@ import { ApplyTransformationV2Request } from '../models/ApplyTransformationV2Req
 import { AuthenticationtypesAuthenticationMethod } from '../models/AuthenticationtypesAuthenticationMethod';
 import { AuthenticationtypesMFAEnrollmentTicket } from '../models/AuthenticationtypesMFAEnrollmentTicket';
 import { AuthenticationtypesTokenResponse } from '../models/AuthenticationtypesTokenResponse';
-import { AwsS3SecretsConfig } from '../models/AwsS3SecretsConfig';
-import { AwsS3SettingsConfig } from '../models/AwsS3SettingsConfig';
 import { AwssqsoutputQueueType } from '../models/AwssqsoutputQueueType';
 import { AwssqsoutputSettingsConfig } from '../models/AwssqsoutputSettingsConfig';
 import { AxiomSecretsConfig } from '../models/AxiomSecretsConfig';
@@ -181,10 +179,6 @@ import { KafkaSaslMechanism } from '../models/KafkaSaslMechanism';
 import { KafkaSecretsConfig } from '../models/KafkaSecretsConfig';
 import { KafkaSecurityProtocol } from '../models/KafkaSecurityProtocol';
 import { KafkaSettingsConfig } from '../models/KafkaSettingsConfig';
-import { KeyFilterFilterVariant } from '../models/KeyFilterFilterVariant';
-import { KeyFilterKeyFilterMode } from '../models/KeyFilterKeyFilterMode';
-import { KeyFilterKeyFilterOperator } from '../models/KeyFilterKeyFilterOperator';
-import { KeyFilterKeyFilterType } from '../models/KeyFilterKeyFilterType';
 import { KvLookupOutputSettingsConfig } from '../models/KvLookupOutputSettingsConfig';
 import { KvLookupSettingsConfig } from '../models/KvLookupSettingsConfig';
 import { KvlookupGetMetadataResponse } from '../models/KvlookupGetMetadataResponse';
@@ -356,7 +350,6 @@ import { PrometheusMetricNameConfig } from '../models/PrometheusMetricNameConfig
 import { PrometheusSettingsConfig } from '../models/PrometheusSettingsConfig';
 import { PrometheusStaticMetricVariant } from '../models/PrometheusStaticMetricVariant';
 import { Rapid7InsightidrSettingsConfig } from '../models/Rapid7InsightidrSettingsConfig';
-import { RedshiftAuditLogsSettingsConfig } from '../models/RedshiftAuditLogsSettingsConfig';
 import { RegenerateAPIKeyRequest } from '../models/RegenerateAPIKeyRequest';
 import { RenameKeyArgumentsConfig } from '../models/RenameKeyArgumentsConfig';
 import { RenameKeyWhereValueEqArgumentsConfig } from '../models/RenameKeyWhereValueEqArgumentsConfig';
@@ -523,7 +516,6 @@ import { SnowflakeOutputSettingsConfig } from '../models/SnowflakeOutputSettings
 import { SnowflakeSnowpipeStreamingSettingsConfig } from '../models/SnowflakeSnowpipeStreamingSettingsConfig';
 import { SplunkSecretsConfig } from '../models/SplunkSecretsConfig';
 import { SplunkSettingsConfig } from '../models/SplunkSettingsConfig';
-import { SqsS3BaseKeyFilter } from '../models/SqsS3BaseKeyFilter';
 import { SumologicSecretsConfig } from '../models/SumologicSecretsConfig';
 import { SumologicSettingsConfig } from '../models/SumologicSettingsConfig';
 import { SumologicSourceMetadata } from '../models/SumologicSourceMetadata';

@@ -11,7 +11,6 @@
  */
 
 import { AksAuditLogsSettingsConfig } from '../models/AksAuditLogsSettingsConfig';
-import { AwsS3SettingsConfig } from '../models/AwsS3SettingsConfig';
 import { AzureActivityLogsSettingsConfig } from '../models/AzureActivityLogsSettingsConfig';
 import { AzureBlobStorageSettingsConfig } from '../models/AzureBlobStorageSettingsConfig';
 import { AzureVnetFlowLogsSettingsConfig } from '../models/AzureVnetFlowLogsSettingsConfig';
@@ -32,7 +31,6 @@ import { LogAnalyticsQuerySettingsConfig } from '../models/LogAnalyticsQuerySett
 import { MonadLogSettingsConfig } from '../models/MonadLogSettingsConfig';
 import { ObjectStorageInputSettingsConfig } from '../models/ObjectStorageInputSettingsConfig';
 import { PaloAltoDataSecurityAlertsSettingsConfig } from '../models/PaloAltoDataSecurityAlertsSettingsConfig';
-import { RedshiftAuditLogsSettingsConfig } from '../models/RedshiftAuditLogsSettingsConfig';
 import { SyntheticDataCustomSettingsConfig } from '../models/SyntheticDataCustomSettingsConfig';
 import { SyntheticDataSettingsConfig } from '../models/SyntheticDataSettingsConfig';
 import { TaniumGraphqlInputSettingsConfig } from '../models/TaniumGraphqlInputSettingsConfig';
@@ -49,7 +47,7 @@ import { HttpFile } from '../http/http';
  * Type
  * @export
  */
-export type SecretProcessesorInputConfigSettings = AksAuditLogsSettingsConfig | AwsS3SettingsConfig | AzureActivityLogsSettingsConfig | AzureBlobStorageSettingsConfig | AzureVnetFlowLogsSettingsConfig | BackblazeB2SettingsConfig | BrinqaAuditLogsSettingsConfig | BuildkiteGraphqlInputSettingsConfig | CatoNetworksEventsSettingsConfig | CisaUserSettingsConfig | CloudConfigurationFindingsSettingsConfig | CloudResourceInventorySettingsConfig | CortexXsoarManagementLogsSettingsConfig | DefenderForEndpointAlertsSettingsConfig | FullScansSettingsConfig | GithubActionsWorkflowLogsWebhookSettingsConfig | GoogleCloudStorageSettingsConfig | GoogleWorkspaceSettingsConfig | LogAnalyticsQuerySettingsConfig | MonadLogSettingsConfig | ObjectStorageInputSettingsConfig | PaloAltoDataSecurityAlertsSettingsConfig | RedshiftAuditLogsSettingsConfig | SyntheticDataCustomSettingsConfig | SyntheticDataSettingsConfig | TaniumGraphqlInputSettingsConfig | TinesAuditLogsSettingsConfig | TinesEventsLogsSettingsConfig | TwilioEventsSettingsConfig | TwilioSendgridEmailActivitySettingsConfig | VoltioAuditLogsSettingsConfig | VulnerabilityFindingsSettingsConfig | { [key: string]: any; };
+export type SecretProcessesorInputConfigSettings = AksAuditLogsSettingsConfig | AzureActivityLogsSettingsConfig | AzureBlobStorageSettingsConfig | AzureVnetFlowLogsSettingsConfig | BackblazeB2SettingsConfig | BrinqaAuditLogsSettingsConfig | BuildkiteGraphqlInputSettingsConfig | CatoNetworksEventsSettingsConfig | CisaUserSettingsConfig | CloudConfigurationFindingsSettingsConfig | CloudResourceInventorySettingsConfig | CortexXsoarManagementLogsSettingsConfig | DefenderForEndpointAlertsSettingsConfig | FullScansSettingsConfig | GithubActionsWorkflowLogsWebhookSettingsConfig | GoogleCloudStorageSettingsConfig | GoogleWorkspaceSettingsConfig | LogAnalyticsQuerySettingsConfig | MonadLogSettingsConfig | ObjectStorageInputSettingsConfig | PaloAltoDataSecurityAlertsSettingsConfig | SyntheticDataCustomSettingsConfig | SyntheticDataSettingsConfig | TaniumGraphqlInputSettingsConfig | TinesAuditLogsSettingsConfig | TinesEventsLogsSettingsConfig | TwilioEventsSettingsConfig | TwilioSendgridEmailActivitySettingsConfig | VoltioAuditLogsSettingsConfig | VulnerabilityFindingsSettingsConfig | { [key: string]: any; };
 
 /**
 * @type SecretProcessesorInputConfigSettingsClass
@@ -60,8 +58,6 @@ export class SecretProcessesorInputConfigSettingsClass {
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 }
-
-
 
 
 

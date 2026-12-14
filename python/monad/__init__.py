@@ -89,8 +89,6 @@ __all__ = [
     "AuthenticationtypesAuthenticationMethod",
     "AuthenticationtypesMFAEnrollmentTicket",
     "AuthenticationtypesTokenResponse",
-    "AwsS3SecretsConfig",
-    "AwsS3SettingsConfig",
     "AwssqsoutputQueueType",
     "AwssqsoutputSettingsConfig",
     "AxiomSecretsConfig",
@@ -251,10 +249,6 @@ __all__ = [
     "KafkaSecretsConfig",
     "KafkaSecurityProtocol",
     "KafkaSettingsConfig",
-    "KeyFilterFilterVariant",
-    "KeyFilterKeyFilterMode",
-    "KeyFilterKeyFilterOperator",
-    "KeyFilterKeyFilterType",
     "KvLookupOutputSettingsConfig",
     "KvLookupSettingsConfig",
     "KvlookupGetMetadataResponse",
@@ -426,7 +420,6 @@ __all__ = [
     "PrometheusSettingsConfig",
     "PrometheusStaticMetricVariant",
     "Rapid7InsightidrSettingsConfig",
-    "RedshiftAuditLogsSettingsConfig",
     "RegenerateAPIKeyRequest",
     "RenameKeyArgumentsConfig",
     "RenameKeyWhereValueEqArgumentsConfig",
@@ -593,7 +586,6 @@ __all__ = [
     "SnowflakeSnowpipeStreamingSettingsConfig",
     "SplunkSecretsConfig",
     "SplunkSettingsConfig",
-    "SqsS3BaseKeyFilter",
     "SumologicSecretsConfig",
     "SumologicSettingsConfig",
     "SumologicSourceMetadata",
@@ -724,8 +716,6 @@ from monad.models.apply_transformation_v2_request import ApplyTransformationV2Re
 from monad.models.authenticationtypes_authentication_method import AuthenticationtypesAuthenticationMethod as AuthenticationtypesAuthenticationMethod
 from monad.models.authenticationtypes_mfa_enrollment_ticket import AuthenticationtypesMFAEnrollmentTicket as AuthenticationtypesMFAEnrollmentTicket
 from monad.models.authenticationtypes_token_response import AuthenticationtypesTokenResponse as AuthenticationtypesTokenResponse
-from monad.models.aws_s3_secrets_config import AwsS3SecretsConfig as AwsS3SecretsConfig
-from monad.models.aws_s3_settings_config import AwsS3SettingsConfig as AwsS3SettingsConfig
 from monad.models.awssqsoutput_queue_type import AwssqsoutputQueueType as AwssqsoutputQueueType
 from monad.models.awssqsoutput_settings_config import AwssqsoutputSettingsConfig as AwssqsoutputSettingsConfig
 from monad.models.axiom_secrets_config import AxiomSecretsConfig as AxiomSecretsConfig
@@ -886,10 +876,6 @@ from monad.models.kafka_sasl_mechanism import KafkaSaslMechanism as KafkaSaslMec
 from monad.models.kafka_secrets_config import KafkaSecretsConfig as KafkaSecretsConfig
 from monad.models.kafka_security_protocol import KafkaSecurityProtocol as KafkaSecurityProtocol
 from monad.models.kafka_settings_config import KafkaSettingsConfig as KafkaSettingsConfig
-from monad.models.key_filter_filter_variant import KeyFilterFilterVariant as KeyFilterFilterVariant
-from monad.models.key_filter_key_filter_mode import KeyFilterKeyFilterMode as KeyFilterKeyFilterMode
-from monad.models.key_filter_key_filter_operator import KeyFilterKeyFilterOperator as KeyFilterKeyFilterOperator
-from monad.models.key_filter_key_filter_type import KeyFilterKeyFilterType as KeyFilterKeyFilterType
 from monad.models.kv_lookup_output_settings_config import KvLookupOutputSettingsConfig as KvLookupOutputSettingsConfig
 from monad.models.kv_lookup_settings_config import KvLookupSettingsConfig as KvLookupSettingsConfig
 from monad.models.kvlookup_get_metadata_response import KvlookupGetMetadataResponse as KvlookupGetMetadataResponse
@@ -1061,7 +1047,6 @@ from monad.models.prometheus_metric_name_config import PrometheusMetricNameConfi
 from monad.models.prometheus_settings_config import PrometheusSettingsConfig as PrometheusSettingsConfig
 from monad.models.prometheus_static_metric_variant import PrometheusStaticMetricVariant as PrometheusStaticMetricVariant
 from monad.models.rapid7_insightidr_settings_config import Rapid7InsightidrSettingsConfig as Rapid7InsightidrSettingsConfig
-from monad.models.redshift_audit_logs_settings_config import RedshiftAuditLogsSettingsConfig as RedshiftAuditLogsSettingsConfig
 from monad.models.regenerate_api_key_request import RegenerateAPIKeyRequest as RegenerateAPIKeyRequest
 from monad.models.rename_key_arguments_config import RenameKeyArgumentsConfig as RenameKeyArgumentsConfig
 from monad.models.rename_key_where_value_eq_arguments_config import RenameKeyWhereValueEqArgumentsConfig as RenameKeyWhereValueEqArgumentsConfig
@@ -1228,7 +1213,6 @@ from monad.models.snowflake_output_settings_config import SnowflakeOutputSetting
 from monad.models.snowflake_snowpipe_streaming_settings_config import SnowflakeSnowpipeStreamingSettingsConfig as SnowflakeSnowpipeStreamingSettingsConfig
 from monad.models.splunk_secrets_config import SplunkSecretsConfig as SplunkSecretsConfig
 from monad.models.splunk_settings_config import SplunkSettingsConfig as SplunkSettingsConfig
-from monad.models.sqs_s3_base_key_filter import SqsS3BaseKeyFilter as SqsS3BaseKeyFilter
 from monad.models.sumologic_secrets_config import SumologicSecretsConfig as SumologicSecretsConfig
 from monad.models.sumologic_settings_config import SumologicSettingsConfig as SumologicSettingsConfig
 from monad.models.sumologic_source_metadata import SumologicSourceMetadata as SumologicSourceMetadata

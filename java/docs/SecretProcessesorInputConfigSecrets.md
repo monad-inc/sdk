@@ -7,8 +7,6 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**accessKey** | [**ModelsSecret**](ModelsSecret.md) |  |  |
-|**secretKey** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**clientId** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**clientSecret** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**tenantId** | [**ModelsSecret**](ModelsSecret.md) |  |  [optional] |
@@ -20,6 +18,8 @@
 |**apiKey** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**credentialsJson** | [**ModelsSecret**](ModelsSecret.md) |  |  [optional] |
 |**oauthToken** | [**ModelsSecret**](ModelsSecret.md) |  |  [optional] |
+|**accessKey** | [**ModelsSecret**](ModelsSecret.md) |  |  |
+|**secretKey** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**twilioAccountSid** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**twilioAuthToken** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 

@@ -322,77 +322,6 @@
                 },
                 "type": "object"
             },
-            "aws_s3.SecretsConfig": {
-                "properties": {
-                    "access_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "secret_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "aws_s3.SettingsConfig": {
-                "description": "AWS S3 settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, no past objects are fetched and ingestion starts from now. All syncs thereafter are incremental.",
-                        "type": "string"
-                    },
-                    "bucket": {
-                        "description": "Name of the S3 bucket.",
-                        "type": "string"
-                    },
-                    "compression": {
-                        "description": "Compression format of the S3 objects.",
-                        "type": "string"
-                    },
-                    "format": {
-                        "description": "File format of the S3 objects.",
-                        "type": "string"
-                    },
-                    "key_filter": {
-                        "$ref": "#/components/schemas/sqs_s3_base.KeyFilter"
-                    },
-                    "partition_format": {
-                        "description": "Partition format of your S3 bucket. Options: hive compliant ('year=2024/month=01/day=01'), flat hive compliant ('dt=2024-01-01'), or simple date ('2024/01/01').",
-                        "type": "string"
-                    },
-                    "prefix": {
-                        "description": "Prefix of the S3 object keys to read.",
-                        "type": "string"
-                    },
-                    "record_location": {
-                        "description": "Location of the record in the JSON object. This can be ignored if the record is not in JSON format. Leave empty if you want the entire record.",
-                        "type": "string"
-                    },
-                    "region": {
-                        "description": "AWS Region of your bucket.",
-                        "type": "string"
-                    },
-                    "role_arn": {
-                        "description": "Role ARN to assume when reading from S3.",
-                        "type": "string"
-                    },
-                    "schema": {
-                        "description": "Ordered list of column names for headerless delimited files (e.g. PSV).\nApplies to the \"delimited\" format only; the \"csv\" and \"wsv\" formats always\nread column names from the first row and ignore this field.",
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array",
-                        "uniqueItems": true
-                    }
-                },
-                "required": [
-                    "bucket",
-                    "compression",
-                    "format",
-                    "partition_format",
-                    "schema"
-                ],
-                "type": "object"
-            },
             "awssqsoutput.QueueType": {
                 "description": "The type of SQS queue to use. Can be either \"standard\" or \"fifo\".",
                 "enum": [
@@ -3290,60 +3219,6 @@
                     "securityProtocolSASLPlaintext",
                     "securityProtocolSASLSSL",
                     "securityProtocolSSL"
-                ]
-            },
-            "key_filter.FilterVariant": {
-                "properties": {
-                    "mode": {
-                        "$ref": "#/components/schemas/key_filter.KeyFilterMode"
-                    },
-                    "operator": {
-                        "$ref": "#/components/schemas/key_filter.KeyFilterOperator"
-                    },
-                    "value": {
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "mode",
-                    "operator",
-                    "value"
-                ],
-                "type": "object"
-            },
-            "key_filter.KeyFilterMode": {
-                "enum": [
-                    "include",
-                    "exclude"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "KeyFilterModeInclude",
-                    "KeyFilterModeExclude"
-                ]
-            },
-            "key_filter.KeyFilterOperator": {
-                "enum": [
-                    "contains",
-                    "ends_with",
-                    "starts_with"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "KeyFilterOpContains",
-                    "KeyFilterOpEndsWith",
-                    "KeyFilterOpStartsWith"
-                ]
-            },
-            "key_filter.KeyFilterType": {
-                "enum": [
-                    "none",
-                    "filter"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "KeyFilterTypeNone",
-                    "KeyFilterTypeFilter"
                 ]
             },
             "kv_lookup.SecretsConfig": {
@@ -7085,44 +6960,6 @@
                 ],
                 "type": "object"
             },
-            "redshift_audit_logs.SettingsConfig": {
-                "description": "Amazon Redshift audit logs settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of data\nup to now is performed on the first sync; subsequent syncs are incremental.",
-                        "type": "string"
-                    },
-                    "bucket": {
-                        "description": "Name of the S3 bucket that receives Redshift audit logs.",
-                        "type": "string"
-                    },
-                    "log_type": {
-                        "description": "Which Redshift audit log to ingest. Must be one of the supported log\ntypes (connectionlog, userlog).",
-                        "enum": [
-                            "connectionlog",
-                            "userlog"
-                        ],
-                        "type": "string"
-                    },
-                    "prefix": {
-                        "description": "Prefix of the audit log keys, up to (but not including) the date\npartition — e.g. \"AWSLogs/123456789012/redshift/us-east-1\". If you\nconfigured a custom S3 key prefix for audit logging, include it here.",
-                        "type": "string"
-                    },
-                    "region": {
-                        "description": "AWS Region of your bucket.",
-                        "type": "string"
-                    },
-                    "role_arn": {
-                        "description": "Role ARN to assume when reading from S3.",
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "bucket",
-                    "log_type"
-                ],
-                "type": "object"
-            },
             "rename_key.ArgumentsConfig": {
                 "properties": {
                     "key": {
@@ -10009,9 +9846,6 @@
                         "additionalProperties": {},
                         "oneOf": [
                             {
-                                "$ref": "#/components/schemas/aws_s3.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/azure_activity_logs.SecretsConfig"
                             },
                             {
@@ -10108,9 +9942,6 @@
                                 "$ref": "#/components/schemas/aks_audit_logs.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/aws_s3.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/azure_activity_logs.SettingsConfig"
                             },
                             {
@@ -10172,9 +10003,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/palo_alto_data_security_alerts.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/redshift_audit_logs.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/synthetic_data.SettingsConfig"
@@ -10790,21 +10618,6 @@
                 "required": [
                     "port",
                     "url"
-                ],
-                "type": "object"
-            },
-            "sqs_s3_base.KeyFilter": {
-                "description": "Optional filter applied to each S3 object key. Useful when a single prefix holds multiple object types distinguished by a token in the file name (e.g. Redshift audit logs: \"connectionlog\" vs \"useractivitylog\"). The \"none\" variant processes every key.",
-                "properties": {
-                    "filter": {
-                        "$ref": "#/components/schemas/key_filter.FilterVariant"
-                    },
-                    "type": {
-                        "$ref": "#/components/schemas/key_filter.KeyFilterType"
-                    }
-                },
-                "required": [
-                    "type"
                 ],
                 "type": "object"
             },

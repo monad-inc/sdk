@@ -21,7 +21,6 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Map;
-import org.openapitools.client.model.AwsS3SecretsConfig;
 import org.openapitools.client.model.AzureActivityLogsSecretsConfig;
 import org.openapitools.client.model.AzureBlobStorageSecretsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSecretsConfig;
@@ -62,22 +61,6 @@ public class SecretProcessesorInputConfigSecretsTest {
     @Test
     public void testSecretProcessesorInputConfigSecrets() {
         // TODO: test SecretProcessesorInputConfigSecrets
-    }
-
-    /**
-     * Test the property 'accessKey'
-     */
-    @Test
-    public void accessKeyTest() {
-        // TODO: test accessKey
-    }
-
-    /**
-     * Test the property 'secretKey'
-     */
-    @Test
-    public void secretKeyTest() {
-        // TODO: test secretKey
     }
 
     /**
@@ -166,6 +149,22 @@ public class SecretProcessesorInputConfigSecretsTest {
     @Test
     public void oauthTokenTest() {
         // TODO: test oauthToken
+    }
+
+    /**
+     * Test the property 'accessKey'
+     */
+    @Test
+    public void accessKeyTest() {
+        // TODO: test accessKey
+    }
+
+    /**
+     * Test the property 'secretKey'
+     */
+    @Test
+    public void secretKeyTest() {
+        // TODO: test secretKey
     }
 
     /**

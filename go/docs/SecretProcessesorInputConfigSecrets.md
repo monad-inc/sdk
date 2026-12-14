@@ -4,8 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AccessKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**SecretKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ClientId** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ClientSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **TenantId** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
@@ -17,6 +15,8 @@ Name | Type | Description | Notes
 **ApiKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **CredentialsJson** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **OauthToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**AccessKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**SecretKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **TwilioAccountSid** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **TwilioAuthToken** | [**ModelsSecret**](ModelsSecret.md) |  | 
 
@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSecrets
 
-`func NewSecretProcessesorInputConfigSecrets(accessKey ModelsSecret, secretKey ModelsSecret, clientId ModelsSecret, clientSecret ModelsSecret, password ModelsSecret, username ModelsSecret, apiKey ModelsSecret, twilioAccountSid ModelsSecret, twilioAuthToken ModelsSecret, ) *SecretProcessesorInputConfigSecrets`
+`func NewSecretProcessesorInputConfigSecrets(clientId ModelsSecret, clientSecret ModelsSecret, password ModelsSecret, username ModelsSecret, apiKey ModelsSecret, accessKey ModelsSecret, secretKey ModelsSecret, twilioAccountSid ModelsSecret, twilioAuthToken ModelsSecret, ) *SecretProcessesorInputConfigSecrets`
 
 NewSecretProcessesorInputConfigSecrets instantiates a new SecretProcessesorInputConfigSecrets object
 This constructor will assign default values to properties that have it defined,
@@ -38,46 +38,6 @@ will change when the set of required properties is changed
 NewSecretProcessesorInputConfigSecretsWithDefaults instantiates a new SecretProcessesorInputConfigSecrets object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetAccessKey
-
-`func (o *SecretProcessesorInputConfigSecrets) GetAccessKey() ModelsSecret`
-
-GetAccessKey returns the AccessKey field if non-nil, zero value otherwise.
-
-### GetAccessKeyOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetAccessKeyOk() (*ModelsSecret, bool)`
-
-GetAccessKeyOk returns a tuple with the AccessKey field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAccessKey
-
-`func (o *SecretProcessesorInputConfigSecrets) SetAccessKey(v ModelsSecret)`
-
-SetAccessKey sets AccessKey field to given value.
-
-
-### GetSecretKey
-
-`func (o *SecretProcessesorInputConfigSecrets) GetSecretKey() ModelsSecret`
-
-GetSecretKey returns the SecretKey field if non-nil, zero value otherwise.
-
-### GetSecretKeyOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetSecretKeyOk() (*ModelsSecret, bool)`
-
-GetSecretKeyOk returns a tuple with the SecretKey field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSecretKey
-
-`func (o *SecretProcessesorInputConfigSecrets) SetSecretKey(v ModelsSecret)`
-
-SetSecretKey sets SecretKey field to given value.
-
 
 ### GetClientId
 
@@ -328,6 +288,46 @@ SetOauthToken sets OauthToken field to given value.
 `func (o *SecretProcessesorInputConfigSecrets) HasOauthToken() bool`
 
 HasOauthToken returns a boolean if a field has been set.
+
+### GetAccessKey
+
+`func (o *SecretProcessesorInputConfigSecrets) GetAccessKey() ModelsSecret`
+
+GetAccessKey returns the AccessKey field if non-nil, zero value otherwise.
+
+### GetAccessKeyOk
+
+`func (o *SecretProcessesorInputConfigSecrets) GetAccessKeyOk() (*ModelsSecret, bool)`
+
+GetAccessKeyOk returns a tuple with the AccessKey field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccessKey
+
+`func (o *SecretProcessesorInputConfigSecrets) SetAccessKey(v ModelsSecret)`
+
+SetAccessKey sets AccessKey field to given value.
+
+
+### GetSecretKey
+
+`func (o *SecretProcessesorInputConfigSecrets) GetSecretKey() ModelsSecret`
+
+GetSecretKey returns the SecretKey field if non-nil, zero value otherwise.
+
+### GetSecretKeyOk
+
+`func (o *SecretProcessesorInputConfigSecrets) GetSecretKeyOk() (*ModelsSecret, bool)`
+
+GetSecretKeyOk returns a tuple with the SecretKey field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecretKey
+
+`func (o *SecretProcessesorInputConfigSecrets) SetSecretKey(v ModelsSecret)`
+
+SetSecretKey sets SecretKey field to given value.
+
 
 ### GetTwilioAccountSid
 

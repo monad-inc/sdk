@@ -15,16 +15,6 @@
 |**source** | [**AksAuditLogsSourceConfig**](AksAuditLogsSourceConfig.md) |  |  [optional] |
 |**tenantId** | **String** | The tenant ID of the Azure AD application |  |
 |**useSyntheticData** | **Boolean** | Generate synthetic demo data instead of connecting to the real data source. |  [optional] |
-|**bucket** | **String** | Name of the S3 bucket that receives Redshift audit logs. |  |
-|**compression** | [**CompressionEnum**](#CompressionEnum) | Compression format of the objects |  |
-|**format** | [**FormatEnum**](#FormatEnum) | File format of the objects |  |
-|**keyFilter** | [**SqsS3BaseKeyFilter**](SqsS3BaseKeyFilter.md) |  |  [optional] |
-|**partitionFormat** | [**PartitionFormatEnum**](#PartitionFormatEnum) | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). |  |
-|**prefix** | **String** | Prefix of the audit log keys, up to (but not including) the date partition — e.g. \&quot;AWSLogs/123456789012/redshift/us-east-1\&quot;. If you configured a custom S3 key prefix for audit logging, include it here. |  [optional] |
-|**recordLocation** | **String** | JSONPath location of the records array in the GraphQL response |  [optional] |
-|**region** | **String** | AWS Region of your bucket. |  [optional] |
-|**roleArn** | **String** | Role ARN to assume when reading from S3. |  [optional] |
-|**schema** | **Set&lt;String&gt;** | Ordered list of column names for headerless delimited files (e.g. PSV). Applies to the \&quot;delimited\&quot; format only; the \&quot;csv\&quot; and \&quot;wsv\&quot; formats always read column names from the first row and ignore this field. |  |
 |**correlationId** | **String** | The correlation ID of the log |  [optional] |
 |**rateLimit** | [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  |  [optional] |
 |**resourceGroupName** | **String** | The name of the resource group containing the virtual network |  [optional] |
@@ -32,10 +22,17 @@
 |**resourceUri** | **String** | The URI of the resource |  [optional] |
 |**subscriptionId** | **String** | The Azure subscription ID where the virtual network and storage account are located |  [optional] |
 |**accountUrl** | **String** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. |  [optional] |
+|**compression** | [**CompressionEnum**](#CompressionEnum) | Compression format of the objects |  |
 |**container** | **String** | A container organizes a set of blobs, similar to a directory in a file system. |  [optional] |
+|**format** | [**FormatEnum**](#FormatEnum) | File format of the objects |  |
+|**partitionFormat** | [**PartitionFormatEnum**](#PartitionFormatEnum) | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). |  |
 |**partitionFormatTemplate** | **String** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. |  [optional] |
+|**prefix** | **String** | Prefix that leads to the start of the expected partition. For example: \&quot;/foobar/year&#x3D;2024/month&#x3D;01/day&#x3D;01/\&quot;. The prefix is &#x60;foobar&#x60;. |  [optional] |
+|**recordLocation** | **String** | JSONPath location of the records array in the GraphQL response |  [optional] |
+|**region** | **String** | Optional region for the object storage service. This is often required for services like AWS S3. |  [optional] |
 |**storageAccountUrl** | **String** | The Azure storage account URL where flow logs are stored |  [optional] |
 |**virtualNetworkName** | **String** | The name of the virtual network for which flow logs are being collected |  [optional] |
+|**bucket** | **String** | Name of the storage bucket |  |
 |**hostname** | **String** | The Brinqa environment hostname (e.g., \&quot;ssb.brinqa.net\&quot;) |  [optional] |
 |**enablePagination** | **Boolean** | Enable pagination support |  [optional] |
 |**graphqlQuery** | **String** | The GraphQL query to execute against the endpoint to fetch data |  [optional] |
@@ -68,7 +65,7 @@
 |**ingestionDelay** | **Integer** | The ingestion delay in seconds for the data source |  [optional] |
 |**query** | **String** | The query to run against the Log Analytics workspace |  |
 |**workspaceId** | **String** | The workspace ID of the Log Analytics workspace |  |
-|**logType** | [**LogTypeEnum**](#LogTypeEnum) | Which Redshift audit log to ingest. Must be one of the supported log types (connectionlog, userlog). |  |
+|**logType** | **String** |  |  [optional] |
 |**endpoint** | **String** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) |  |
 |**skipSslVerification** | **Boolean** | Skip SSL verification for self-signed certificates |  [optional] |
 |**usePathStyle** | **Boolean** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. |  [optional] |
@@ -130,15 +127,6 @@
 | FLAT_HIVE_COMPLIANT | &quot;flat hive compliant&quot; |
 | HIVE_COMPLIANT | &quot;hive compliant&quot; |
 | SIMPLE_DATE | &quot;simple date&quot; |
-
-
-
-## Enum: LogTypeEnum
-
-| Name | Value |
-|---- | -----|
-| CONNECTIONLOG | &quot;connectionlog&quot; |
-| USERLOG | &quot;userlog&quot; |
 
 
 

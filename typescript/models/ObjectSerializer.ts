@@ -15,8 +15,6 @@ export * from '../models/ApplyTransformationV2Request';
 export * from '../models/AuthenticationtypesAuthenticationMethod';
 export * from '../models/AuthenticationtypesMFAEnrollmentTicket';
 export * from '../models/AuthenticationtypesTokenResponse';
-export * from '../models/AwsS3SecretsConfig';
-export * from '../models/AwsS3SettingsConfig';
 export * from '../models/AwssqsoutputQueueType';
 export * from '../models/AwssqsoutputSettingsConfig';
 export * from '../models/AxiomSecretsConfig';
@@ -177,10 +175,6 @@ export * from '../models/KafkaSaslMechanism';
 export * from '../models/KafkaSecretsConfig';
 export * from '../models/KafkaSecurityProtocol';
 export * from '../models/KafkaSettingsConfig';
-export * from '../models/KeyFilterFilterVariant';
-export * from '../models/KeyFilterKeyFilterMode';
-export * from '../models/KeyFilterKeyFilterOperator';
-export * from '../models/KeyFilterKeyFilterType';
 export * from '../models/KvLookupOutputSettingsConfig';
 export * from '../models/KvLookupSettingsConfig';
 export * from '../models/KvlookupGetMetadataResponse';
@@ -352,7 +346,6 @@ export * from '../models/PrometheusMetricNameConfig';
 export * from '../models/PrometheusSettingsConfig';
 export * from '../models/PrometheusStaticMetricVariant';
 export * from '../models/Rapid7InsightidrSettingsConfig';
-export * from '../models/RedshiftAuditLogsSettingsConfig';
 export * from '../models/RegenerateAPIKeyRequest';
 export * from '../models/RenameKeyArgumentsConfig';
 export * from '../models/RenameKeyWhereValueEqArgumentsConfig';
@@ -519,7 +512,6 @@ export * from '../models/SnowflakeOutputSettingsConfig';
 export * from '../models/SnowflakeSnowpipeStreamingSettingsConfig';
 export * from '../models/SplunkSecretsConfig';
 export * from '../models/SplunkSettingsConfig';
-export * from '../models/SqsS3BaseKeyFilter';
 export * from '../models/SumologicSecretsConfig';
 export * from '../models/SumologicSettingsConfig';
 export * from '../models/SumologicSourceMetadata';
@@ -591,8 +583,6 @@ import { ApplyTransformationV2RequestClass } from '../models/ApplyTransformation
 import { AuthenticationtypesAuthenticationMethod } from '../models/AuthenticationtypesAuthenticationMethod';
 import { AuthenticationtypesMFAEnrollmentTicket } from '../models/AuthenticationtypesMFAEnrollmentTicket';
 import { AuthenticationtypesTokenResponse } from '../models/AuthenticationtypesTokenResponse';
-import { AwsS3SecretsConfig } from '../models/AwsS3SecretsConfig';
-import { AwsS3SettingsConfig } from '../models/AwsS3SettingsConfig';
 import { AwssqsoutputQueueType } from '../models/AwssqsoutputQueueType';
 import { AwssqsoutputSettingsConfig      } from '../models/AwssqsoutputSettingsConfig';
 import { AxiomSecretsConfig } from '../models/AxiomSecretsConfig';
@@ -753,10 +743,6 @@ import { KafkaSaslMechanism } from '../models/KafkaSaslMechanism';
 import { KafkaSecretsConfig } from '../models/KafkaSecretsConfig';
 import { KafkaSecurityProtocol } from '../models/KafkaSecurityProtocol';
 import { KafkaSettingsConfig             } from '../models/KafkaSettingsConfig';
-import { KeyFilterFilterVariant    } from '../models/KeyFilterFilterVariant';
-import { KeyFilterKeyFilterMode } from '../models/KeyFilterKeyFilterMode';
-import { KeyFilterKeyFilterOperator } from '../models/KeyFilterKeyFilterOperator';
-import { KeyFilterKeyFilterType } from '../models/KeyFilterKeyFilterType';
 import { KvLookupOutputSettingsConfig } from '../models/KvLookupOutputSettingsConfig';
 import { KvLookupSettingsConfig } from '../models/KvLookupSettingsConfig';
 import { KvlookupGetMetadataResponse } from '../models/KvlookupGetMetadataResponse';
@@ -928,7 +914,6 @@ import { PrometheusMetricNameConfig } from '../models/PrometheusMetricNameConfig
 import { PrometheusSettingsConfig } from '../models/PrometheusSettingsConfig';
 import { PrometheusStaticMetricVariant } from '../models/PrometheusStaticMetricVariant';
 import { Rapid7InsightidrSettingsConfig } from '../models/Rapid7InsightidrSettingsConfig';
-import { RedshiftAuditLogsSettingsConfig  , RedshiftAuditLogsSettingsConfigLogTypeEnum      } from '../models/RedshiftAuditLogsSettingsConfig';
 import { RegenerateAPIKeyRequestClass } from '../models/RegenerateAPIKeyRequest';
 import { RenameKeyArgumentsConfig } from '../models/RenameKeyArgumentsConfig';
 import { RenameKeyWhereValueEqArgumentsConfig } from '../models/RenameKeyWhereValueEqArgumentsConfig';
@@ -1095,7 +1080,6 @@ import { SnowflakeOutputSettingsConfig } from '../models/SnowflakeOutputSettings
 import { SnowflakeSnowpipeStreamingSettingsConfig } from '../models/SnowflakeSnowpipeStreamingSettingsConfig';
 import { SplunkSecretsConfig } from '../models/SplunkSecretsConfig';
 import { SplunkSettingsConfig } from '../models/SplunkSettingsConfig';
-import { SqsS3BaseKeyFilter   } from '../models/SqsS3BaseKeyFilter';
 import { SumologicSecretsConfig } from '../models/SumologicSecretsConfig';
 import { SumologicSettingsConfig } from '../models/SumologicSettingsConfig';
 import { SumologicSourceMetadata } from '../models/SumologicSourceMetadata';
@@ -1195,9 +1179,6 @@ let enumsMap: Set<string> = new Set<string>([
     "KafkaPayloadFormat",
     "KafkaSaslMechanism",
     "KafkaSecurityProtocol",
-    "KeyFilterKeyFilterMode",
-    "KeyFilterKeyFilterOperator",
-    "KeyFilterKeyFilterType",
     "ModelsAlertState",
     "ModelsAuditAction",
     "ModelsBillingProductType",
@@ -1220,7 +1201,6 @@ let enumsMap: Set<string> = new Set<string>([
     "ObjectStorageInputSettingsConfigPartitionFormatEnum",
     "OpensearchAuthMode",
     "PagerdutyEventType",
-    "RedshiftAuditLogsSettingsConfigLogTypeEnum",
     "ScannerAuthConfigTypeEnum",
     "ScannerFormatConfigTypeEnum",
     "ScannerJSONVariantTypeEnum",
@@ -1229,7 +1209,6 @@ let enumsMap: Set<string> = new Set<string>([
     "SecretProcessesorInputConfigSettingsCompressionEnum",
     "SecretProcessesorInputConfigSettingsFormatEnum",
     "SecretProcessesorInputConfigSettingsPartitionFormatEnum",
-    "SecretProcessesorInputConfigSettingsLogTypeEnum",
     "SecretProcessesorOutputConfigSettingsCompressionEnum",
     "Sentinelv2DCRConfigTypeEnum",
     "UtcTimestampTimestampFormat",
@@ -1258,8 +1237,6 @@ let typeMap: {[index: string]: any} = {
     "AuthenticationtypesAuthenticationMethod": AuthenticationtypesAuthenticationMethod,
     "AuthenticationtypesMFAEnrollmentTicket": AuthenticationtypesMFAEnrollmentTicket,
     "AuthenticationtypesTokenResponse": AuthenticationtypesTokenResponse,
-    "AwsS3SecretsConfig": AwsS3SecretsConfig,
-    "AwsS3SettingsConfig": AwsS3SettingsConfig,
     "AwssqsoutputSettingsConfig": AwssqsoutputSettingsConfig,
     "AxiomSecretsConfig": AxiomSecretsConfig,
     "AxiomSettingsConfig": AxiomSettingsConfig,
@@ -1407,7 +1384,6 @@ let typeMap: {[index: string]: any} = {
     "KafkaKafkaHeader": KafkaKafkaHeader,
     "KafkaSecretsConfig": KafkaSecretsConfig,
     "KafkaSettingsConfig": KafkaSettingsConfig,
-    "KeyFilterFilterVariant": KeyFilterFilterVariant,
     "KvLookupOutputSettingsConfig": KvLookupOutputSettingsConfig,
     "KvLookupSettingsConfig": KvLookupSettingsConfig,
     "KvlookupGetMetadataResponse": KvlookupGetMetadataResponse,
@@ -1560,7 +1536,6 @@ let typeMap: {[index: string]: any} = {
     "PrometheusSettingsConfig": PrometheusSettingsConfig,
     "PrometheusStaticMetricVariant": PrometheusStaticMetricVariant,
     "Rapid7InsightidrSettingsConfig": Rapid7InsightidrSettingsConfig,
-    "RedshiftAuditLogsSettingsConfig": RedshiftAuditLogsSettingsConfig,
     "RegenerateAPIKeyRequest": RegenerateAPIKeyRequestClass,
     "RenameKeyArgumentsConfig": RenameKeyArgumentsConfig,
     "RenameKeyWhereValueEqArgumentsConfig": RenameKeyWhereValueEqArgumentsConfig,
@@ -1727,7 +1702,6 @@ let typeMap: {[index: string]: any} = {
     "SnowflakeSnowpipeStreamingSettingsConfig": SnowflakeSnowpipeStreamingSettingsConfig,
     "SplunkSecretsConfig": SplunkSecretsConfig,
     "SplunkSettingsConfig": SplunkSettingsConfig,
-    "SqsS3BaseKeyFilter": SqsS3BaseKeyFilter,
     "SumologicSecretsConfig": SumologicSecretsConfig,
     "SumologicSettingsConfig": SumologicSettingsConfig,
     "SumologicSourceMetadata": SumologicSourceMetadata,

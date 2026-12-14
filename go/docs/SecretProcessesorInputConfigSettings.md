@@ -12,16 +12,6 @@ Name | Type | Description | Notes
 **Source** | Pointer to [**AksAuditLogsSourceConfig**](AksAuditLogsSourceConfig.md) |  | [optional] 
 **TenantId** | **string** | The tenant ID of the Azure AD application | 
 **UseSyntheticData** | Pointer to **bool** | Generate synthetic demo data instead of connecting to the real data source. | [optional] 
-**Bucket** | **string** | Name of the S3 bucket that receives Redshift audit logs. | 
-**Compression** | **string** | Compression format of the objects | 
-**Format** | **string** | File format of the objects | 
-**KeyFilter** | Pointer to [**SqsS3BaseKeyFilter**](SqsS3BaseKeyFilter.md) |  | [optional] 
-**PartitionFormat** | **string** | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). | 
-**Prefix** | Pointer to **string** | Prefix of the audit log keys, up to (but not including) the date partition — e.g. \&quot;AWSLogs/123456789012/redshift/us-east-1\&quot;. If you configured a custom S3 key prefix for audit logging, include it here. | [optional] 
-**RecordLocation** | Pointer to **string** | JSONPath location of the records array in the GraphQL response | [optional] 
-**Region** | Pointer to **string** | AWS Region of your bucket. | [optional] 
-**RoleArn** | Pointer to **string** | Role ARN to assume when reading from S3. | [optional] 
-**Schema** | **[]string** | Ordered list of column names for headerless delimited files (e.g. PSV). Applies to the \&quot;delimited\&quot; format only; the \&quot;csv\&quot; and \&quot;wsv\&quot; formats always read column names from the first row and ignore this field. | 
 **CorrelationId** | Pointer to **string** | The correlation ID of the log | [optional] 
 **RateLimit** | Pointer to [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  | [optional] 
 **ResourceGroupName** | Pointer to **string** | The name of the resource group containing the virtual network | [optional] 
@@ -29,10 +19,17 @@ Name | Type | Description | Notes
 **ResourceUri** | Pointer to **string** | The URI of the resource | [optional] 
 **SubscriptionId** | Pointer to **string** | The Azure subscription ID where the virtual network and storage account are located | [optional] 
 **AccountUrl** | Pointer to **string** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. | [optional] 
+**Compression** | **string** | Compression format of the objects | 
 **Container** | Pointer to **string** | A container organizes a set of blobs, similar to a directory in a file system. | [optional] 
+**Format** | **string** | File format of the objects | 
+**PartitionFormat** | **string** | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). | 
 **PartitionFormatTemplate** | Pointer to **string** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. | [optional] 
+**Prefix** | Pointer to **string** | Prefix that leads to the start of the expected partition. For example: \&quot;/foobar/year&#x3D;2024/month&#x3D;01/day&#x3D;01/\&quot;. The prefix is &#x60;foobar&#x60;. | [optional] 
+**RecordLocation** | Pointer to **string** | JSONPath location of the records array in the GraphQL response | [optional] 
+**Region** | Pointer to **string** | Optional region for the object storage service. This is often required for services like AWS S3. | [optional] 
 **StorageAccountUrl** | Pointer to **string** | The Azure storage account URL where flow logs are stored | [optional] 
 **VirtualNetworkName** | Pointer to **string** | The name of the virtual network for which flow logs are being collected | [optional] 
+**Bucket** | **string** | Name of the storage bucket | 
 **Hostname** | Pointer to **string** | The Brinqa environment hostname (e.g., \&quot;ssb.brinqa.net\&quot;) | [optional] 
 **EnablePagination** | Pointer to **bool** | Enable pagination support | [optional] 
 **GraphqlQuery** | Pointer to **string** | The GraphQL query to execute against the endpoint to fetch data | [optional] 
@@ -65,7 +62,7 @@ Name | Type | Description | Notes
 **IngestionDelay** | Pointer to **int32** | The ingestion delay in seconds for the data source | [optional] 
 **Query** | **string** | The query to run against the Log Analytics workspace | 
 **WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
-**LogType** | **string** | Which Redshift audit log to ingest. Must be one of the supported log types (connectionlog, userlog). | 
+**LogType** | Pointer to **string** |  | [optional] 
 **Endpoint** | **string** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) | 
 **SkipSslVerification** | Pointer to **bool** | Skip SSL verification for self-signed certificates | [optional] 
 **UsePathStyle** | Pointer to **bool** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. | [optional] 
@@ -93,7 +90,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, bucket string, compression string, format string, partitionFormat string, schema []string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, logType string, endpoint string, baseUrl string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, compression string, format string, partitionFormat string, bucket string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, endpoint string, baseUrl string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -288,231 +285,6 @@ SetUseSyntheticData sets UseSyntheticData field to given value.
 
 HasUseSyntheticData returns a boolean if a field has been set.
 
-### GetBucket
-
-`func (o *SecretProcessesorInputConfigSettings) GetBucket() string`
-
-GetBucket returns the Bucket field if non-nil, zero value otherwise.
-
-### GetBucketOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetBucketOk() (*string, bool)`
-
-GetBucketOk returns a tuple with the Bucket field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBucket
-
-`func (o *SecretProcessesorInputConfigSettings) SetBucket(v string)`
-
-SetBucket sets Bucket field to given value.
-
-
-### GetCompression
-
-`func (o *SecretProcessesorInputConfigSettings) GetCompression() string`
-
-GetCompression returns the Compression field if non-nil, zero value otherwise.
-
-### GetCompressionOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetCompressionOk() (*string, bool)`
-
-GetCompressionOk returns a tuple with the Compression field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCompression
-
-`func (o *SecretProcessesorInputConfigSettings) SetCompression(v string)`
-
-SetCompression sets Compression field to given value.
-
-
-### GetFormat
-
-`func (o *SecretProcessesorInputConfigSettings) GetFormat() string`
-
-GetFormat returns the Format field if non-nil, zero value otherwise.
-
-### GetFormatOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetFormatOk() (*string, bool)`
-
-GetFormatOk returns a tuple with the Format field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetFormat
-
-`func (o *SecretProcessesorInputConfigSettings) SetFormat(v string)`
-
-SetFormat sets Format field to given value.
-
-
-### GetKeyFilter
-
-`func (o *SecretProcessesorInputConfigSettings) GetKeyFilter() SqsS3BaseKeyFilter`
-
-GetKeyFilter returns the KeyFilter field if non-nil, zero value otherwise.
-
-### GetKeyFilterOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetKeyFilterOk() (*SqsS3BaseKeyFilter, bool)`
-
-GetKeyFilterOk returns a tuple with the KeyFilter field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetKeyFilter
-
-`func (o *SecretProcessesorInputConfigSettings) SetKeyFilter(v SqsS3BaseKeyFilter)`
-
-SetKeyFilter sets KeyFilter field to given value.
-
-### HasKeyFilter
-
-`func (o *SecretProcessesorInputConfigSettings) HasKeyFilter() bool`
-
-HasKeyFilter returns a boolean if a field has been set.
-
-### GetPartitionFormat
-
-`func (o *SecretProcessesorInputConfigSettings) GetPartitionFormat() string`
-
-GetPartitionFormat returns the PartitionFormat field if non-nil, zero value otherwise.
-
-### GetPartitionFormatOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetPartitionFormatOk() (*string, bool)`
-
-GetPartitionFormatOk returns a tuple with the PartitionFormat field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPartitionFormat
-
-`func (o *SecretProcessesorInputConfigSettings) SetPartitionFormat(v string)`
-
-SetPartitionFormat sets PartitionFormat field to given value.
-
-
-### GetPrefix
-
-`func (o *SecretProcessesorInputConfigSettings) GetPrefix() string`
-
-GetPrefix returns the Prefix field if non-nil, zero value otherwise.
-
-### GetPrefixOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetPrefixOk() (*string, bool)`
-
-GetPrefixOk returns a tuple with the Prefix field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPrefix
-
-`func (o *SecretProcessesorInputConfigSettings) SetPrefix(v string)`
-
-SetPrefix sets Prefix field to given value.
-
-### HasPrefix
-
-`func (o *SecretProcessesorInputConfigSettings) HasPrefix() bool`
-
-HasPrefix returns a boolean if a field has been set.
-
-### GetRecordLocation
-
-`func (o *SecretProcessesorInputConfigSettings) GetRecordLocation() string`
-
-GetRecordLocation returns the RecordLocation field if non-nil, zero value otherwise.
-
-### GetRecordLocationOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetRecordLocationOk() (*string, bool)`
-
-GetRecordLocationOk returns a tuple with the RecordLocation field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRecordLocation
-
-`func (o *SecretProcessesorInputConfigSettings) SetRecordLocation(v string)`
-
-SetRecordLocation sets RecordLocation field to given value.
-
-### HasRecordLocation
-
-`func (o *SecretProcessesorInputConfigSettings) HasRecordLocation() bool`
-
-HasRecordLocation returns a boolean if a field has been set.
-
-### GetRegion
-
-`func (o *SecretProcessesorInputConfigSettings) GetRegion() string`
-
-GetRegion returns the Region field if non-nil, zero value otherwise.
-
-### GetRegionOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetRegionOk() (*string, bool)`
-
-GetRegionOk returns a tuple with the Region field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRegion
-
-`func (o *SecretProcessesorInputConfigSettings) SetRegion(v string)`
-
-SetRegion sets Region field to given value.
-
-### HasRegion
-
-`func (o *SecretProcessesorInputConfigSettings) HasRegion() bool`
-
-HasRegion returns a boolean if a field has been set.
-
-### GetRoleArn
-
-`func (o *SecretProcessesorInputConfigSettings) GetRoleArn() string`
-
-GetRoleArn returns the RoleArn field if non-nil, zero value otherwise.
-
-### GetRoleArnOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetRoleArnOk() (*string, bool)`
-
-GetRoleArnOk returns a tuple with the RoleArn field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRoleArn
-
-`func (o *SecretProcessesorInputConfigSettings) SetRoleArn(v string)`
-
-SetRoleArn sets RoleArn field to given value.
-
-### HasRoleArn
-
-`func (o *SecretProcessesorInputConfigSettings) HasRoleArn() bool`
-
-HasRoleArn returns a boolean if a field has been set.
-
-### GetSchema
-
-`func (o *SecretProcessesorInputConfigSettings) GetSchema() []string`
-
-GetSchema returns the Schema field if non-nil, zero value otherwise.
-
-### GetSchemaOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetSchemaOk() (*[]string, bool)`
-
-GetSchemaOk returns a tuple with the Schema field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSchema
-
-`func (o *SecretProcessesorInputConfigSettings) SetSchema(v []string)`
-
-SetSchema sets Schema field to given value.
-
-
 ### GetCorrelationId
 
 `func (o *SecretProcessesorInputConfigSettings) GetCorrelationId() string`
@@ -688,6 +460,26 @@ SetAccountUrl sets AccountUrl field to given value.
 
 HasAccountUrl returns a boolean if a field has been set.
 
+### GetCompression
+
+`func (o *SecretProcessesorInputConfigSettings) GetCompression() string`
+
+GetCompression returns the Compression field if non-nil, zero value otherwise.
+
+### GetCompressionOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetCompressionOk() (*string, bool)`
+
+GetCompressionOk returns a tuple with the Compression field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompression
+
+`func (o *SecretProcessesorInputConfigSettings) SetCompression(v string)`
+
+SetCompression sets Compression field to given value.
+
+
 ### GetContainer
 
 `func (o *SecretProcessesorInputConfigSettings) GetContainer() string`
@@ -713,6 +505,46 @@ SetContainer sets Container field to given value.
 
 HasContainer returns a boolean if a field has been set.
 
+### GetFormat
+
+`func (o *SecretProcessesorInputConfigSettings) GetFormat() string`
+
+GetFormat returns the Format field if non-nil, zero value otherwise.
+
+### GetFormatOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetFormatOk() (*string, bool)`
+
+GetFormatOk returns a tuple with the Format field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFormat
+
+`func (o *SecretProcessesorInputConfigSettings) SetFormat(v string)`
+
+SetFormat sets Format field to given value.
+
+
+### GetPartitionFormat
+
+`func (o *SecretProcessesorInputConfigSettings) GetPartitionFormat() string`
+
+GetPartitionFormat returns the PartitionFormat field if non-nil, zero value otherwise.
+
+### GetPartitionFormatOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetPartitionFormatOk() (*string, bool)`
+
+GetPartitionFormatOk returns a tuple with the PartitionFormat field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPartitionFormat
+
+`func (o *SecretProcessesorInputConfigSettings) SetPartitionFormat(v string)`
+
+SetPartitionFormat sets PartitionFormat field to given value.
+
+
 ### GetPartitionFormatTemplate
 
 `func (o *SecretProcessesorInputConfigSettings) GetPartitionFormatTemplate() string`
@@ -737,6 +569,81 @@ SetPartitionFormatTemplate sets PartitionFormatTemplate field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasPartitionFormatTemplate() bool`
 
 HasPartitionFormatTemplate returns a boolean if a field has been set.
+
+### GetPrefix
+
+`func (o *SecretProcessesorInputConfigSettings) GetPrefix() string`
+
+GetPrefix returns the Prefix field if non-nil, zero value otherwise.
+
+### GetPrefixOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetPrefixOk() (*string, bool)`
+
+GetPrefixOk returns a tuple with the Prefix field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrefix
+
+`func (o *SecretProcessesorInputConfigSettings) SetPrefix(v string)`
+
+SetPrefix sets Prefix field to given value.
+
+### HasPrefix
+
+`func (o *SecretProcessesorInputConfigSettings) HasPrefix() bool`
+
+HasPrefix returns a boolean if a field has been set.
+
+### GetRecordLocation
+
+`func (o *SecretProcessesorInputConfigSettings) GetRecordLocation() string`
+
+GetRecordLocation returns the RecordLocation field if non-nil, zero value otherwise.
+
+### GetRecordLocationOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetRecordLocationOk() (*string, bool)`
+
+GetRecordLocationOk returns a tuple with the RecordLocation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRecordLocation
+
+`func (o *SecretProcessesorInputConfigSettings) SetRecordLocation(v string)`
+
+SetRecordLocation sets RecordLocation field to given value.
+
+### HasRecordLocation
+
+`func (o *SecretProcessesorInputConfigSettings) HasRecordLocation() bool`
+
+HasRecordLocation returns a boolean if a field has been set.
+
+### GetRegion
+
+`func (o *SecretProcessesorInputConfigSettings) GetRegion() string`
+
+GetRegion returns the Region field if non-nil, zero value otherwise.
+
+### GetRegionOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetRegionOk() (*string, bool)`
+
+GetRegionOk returns a tuple with the Region field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRegion
+
+`func (o *SecretProcessesorInputConfigSettings) SetRegion(v string)`
+
+SetRegion sets Region field to given value.
+
+### HasRegion
+
+`func (o *SecretProcessesorInputConfigSettings) HasRegion() bool`
+
+HasRegion returns a boolean if a field has been set.
 
 ### GetStorageAccountUrl
 
@@ -787,6 +694,26 @@ SetVirtualNetworkName sets VirtualNetworkName field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasVirtualNetworkName() bool`
 
 HasVirtualNetworkName returns a boolean if a field has been set.
+
+### GetBucket
+
+`func (o *SecretProcessesorInputConfigSettings) GetBucket() string`
+
+GetBucket returns the Bucket field if non-nil, zero value otherwise.
+
+### GetBucketOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetBucketOk() (*string, bool)`
+
+GetBucketOk returns a tuple with the Bucket field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBucket
+
+`func (o *SecretProcessesorInputConfigSettings) SetBucket(v string)`
+
+SetBucket sets Bucket field to given value.
+
 
 ### GetHostname
 
@@ -1557,6 +1484,11 @@ and a boolean to check if the value has been set.
 
 SetLogType sets LogType field to given value.
 
+### HasLogType
+
+`func (o *SecretProcessesorInputConfigSettings) HasLogType() bool`
+
+HasLogType returns a boolean if a field has been set.
 
 ### GetEndpoint
 

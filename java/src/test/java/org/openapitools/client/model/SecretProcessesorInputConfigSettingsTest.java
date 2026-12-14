@@ -21,13 +21,10 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.openapitools.client.model.AksAuditLogsSettingsConfig;
 import org.openapitools.client.model.AksAuditLogsSourceConfig;
-import org.openapitools.client.model.AwsS3SettingsConfig;
 import org.openapitools.client.model.AzureActivityLogsSettingsConfig;
 import org.openapitools.client.model.AzureBlobStorageSettingsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSettingsConfig;
@@ -53,8 +50,6 @@ import org.openapitools.client.model.MonadGraphqlInputVariable;
 import org.openapitools.client.model.MonadLogSettingsConfig;
 import org.openapitools.client.model.ObjectStorageInputSettingsConfig;
 import org.openapitools.client.model.PaloAltoDataSecurityAlertsSettingsConfig;
-import org.openapitools.client.model.RedshiftAuditLogsSettingsConfig;
-import org.openapitools.client.model.SqsS3BaseKeyFilter;
 import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
 import org.openapitools.client.model.SyntheticDataSettingsConfig;
 import org.openapitools.client.model.TaniumGraphqlInputSettingsConfig;
@@ -154,86 +149,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'bucket'
-     */
-    @Test
-    public void bucketTest() {
-        // TODO: test bucket
-    }
-
-    /**
-     * Test the property 'compression'
-     */
-    @Test
-    public void compressionTest() {
-        // TODO: test compression
-    }
-
-    /**
-     * Test the property 'format'
-     */
-    @Test
-    public void formatTest() {
-        // TODO: test format
-    }
-
-    /**
-     * Test the property 'keyFilter'
-     */
-    @Test
-    public void keyFilterTest() {
-        // TODO: test keyFilter
-    }
-
-    /**
-     * Test the property 'partitionFormat'
-     */
-    @Test
-    public void partitionFormatTest() {
-        // TODO: test partitionFormat
-    }
-
-    /**
-     * Test the property 'prefix'
-     */
-    @Test
-    public void prefixTest() {
-        // TODO: test prefix
-    }
-
-    /**
-     * Test the property 'recordLocation'
-     */
-    @Test
-    public void recordLocationTest() {
-        // TODO: test recordLocation
-    }
-
-    /**
-     * Test the property 'region'
-     */
-    @Test
-    public void regionTest() {
-        // TODO: test region
-    }
-
-    /**
-     * Test the property 'roleArn'
-     */
-    @Test
-    public void roleArnTest() {
-        // TODO: test roleArn
-    }
-
-    /**
-     * Test the property 'schema'
-     */
-    @Test
-    public void schemaTest() {
-        // TODO: test schema
-    }
-
-    /**
      * Test the property 'correlationId'
      */
     @Test
@@ -290,6 +205,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'compression'
+     */
+    @Test
+    public void compressionTest() {
+        // TODO: test compression
+    }
+
+    /**
      * Test the property 'container'
      */
     @Test
@@ -298,11 +221,51 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'format'
+     */
+    @Test
+    public void formatTest() {
+        // TODO: test format
+    }
+
+    /**
+     * Test the property 'partitionFormat'
+     */
+    @Test
+    public void partitionFormatTest() {
+        // TODO: test partitionFormat
+    }
+
+    /**
      * Test the property 'partitionFormatTemplate'
      */
     @Test
     public void partitionFormatTemplateTest() {
         // TODO: test partitionFormatTemplate
+    }
+
+    /**
+     * Test the property 'prefix'
+     */
+    @Test
+    public void prefixTest() {
+        // TODO: test prefix
+    }
+
+    /**
+     * Test the property 'recordLocation'
+     */
+    @Test
+    public void recordLocationTest() {
+        // TODO: test recordLocation
+    }
+
+    /**
+     * Test the property 'region'
+     */
+    @Test
+    public void regionTest() {
+        // TODO: test region
     }
 
     /**
@@ -319,6 +282,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void virtualNetworkNameTest() {
         // TODO: test virtualNetworkName
+    }
+
+    /**
+     * Test the property 'bucket'
+     */
+    @Test
+    public void bucketTest() {
+        // TODO: test bucket
     }
 
     /**

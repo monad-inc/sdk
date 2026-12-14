@@ -20,7 +20,6 @@ import (
 // SecretProcessesorInputConfigSettings - struct for SecretProcessesorInputConfigSettings
 type SecretProcessesorInputConfigSettings struct {
 	AksAuditLogsSettingsConfig *AksAuditLogsSettingsConfig
-	AwsS3SettingsConfig *AwsS3SettingsConfig
 	AzureActivityLogsSettingsConfig *AzureActivityLogsSettingsConfig
 	AzureBlobStorageSettingsConfig *AzureBlobStorageSettingsConfig
 	AzureVnetFlowLogsSettingsConfig *AzureVnetFlowLogsSettingsConfig
@@ -41,7 +40,6 @@ type SecretProcessesorInputConfigSettings struct {
 	MonadLogSettingsConfig *MonadLogSettingsConfig
 	ObjectStorageInputSettingsConfig *ObjectStorageInputSettingsConfig
 	PaloAltoDataSecurityAlertsSettingsConfig *PaloAltoDataSecurityAlertsSettingsConfig
-	RedshiftAuditLogsSettingsConfig *RedshiftAuditLogsSettingsConfig
 	SyntheticDataCustomSettingsConfig *SyntheticDataCustomSettingsConfig
 	SyntheticDataSettingsConfig *SyntheticDataSettingsConfig
 	TaniumGraphqlInputSettingsConfig *TaniumGraphqlInputSettingsConfig
@@ -58,13 +56,6 @@ type SecretProcessesorInputConfigSettings struct {
 func AksAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *AksAuditLogsSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		AksAuditLogsSettingsConfig: v,
-	}
-}
-
-// AwsS3SettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns AwsS3SettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func AwsS3SettingsConfigAsSecretProcessesorInputConfigSettings(v *AwsS3SettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		AwsS3SettingsConfig: v,
 	}
 }
 
@@ -208,13 +199,6 @@ func PaloAltoDataSecurityAlertsSettingsConfigAsSecretProcessesorInputConfigSetti
 	}
 }
 
-// RedshiftAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns RedshiftAuditLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func RedshiftAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *RedshiftAuditLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		RedshiftAuditLogsSettingsConfig: v,
-	}
-}
-
 // SyntheticDataCustomSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns SyntheticDataCustomSettingsConfig wrapped in SecretProcessesorInputConfigSettings
 func SyntheticDataCustomSettingsConfigAsSecretProcessesorInputConfigSettings(v *SyntheticDataCustomSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
@@ -305,23 +289,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		}
 	} else {
 		dst.AksAuditLogsSettingsConfig = nil
-	}
-
-	// try to unmarshal data into AwsS3SettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.AwsS3SettingsConfig)
-	if err == nil {
-		jsonAwsS3SettingsConfig, _ := json.Marshal(dst.AwsS3SettingsConfig)
-		if string(jsonAwsS3SettingsConfig) == "{}" { // empty struct
-			dst.AwsS3SettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.AwsS3SettingsConfig); err != nil {
-				dst.AwsS3SettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.AwsS3SettingsConfig = nil
 	}
 
 	// try to unmarshal data into AzureActivityLogsSettingsConfig
@@ -664,23 +631,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.PaloAltoDataSecurityAlertsSettingsConfig = nil
 	}
 
-	// try to unmarshal data into RedshiftAuditLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.RedshiftAuditLogsSettingsConfig)
-	if err == nil {
-		jsonRedshiftAuditLogsSettingsConfig, _ := json.Marshal(dst.RedshiftAuditLogsSettingsConfig)
-		if string(jsonRedshiftAuditLogsSettingsConfig) == "{}" { // empty struct
-			dst.RedshiftAuditLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.RedshiftAuditLogsSettingsConfig); err != nil {
-				dst.RedshiftAuditLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.RedshiftAuditLogsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into SyntheticDataCustomSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.SyntheticDataCustomSettingsConfig)
 	if err == nil {
@@ -854,7 +804,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 	if match > 1 { // more than 1 match
 		// reset to nil
 		dst.AksAuditLogsSettingsConfig = nil
-		dst.AwsS3SettingsConfig = nil
 		dst.AzureActivityLogsSettingsConfig = nil
 		dst.AzureBlobStorageSettingsConfig = nil
 		dst.AzureVnetFlowLogsSettingsConfig = nil
@@ -875,7 +824,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.MonadLogSettingsConfig = nil
 		dst.ObjectStorageInputSettingsConfig = nil
 		dst.PaloAltoDataSecurityAlertsSettingsConfig = nil
-		dst.RedshiftAuditLogsSettingsConfig = nil
 		dst.SyntheticDataCustomSettingsConfig = nil
 		dst.SyntheticDataSettingsConfig = nil
 		dst.TaniumGraphqlInputSettingsConfig = nil
@@ -899,10 +847,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 	if src.AksAuditLogsSettingsConfig != nil {
 		return json.Marshal(&src.AksAuditLogsSettingsConfig)
-	}
-
-	if src.AwsS3SettingsConfig != nil {
-		return json.Marshal(&src.AwsS3SettingsConfig)
 	}
 
 	if src.AzureActivityLogsSettingsConfig != nil {
@@ -985,10 +929,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.PaloAltoDataSecurityAlertsSettingsConfig)
 	}
 
-	if src.RedshiftAuditLogsSettingsConfig != nil {
-		return json.Marshal(&src.RedshiftAuditLogsSettingsConfig)
-	}
-
 	if src.SyntheticDataCustomSettingsConfig != nil {
 		return json.Marshal(&src.SyntheticDataCustomSettingsConfig)
 	}
@@ -1039,10 +979,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 	}
 	if obj.AksAuditLogsSettingsConfig != nil {
 		return obj.AksAuditLogsSettingsConfig
-	}
-
-	if obj.AwsS3SettingsConfig != nil {
-		return obj.AwsS3SettingsConfig
 	}
 
 	if obj.AzureActivityLogsSettingsConfig != nil {
@@ -1125,10 +1061,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.PaloAltoDataSecurityAlertsSettingsConfig
 	}
 
-	if obj.RedshiftAuditLogsSettingsConfig != nil {
-		return obj.RedshiftAuditLogsSettingsConfig
-	}
-
 	if obj.SyntheticDataCustomSettingsConfig != nil {
 		return obj.SyntheticDataCustomSettingsConfig
 	}
@@ -1177,10 +1109,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interface{}) {
 	if obj.AksAuditLogsSettingsConfig != nil {
 		return *obj.AksAuditLogsSettingsConfig
-	}
-
-	if obj.AwsS3SettingsConfig != nil {
-		return *obj.AwsS3SettingsConfig
 	}
 
 	if obj.AzureActivityLogsSettingsConfig != nil {
@@ -1261,10 +1189,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.PaloAltoDataSecurityAlertsSettingsConfig != nil {
 		return *obj.PaloAltoDataSecurityAlertsSettingsConfig
-	}
-
-	if obj.RedshiftAuditLogsSettingsConfig != nil {
-		return *obj.RedshiftAuditLogsSettingsConfig
 	}
 
 	if obj.SyntheticDataCustomSettingsConfig != nil {

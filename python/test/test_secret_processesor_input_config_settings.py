@@ -76,23 +76,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     type = 'log_analytics', ),
                 tenant_id = '',
                 use_synthetic_data = True,
-                bucket = '',
-                compression = 'auto',
-                format = 'json',
-                key_filter = monad.models.sqs_s3_base/key_filter.sqs_s3_base.KeyFilter(
-                    filter = monad.models.key_filter/filter_variant.key_filter.FilterVariant(
-                        mode = 'include', 
-                        operator = 'contains', 
-                        value = '', ), 
-                    type = 'none', ),
-                partition_format = 'flat hive compliant',
-                prefix = '',
-                record_location = '',
-                region = '',
-                role_arn = '',
-                var_schema = [
-                    ''
-                    ],
                 correlation_id = '',
                 rate_limit = monad.models.models/input_rate_limit.models.InputRateLimit(
                     rate = 1.337, 
@@ -102,10 +85,17 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 resource_uri = '',
                 subscription_id = '',
                 account_url = '',
+                compression = 'auto',
                 container = '',
+                format = 'json',
+                partition_format = 'flat hive compliant',
                 partition_format_template = '',
+                prefix = '',
+                record_location = '',
+                region = '',
                 storage_account_url = '',
                 virtual_network_name = '',
+                bucket = '',
                 hostname = '',
                 enable_pagination = True,
                 graphql_query = '',
@@ -194,7 +184,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 ingestion_delay = 56,
                 query = '',
                 workspace_id = '',
-                log_type = 'connectionlog',
+                log_type = '',
                 endpoint = '',
                 skip_ssl_verification = True,
                 use_path_style = True,
@@ -260,13 +250,10 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     value = '', ),
                 log_category = 'kube-audit-admin',
                 tenant_id = '',
-                bucket = '',
                 compression = 'auto',
                 format = 'json',
                 partition_format = 'flat hive compliant',
-                var_schema = [
-                    ''
-                    ],
+                bucket = '',
                 endpoint_url = '',
                 entity_type = [
                     'ACCESS_ROLE'
@@ -291,7 +278,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 project_id = '',
                 query = '',
                 workspace_id = '',
-                log_type = 'connectionlog',
                 endpoint = '',
                 base_url = '',
                 tenant_domain = '',
