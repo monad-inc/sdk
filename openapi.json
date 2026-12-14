@@ -7073,6 +7073,18 @@
                 },
                 "type": "object"
             },
+            "rapid7_insightidr.SettingsConfig": {
+                "description": "Rapid7 InsightIDR Output Settings",
+                "properties": {
+                    "webhook_url": {
+                        "$ref": "#/components/schemas/models.Secret"
+                    }
+                },
+                "required": [
+                    "webhook_url"
+                ],
+                "type": "object"
+            },
             "redshift_audit_logs.SettingsConfig": {
                 "description": "Amazon Redshift audit logs settings",
                 "properties": {
@@ -10363,6 +10375,9 @@
                             },
                             {
                                 "$ref": "#/components/schemas/prometheus.SettingsConfig"
+                            },
+                            {
+                                "$ref": "#/components/schemas/rapid7_insightidr.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/runreveal.SettingsConfig"

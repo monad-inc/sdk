@@ -68,6 +68,7 @@ import org.openapitools.client.model.ParquetParquetFormatter;
 import org.openapitools.client.model.PostgresqlSettingsConfig;
 import org.openapitools.client.model.PrometheusMetricNameConfig;
 import org.openapitools.client.model.PrometheusSettingsConfig;
+import org.openapitools.client.model.Rapid7InsightidrSettingsConfig;
 import org.openapitools.client.model.RunrevealSettingsConfig;
 import org.openapitools.client.model.S3SettingsConfig;
 import org.openapitools.client.model.ScannerAuthConfig;
@@ -831,6 +832,14 @@ public class SecretProcessesorOutputConfigSettingsTest {
     @Test
     public void metricNameTest() {
         // TODO: test metricName
+    }
+
+    /**
+     * Test the property 'webhookUrl'
+     */
+    @Test
+    public void webhookUrlTest() {
+        // TODO: test webhookUrl
     }
 
     /**

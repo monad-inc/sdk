@@ -43,6 +43,7 @@ from monad.models.pagerduty_settings_config import PagerdutySettingsConfig
 from monad.models.panther_settings_config import PantherSettingsConfig
 from monad.models.postgresql_settings_config import PostgresqlSettingsConfig
 from monad.models.prometheus_settings_config import PrometheusSettingsConfig
+from monad.models.rapid7_insightidr_settings_config import Rapid7InsightidrSettingsConfig
 from monad.models.runreveal_settings_config import RunrevealSettingsConfig
 from monad.models.s3_settings_config import S3SettingsConfig
 from monad.models.scanner_settings_config import ScannerSettingsConfig
@@ -61,7 +62,7 @@ from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-SECRETPROCESSESOROUTPUTCONFIGSETTINGS_ONE_OF_SCHEMAS = ["AbsSettingsConfig", "AwssqsoutputSettingsConfig", "AxiomSettingsConfig", "BackblazeSettingsConfig", "BigquerySettingsConfig", "CoralogixSettingsConfig", "CriblHttpSettingsConfig", "DatabricksDeltaTableSettingsConfig", "DatabricksLakehouseSettingsConfig", "DatadogSettingsConfig", "Dict[str, object]", "ElasticsearchSettingsConfig", "GoogleCloudStorageOutputSettingsConfig", "GoogleSecopsSettingsConfig", "HttpSettingsConfig", "HydrolixSettingsConfig", "IbmQradarSettingsConfig", "KafkaSettingsConfig", "KvLookupOutputSettingsConfig", "NextGenSiemSettingsConfig", "ObjectStorageSettingsConfig", "OpensearchSettingsConfig", "PagerdutySettingsConfig", "PantherSettingsConfig", "PostgresqlSettingsConfig", "PrometheusSettingsConfig", "RunrevealSettingsConfig", "S3SettingsConfig", "ScannerSettingsConfig", "SecurityLakeSettingsConfig", "SentinelThreatIntelligenceSettingsConfig", "Sentinelv2SettingsConfig", "SlackSettingsConfig", "SnowflakeOutputSettingsConfig", "SnowflakeSnowpipeStreamingSettingsConfig", "SplunkSettingsConfig", "SumologicSettingsConfig", "TsugaSettingsConfig", "WazuhSettingsConfig", "XsiamSettingsConfig"]
+SECRETPROCESSESOROUTPUTCONFIGSETTINGS_ONE_OF_SCHEMAS = ["AbsSettingsConfig", "AwssqsoutputSettingsConfig", "AxiomSettingsConfig", "BackblazeSettingsConfig", "BigquerySettingsConfig", "CoralogixSettingsConfig", "CriblHttpSettingsConfig", "DatabricksDeltaTableSettingsConfig", "DatabricksLakehouseSettingsConfig", "DatadogSettingsConfig", "Dict[str, object]", "ElasticsearchSettingsConfig", "GoogleCloudStorageOutputSettingsConfig", "GoogleSecopsSettingsConfig", "HttpSettingsConfig", "HydrolixSettingsConfig", "IbmQradarSettingsConfig", "KafkaSettingsConfig", "KvLookupOutputSettingsConfig", "NextGenSiemSettingsConfig", "ObjectStorageSettingsConfig", "OpensearchSettingsConfig", "PagerdutySettingsConfig", "PantherSettingsConfig", "PostgresqlSettingsConfig", "PrometheusSettingsConfig", "Rapid7InsightidrSettingsConfig", "RunrevealSettingsConfig", "S3SettingsConfig", "ScannerSettingsConfig", "SecurityLakeSettingsConfig", "SentinelThreatIntelligenceSettingsConfig", "Sentinelv2SettingsConfig", "SlackSettingsConfig", "SnowflakeOutputSettingsConfig", "SnowflakeSnowpipeStreamingSettingsConfig", "SplunkSettingsConfig", "SumologicSettingsConfig", "TsugaSettingsConfig", "WazuhSettingsConfig", "XsiamSettingsConfig"]
 
 class SecretProcessesorOutputConfigSettings(BaseModel):
     """
@@ -119,36 +120,38 @@ class SecretProcessesorOutputConfigSettings(BaseModel):
     oneof_schema_25_validator: Optional[PostgresqlSettingsConfig] = None
     # data type: PrometheusSettingsConfig
     oneof_schema_26_validator: Optional[PrometheusSettingsConfig] = None
+    # data type: Rapid7InsightidrSettingsConfig
+    oneof_schema_27_validator: Optional[Rapid7InsightidrSettingsConfig] = None
     # data type: RunrevealSettingsConfig
-    oneof_schema_27_validator: Optional[RunrevealSettingsConfig] = None
+    oneof_schema_28_validator: Optional[RunrevealSettingsConfig] = None
     # data type: S3SettingsConfig
-    oneof_schema_28_validator: Optional[S3SettingsConfig] = None
+    oneof_schema_29_validator: Optional[S3SettingsConfig] = None
     # data type: ScannerSettingsConfig
-    oneof_schema_29_validator: Optional[ScannerSettingsConfig] = None
+    oneof_schema_30_validator: Optional[ScannerSettingsConfig] = None
     # data type: SecurityLakeSettingsConfig
-    oneof_schema_30_validator: Optional[SecurityLakeSettingsConfig] = None
+    oneof_schema_31_validator: Optional[SecurityLakeSettingsConfig] = None
     # data type: SentinelThreatIntelligenceSettingsConfig
-    oneof_schema_31_validator: Optional[SentinelThreatIntelligenceSettingsConfig] = None
+    oneof_schema_32_validator: Optional[SentinelThreatIntelligenceSettingsConfig] = None
     # data type: Sentinelv2SettingsConfig
-    oneof_schema_32_validator: Optional[Sentinelv2SettingsConfig] = None
+    oneof_schema_33_validator: Optional[Sentinelv2SettingsConfig] = None
     # data type: SlackSettingsConfig
-    oneof_schema_33_validator: Optional[SlackSettingsConfig] = None
+    oneof_schema_34_validator: Optional[SlackSettingsConfig] = None
     # data type: SnowflakeOutputSettingsConfig
-    oneof_schema_34_validator: Optional[SnowflakeOutputSettingsConfig] = None
+    oneof_schema_35_validator: Optional[SnowflakeOutputSettingsConfig] = None
     # data type: SnowflakeSnowpipeStreamingSettingsConfig
-    oneof_schema_35_validator: Optional[SnowflakeSnowpipeStreamingSettingsConfig] = None
+    oneof_schema_36_validator: Optional[SnowflakeSnowpipeStreamingSettingsConfig] = None
     # data type: SplunkSettingsConfig
-    oneof_schema_36_validator: Optional[SplunkSettingsConfig] = None
+    oneof_schema_37_validator: Optional[SplunkSettingsConfig] = None
     # data type: SumologicSettingsConfig
-    oneof_schema_37_validator: Optional[SumologicSettingsConfig] = None
+    oneof_schema_38_validator: Optional[SumologicSettingsConfig] = None
     # data type: TsugaSettingsConfig
-    oneof_schema_38_validator: Optional[TsugaSettingsConfig] = None
+    oneof_schema_39_validator: Optional[TsugaSettingsConfig] = None
     # data type: WazuhSettingsConfig
-    oneof_schema_39_validator: Optional[WazuhSettingsConfig] = None
+    oneof_schema_40_validator: Optional[WazuhSettingsConfig] = None
     # data type: XsiamSettingsConfig
-    oneof_schema_40_validator: Optional[XsiamSettingsConfig] = None
-    actual_instance: Optional[Union[AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig]] = None
-    one_of_schemas: Set[str] = { "AbsSettingsConfig", "AwssqsoutputSettingsConfig", "AxiomSettingsConfig", "BackblazeSettingsConfig", "BigquerySettingsConfig", "CoralogixSettingsConfig", "CriblHttpSettingsConfig", "DatabricksDeltaTableSettingsConfig", "DatabricksLakehouseSettingsConfig", "DatadogSettingsConfig", "Dict[str, object]", "ElasticsearchSettingsConfig", "GoogleCloudStorageOutputSettingsConfig", "GoogleSecopsSettingsConfig", "HttpSettingsConfig", "HydrolixSettingsConfig", "IbmQradarSettingsConfig", "KafkaSettingsConfig", "KvLookupOutputSettingsConfig", "NextGenSiemSettingsConfig", "ObjectStorageSettingsConfig", "OpensearchSettingsConfig", "PagerdutySettingsConfig", "PantherSettingsConfig", "PostgresqlSettingsConfig", "PrometheusSettingsConfig", "RunrevealSettingsConfig", "S3SettingsConfig", "ScannerSettingsConfig", "SecurityLakeSettingsConfig", "SentinelThreatIntelligenceSettingsConfig", "Sentinelv2SettingsConfig", "SlackSettingsConfig", "SnowflakeOutputSettingsConfig", "SnowflakeSnowpipeStreamingSettingsConfig", "SplunkSettingsConfig", "SumologicSettingsConfig", "TsugaSettingsConfig", "WazuhSettingsConfig", "XsiamSettingsConfig" }
+    oneof_schema_41_validator: Optional[XsiamSettingsConfig] = None
+    actual_instance: Optional[Union[AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, Rapid7InsightidrSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig]] = None
+    one_of_schemas: Set[str] = { "AbsSettingsConfig", "AwssqsoutputSettingsConfig", "AxiomSettingsConfig", "BackblazeSettingsConfig", "BigquerySettingsConfig", "CoralogixSettingsConfig", "CriblHttpSettingsConfig", "DatabricksDeltaTableSettingsConfig", "DatabricksLakehouseSettingsConfig", "DatadogSettingsConfig", "Dict[str, object]", "ElasticsearchSettingsConfig", "GoogleCloudStorageOutputSettingsConfig", "GoogleSecopsSettingsConfig", "HttpSettingsConfig", "HydrolixSettingsConfig", "IbmQradarSettingsConfig", "KafkaSettingsConfig", "KvLookupOutputSettingsConfig", "NextGenSiemSettingsConfig", "ObjectStorageSettingsConfig", "OpensearchSettingsConfig", "PagerdutySettingsConfig", "PantherSettingsConfig", "PostgresqlSettingsConfig", "PrometheusSettingsConfig", "Rapid7InsightidrSettingsConfig", "RunrevealSettingsConfig", "S3SettingsConfig", "ScannerSettingsConfig", "SecurityLakeSettingsConfig", "SentinelThreatIntelligenceSettingsConfig", "Sentinelv2SettingsConfig", "SlackSettingsConfig", "SnowflakeOutputSettingsConfig", "SnowflakeSnowpipeStreamingSettingsConfig", "SplunkSettingsConfig", "SumologicSettingsConfig", "TsugaSettingsConfig", "WazuhSettingsConfig", "XsiamSettingsConfig" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -302,6 +305,11 @@ class SecretProcessesorOutputConfigSettings(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `PrometheusSettingsConfig`")
         else:
             match += 1
+        # validate data type: Rapid7InsightidrSettingsConfig
+        if not isinstance(v, Rapid7InsightidrSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `Rapid7InsightidrSettingsConfig`")
+        else:
+            match += 1
         # validate data type: RunrevealSettingsConfig
         if not isinstance(v, RunrevealSettingsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `RunrevealSettingsConfig`")
@@ -374,10 +382,10 @@ class SecretProcessesorOutputConfigSettings(BaseModel):
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorOutputConfigSettings with oneOf schemas: AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorOutputConfigSettings with oneOf schemas: AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, Rapid7InsightidrSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorOutputConfigSettings with oneOf schemas: AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorOutputConfigSettings with oneOf schemas: AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, Rapid7InsightidrSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -551,6 +559,12 @@ class SecretProcessesorOutputConfigSettings(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into Rapid7InsightidrSettingsConfig
+        try:
+            instance.actual_instance = Rapid7InsightidrSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into RunrevealSettingsConfig
         try:
             instance.actual_instance = RunrevealSettingsConfig.from_json(json_str)
@@ -638,10 +652,10 @@ class SecretProcessesorOutputConfigSettings(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorOutputConfigSettings with oneOf schemas: AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorOutputConfigSettings with oneOf schemas: AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, Rapid7InsightidrSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorOutputConfigSettings with oneOf schemas: AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorOutputConfigSettings with oneOf schemas: AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, Rapid7InsightidrSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -655,7 +669,7 @@ class SecretProcessesorOutputConfigSettings(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AbsSettingsConfig, AwssqsoutputSettingsConfig, AxiomSettingsConfig, BackblazeSettingsConfig, BigquerySettingsConfig, CoralogixSettingsConfig, CriblHttpSettingsConfig, DatabricksDeltaTableSettingsConfig, DatabricksLakehouseSettingsConfig, DatadogSettingsConfig, Dict[str, object], ElasticsearchSettingsConfig, GoogleCloudStorageOutputSettingsConfig, GoogleSecopsSettingsConfig, HttpSettingsConfig, HydrolixSettingsConfig, IbmQradarSettingsConfig, KafkaSettingsConfig, KvLookupOutputSettingsConfig, NextGenSiemSettingsConfig, ObjectStorageSettingsConfig, OpensearchSettingsConfig, PagerdutySettingsConfig, PantherSettingsConfig, PostgresqlSettingsConfig, PrometheusSettingsConfig, Rapid7InsightidrSettingsConfig, RunrevealSettingsConfig, S3SettingsConfig, ScannerSettingsConfig, SecurityLakeSettingsConfig, SentinelThreatIntelligenceSettingsConfig, Sentinelv2SettingsConfig, SlackSettingsConfig, SnowflakeOutputSettingsConfig, SnowflakeSnowpipeStreamingSettingsConfig, SplunkSettingsConfig, SumologicSettingsConfig, TsugaSettingsConfig, WazuhSettingsConfig, XsiamSettingsConfig]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

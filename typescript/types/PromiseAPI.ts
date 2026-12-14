@@ -355,6 +355,7 @@ import { PrometheusFieldMetricVariant } from '../models/PrometheusFieldMetricVar
 import { PrometheusMetricNameConfig } from '../models/PrometheusMetricNameConfig';
 import { PrometheusSettingsConfig } from '../models/PrometheusSettingsConfig';
 import { PrometheusStaticMetricVariant } from '../models/PrometheusStaticMetricVariant';
+import { Rapid7InsightidrSettingsConfig } from '../models/Rapid7InsightidrSettingsConfig';
 import { RedshiftAuditLogsSettingsConfig } from '../models/RedshiftAuditLogsSettingsConfig';
 import { RegenerateAPIKeyRequest } from '../models/RegenerateAPIKeyRequest';
 import { RenameKeyArgumentsConfig } from '../models/RenameKeyArgumentsConfig';

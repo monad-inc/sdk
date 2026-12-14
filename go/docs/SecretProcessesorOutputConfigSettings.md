@@ -95,6 +95,7 @@ Name | Type | Description | Notes
 **User** | **string** | The username of the Snowflake account used to authenticate. The user&#39;s DEFAULT_ROLE must be set to a role with access to the pipe. | 
 **LabelFields** | Pointer to **[]string** |  | [optional] 
 **MetricName** | Pointer to [**PrometheusMetricNameConfig**](PrometheusMetricNameConfig.md) |  | [optional] 
+**WebhookUrl** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **BearerToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **WebhookId** | **string** | The RunReveal webhook ID. Only the ID — not the full URL shown in the RunReveal UI. | 
 **BucketUrl** | Pointer to **string** | The name of the S3 bucket where data will be stored | [optional] 
@@ -128,7 +129,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorOutputConfigSettings
 
-`func NewSecretProcessesorOutputConfigSettings(batchConfig BatchConfigBatchConfig, compression string, region string, bucket string, projectId string, table string, applicationName string, subsystemName string, port string, catalog string, schema string, serverHostname string, writeMode DatabricksLakehouseWriteMode, clientId string, clientSecret ModelsSecret, index string, url string, username string, collectionTimePath string, credentialsJson ModelsSecret, endpoint string, instanceId string, logEntryTimePath string, logType string, auth ScannerAuthConfig, host string, database string, user string, webhookId string, sourceSystem string, tenantId string, workspaceId string, streamName string, account string, pipe string, privateKey ModelsSecret, tenantFqdn string, ) *SecretProcessesorOutputConfigSettings`
+`func NewSecretProcessesorOutputConfigSettings(batchConfig BatchConfigBatchConfig, compression string, region string, bucket string, projectId string, table string, applicationName string, subsystemName string, port string, catalog string, schema string, serverHostname string, writeMode DatabricksLakehouseWriteMode, clientId string, clientSecret ModelsSecret, index string, url string, username string, collectionTimePath string, credentialsJson ModelsSecret, endpoint string, instanceId string, logEntryTimePath string, logType string, auth ScannerAuthConfig, host string, database string, user string, webhookUrl ModelsSecret, webhookId string, sourceSystem string, tenantId string, workspaceId string, streamName string, account string, pipe string, privateKey ModelsSecret, tenantFqdn string, ) *SecretProcessesorOutputConfigSettings`
 
 NewSecretProcessesorOutputConfigSettings instantiates a new SecretProcessesorOutputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -2277,6 +2278,26 @@ SetMetricName sets MetricName field to given value.
 `func (o *SecretProcessesorOutputConfigSettings) HasMetricName() bool`
 
 HasMetricName returns a boolean if a field has been set.
+
+### GetWebhookUrl
+
+`func (o *SecretProcessesorOutputConfigSettings) GetWebhookUrl() ModelsSecret`
+
+GetWebhookUrl returns the WebhookUrl field if non-nil, zero value otherwise.
+
+### GetWebhookUrlOk
+
+`func (o *SecretProcessesorOutputConfigSettings) GetWebhookUrlOk() (*ModelsSecret, bool)`
+
+GetWebhookUrlOk returns a tuple with the WebhookUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWebhookUrl
+
+`func (o *SecretProcessesorOutputConfigSettings) SetWebhookUrl(v ModelsSecret)`
+
+SetWebhookUrl sets WebhookUrl field to given value.
+
 
 ### GetBearerToken
 

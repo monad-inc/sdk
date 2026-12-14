@@ -96,6 +96,7 @@ Name | Type | Description | Notes
 **user** | **str** | The username of the Snowflake account used to authenticate. The user&#39;s DEFAULT_ROLE must be set to a role with access to the pipe. | 
 **label_fields** | **List[str]** |  | [optional] 
 **metric_name** | [**PrometheusMetricNameConfig**](PrometheusMetricNameConfig.md) |  | [optional] 
+**webhook_url** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **bearer_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **webhook_id** | **str** | The RunReveal webhook ID. Only the ID — not the full URL shown in the RunReveal UI. | 
 **bucket_url** | **str** | The name of the S3 bucket where data will be stored | [optional] 

@@ -351,6 +351,7 @@ export * from '../models/PrometheusFieldMetricVariant';
 export * from '../models/PrometheusMetricNameConfig';
 export * from '../models/PrometheusSettingsConfig';
 export * from '../models/PrometheusStaticMetricVariant';
+export * from '../models/Rapid7InsightidrSettingsConfig';
 export * from '../models/RedshiftAuditLogsSettingsConfig';
 export * from '../models/RegenerateAPIKeyRequest';
 export * from '../models/RenameKeyArgumentsConfig';
@@ -926,6 +927,7 @@ import { PrometheusFieldMetricVariant } from '../models/PrometheusFieldMetricVar
 import { PrometheusMetricNameConfig } from '../models/PrometheusMetricNameConfig';
 import { PrometheusSettingsConfig } from '../models/PrometheusSettingsConfig';
 import { PrometheusStaticMetricVariant } from '../models/PrometheusStaticMetricVariant';
+import { Rapid7InsightidrSettingsConfig } from '../models/Rapid7InsightidrSettingsConfig';
 import { RedshiftAuditLogsSettingsConfig  , RedshiftAuditLogsSettingsConfigLogTypeEnum      } from '../models/RedshiftAuditLogsSettingsConfig';
 import { RegenerateAPIKeyRequestClass } from '../models/RegenerateAPIKeyRequest';
 import { RenameKeyArgumentsConfig } from '../models/RenameKeyArgumentsConfig';
@@ -1557,6 +1559,7 @@ let typeMap: {[index: string]: any} = {
     "PrometheusMetricNameConfig": PrometheusMetricNameConfig,
     "PrometheusSettingsConfig": PrometheusSettingsConfig,
     "PrometheusStaticMetricVariant": PrometheusStaticMetricVariant,
+    "Rapid7InsightidrSettingsConfig": Rapid7InsightidrSettingsConfig,
     "RedshiftAuditLogsSettingsConfig": RedshiftAuditLogsSettingsConfig,
     "RegenerateAPIKeyRequest": RegenerateAPIKeyRequestClass,
     "RenameKeyArgumentsConfig": RenameKeyArgumentsConfig,

@@ -44,6 +44,7 @@ type SecretProcessesorOutputConfigSettings struct {
 	PantherSettingsConfig *PantherSettingsConfig
 	PostgresqlSettingsConfig *PostgresqlSettingsConfig
 	PrometheusSettingsConfig *PrometheusSettingsConfig
+	Rapid7InsightidrSettingsConfig *Rapid7InsightidrSettingsConfig
 	RunrevealSettingsConfig *RunrevealSettingsConfig
 	S3SettingsConfig *S3SettingsConfig
 	ScannerSettingsConfig *ScannerSettingsConfig
@@ -233,6 +234,13 @@ func PostgresqlSettingsConfigAsSecretProcessesorOutputConfigSettings(v *Postgres
 func PrometheusSettingsConfigAsSecretProcessesorOutputConfigSettings(v *PrometheusSettingsConfig) SecretProcessesorOutputConfigSettings {
 	return SecretProcessesorOutputConfigSettings{
 		PrometheusSettingsConfig: v,
+	}
+}
+
+// Rapid7InsightidrSettingsConfigAsSecretProcessesorOutputConfigSettings is a convenience function that returns Rapid7InsightidrSettingsConfig wrapped in SecretProcessesorOutputConfigSettings
+func Rapid7InsightidrSettingsConfigAsSecretProcessesorOutputConfigSettings(v *Rapid7InsightidrSettingsConfig) SecretProcessesorOutputConfigSettings {
+	return SecretProcessesorOutputConfigSettings{
+		Rapid7InsightidrSettingsConfig: v,
 	}
 }
 
@@ -771,6 +779,23 @@ func (dst *SecretProcessesorOutputConfigSettings) UnmarshalJSON(data []byte) err
 		dst.PrometheusSettingsConfig = nil
 	}
 
+	// try to unmarshal data into Rapid7InsightidrSettingsConfig
+	err = newStrictDecoder(data).Decode(&dst.Rapid7InsightidrSettingsConfig)
+	if err == nil {
+		jsonRapid7InsightidrSettingsConfig, _ := json.Marshal(dst.Rapid7InsightidrSettingsConfig)
+		if string(jsonRapid7InsightidrSettingsConfig) == "{}" { // empty struct
+			dst.Rapid7InsightidrSettingsConfig = nil
+		} else {
+			if err = validator.Validate(dst.Rapid7InsightidrSettingsConfig); err != nil {
+				dst.Rapid7InsightidrSettingsConfig = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.Rapid7InsightidrSettingsConfig = nil
+	}
+
 	// try to unmarshal data into RunrevealSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.RunrevealSettingsConfig)
 	if err == nil {
@@ -1053,6 +1078,7 @@ func (dst *SecretProcessesorOutputConfigSettings) UnmarshalJSON(data []byte) err
 		dst.PantherSettingsConfig = nil
 		dst.PostgresqlSettingsConfig = nil
 		dst.PrometheusSettingsConfig = nil
+		dst.Rapid7InsightidrSettingsConfig = nil
 		dst.RunrevealSettingsConfig = nil
 		dst.S3SettingsConfig = nil
 		dst.ScannerSettingsConfig = nil
@@ -1177,6 +1203,10 @@ func (src SecretProcessesorOutputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.PrometheusSettingsConfig != nil {
 		return json.Marshal(&src.PrometheusSettingsConfig)
+	}
+
+	if src.Rapid7InsightidrSettingsConfig != nil {
+		return json.Marshal(&src.Rapid7InsightidrSettingsConfig)
 	}
 
 	if src.RunrevealSettingsConfig != nil {
@@ -1347,6 +1377,10 @@ func (obj *SecretProcessesorOutputConfigSettings) GetActualInstance() (interface
 		return obj.PrometheusSettingsConfig
 	}
 
+	if obj.Rapid7InsightidrSettingsConfig != nil {
+		return obj.Rapid7InsightidrSettingsConfig
+	}
+
 	if obj.RunrevealSettingsConfig != nil {
 		return obj.RunrevealSettingsConfig
 	}
@@ -1511,6 +1545,10 @@ func (obj SecretProcessesorOutputConfigSettings) GetActualInstanceValue() (inter
 
 	if obj.PrometheusSettingsConfig != nil {
 		return *obj.PrometheusSettingsConfig
+	}
+
+	if obj.Rapid7InsightidrSettingsConfig != nil {
+		return *obj.Rapid7InsightidrSettingsConfig
 	}
 
 	if obj.RunrevealSettingsConfig != nil {

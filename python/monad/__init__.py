@@ -425,6 +425,7 @@ __all__ = [
     "PrometheusMetricNameConfig",
     "PrometheusSettingsConfig",
     "PrometheusStaticMetricVariant",
+    "Rapid7InsightidrSettingsConfig",
     "RedshiftAuditLogsSettingsConfig",
     "RegenerateAPIKeyRequest",
     "RenameKeyArgumentsConfig",
@@ -1059,6 +1060,7 @@ from monad.models.prometheus_field_metric_variant import PrometheusFieldMetricVa
 from monad.models.prometheus_metric_name_config import PrometheusMetricNameConfig as PrometheusMetricNameConfig
 from monad.models.prometheus_settings_config import PrometheusSettingsConfig as PrometheusSettingsConfig
 from monad.models.prometheus_static_metric_variant import PrometheusStaticMetricVariant as PrometheusStaticMetricVariant
+from monad.models.rapid7_insightidr_settings_config import Rapid7InsightidrSettingsConfig as Rapid7InsightidrSettingsConfig
 from monad.models.redshift_audit_logs_settings_config import RedshiftAuditLogsSettingsConfig as RedshiftAuditLogsSettingsConfig
 from monad.models.regenerate_api_key_request import RegenerateAPIKeyRequest as RegenerateAPIKeyRequest
 from monad.models.rename_key_arguments_config import RenameKeyArgumentsConfig as RenameKeyArgumentsConfig

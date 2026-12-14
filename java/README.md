@@ -741,6 +741,7 @@ Class | Method | HTTP request | Description
  - [PrometheusMetricNameConfig](docs/PrometheusMetricNameConfig.md)
  - [PrometheusSettingsConfig](docs/PrometheusSettingsConfig.md)
  - [PrometheusStaticMetricVariant](docs/PrometheusStaticMetricVariant.md)
+ - [Rapid7InsightidrSettingsConfig](docs/Rapid7InsightidrSettingsConfig.md)
  - [RedshiftAuditLogsSettingsConfig](docs/RedshiftAuditLogsSettingsConfig.md)
  - [RegenerateAPIKeyRequest](docs/RegenerateAPIKeyRequest.md)
  - [RenameKeyArgumentsConfig](docs/RenameKeyArgumentsConfig.md)
