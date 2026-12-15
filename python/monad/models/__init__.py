@@ -264,6 +264,7 @@ from monad.models.models_permission_list import ModelsPermissionList
 from monad.models.models_pipeline import ModelsPipeline
 from monad.models.models_pipeline_config_v2 import ModelsPipelineConfigV2
 from monad.models.models_pipeline_edge import ModelsPipelineEdge
+from monad.models.models_pipeline_edge_status import ModelsPipelineEdgeStatus
 from monad.models.models_pipeline_list import ModelsPipelineList
 from monad.models.models_pipeline_metrics import ModelsPipelineMetrics
 from monad.models.models_pipeline_metrics_value import ModelsPipelineMetricsValue

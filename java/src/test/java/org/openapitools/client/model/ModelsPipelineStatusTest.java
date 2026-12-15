@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.openapitools.client.model.ModelsDataUsage;
+import org.openapitools.client.model.ModelsPipelineEdgeStatus;
 import org.openapitools.client.model.ModelsPipelineNodeStatus;
 import org.openapitools.client.model.ModelsPipelineStatusValue;
 import org.openapitools.client.model.ModelsPipelineStatusWarning;
@@ -59,6 +60,14 @@ public class ModelsPipelineStatusTest {
     @Test
     public void averageSizeIngestedTest() {
         // TODO: test averageSizeIngested
+    }
+
+    /**
+     * Test the property 'edges'
+     */
+    @Test
+    public void edgesTest() {
+        // TODO: test edges
     }
 
     /**

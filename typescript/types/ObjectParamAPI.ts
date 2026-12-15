@@ -252,6 +252,7 @@ import { ModelsPermissionList } from '../models/ModelsPermissionList';
 import { ModelsPipeline } from '../models/ModelsPipeline';
 import { ModelsPipelineConfigV2 } from '../models/ModelsPipelineConfigV2';
 import { ModelsPipelineEdge } from '../models/ModelsPipelineEdge';
+import { ModelsPipelineEdgeStatus } from '../models/ModelsPipelineEdgeStatus';
 import { ModelsPipelineList } from '../models/ModelsPipelineList';
 import { ModelsPipelineMetrics } from '../models/ModelsPipelineMetrics';
 import { ModelsPipelineMetricsValue } from '../models/ModelsPipelineMetricsValue';
@@ -5934,7 +5935,7 @@ export interface PipelinesApiGetPipelineStatusRequest {
      */
     pipelineId: string
     /**
-     * Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure)
+     * Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure|edges)
      * Defaults to: undefined
      * @type Array&lt;string&gt;
      * @memberof PipelinesApigetPipelineStatus

@@ -22,6 +22,7 @@ var _ MappedNullable = &ModelsPipelineStatus{}
 type ModelsPipelineStatus struct {
 	AverageSizeEgressed *int32 `json:"average_size_egressed,omitempty"`
 	AverageSizeIngested *int32 `json:"average_size_ingested,omitempty"`
+	Edges []ModelsPipelineEdgeStatus `json:"edges,omitempty"`
 	Egress *ModelsDataUsage `json:"egress,omitempty"`
 	Errors *int32 `json:"errors,omitempty"`
 	Ingress *ModelsDataUsage `json:"ingress,omitempty"`
@@ -117,6 +118,38 @@ func (o *ModelsPipelineStatus) HasAverageSizeIngested() bool {
 // SetAverageSizeIngested gets a reference to the given int32 and assigns it to the AverageSizeIngested field.
 func (o *ModelsPipelineStatus) SetAverageSizeIngested(v int32) {
 	o.AverageSizeIngested = &v
+}
+
+// GetEdges returns the Edges field value if set, zero value otherwise.
+func (o *ModelsPipelineStatus) GetEdges() []ModelsPipelineEdgeStatus {
+	if o == nil || IsNil(o.Edges) {
+		var ret []ModelsPipelineEdgeStatus
+		return ret
+	}
+	return o.Edges
+}
+
+// GetEdgesOk returns a tuple with the Edges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelsPipelineStatus) GetEdgesOk() ([]ModelsPipelineEdgeStatus, bool) {
+	if o == nil || IsNil(o.Edges) {
+		return nil, false
+	}
+	return o.Edges, true
+}
+
+// HasEdges returns a boolean if a field has been set.
+func (o *ModelsPipelineStatus) HasEdges() bool {
+	if o != nil && !IsNil(o.Edges) {
+		return true
+	}
+
+	return false
+}
+
+// SetEdges gets a reference to the given []ModelsPipelineEdgeStatus and assigns it to the Edges field.
+func (o *ModelsPipelineStatus) SetEdges(v []ModelsPipelineEdgeStatus) {
+	o.Edges = v
 }
 
 // GetEgress returns the Egress field value if set, zero value otherwise.
@@ -582,6 +615,9 @@ func (o ModelsPipelineStatus) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AverageSizeIngested) {
 		toSerialize["average_size_ingested"] = o.AverageSizeIngested
+	}
+	if !IsNil(o.Edges) {
+		toSerialize["edges"] = o.Edges
 	}
 	if !IsNil(o.Egress) {
 		toSerialize["egress"] = o.Egress

@@ -2542,7 +2542,7 @@ type ApiGetPipelineStatusRequest struct {
 	end *string
 }
 
-// Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure)
+// Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure|edges)
 func (r ApiGetPipelineStatusRequest) Metrics(metrics []string) ApiGetPipelineStatusRequest {
 	r.metrics = &metrics
 	return r

@@ -322,6 +322,7 @@ __all__ = [
     "ModelsPipeline",
     "ModelsPipelineConfigV2",
     "ModelsPipelineEdge",
+    "ModelsPipelineEdgeStatus",
     "ModelsPipelineList",
     "ModelsPipelineMetrics",
     "ModelsPipelineMetricsValue",
@@ -949,6 +950,7 @@ from monad.models.models_permission_list import ModelsPermissionList as ModelsPe
 from monad.models.models_pipeline import ModelsPipeline as ModelsPipeline
 from monad.models.models_pipeline_config_v2 import ModelsPipelineConfigV2 as ModelsPipelineConfigV2
 from monad.models.models_pipeline_edge import ModelsPipelineEdge as ModelsPipelineEdge
+from monad.models.models_pipeline_edge_status import ModelsPipelineEdgeStatus as ModelsPipelineEdgeStatus
 from monad.models.models_pipeline_list import ModelsPipelineList as ModelsPipelineList
 from monad.models.models_pipeline_metrics import ModelsPipelineMetrics as ModelsPipelineMetrics
 from monad.models.models_pipeline_metrics_value import ModelsPipelineMetricsValue as ModelsPipelineMetricsValue

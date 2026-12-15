@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AverageSizeEgressed** | Pointer to **int32** |  | [optional] 
 **AverageSizeIngested** | Pointer to **int32** |  | [optional] 
+**Edges** | Pointer to [**[]ModelsPipelineEdgeStatus**](ModelsPipelineEdgeStatus.md) |  | [optional] 
 **Egress** | Pointer to [**ModelsDataUsage**](ModelsDataUsage.md) |  | [optional] 
 **Errors** | Pointer to **int32** |  | [optional] 
 **Ingress** | Pointer to [**ModelsDataUsage**](ModelsDataUsage.md) |  | [optional] 
@@ -89,6 +90,31 @@ SetAverageSizeIngested sets AverageSizeIngested field to given value.
 `func (o *ModelsPipelineStatus) HasAverageSizeIngested() bool`
 
 HasAverageSizeIngested returns a boolean if a field has been set.
+
+### GetEdges
+
+`func (o *ModelsPipelineStatus) GetEdges() []ModelsPipelineEdgeStatus`
+
+GetEdges returns the Edges field if non-nil, zero value otherwise.
+
+### GetEdgesOk
+
+`func (o *ModelsPipelineStatus) GetEdgesOk() (*[]ModelsPipelineEdgeStatus, bool)`
+
+GetEdgesOk returns a tuple with the Edges field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEdges
+
+`func (o *ModelsPipelineStatus) SetEdges(v []ModelsPipelineEdgeStatus)`
+
+SetEdges sets Edges field to given value.
+
+### HasEdges
+
+`func (o *ModelsPipelineStatus) HasEdges() bool`
+
+HasEdges returns a boolean if a field has been set.
 
 ### GetEgress
 

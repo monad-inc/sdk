@@ -248,6 +248,7 @@ export * from '../models/ModelsPermissionList';
 export * from '../models/ModelsPipeline';
 export * from '../models/ModelsPipelineConfigV2';
 export * from '../models/ModelsPipelineEdge';
+export * from '../models/ModelsPipelineEdgeStatus';
 export * from '../models/ModelsPipelineList';
 export * from '../models/ModelsPipelineMetrics';
 export * from '../models/ModelsPipelineMetricsValue';
@@ -816,6 +817,7 @@ import { ModelsPermissionList } from '../models/ModelsPermissionList';
 import { ModelsPipeline              } from '../models/ModelsPipeline';
 import { ModelsPipelineConfigV2                      } from '../models/ModelsPipelineConfigV2';
 import { ModelsPipelineEdge } from '../models/ModelsPipelineEdge';
+import { ModelsPipelineEdgeStatus } from '../models/ModelsPipelineEdgeStatus';
 import { ModelsPipelineList } from '../models/ModelsPipelineList';
 import { ModelsPipelineMetrics } from '../models/ModelsPipelineMetrics';
 import { ModelsPipelineMetricsValue } from '../models/ModelsPipelineMetricsValue';
@@ -823,7 +825,7 @@ import { ModelsPipelineNode               } from '../models/ModelsPipelineNode';
 import { ModelsPipelineNodeStatus                } from '../models/ModelsPipelineNodeStatus';
 import { ModelsPipelinePurgeResponse } from '../models/ModelsPipelinePurgeResponse';
 import { ModelsPipelineRetentionPolicy } from '../models/ModelsPipelineRetentionPolicy';
-import { ModelsPipelineStatus                 } from '../models/ModelsPipelineStatus';
+import { ModelsPipelineStatus                  } from '../models/ModelsPipelineStatus';
 import { ModelsPipelineStatusValue } from '../models/ModelsPipelineStatusValue';
 import { ModelsPipelineStatusWarning } from '../models/ModelsPipelineStatusWarning';
 import { ModelsPipelineStreamInfo } from '../models/ModelsPipelineStreamInfo';
@@ -1447,6 +1449,7 @@ let typeMap: {[index: string]: any} = {
     "ModelsPipeline": ModelsPipeline,
     "ModelsPipelineConfigV2": ModelsPipelineConfigV2,
     "ModelsPipelineEdge": ModelsPipelineEdge,
+    "ModelsPipelineEdgeStatus": ModelsPipelineEdgeStatus,
     "ModelsPipelineList": ModelsPipelineList,
     "ModelsPipelineMetrics": ModelsPipelineMetrics,
     "ModelsPipelineMetricsValue": ModelsPipelineMetricsValue,

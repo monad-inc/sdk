@@ -51,6 +51,14 @@ class TestRoutesGetTransformResponse(unittest.TestCase):
                         status = monad.models.models/pipeline_status.models.PipelineStatus(
                             average_size_egressed = 56, 
                             average_size_ingested = 56, 
+                            edges = [
+                                monad.models.models/pipeline_edge_status.models.PipelineEdgeStatus(
+                                    bytes_filtered = 56, 
+                                    bytes_passed = 56, 
+                                    edge_id = '', 
+                                    records_filtered = 56, 
+                                    records_passed = 56, )
+                                ], 
                             egress = monad.models.models/node_backpressure.models.NodeBackpressure(
                                 bytes = 56, 
                                 records = 56, ), 

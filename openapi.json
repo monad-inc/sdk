@@ -4988,6 +4988,26 @@
                 },
                 "type": "object"
             },
+            "models.PipelineEdgeStatus": {
+                "properties": {
+                    "bytes_filtered": {
+                        "type": "integer"
+                    },
+                    "bytes_passed": {
+                        "type": "integer"
+                    },
+                    "edge_id": {
+                        "type": "string"
+                    },
+                    "records_filtered": {
+                        "type": "integer"
+                    },
+                    "records_passed": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
             "models.PipelineList": {
                 "properties": {
                     "pagination": {
@@ -5186,6 +5206,13 @@
                     },
                     "average_size_ingested": {
                         "type": "integer"
+                    },
+                    "edges": {
+                        "items": {
+                            "$ref": "#/components/schemas/models.PipelineEdgeStatus"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
                     },
                     "egress": {
                         "$ref": "#/components/schemas/models.DataUsage"
@@ -19757,7 +19784,7 @@
                         }
                     },
                     {
-                        "description": "Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure)",
+                        "description": "Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure|edges)",
                         "in": "query",
                         "name": "metrics",
                         "schema": {

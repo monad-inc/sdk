@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.openapitools.client.model.ModelsDataUsage;
+import org.openapitools.client.model.ModelsPipelineEdgeStatus;
 import org.openapitools.client.model.ModelsPipelineNodeStatus;
 import org.openapitools.client.model.ModelsPipelineStatusValue;
 import org.openapitools.client.model.ModelsPipelineStatusWarning;
@@ -67,6 +68,11 @@ public class ModelsPipelineStatus {
   @SerializedName(SERIALIZED_NAME_AVERAGE_SIZE_INGESTED)
   @javax.annotation.Nullable
   private Integer averageSizeIngested;
+
+  public static final String SERIALIZED_NAME_EDGES = "edges";
+  @SerializedName(SERIALIZED_NAME_EDGES)
+  @javax.annotation.Nullable
+  private List<ModelsPipelineEdgeStatus> edges = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_EGRESS = "egress";
   @SerializedName(SERIALIZED_NAME_EGRESS)
@@ -176,6 +182,33 @@ public class ModelsPipelineStatus {
 
   public void setAverageSizeIngested(@javax.annotation.Nullable Integer averageSizeIngested) {
     this.averageSizeIngested = averageSizeIngested;
+  }
+
+
+  public ModelsPipelineStatus edges(@javax.annotation.Nullable List<ModelsPipelineEdgeStatus> edges) {
+    this.edges = edges;
+    return this;
+  }
+
+  public ModelsPipelineStatus addEdgesItem(ModelsPipelineEdgeStatus edgesItem) {
+    if (this.edges == null) {
+      this.edges = new ArrayList<>();
+    }
+    this.edges.add(edgesItem);
+    return this;
+  }
+
+  /**
+   * Get edges
+   * @return edges
+   */
+  @javax.annotation.Nullable
+  public List<ModelsPipelineEdgeStatus> getEdges() {
+    return edges;
+  }
+
+  public void setEdges(@javax.annotation.Nullable List<ModelsPipelineEdgeStatus> edges) {
+    this.edges = edges;
   }
 
 
@@ -465,6 +498,7 @@ public class ModelsPipelineStatus {
     ModelsPipelineStatus modelsPipelineStatus = (ModelsPipelineStatus) o;
     return Objects.equals(this.averageSizeEgressed, modelsPipelineStatus.averageSizeEgressed) &&
         Objects.equals(this.averageSizeIngested, modelsPipelineStatus.averageSizeIngested) &&
+        Objects.equals(this.edges, modelsPipelineStatus.edges) &&
         Objects.equals(this.egress, modelsPipelineStatus.egress) &&
         Objects.equals(this.errors, modelsPipelineStatus.errors) &&
         Objects.equals(this.ingress, modelsPipelineStatus.ingress) &&
@@ -483,7 +517,7 @@ public class ModelsPipelineStatus {
 
   @Override
   public int hashCode() {
-    return Objects.hash(averageSizeEgressed, averageSizeIngested, egress, errors, ingress, lastIngestedTime, lastUpdatedAt, nodes, organizationId, organizationName, pipelineId, pipelineName, progress, status, stream, warning);
+    return Objects.hash(averageSizeEgressed, averageSizeIngested, edges, egress, errors, ingress, lastIngestedTime, lastUpdatedAt, nodes, organizationId, organizationName, pipelineId, pipelineName, progress, status, stream, warning);
   }
 
   @Override
@@ -492,6 +526,7 @@ public class ModelsPipelineStatus {
     sb.append("class ModelsPipelineStatus {\n");
     sb.append("    averageSizeEgressed: ").append(toIndentedString(averageSizeEgressed)).append("\n");
     sb.append("    averageSizeIngested: ").append(toIndentedString(averageSizeIngested)).append("\n");
+    sb.append("    edges: ").append(toIndentedString(edges)).append("\n");
     sb.append("    egress: ").append(toIndentedString(egress)).append("\n");
     sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
     sb.append("    ingress: ").append(toIndentedString(ingress)).append("\n");
@@ -524,7 +559,7 @@ public class ModelsPipelineStatus {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("average_size_egressed", "average_size_ingested", "egress", "errors", "ingress", "last_ingested_time", "last_updated_at", "nodes", "organization_id", "organization_name", "pipeline_id", "pipeline_name", "progress", "status", "stream", "warning"));
+    openapiFields = new HashSet<String>(Arrays.asList("average_size_egressed", "average_size_ingested", "edges", "egress", "errors", "ingress", "last_ingested_time", "last_updated_at", "nodes", "organization_id", "organization_name", "pipeline_id", "pipeline_name", "progress", "status", "stream", "warning"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -551,6 +586,20 @@ public class ModelsPipelineStatus {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("edges") != null && !jsonObj.get("edges").isJsonNull()) {
+        JsonArray jsonArrayedges = jsonObj.getAsJsonArray("edges");
+        if (jsonArrayedges != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("edges").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `edges` to be an array in the JSON string but got `%s`", jsonObj.get("edges").toString()));
+          }
+
+          // validate the optional field `edges` (array)
+          for (int i = 0; i < jsonArrayedges.size(); i++) {
+            ModelsPipelineEdgeStatus.validateJsonElement(jsonArrayedges.get(i));
+          };
+        }
+      }
       // validate the optional field `egress`
       if (jsonObj.get("egress") != null && !jsonObj.get("egress").isJsonNull()) {
         ModelsDataUsage.validateJsonElement(jsonObj.get("egress"));

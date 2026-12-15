@@ -1180,7 +1180,7 @@ import (
 func main() {
 	organizationId := "organizationId_example" // string | Organization ID
 	pipelineId := "pipelineId_example" // string | Pipeline ID
-	metrics := []string{"Inner_example"} // []string | Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure) (optional)
+	metrics := []string{"Inner_example"} // []string | Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure|edges) (optional)
 	start := "start_example" // string | ISO3339 start time, default 24 hours ago (optional)
 	end := "end_example" // string | ISO3339 end time, default now (optional)
 
@@ -1214,7 +1214,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **metrics** | **[]string** | Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure) | 
+ **metrics** | **[]string** | Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure|edges) | 
  **start** | **string** | ISO3339 start time, default 24 hours ago | 
  **end** | **string** | ISO3339 end time, default now | 
 

@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from monad.models.models_data_usage import ModelsDataUsage
+from monad.models.models_pipeline_edge_status import ModelsPipelineEdgeStatus
 from monad.models.models_pipeline_node_status import ModelsPipelineNodeStatus
 from monad.models.models_pipeline_status_value import ModelsPipelineStatusValue
 from monad.models.models_pipeline_status_warning import ModelsPipelineStatusWarning
@@ -36,6 +37,7 @@ class ModelsPipelineStatus(BaseModel):
     """ # noqa: E501
     average_size_egressed: Optional[StrictInt] = None
     average_size_ingested: Optional[StrictInt] = None
+    edges: Optional[List[ModelsPipelineEdgeStatus]] = None
     egress: Optional[ModelsDataUsage] = None
     errors: Optional[StrictInt] = None
     ingress: Optional[ModelsDataUsage] = None
@@ -50,7 +52,7 @@ class ModelsPipelineStatus(BaseModel):
     status: Optional[ModelsPipelineStatusValue] = None
     stream: Optional[ModelsPipelineStreamInfo] = None
     warning: Optional[ModelsPipelineStatusWarning] = None
-    __properties: ClassVar[List[str]] = ["average_size_egressed", "average_size_ingested", "egress", "errors", "ingress", "last_ingested_time", "last_updated_at", "nodes", "organization_id", "organization_name", "pipeline_id", "pipeline_name", "progress", "status", "stream", "warning"]
+    __properties: ClassVar[List[str]] = ["average_size_egressed", "average_size_ingested", "edges", "egress", "errors", "ingress", "last_ingested_time", "last_updated_at", "nodes", "organization_id", "organization_name", "pipeline_id", "pipeline_name", "progress", "status", "stream", "warning"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +93,13 @@ class ModelsPipelineStatus(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in edges (list)
+        _items = []
+        if self.edges:
+            for _item_edges in self.edges:
+                if _item_edges:
+                    _items.append(_item_edges.to_dict())
+            _dict['edges'] = _items
         # override the default output from pydantic by calling `to_dict()` of egress
         if self.egress:
             _dict['egress'] = self.egress.to_dict()
@@ -127,6 +136,7 @@ class ModelsPipelineStatus(BaseModel):
         _obj = cls.model_validate({
             "average_size_egressed": obj.get("average_size_egressed"),
             "average_size_ingested": obj.get("average_size_ingested"),
+            "edges": [ModelsPipelineEdgeStatus.from_dict(_item) for _item in obj["edges"]] if obj.get("edges") is not None else None,
             "egress": ModelsDataUsage.from_dict(obj["egress"]) if obj.get("egress") is not None else None,
             "errors": obj.get("errors"),
             "ingress": ModelsDataUsage.from_dict(obj["ingress"]) if obj.get("ingress") is not None else None,

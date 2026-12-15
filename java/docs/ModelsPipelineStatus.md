@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**averageSizeEgressed** | **Integer** |  |  [optional] |
 |**averageSizeIngested** | **Integer** |  |  [optional] |
+|**edges** | [**List&lt;ModelsPipelineEdgeStatus&gt;**](ModelsPipelineEdgeStatus.md) |  |  [optional] |
 |**egress** | [**ModelsDataUsage**](ModelsDataUsage.md) |  |  [optional] |
 |**errors** | **Integer** |  |  [optional] |
 |**ingress** | [**ModelsDataUsage**](ModelsDataUsage.md) |  |  [optional] |

@@ -612,6 +612,7 @@ Class | Method | HTTP request | Description
  - [ModelsPipeline](docs/ModelsPipeline.md)
  - [ModelsPipelineConfigV2](docs/ModelsPipelineConfigV2.md)
  - [ModelsPipelineEdge](docs/ModelsPipelineEdge.md)
+ - [ModelsPipelineEdgeStatus](docs/ModelsPipelineEdgeStatus.md)
  - [ModelsPipelineList](docs/ModelsPipelineList.md)
  - [ModelsPipelineMetrics](docs/ModelsPipelineMetrics.md)
  - [ModelsPipelineMetricsValue](docs/ModelsPipelineMetricsValue.md)

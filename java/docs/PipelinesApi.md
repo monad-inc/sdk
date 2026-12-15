@@ -1289,7 +1289,7 @@ public class Example {
     PipelinesApi apiInstance = new PipelinesApi(defaultClient);
     String organizationId = "organizationId_example"; // String | Organization ID
     String pipelineId = "pipelineId_example"; // String | Pipeline ID
-    List<String> metrics = Arrays.asList(); // List<String> | Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure)
+    List<String> metrics = Arrays.asList(); // List<String> | Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure|edges)
     String start = "start_example"; // String | ISO3339 start time, default 24 hours ago
     String end = "end_example"; // String | ISO3339 end time, default now
     try {
@@ -1312,7 +1312,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **organizationId** | **String**| Organization ID | |
 | **pipelineId** | **String**| Pipeline ID | |
-| **metrics** | [**List&lt;String&gt;**](String.md)| Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure) | [optional] |
+| **metrics** | [**List&lt;String&gt;**](String.md)| Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure|edges) | [optional] |
 | **start** | **String**| ISO3339 start time, default 24 hours ago | [optional] |
 | **end** | **String**| ISO3339 end time, default now | [optional] |
 

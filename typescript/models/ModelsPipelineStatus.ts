@@ -11,6 +11,7 @@
  */
 
 import { ModelsDataUsage } from '../models/ModelsDataUsage';
+import { ModelsPipelineEdgeStatus } from '../models/ModelsPipelineEdgeStatus';
 import { ModelsPipelineNodeStatus } from '../models/ModelsPipelineNodeStatus';
 import { ModelsPipelineStatusValue } from '../models/ModelsPipelineStatusValue';
 import { ModelsPipelineStatusWarning } from '../models/ModelsPipelineStatusWarning';
@@ -21,6 +22,7 @@ import { HttpFile } from '../http/http';
 export class ModelsPipelineStatus {
     'averageSizeEgressed'?: number;
     'averageSizeIngested'?: number;
+    'edges'?: Array<ModelsPipelineEdgeStatus>;
     'egress'?: ModelsDataUsage;
     'errors'?: number;
     'ingress'?: ModelsDataUsage;
@@ -51,6 +53,12 @@ export class ModelsPipelineStatus {
             "name": "averageSizeIngested",
             "baseName": "average_size_ingested",
             "type": "number",
+            "format": ""
+        },
+        {
+            "name": "edges",
+            "baseName": "edges",
+            "type": "Array<ModelsPipelineEdgeStatus>",
             "format": ""
         },
         {

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **average_size_egressed** | **int** |  | [optional] 
 **average_size_ingested** | **int** |  | [optional] 
+**edges** | [**List[ModelsPipelineEdgeStatus]**](ModelsPipelineEdgeStatus.md) |  | [optional] 
 **egress** | [**ModelsDataUsage**](ModelsDataUsage.md) |  | [optional] 
 **errors** | **int** |  | [optional] 
 **ingress** | [**ModelsDataUsage**](ModelsDataUsage.md) |  | [optional] 
