@@ -192,13 +192,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 rate = 56,
                 record_type = '',
                 custom_template = '',
-                operation_names = [
-                    ''
-                    ],
-                tenant_domain = '',
-                user_ids = [
-                    ''
-                    ],
                 story_id = '',
                 team_id = '',
                 tenant_url = '',
@@ -280,7 +273,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 workspace_id = '',
                 endpoint = '',
                 base_url = '',
-                tenant_domain = '',
                 tenant_url = '',
                 asset_types = [
                     'SERVERLESS'

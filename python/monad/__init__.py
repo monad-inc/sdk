@@ -599,8 +599,6 @@ __all__ = [
     "TestInputConnectionRequest",
     "TestOutputConnectionRequest",
     "TestPipelineNodeConnectionRequest",
-    "TinesAuditLogsSecretsConfig",
-    "TinesAuditLogsSettingsConfig",
     "TinesEventsLogsSecretsConfig",
     "TinesEventsLogsSettingsConfig",
     "TsugaSecretsConfig",
@@ -1227,8 +1225,6 @@ from monad.models.test_enrichment_connection_request import TestEnrichmentConnec
 from monad.models.test_input_connection_request import TestInputConnectionRequest as TestInputConnectionRequest
 from monad.models.test_output_connection_request import TestOutputConnectionRequest as TestOutputConnectionRequest
 from monad.models.test_pipeline_node_connection_request import TestPipelineNodeConnectionRequest as TestPipelineNodeConnectionRequest
-from monad.models.tines_audit_logs_secrets_config import TinesAuditLogsSecretsConfig as TinesAuditLogsSecretsConfig
-from monad.models.tines_audit_logs_settings_config import TinesAuditLogsSettingsConfig as TinesAuditLogsSettingsConfig
 from monad.models.tines_events_logs_secrets_config import TinesEventsLogsSecretsConfig as TinesEventsLogsSecretsConfig
 from monad.models.tines_events_logs_settings_config import TinesEventsLogsSettingsConfig as TinesEventsLogsSettingsConfig
 from monad.models.tsuga_secrets_config import TsugaSecretsConfig as TsugaSecretsConfig

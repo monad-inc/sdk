@@ -53,7 +53,6 @@ import org.openapitools.client.model.PaloAltoDataSecurityAlertsSettingsConfig;
 import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
 import org.openapitools.client.model.SyntheticDataSettingsConfig;
 import org.openapitools.client.model.TaniumGraphqlInputSettingsConfig;
-import org.openapitools.client.model.TinesAuditLogsSettingsConfig;
 import org.openapitools.client.model.TinesEventsLogsSettingsConfig;
 import org.openapitools.client.model.TwilioEventsSettingsConfig;
 import org.openapitools.client.model.TwilioSendgridEmailActivitySettingsConfig;
@@ -610,30 +609,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void customTemplateTest() {
         // TODO: test customTemplate
-    }
-
-    /**
-     * Test the property 'operationNames'
-     */
-    @Test
-    public void operationNamesTest() {
-        // TODO: test operationNames
-    }
-
-    /**
-     * Test the property 'tenantDomain'
-     */
-    @Test
-    public void tenantDomainTest() {
-        // TODO: test tenantDomain
-    }
-
-    /**
-     * Test the property 'userIds'
-     */
-    @Test
-    public void userIdsTest() {
-        // TODO: test userIds
     }
 
     /**

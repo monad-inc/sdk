@@ -525,8 +525,6 @@ export * from '../models/TestEnrichmentConnectionRequest';
 export * from '../models/TestInputConnectionRequest';
 export * from '../models/TestOutputConnectionRequest';
 export * from '../models/TestPipelineNodeConnectionRequest';
-export * from '../models/TinesAuditLogsSecretsConfig';
-export * from '../models/TinesAuditLogsSettingsConfig';
 export * from '../models/TinesEventsLogsSecretsConfig';
 export * from '../models/TinesEventsLogsSettingsConfig';
 export * from '../models/TsugaSecretsConfig';
@@ -1094,8 +1092,6 @@ import { TestEnrichmentConnectionRequestClass } from '../models/TestEnrichmentCo
 import { TestInputConnectionRequestClass } from '../models/TestInputConnectionRequest';
 import { TestOutputConnectionRequestClass } from '../models/TestOutputConnectionRequest';
 import { TestPipelineNodeConnectionRequestClass } from '../models/TestPipelineNodeConnectionRequest';
-import { TinesAuditLogsSecretsConfig } from '../models/TinesAuditLogsSecretsConfig';
-import { TinesAuditLogsSettingsConfig } from '../models/TinesAuditLogsSettingsConfig';
 import { TinesEventsLogsSecretsConfig } from '../models/TinesEventsLogsSecretsConfig';
 import { TinesEventsLogsSettingsConfig } from '../models/TinesEventsLogsSettingsConfig';
 import { TsugaSecretsConfig } from '../models/TsugaSecretsConfig';
@@ -1717,8 +1713,6 @@ let typeMap: {[index: string]: any} = {
     "TestInputConnectionRequest": TestInputConnectionRequestClass,
     "TestOutputConnectionRequest": TestOutputConnectionRequestClass,
     "TestPipelineNodeConnectionRequest": TestPipelineNodeConnectionRequestClass,
-    "TinesAuditLogsSecretsConfig": TinesAuditLogsSecretsConfig,
-    "TinesAuditLogsSettingsConfig": TinesAuditLogsSettingsConfig,
     "TinesEventsLogsSecretsConfig": TinesEventsLogsSecretsConfig,
     "TinesEventsLogsSettingsConfig": TinesEventsLogsSettingsConfig,
     "TsugaSecretsConfig": TsugaSecretsConfig,

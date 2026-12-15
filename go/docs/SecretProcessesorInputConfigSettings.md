@@ -70,9 +70,6 @@ Name | Type | Description | Notes
 **Rate** | Pointer to **int32** | The rate at which to generate records (between 1 and 1000) per second | [optional] 
 **RecordType** | Pointer to **string** | The type of record to generate | [optional] 
 **CustomTemplate** | Pointer to **string** | A custom template using the functions we provide to generate demo data | [optional] 
-**OperationNames** | Pointer to **[]string** | Filter by specific operation names (optional) | [optional] 
-**TenantDomain** | **string** | The Tines tenant domain (e.g., your-org.tines.com) | 
-**UserIds** | Pointer to **[]string** | Filter by specific user IDs (optional) | [optional] 
 **StoryId** | Pointer to **string** | Filter by the given story. | [optional] 
 **TeamId** | Pointer to **string** | Filter by the given team. | [optional] 
 **TenantUrl** | **string** | Unique URL for your Tines instance | 
@@ -90,7 +87,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, compression string, format string, partitionFormat string, bucket string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, endpoint string, baseUrl string, tenantDomain string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, compression string, format string, partitionFormat string, bucket string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, endpoint string, baseUrl string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -1654,76 +1651,6 @@ SetCustomTemplate sets CustomTemplate field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasCustomTemplate() bool`
 
 HasCustomTemplate returns a boolean if a field has been set.
-
-### GetOperationNames
-
-`func (o *SecretProcessesorInputConfigSettings) GetOperationNames() []string`
-
-GetOperationNames returns the OperationNames field if non-nil, zero value otherwise.
-
-### GetOperationNamesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetOperationNamesOk() (*[]string, bool)`
-
-GetOperationNamesOk returns a tuple with the OperationNames field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetOperationNames
-
-`func (o *SecretProcessesorInputConfigSettings) SetOperationNames(v []string)`
-
-SetOperationNames sets OperationNames field to given value.
-
-### HasOperationNames
-
-`func (o *SecretProcessesorInputConfigSettings) HasOperationNames() bool`
-
-HasOperationNames returns a boolean if a field has been set.
-
-### GetTenantDomain
-
-`func (o *SecretProcessesorInputConfigSettings) GetTenantDomain() string`
-
-GetTenantDomain returns the TenantDomain field if non-nil, zero value otherwise.
-
-### GetTenantDomainOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetTenantDomainOk() (*string, bool)`
-
-GetTenantDomainOk returns a tuple with the TenantDomain field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTenantDomain
-
-`func (o *SecretProcessesorInputConfigSettings) SetTenantDomain(v string)`
-
-SetTenantDomain sets TenantDomain field to given value.
-
-
-### GetUserIds
-
-`func (o *SecretProcessesorInputConfigSettings) GetUserIds() []string`
-
-GetUserIds returns the UserIds field if non-nil, zero value otherwise.
-
-### GetUserIdsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetUserIdsOk() (*[]string, bool)`
-
-GetUserIdsOk returns a tuple with the UserIds field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUserIds
-
-`func (o *SecretProcessesorInputConfigSettings) SetUserIds(v []string)`
-
-SetUserIds sets UserIds field to given value.
-
-### HasUserIds
-
-`func (o *SecretProcessesorInputConfigSettings) HasUserIds() bool`
-
-HasUserIds returns a boolean if a field has been set.
 
 ### GetStoryId
 

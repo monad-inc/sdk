@@ -43,7 +43,6 @@ type SecretProcessesorInputConfigSettings struct {
 	SyntheticDataCustomSettingsConfig *SyntheticDataCustomSettingsConfig
 	SyntheticDataSettingsConfig *SyntheticDataSettingsConfig
 	TaniumGraphqlInputSettingsConfig *TaniumGraphqlInputSettingsConfig
-	TinesAuditLogsSettingsConfig *TinesAuditLogsSettingsConfig
 	TinesEventsLogsSettingsConfig *TinesEventsLogsSettingsConfig
 	TwilioEventsSettingsConfig *TwilioEventsSettingsConfig
 	TwilioSendgridEmailActivitySettingsConfig *TwilioSendgridEmailActivitySettingsConfig
@@ -217,13 +216,6 @@ func SyntheticDataSettingsConfigAsSecretProcessesorInputConfigSettings(v *Synthe
 func TaniumGraphqlInputSettingsConfigAsSecretProcessesorInputConfigSettings(v *TaniumGraphqlInputSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		TaniumGraphqlInputSettingsConfig: v,
-	}
-}
-
-// TinesAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns TinesAuditLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func TinesAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *TinesAuditLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		TinesAuditLogsSettingsConfig: v,
 	}
 }
 
@@ -682,23 +674,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.TaniumGraphqlInputSettingsConfig = nil
 	}
 
-	// try to unmarshal data into TinesAuditLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.TinesAuditLogsSettingsConfig)
-	if err == nil {
-		jsonTinesAuditLogsSettingsConfig, _ := json.Marshal(dst.TinesAuditLogsSettingsConfig)
-		if string(jsonTinesAuditLogsSettingsConfig) == "{}" { // empty struct
-			dst.TinesAuditLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.TinesAuditLogsSettingsConfig); err != nil {
-				dst.TinesAuditLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.TinesAuditLogsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into TinesEventsLogsSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.TinesEventsLogsSettingsConfig)
 	if err == nil {
@@ -827,7 +802,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.SyntheticDataCustomSettingsConfig = nil
 		dst.SyntheticDataSettingsConfig = nil
 		dst.TaniumGraphqlInputSettingsConfig = nil
-		dst.TinesAuditLogsSettingsConfig = nil
 		dst.TinesEventsLogsSettingsConfig = nil
 		dst.TwilioEventsSettingsConfig = nil
 		dst.TwilioSendgridEmailActivitySettingsConfig = nil
@@ -939,10 +913,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.TaniumGraphqlInputSettingsConfig != nil {
 		return json.Marshal(&src.TaniumGraphqlInputSettingsConfig)
-	}
-
-	if src.TinesAuditLogsSettingsConfig != nil {
-		return json.Marshal(&src.TinesAuditLogsSettingsConfig)
 	}
 
 	if src.TinesEventsLogsSettingsConfig != nil {
@@ -1073,10 +1043,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.TaniumGraphqlInputSettingsConfig
 	}
 
-	if obj.TinesAuditLogsSettingsConfig != nil {
-		return obj.TinesAuditLogsSettingsConfig
-	}
-
 	if obj.TinesEventsLogsSettingsConfig != nil {
 		return obj.TinesEventsLogsSettingsConfig
 	}
@@ -1201,10 +1167,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.TaniumGraphqlInputSettingsConfig != nil {
 		return *obj.TaniumGraphqlInputSettingsConfig
-	}
-
-	if obj.TinesAuditLogsSettingsConfig != nil {
-		return *obj.TinesAuditLogsSettingsConfig
 	}
 
 	if obj.TinesEventsLogsSettingsConfig != nil {

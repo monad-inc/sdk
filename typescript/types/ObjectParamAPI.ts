@@ -529,8 +529,6 @@ import { TestEnrichmentConnectionRequest } from '../models/TestEnrichmentConnect
 import { TestInputConnectionRequest } from '../models/TestInputConnectionRequest';
 import { TestOutputConnectionRequest } from '../models/TestOutputConnectionRequest';
 import { TestPipelineNodeConnectionRequest } from '../models/TestPipelineNodeConnectionRequest';
-import { TinesAuditLogsSecretsConfig } from '../models/TinesAuditLogsSecretsConfig';
-import { TinesAuditLogsSettingsConfig } from '../models/TinesAuditLogsSettingsConfig';
 import { TinesEventsLogsSecretsConfig } from '../models/TinesEventsLogsSecretsConfig';
 import { TinesEventsLogsSettingsConfig } from '../models/TinesEventsLogsSettingsConfig';
 import { TsugaSecretsConfig } from '../models/TsugaSecretsConfig';

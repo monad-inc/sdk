@@ -915,8 +915,6 @@ Class | Method | HTTP request | Description
  - [TestInputConnectionRequest](docs/TestInputConnectionRequest.md)
  - [TestOutputConnectionRequest](docs/TestOutputConnectionRequest.md)
  - [TestPipelineNodeConnectionRequest](docs/TestPipelineNodeConnectionRequest.md)
- - [TinesAuditLogsSecretsConfig](docs/TinesAuditLogsSecretsConfig.md)
- - [TinesAuditLogsSettingsConfig](docs/TinesAuditLogsSettingsConfig.md)
  - [TinesEventsLogsSecretsConfig](docs/TinesEventsLogsSecretsConfig.md)
  - [TinesEventsLogsSettingsConfig](docs/TinesEventsLogsSettingsConfig.md)
  - [TsugaSecretsConfig](docs/TsugaSecretsConfig.md)

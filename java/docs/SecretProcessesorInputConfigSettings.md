@@ -73,9 +73,6 @@
 |**rate** | **Integer** | The rate at which to generate records (between 1 and 1000) per second |  [optional] |
 |**recordType** | **String** | The type of record to generate |  [optional] |
 |**customTemplate** | **String** | A custom template using the functions we provide to generate demo data |  [optional] |
-|**operationNames** | **List&lt;String&gt;** | Filter by specific operation names (optional) |  [optional] |
-|**tenantDomain** | **String** | The Tines tenant domain (e.g., your-org.tines.com) |  |
-|**userIds** | **List&lt;String&gt;** | Filter by specific user IDs (optional) |  [optional] |
 |**storyId** | **String** | Filter by the given story. |  [optional] |
 |**teamId** | **String** | Filter by the given team. |  [optional] |
 |**tenantUrl** | **String** | Unique URL for your Tines instance |  |
