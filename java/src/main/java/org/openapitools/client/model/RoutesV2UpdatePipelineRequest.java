@@ -69,6 +69,11 @@ public class RoutesV2UpdatePipelineRequest {
   @javax.annotation.Nullable
   private Boolean enabled;
 
+  public static final String SERIALIZED_NAME_FAILURE_SETTINGS = "failure_settings";
+  @SerializedName(SERIALIZED_NAME_FAILURE_SETTINGS)
+  @javax.annotation.Nullable
+  private Object failureSettings;
+
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nullable
@@ -149,6 +154,25 @@ public class RoutesV2UpdatePipelineRequest {
 
   public void setEnabled(@javax.annotation.Nullable Boolean enabled) {
     this.enabled = enabled;
+  }
+
+
+  public RoutesV2UpdatePipelineRequest failureSettings(@javax.annotation.Nullable Object failureSettings) {
+    this.failureSettings = failureSettings;
+    return this;
+  }
+
+  /**
+   * FailureSettings: omitted leaves them unchanged; null clears them. Requires the dead_letters feature unless null.
+   * @return failureSettings
+   */
+  @javax.annotation.Nullable
+  public Object getFailureSettings() {
+    return failureSettings;
+  }
+
+  public void setFailureSettings(@javax.annotation.Nullable Object failureSettings) {
+    this.failureSettings = failureSettings;
   }
 
 
@@ -238,6 +262,7 @@ public class RoutesV2UpdatePipelineRequest {
     return Objects.equals(this.description, routesV2UpdatePipelineRequest.description) &&
         Objects.equals(this.edges, routesV2UpdatePipelineRequest.edges) &&
         Objects.equals(this.enabled, routesV2UpdatePipelineRequest.enabled) &&
+        Objects.equals(this.failureSettings, routesV2UpdatePipelineRequest.failureSettings) &&
         Objects.equals(this.name, routesV2UpdatePipelineRequest.name) &&
         Objects.equals(this.nodes, routesV2UpdatePipelineRequest.nodes) &&
         Objects.equals(this.tags, routesV2UpdatePipelineRequest.tags);
@@ -245,7 +270,7 @@ public class RoutesV2UpdatePipelineRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, edges, enabled, name, nodes, tags);
+    return Objects.hash(description, edges, enabled, failureSettings, name, nodes, tags);
   }
 
   @Override
@@ -255,6 +280,7 @@ public class RoutesV2UpdatePipelineRequest {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    edges: ").append(toIndentedString(edges)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    failureSettings: ").append(toIndentedString(failureSettings)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    nodes: ").append(toIndentedString(nodes)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
@@ -276,7 +302,7 @@ public class RoutesV2UpdatePipelineRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("description", "edges", "enabled", "name", "nodes", "tags"));
+    openapiFields = new HashSet<String>(Arrays.asList("description", "edges", "enabled", "failure_settings", "name", "nodes", "tags"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

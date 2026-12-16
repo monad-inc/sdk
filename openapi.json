@@ -7809,6 +7809,9 @@
                         "description": "nil =\u003e enabled",
                         "type": "boolean"
                     },
+                    "failure_settings": {
+                        "$ref": "#/components/schemas/models.FailureSettings"
+                    },
                     "name": {
                         "type": "string"
                     },
@@ -8479,6 +8482,10 @@
                     },
                     "enabled": {
                         "type": "boolean"
+                    },
+                    "failure_settings": {
+                        "description": "FailureSettings: omitted leaves them unchanged; null clears them.\nRequires the dead_letters feature unless null.",
+                        "type": "object"
                     },
                     "name": {
                         "type": "string"
@@ -18926,7 +18933,7 @@
                                 }
                             }
                         },
-                        "description": "Node config overrides are not enabled for this organization"
+                        "description": "Node config overrides or failure_settings are not enabled for this organization"
                     },
                     "500": {
                         "content": {
@@ -19339,7 +19346,7 @@
                                 }
                             }
                         },
-                        "description": "Node config overrides are not enabled for this organization"
+                        "description": "Node config overrides or failure_settings are not enabled for this organization"
                     },
                     "500": {
                         "content": {

@@ -26,6 +26,7 @@ type RoutesV2CreatePipelineRequest struct {
 	Edges []RoutesV2PipelineRequestEdge `json:"edges"`
 	// nil => enabled
 	Enabled *bool `json:"enabled,omitempty"`
+	FailureSettings *ModelsFailureSettings `json:"failure_settings,omitempty"`
 	Name string `json:"name"`
 	Nodes []RoutesV2PipelineRequestNode `json:"nodes"`
 	// tag names; must exist in the org
@@ -142,6 +143,38 @@ func (o *RoutesV2CreatePipelineRequest) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
+// GetFailureSettings returns the FailureSettings field value if set, zero value otherwise.
+func (o *RoutesV2CreatePipelineRequest) GetFailureSettings() ModelsFailureSettings {
+	if o == nil || IsNil(o.FailureSettings) {
+		var ret ModelsFailureSettings
+		return ret
+	}
+	return *o.FailureSettings
+}
+
+// GetFailureSettingsOk returns a tuple with the FailureSettings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RoutesV2CreatePipelineRequest) GetFailureSettingsOk() (*ModelsFailureSettings, bool) {
+	if o == nil || IsNil(o.FailureSettings) {
+		return nil, false
+	}
+	return o.FailureSettings, true
+}
+
+// HasFailureSettings returns a boolean if a field has been set.
+func (o *RoutesV2CreatePipelineRequest) HasFailureSettings() bool {
+	if o != nil && !IsNil(o.FailureSettings) {
+		return true
+	}
+
+	return false
+}
+
+// SetFailureSettings gets a reference to the given ModelsFailureSettings and assigns it to the FailureSettings field.
+func (o *RoutesV2CreatePipelineRequest) SetFailureSettings(v ModelsFailureSettings) {
+	o.FailureSettings = &v
+}
+
 // GetName returns the Name field value
 func (o *RoutesV2CreatePipelineRequest) GetName() string {
 	if o == nil {
@@ -238,6 +271,9 @@ func (o RoutesV2CreatePipelineRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["edges"] = o.Edges
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
+	}
+	if !IsNil(o.FailureSettings) {
+		toSerialize["failure_settings"] = o.FailureSettings
 	}
 	toSerialize["name"] = o.Name
 	toSerialize["nodes"] = o.Nodes

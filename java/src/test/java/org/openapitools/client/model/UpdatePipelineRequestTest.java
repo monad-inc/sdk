@@ -66,6 +66,14 @@ public class UpdatePipelineRequestTest {
     }
 
     /**
+     * Test the property 'failureSettings'
+     */
+    @Test
+    public void failureSettingsTest() {
+        // TODO: test failureSettings
+    }
+
+    /**
      * Test the property 'name'
      */
     @Test

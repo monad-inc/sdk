@@ -104,7 +104,7 @@ public class PipelinesApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Pipeline created successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid JSON request body or Failed to create pipeline </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Node config overrides are not enabled for this organization </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Node config overrides or failure_settings are not enabled for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error </td><td>  -  </td></tr>
      </table>
      */
@@ -183,7 +183,7 @@ public class PipelinesApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Pipeline created successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid JSON request body or Failed to create pipeline </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Node config overrides are not enabled for this organization </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Node config overrides or failure_settings are not enabled for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error </td><td>  -  </td></tr>
      </table>
      */
@@ -205,7 +205,7 @@ public class PipelinesApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Pipeline created successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid JSON request body or Failed to create pipeline </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Node config overrides are not enabled for this organization </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Node config overrides or failure_settings are not enabled for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error </td><td>  -  </td></tr>
      </table>
      */
@@ -229,7 +229,7 @@ public class PipelinesApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Pipeline created successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid JSON request body or Failed to create pipeline </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Node config overrides are not enabled for this organization </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Node config overrides or failure_settings are not enabled for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Internal server error </td><td>  -  </td></tr>
      </table>
      */
@@ -4184,7 +4184,7 @@ public class PipelinesApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Pipeline updated successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid JSON request body </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Node config overrides are not enabled for this organization </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Node config overrides or failure_settings are not enabled for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Failed to update pipeline </td><td>  -  </td></tr>
      </table>
      */
@@ -4270,7 +4270,7 @@ public class PipelinesApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Pipeline updated successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid JSON request body </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Node config overrides are not enabled for this organization </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Node config overrides or failure_settings are not enabled for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Failed to update pipeline </td><td>  -  </td></tr>
      </table>
      */
@@ -4293,7 +4293,7 @@ public class PipelinesApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Pipeline updated successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid JSON request body </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Node config overrides are not enabled for this organization </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Node config overrides or failure_settings are not enabled for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Failed to update pipeline </td><td>  -  </td></tr>
      </table>
      */
@@ -4318,7 +4318,7 @@ public class PipelinesApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Pipeline updated successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Invalid JSON request body </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Node config overrides are not enabled for this organization </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Node config overrides or failure_settings are not enabled for this organization </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Failed to update pipeline </td><td>  -  </td></tr>
      </table>
      */

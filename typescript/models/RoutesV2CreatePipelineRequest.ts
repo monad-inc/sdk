@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { ModelsFailureSettings } from '../models/ModelsFailureSettings';
 import { RoutesV2PipelineRequestEdge } from '../models/RoutesV2PipelineRequestEdge';
 import { RoutesV2PipelineRequestNode } from '../models/RoutesV2PipelineRequestNode';
 import { HttpFile } from '../http/http';
@@ -21,6 +22,7 @@ export class RoutesV2CreatePipelineRequest {
     * nil => enabled
     */
     'enabled'?: boolean;
+    'failureSettings'?: ModelsFailureSettings;
     'name': string;
     'nodes': Array<RoutesV2PipelineRequestNode>;
     /**
@@ -49,6 +51,12 @@ export class RoutesV2CreatePipelineRequest {
             "name": "enabled",
             "baseName": "enabled",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "failureSettings",
+            "baseName": "failure_settings",
+            "type": "ModelsFailureSettings",
             "format": ""
         },
         {

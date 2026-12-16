@@ -122,7 +122,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **201** | Pipeline created successfully |  -  |
 **400** | Invalid JSON request body or Failed to create pipeline |  -  |
-**403** | Node config overrides are not enabled for this organization |  -  |
+**403** | Node config overrides or failure_settings are not enabled for this organization |  -  |
 **500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -2518,7 +2518,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Pipeline updated successfully |  -  |
 **400** | Invalid JSON request body |  -  |
-**403** | Node config overrides are not enabled for this organization |  -  |
+**403** | Node config overrides or failure_settings are not enabled for this organization |  -  |
 **500** | Failed to update pipeline |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

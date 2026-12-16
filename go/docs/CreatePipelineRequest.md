@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** |  | [optional] 
 **Edges** | [**[]RoutesV2PipelineRequestEdge**](RoutesV2PipelineRequestEdge.md) |  | 
 **Enabled** | Pointer to **bool** | nil &#x3D;&gt; enabled | [optional] 
+**FailureSettings** | Pointer to [**ModelsFailureSettings**](ModelsFailureSettings.md) |  | [optional] 
 **Name** | **string** |  | 
 **Nodes** | [**[]RoutesV2PipelineRequestNode**](RoutesV2PipelineRequestNode.md) |  | 
 **Tags** | Pointer to **[]string** | tag names; must exist in the org | [optional] 
@@ -99,6 +100,31 @@ SetEnabled sets Enabled field to given value.
 `func (o *CreatePipelineRequest) HasEnabled() bool`
 
 HasEnabled returns a boolean if a field has been set.
+
+### GetFailureSettings
+
+`func (o *CreatePipelineRequest) GetFailureSettings() ModelsFailureSettings`
+
+GetFailureSettings returns the FailureSettings field if non-nil, zero value otherwise.
+
+### GetFailureSettingsOk
+
+`func (o *CreatePipelineRequest) GetFailureSettingsOk() (*ModelsFailureSettings, bool)`
+
+GetFailureSettingsOk returns a tuple with the FailureSettings field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFailureSettings
+
+`func (o *CreatePipelineRequest) SetFailureSettings(v ModelsFailureSettings)`
+
+SetFailureSettings sets FailureSettings field to given value.
+
+### HasFailureSettings
+
+`func (o *CreatePipelineRequest) HasFailureSettings() bool`
+
+HasFailureSettings returns a boolean if a field has been set.
 
 ### GetName
 

@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.client.model.ModelsFailureSettings;
 import org.openapitools.client.model.RoutesV2PipelineRequestEdge;
 import org.openapitools.client.model.RoutesV2PipelineRequestNode;
 
@@ -68,6 +69,11 @@ public class RoutesV2CreatePipelineRequest {
   @SerializedName(SERIALIZED_NAME_ENABLED)
   @javax.annotation.Nullable
   private Boolean enabled;
+
+  public static final String SERIALIZED_NAME_FAILURE_SETTINGS = "failure_settings";
+  @SerializedName(SERIALIZED_NAME_FAILURE_SETTINGS)
+  @javax.annotation.Nullable
+  private ModelsFailureSettings failureSettings;
 
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -149,6 +155,25 @@ public class RoutesV2CreatePipelineRequest {
 
   public void setEnabled(@javax.annotation.Nullable Boolean enabled) {
     this.enabled = enabled;
+  }
+
+
+  public RoutesV2CreatePipelineRequest failureSettings(@javax.annotation.Nullable ModelsFailureSettings failureSettings) {
+    this.failureSettings = failureSettings;
+    return this;
+  }
+
+  /**
+   * Get failureSettings
+   * @return failureSettings
+   */
+  @javax.annotation.Nullable
+  public ModelsFailureSettings getFailureSettings() {
+    return failureSettings;
+  }
+
+  public void setFailureSettings(@javax.annotation.Nullable ModelsFailureSettings failureSettings) {
+    this.failureSettings = failureSettings;
   }
 
 
@@ -238,6 +263,7 @@ public class RoutesV2CreatePipelineRequest {
     return Objects.equals(this.description, routesV2CreatePipelineRequest.description) &&
         Objects.equals(this.edges, routesV2CreatePipelineRequest.edges) &&
         Objects.equals(this.enabled, routesV2CreatePipelineRequest.enabled) &&
+        Objects.equals(this.failureSettings, routesV2CreatePipelineRequest.failureSettings) &&
         Objects.equals(this.name, routesV2CreatePipelineRequest.name) &&
         Objects.equals(this.nodes, routesV2CreatePipelineRequest.nodes) &&
         Objects.equals(this.tags, routesV2CreatePipelineRequest.tags);
@@ -245,7 +271,7 @@ public class RoutesV2CreatePipelineRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, edges, enabled, name, nodes, tags);
+    return Objects.hash(description, edges, enabled, failureSettings, name, nodes, tags);
   }
 
   @Override
@@ -255,6 +281,7 @@ public class RoutesV2CreatePipelineRequest {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    edges: ").append(toIndentedString(edges)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    failureSettings: ").append(toIndentedString(failureSettings)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    nodes: ").append(toIndentedString(nodes)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
@@ -276,7 +303,7 @@ public class RoutesV2CreatePipelineRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("description", "edges", "enabled", "name", "nodes", "tags"));
+    openapiFields = new HashSet<String>(Arrays.asList("description", "edges", "enabled", "failure_settings", "name", "nodes", "tags"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("edges", "name", "nodes"));
@@ -322,6 +349,10 @@ public class RoutesV2CreatePipelineRequest {
         for (int i = 0; i < jsonArrayedges.size(); i++) {
           RoutesV2PipelineRequestEdge.validateJsonElement(jsonArrayedges.get(i));
         }
+      }
+      // validate the optional field `failure_settings`
+      if (jsonObj.get("failure_settings") != null && !jsonObj.get("failure_settings").isJsonNull()) {
+        ModelsFailureSettings.validateJsonElement(jsonObj.get("failure_settings"));
       }
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));

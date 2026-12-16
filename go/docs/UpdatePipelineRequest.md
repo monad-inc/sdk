@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** |  | [optional] 
 **Edges** | Pointer to [**[]RoutesV2PipelineRequestEdge**](RoutesV2PipelineRequestEdge.md) |  | [optional] 
 **Enabled** | Pointer to **bool** |  | [optional] 
+**FailureSettings** | Pointer to **map[string]interface{}** | FailureSettings: omitted leaves them unchanged; null clears them. Requires the dead_letters feature unless null. | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **Nodes** | Pointer to [**[]RoutesV2PipelineRequestNode**](RoutesV2PipelineRequestNode.md) |  | [optional] 
 **Tags** | Pointer to **[]string** | Tags: nil leaves tags unchanged; a set replaces them; [] clears them. | [optional] 
@@ -104,6 +105,31 @@ SetEnabled sets Enabled field to given value.
 `func (o *UpdatePipelineRequest) HasEnabled() bool`
 
 HasEnabled returns a boolean if a field has been set.
+
+### GetFailureSettings
+
+`func (o *UpdatePipelineRequest) GetFailureSettings() map[string]interface{}`
+
+GetFailureSettings returns the FailureSettings field if non-nil, zero value otherwise.
+
+### GetFailureSettingsOk
+
+`func (o *UpdatePipelineRequest) GetFailureSettingsOk() (*map[string]interface{}, bool)`
+
+GetFailureSettingsOk returns a tuple with the FailureSettings field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFailureSettings
+
+`func (o *UpdatePipelineRequest) SetFailureSettings(v map[string]interface{})`
+
+SetFailureSettings sets FailureSettings field to given value.
+
+### HasFailureSettings
+
+`func (o *UpdatePipelineRequest) HasFailureSettings() bool`
+
+HasFailureSettings returns a boolean if a field has been set.
 
 ### GetName
 

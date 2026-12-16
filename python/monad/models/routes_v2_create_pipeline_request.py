@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from monad.models.models_failure_settings import ModelsFailureSettings
 from monad.models.routes_v2_pipeline_request_edge import RoutesV2PipelineRequestEdge
 from monad.models.routes_v2_pipeline_request_node import RoutesV2PipelineRequestNode
 from typing import Optional, Set
@@ -33,10 +34,11 @@ class RoutesV2CreatePipelineRequest(BaseModel):
     description: Optional[StrictStr] = None
     edges: List[RoutesV2PipelineRequestEdge]
     enabled: Optional[StrictBool] = Field(default=None, description="nil => enabled")
+    failure_settings: Optional[ModelsFailureSettings] = None
     name: StrictStr
     nodes: List[RoutesV2PipelineRequestNode]
     tags: Optional[List[StrictStr]] = Field(default=None, description="tag names; must exist in the org")
-    __properties: ClassVar[List[str]] = ["description", "edges", "enabled", "name", "nodes", "tags"]
+    __properties: ClassVar[List[str]] = ["description", "edges", "enabled", "failure_settings", "name", "nodes", "tags"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +86,9 @@ class RoutesV2CreatePipelineRequest(BaseModel):
                 if _item_edges:
                     _items.append(_item_edges.to_dict())
             _dict['edges'] = _items
+        # override the default output from pydantic by calling `to_dict()` of failure_settings
+        if self.failure_settings:
+            _dict['failure_settings'] = self.failure_settings.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in nodes (list)
         _items = []
         if self.nodes:
@@ -106,6 +111,7 @@ class RoutesV2CreatePipelineRequest(BaseModel):
             "description": obj.get("description"),
             "edges": [RoutesV2PipelineRequestEdge.from_dict(_item) for _item in obj["edges"]] if obj.get("edges") is not None else None,
             "enabled": obj.get("enabled"),
+            "failure_settings": ModelsFailureSettings.from_dict(obj["failure_settings"]) if obj.get("failure_settings") is not None else None,
             "name": obj.get("name"),
             "nodes": [RoutesV2PipelineRequestNode.from_dict(_item) for _item in obj["nodes"]] if obj.get("nodes") is not None else None,
             "tags": obj.get("tags")

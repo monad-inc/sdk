@@ -23,6 +23,8 @@ type RoutesV2UpdatePipelineRequest struct {
 	Description *string `json:"description,omitempty"`
 	Edges []RoutesV2PipelineRequestEdge `json:"edges,omitempty"`
 	Enabled *bool `json:"enabled,omitempty"`
+	// FailureSettings: omitted leaves them unchanged; null clears them. Requires the dead_letters feature unless null.
+	FailureSettings map[string]interface{} `json:"failure_settings,omitempty"`
 	Name *string `json:"name,omitempty"`
 	Nodes []RoutesV2PipelineRequestNode `json:"nodes,omitempty"`
 	// Tags: nil leaves tags unchanged; a set replaces them; [] clears them.
@@ -142,6 +144,38 @@ func (o *RoutesV2UpdatePipelineRequest) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
+// GetFailureSettings returns the FailureSettings field value if set, zero value otherwise.
+func (o *RoutesV2UpdatePipelineRequest) GetFailureSettings() map[string]interface{} {
+	if o == nil || IsNil(o.FailureSettings) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.FailureSettings
+}
+
+// GetFailureSettingsOk returns a tuple with the FailureSettings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RoutesV2UpdatePipelineRequest) GetFailureSettingsOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.FailureSettings) {
+		return map[string]interface{}{}, false
+	}
+	return o.FailureSettings, true
+}
+
+// HasFailureSettings returns a boolean if a field has been set.
+func (o *RoutesV2UpdatePipelineRequest) HasFailureSettings() bool {
+	if o != nil && !IsNil(o.FailureSettings) {
+		return true
+	}
+
+	return false
+}
+
+// SetFailureSettings gets a reference to the given map[string]interface{} and assigns it to the FailureSettings field.
+func (o *RoutesV2UpdatePipelineRequest) SetFailureSettings(v map[string]interface{}) {
+	o.FailureSettings = v
+}
+
 // GetName returns the Name field value if set, zero value otherwise.
 func (o *RoutesV2UpdatePipelineRequest) GetName() string {
 	if o == nil || IsNil(o.Name) {
@@ -256,6 +290,9 @@ func (o RoutesV2UpdatePipelineRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
+	}
+	if !IsNil(o.FailureSettings) {
+		toSerialize["failure_settings"] = o.FailureSettings
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name

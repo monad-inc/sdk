@@ -56,6 +56,7 @@ class TestRoutesV2UpdatePipelineRequest(unittest.TestCase):
                         to_node_instance_id = '', )
                     ],
                 enabled = True,
+                failure_settings = None,
                 name = '',
                 nodes = [
                     monad.models.routes_v2/pipeline_request_node.routesV2.PipelineRequestNode(

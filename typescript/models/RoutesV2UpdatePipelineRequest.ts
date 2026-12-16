@@ -18,6 +18,10 @@ export class RoutesV2UpdatePipelineRequest {
     'description'?: string;
     'edges'?: Array<RoutesV2PipelineRequestEdge>;
     'enabled'?: boolean;
+    /**
+    * FailureSettings: omitted leaves them unchanged; null clears them. Requires the dead_letters feature unless null.
+    */
+    'failureSettings'?: any;
     'name'?: string;
     'nodes'?: Array<RoutesV2PipelineRequestNode>;
     /**
@@ -46,6 +50,12 @@ export class RoutesV2UpdatePipelineRequest {
             "name": "enabled",
             "baseName": "enabled",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "failureSettings",
+            "baseName": "failure_settings",
+            "type": "any",
             "format": ""
         },
         {

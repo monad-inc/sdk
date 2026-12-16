@@ -33,10 +33,11 @@ class RoutesV2UpdatePipelineRequest(BaseModel):
     description: Optional[StrictStr] = None
     edges: Optional[List[RoutesV2PipelineRequestEdge]] = None
     enabled: Optional[StrictBool] = None
+    failure_settings: Optional[Dict[str, Any]] = Field(default=None, description="FailureSettings: omitted leaves them unchanged; null clears them. Requires the dead_letters feature unless null.")
     name: Optional[StrictStr] = None
     nodes: Optional[List[RoutesV2PipelineRequestNode]] = None
     tags: Optional[List[StrictStr]] = Field(default=None, description="Tags: nil leaves tags unchanged; a set replaces them; [] clears them.")
-    __properties: ClassVar[List[str]] = ["description", "edges", "enabled", "name", "nodes", "tags"]
+    __properties: ClassVar[List[str]] = ["description", "edges", "enabled", "failure_settings", "name", "nodes", "tags"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -106,6 +107,7 @@ class RoutesV2UpdatePipelineRequest(BaseModel):
             "description": obj.get("description"),
             "edges": [RoutesV2PipelineRequestEdge.from_dict(_item) for _item in obj["edges"]] if obj.get("edges") is not None else None,
             "enabled": obj.get("enabled"),
+            "failure_settings": obj.get("failure_settings"),
             "name": obj.get("name"),
             "nodes": [RoutesV2PipelineRequestNode.from_dict(_item) for _item in obj["nodes"]] if obj.get("nodes") is not None else None,
             "tags": obj.get("tags")

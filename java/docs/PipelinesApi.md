@@ -112,7 +112,7 @@ public class Example {
 |-------------|-------------|------------------|
 | **201** | Pipeline created successfully |  -  |
 | **400** | Invalid JSON request body or Failed to create pipeline |  -  |
-| **403** | Node config overrides are not enabled for this organization |  -  |
+| **403** | Node config overrides or failure_settings are not enabled for this organization |  -  |
 | **500** | Internal server error |  -  |
 
 <a id="deletePipeline"></a>
@@ -2229,7 +2229,7 @@ public class Example {
 |-------------|-------------|------------------|
 | **200** | Pipeline updated successfully |  -  |
 | **400** | Invalid JSON request body |  -  |
-| **403** | Node config overrides are not enabled for this organization |  -  |
+| **403** | Node config overrides or failure_settings are not enabled for this organization |  -  |
 | **500** | Failed to update pipeline |  -  |
 
 <a id="updatePipelineEdge"></a>

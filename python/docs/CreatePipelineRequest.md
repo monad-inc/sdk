@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **description** | **str** |  | [optional] 
 **edges** | [**List[RoutesV2PipelineRequestEdge]**](RoutesV2PipelineRequestEdge.md) |  | 
 **enabled** | **bool** | nil &#x3D;&gt; enabled | [optional] 
+**failure_settings** | [**ModelsFailureSettings**](ModelsFailureSettings.md) |  | [optional] 
 **name** | **str** |  | 
 **nodes** | [**List[RoutesV2PipelineRequestNode]**](RoutesV2PipelineRequestNode.md) |  | 
 **tags** | **List[str]** | tag names; must exist in the org | [optional] 

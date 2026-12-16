@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.client.model.ModelsFailureSettings;
 import org.openapitools.client.model.RoutesV2PipelineRequestEdge;
 import org.openapitools.client.model.RoutesV2PipelineRequestNode;
 

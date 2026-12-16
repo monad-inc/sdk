@@ -1907,7 +1907,7 @@ export class PipelinesApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Node config overrides are not enabled for this organization", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Node config overrides or failure_settings are not enabled for this organization", body, response.headers);
         }
         if (isCodeInRange("500", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(
@@ -2996,7 +2996,7 @@ export class PipelinesApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Node config overrides are not enabled for this organization", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Node config overrides or failure_settings are not enabled for this organization", body, response.headers);
         }
         if (isCodeInRange("500", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(

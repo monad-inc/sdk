@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **description** | **str** |  | [optional] 
 **edges** | [**List[RoutesV2PipelineRequestEdge]**](RoutesV2PipelineRequestEdge.md) |  | [optional] 
 **enabled** | **bool** |  | [optional] 
+**failure_settings** | **object** | FailureSettings: omitted leaves them unchanged; null clears them. Requires the dead_letters feature unless null. | [optional] 
 **name** | **str** |  | [optional] 
 **nodes** | [**List[RoutesV2PipelineRequestNode]**](RoutesV2PipelineRequestNode.md) |  | [optional] 
 **tags** | **List[str]** | Tags: nil leaves tags unchanged; a set replaces them; [] clears them. | [optional] 
