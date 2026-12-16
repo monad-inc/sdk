@@ -14,6 +14,7 @@ import { ModelsSecret } from '../models/ModelsSecret';
 import { HttpFile } from '../http/http';
 
 export class SlackWebhookVariant {
+    'channelOverride'?: string;
     'webhookUrl'?: ModelsSecret;
 
     static readonly discriminator: string | undefined = undefined;
@@ -21,6 +22,12 @@ export class SlackWebhookVariant {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "channelOverride",
+            "baseName": "channel_override",
+            "type": "string",
+            "format": ""
+        },
         {
             "name": "webhookUrl",
             "baseName": "webhook_url",

@@ -36,6 +36,7 @@ class TestSlackWebhookVariant(unittest.TestCase):
         model = SlackWebhookVariant()
         if include_optional:
             return SlackWebhookVariant(
+                channel_override = '',
                 webhook_url = monad.models.models/secret.models.Secret(
                     created_at = '', 
                     description = '', 

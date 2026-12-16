@@ -38,8 +38,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	PaloAltoDataSecurityAlertsSecretsConfig *PaloAltoDataSecurityAlertsSecretsConfig
 	TaniumGraphqlInputSecretsConfig *TaniumGraphqlInputSecretsConfig
 	TinesEventsLogsSecretsConfig *TinesEventsLogsSecretsConfig
-	TwilioEventsSecretsConfig *TwilioEventsSecretsConfig
-	TwilioSendgridEmailActivitySecretsConfig *TwilioSendgridEmailActivitySecretsConfig
 	VoltioAuditLogsSecretsConfig *VoltioAuditLogsSecretsConfig
 	VulnerabilityFindingsSecretsConfig *VulnerabilityFindingsSecretsConfig
 	MapmapOfStringAny *map[string]interface{}
@@ -175,20 +173,6 @@ func TaniumGraphqlInputSecretsConfigAsSecretProcessesorInputConfigSecrets(v *Tan
 func TinesEventsLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *TinesEventsLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		TinesEventsLogsSecretsConfig: v,
-	}
-}
-
-// TwilioEventsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns TwilioEventsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func TwilioEventsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *TwilioEventsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		TwilioEventsSecretsConfig: v,
-	}
-}
-
-// TwilioSendgridEmailActivitySecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns TwilioSendgridEmailActivitySecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func TwilioSendgridEmailActivitySecretsConfigAsSecretProcessesorInputConfigSecrets(v *TwilioSendgridEmailActivitySecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		TwilioSendgridEmailActivitySecretsConfig: v,
 	}
 }
 
@@ -541,40 +525,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.TinesEventsLogsSecretsConfig = nil
 	}
 
-	// try to unmarshal data into TwilioEventsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.TwilioEventsSecretsConfig)
-	if err == nil {
-		jsonTwilioEventsSecretsConfig, _ := json.Marshal(dst.TwilioEventsSecretsConfig)
-		if string(jsonTwilioEventsSecretsConfig) == "{}" { // empty struct
-			dst.TwilioEventsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.TwilioEventsSecretsConfig); err != nil {
-				dst.TwilioEventsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.TwilioEventsSecretsConfig = nil
-	}
-
-	// try to unmarshal data into TwilioSendgridEmailActivitySecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.TwilioSendgridEmailActivitySecretsConfig)
-	if err == nil {
-		jsonTwilioSendgridEmailActivitySecretsConfig, _ := json.Marshal(dst.TwilioSendgridEmailActivitySecretsConfig)
-		if string(jsonTwilioSendgridEmailActivitySecretsConfig) == "{}" { // empty struct
-			dst.TwilioSendgridEmailActivitySecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.TwilioSendgridEmailActivitySecretsConfig); err != nil {
-				dst.TwilioSendgridEmailActivitySecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.TwilioSendgridEmailActivitySecretsConfig = nil
-	}
-
 	// try to unmarshal data into VoltioAuditLogsSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.VoltioAuditLogsSecretsConfig)
 	if err == nil {
@@ -647,8 +597,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.PaloAltoDataSecurityAlertsSecretsConfig = nil
 		dst.TaniumGraphqlInputSecretsConfig = nil
 		dst.TinesEventsLogsSecretsConfig = nil
-		dst.TwilioEventsSecretsConfig = nil
-		dst.TwilioSendgridEmailActivitySecretsConfig = nil
 		dst.VoltioAuditLogsSecretsConfig = nil
 		dst.VulnerabilityFindingsSecretsConfig = nil
 		dst.MapmapOfStringAny = nil
@@ -737,14 +685,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.TinesEventsLogsSecretsConfig != nil {
 		return json.Marshal(&src.TinesEventsLogsSecretsConfig)
-	}
-
-	if src.TwilioEventsSecretsConfig != nil {
-		return json.Marshal(&src.TwilioEventsSecretsConfig)
-	}
-
-	if src.TwilioSendgridEmailActivitySecretsConfig != nil {
-		return json.Marshal(&src.TwilioSendgridEmailActivitySecretsConfig)
 	}
 
 	if src.VoltioAuditLogsSecretsConfig != nil {
@@ -843,14 +783,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.TinesEventsLogsSecretsConfig
 	}
 
-	if obj.TwilioEventsSecretsConfig != nil {
-		return obj.TwilioEventsSecretsConfig
-	}
-
-	if obj.TwilioSendgridEmailActivitySecretsConfig != nil {
-		return obj.TwilioSendgridEmailActivitySecretsConfig
-	}
-
 	if obj.VoltioAuditLogsSecretsConfig != nil {
 		return obj.VoltioAuditLogsSecretsConfig
 	}
@@ -943,14 +875,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.TinesEventsLogsSecretsConfig != nil {
 		return *obj.TinesEventsLogsSecretsConfig
-	}
-
-	if obj.TwilioEventsSecretsConfig != nil {
-		return *obj.TwilioEventsSecretsConfig
-	}
-
-	if obj.TwilioSendgridEmailActivitySecretsConfig != nil {
-		return *obj.TwilioSendgridEmailActivitySecretsConfig
 	}
 
 	if obj.VoltioAuditLogsSecretsConfig != nil {

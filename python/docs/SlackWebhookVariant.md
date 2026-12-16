@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**channel_override** | **str** |  | [optional] 
 **webhook_url** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 
 ## Example

@@ -529,10 +529,6 @@ export * from '../models/TinesEventsLogsSecretsConfig';
 export * from '../models/TinesEventsLogsSettingsConfig';
 export * from '../models/TsugaSecretsConfig';
 export * from '../models/TsugaSettingsConfig';
-export * from '../models/TwilioEventsSecretsConfig';
-export * from '../models/TwilioEventsSettingsConfig';
-export * from '../models/TwilioSendgridEmailActivitySecretsConfig';
-export * from '../models/TwilioSendgridEmailActivitySettingsConfig';
 export * from '../models/UpdateAPIKeyRequest';
 export * from '../models/UpdateAlertRuleRequest';
 export * from '../models/UpdateBillingAccountRequest';
@@ -1096,10 +1092,6 @@ import { TinesEventsLogsSecretsConfig } from '../models/TinesEventsLogsSecretsCo
 import { TinesEventsLogsSettingsConfig } from '../models/TinesEventsLogsSettingsConfig';
 import { TsugaSecretsConfig } from '../models/TsugaSecretsConfig';
 import { TsugaSettingsConfig } from '../models/TsugaSettingsConfig';
-import { TwilioEventsSecretsConfig } from '../models/TwilioEventsSecretsConfig';
-import { TwilioEventsSettingsConfig } from '../models/TwilioEventsSettingsConfig';
-import { TwilioSendgridEmailActivitySecretsConfig } from '../models/TwilioSendgridEmailActivitySecretsConfig';
-import { TwilioSendgridEmailActivitySettingsConfig } from '../models/TwilioSendgridEmailActivitySettingsConfig';
 import { UpdateAPIKeyRequestClass } from '../models/UpdateAPIKeyRequest';
 import { UpdateAlertRuleRequestClass } from '../models/UpdateAlertRuleRequest';
 import { UpdateBillingAccountRequestClass } from '../models/UpdateBillingAccountRequest';
@@ -1717,10 +1709,6 @@ let typeMap: {[index: string]: any} = {
     "TinesEventsLogsSettingsConfig": TinesEventsLogsSettingsConfig,
     "TsugaSecretsConfig": TsugaSecretsConfig,
     "TsugaSettingsConfig": TsugaSettingsConfig,
-    "TwilioEventsSecretsConfig": TwilioEventsSecretsConfig,
-    "TwilioEventsSettingsConfig": TwilioEventsSettingsConfig,
-    "TwilioSendgridEmailActivitySecretsConfig": TwilioSendgridEmailActivitySecretsConfig,
-    "TwilioSendgridEmailActivitySettingsConfig": TwilioSendgridEmailActivitySettingsConfig,
     "UpdateAPIKeyRequest": UpdateAPIKeyRequestClass,
     "UpdateAlertRuleRequest": UpdateAlertRuleRequestClass,
     "UpdateBillingAccountRequest": UpdateBillingAccountRequestClass,

@@ -534,10 +534,6 @@ import { TinesEventsLogsSecretsConfig } from '../models/TinesEventsLogsSecretsCo
 import { TinesEventsLogsSettingsConfig } from '../models/TinesEventsLogsSettingsConfig';
 import { TsugaSecretsConfig } from '../models/TsugaSecretsConfig';
 import { TsugaSettingsConfig } from '../models/TsugaSettingsConfig';
-import { TwilioEventsSecretsConfig } from '../models/TwilioEventsSecretsConfig';
-import { TwilioEventsSettingsConfig } from '../models/TwilioEventsSettingsConfig';
-import { TwilioSendgridEmailActivitySecretsConfig } from '../models/TwilioSendgridEmailActivitySecretsConfig';
-import { TwilioSendgridEmailActivitySettingsConfig } from '../models/TwilioSendgridEmailActivitySettingsConfig';
 import { UpdateAPIKeyRequest } from '../models/UpdateAPIKeyRequest';
 import { UpdateAlertRuleRequest } from '../models/UpdateAlertRuleRequest';
 import { UpdateBillingAccountRequest } from '../models/UpdateBillingAccountRequest';

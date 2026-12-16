@@ -55,8 +55,6 @@ import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
 import org.openapitools.client.model.SyntheticDataSettingsConfig;
 import org.openapitools.client.model.TaniumGraphqlInputSettingsConfig;
 import org.openapitools.client.model.TinesEventsLogsSettingsConfig;
-import org.openapitools.client.model.TwilioEventsSettingsConfig;
-import org.openapitools.client.model.TwilioSendgridEmailActivitySettingsConfig;
 import org.openapitools.client.model.VoltioAuditLogsSettingsConfig;
 import org.openapitools.client.model.VulnerabilityFindingsSettingsConfig;
 import org.openapitools.client.model.WizAssetStatus;
@@ -142,8 +140,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             final TypeAdapter<SyntheticDataCustomSettingsConfig> adapterSyntheticDataCustomSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SyntheticDataCustomSettingsConfig.class));
             final TypeAdapter<TaniumGraphqlInputSettingsConfig> adapterTaniumGraphqlInputSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TaniumGraphqlInputSettingsConfig.class));
             final TypeAdapter<TinesEventsLogsSettingsConfig> adapterTinesEventsLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TinesEventsLogsSettingsConfig.class));
-            final TypeAdapter<TwilioEventsSettingsConfig> adapterTwilioEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TwilioEventsSettingsConfig.class));
-            final TypeAdapter<TwilioSendgridEmailActivitySettingsConfig> adapterTwilioSendgridEmailActivitySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TwilioSendgridEmailActivitySettingsConfig.class));
             final TypeAdapter<VoltioAuditLogsSettingsConfig> adapterVoltioAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(VoltioAuditLogsSettingsConfig.class));
             final TypeAdapter<VulnerabilityFindingsSettingsConfig> adapterVulnerabilityFindingsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(VulnerabilityFindingsSettingsConfig.class));
 
@@ -311,18 +307,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `TwilioEventsSettingsConfig`
-                    if (value.getActualInstance() instanceof TwilioEventsSettingsConfig) {
-                        JsonElement element = adapterTwilioEventsSettingsConfig.toJsonTree((TwilioEventsSettingsConfig)value.getActualInstance());
-                        elementAdapter.write(out, element);
-                        return;
-                    }
-                    // check if the actual instance is of the type `TwilioSendgridEmailActivitySettingsConfig`
-                    if (value.getActualInstance() instanceof TwilioSendgridEmailActivitySettingsConfig) {
-                        JsonElement element = adapterTwilioSendgridEmailActivitySettingsConfig.toJsonTree((TwilioSendgridEmailActivitySettingsConfig)value.getActualInstance());
-                        elementAdapter.write(out, element);
-                        return;
-                    }
                     // check if the actual instance is of the type `VoltioAuditLogsSettingsConfig`
                     if (value.getActualInstance() instanceof VoltioAuditLogsSettingsConfig) {
                         JsonElement element = adapterVoltioAuditLogsSettingsConfig.toJsonTree((VoltioAuditLogsSettingsConfig)value.getActualInstance());
@@ -335,7 +319,7 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig");
                 }
 
                 @Override
@@ -662,30 +646,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesEventsLogsSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'TinesEventsLogsSettingsConfig'", e);
                     }
-                    // deserialize TwilioEventsSettingsConfig
-                    try {
-                        // validate the JSON object to see if any exception is thrown
-                        TwilioEventsSettingsConfig.validateJsonElement(jsonElement);
-                        actualAdapter = adapterTwilioEventsSettingsConfig;
-                        match++;
-                        log.log(Level.FINER, "Input data matches schema 'TwilioEventsSettingsConfig'");
-                    } catch (Exception e) {
-                        // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioEventsSettingsConfig failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'TwilioEventsSettingsConfig'", e);
-                    }
-                    // deserialize TwilioSendgridEmailActivitySettingsConfig
-                    try {
-                        // validate the JSON object to see if any exception is thrown
-                        TwilioSendgridEmailActivitySettingsConfig.validateJsonElement(jsonElement);
-                        actualAdapter = adapterTwilioSendgridEmailActivitySettingsConfig;
-                        match++;
-                        log.log(Level.FINER, "Input data matches schema 'TwilioSendgridEmailActivitySettingsConfig'");
-                    } catch (Exception e) {
-                        // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioSendgridEmailActivitySettingsConfig failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'TwilioSendgridEmailActivitySettingsConfig'", e);
-                    }
                     // deserialize VoltioAuditLogsSettingsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -762,8 +722,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
         schemas.put("SyntheticDataCustomSettingsConfig", SyntheticDataCustomSettingsConfig.class);
         schemas.put("TaniumGraphqlInputSettingsConfig", TaniumGraphqlInputSettingsConfig.class);
         schemas.put("TinesEventsLogsSettingsConfig", TinesEventsLogsSettingsConfig.class);
-        schemas.put("TwilioEventsSettingsConfig", TwilioEventsSettingsConfig.class);
-        schemas.put("TwilioSendgridEmailActivitySettingsConfig", TwilioSendgridEmailActivitySettingsConfig.class);
         schemas.put("VoltioAuditLogsSettingsConfig", VoltioAuditLogsSettingsConfig.class);
         schemas.put("VulnerabilityFindingsSettingsConfig", VulnerabilityFindingsSettingsConfig.class);
     }
@@ -776,7 +734,7 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig
+     * AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -912,16 +870,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             return;
         }
 
-        if (instance instanceof TwilioEventsSettingsConfig) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (instance instanceof TwilioSendgridEmailActivitySettingsConfig) {
-            super.setActualInstance(instance);
-            return;
-        }
-
         if (instance instanceof VoltioAuditLogsSettingsConfig) {
             super.setActualInstance(instance);
             return;
@@ -932,14 +880,14 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig");
+        throw new RuntimeException("Invalid instance type. Must be AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig
+     * AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig
      *
-     * @return The actual instance (AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig)
+     * @return The actual instance (AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -1260,30 +1208,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     }
 
     /**
-     * Get the actual instance of `TwilioEventsSettingsConfig`. If the actual instance is not `TwilioEventsSettingsConfig`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `TwilioEventsSettingsConfig`
-     * @throws ClassCastException if the instance is not `TwilioEventsSettingsConfig`
-     */
-    @SuppressWarnings("unchecked")
-    public TwilioEventsSettingsConfig getTwilioEventsSettingsConfig() throws ClassCastException {
-        return (TwilioEventsSettingsConfig)super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `TwilioSendgridEmailActivitySettingsConfig`. If the actual instance is not `TwilioSendgridEmailActivitySettingsConfig`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `TwilioSendgridEmailActivitySettingsConfig`
-     * @throws ClassCastException if the instance is not `TwilioSendgridEmailActivitySettingsConfig`
-     */
-    @SuppressWarnings("unchecked")
-    public TwilioSendgridEmailActivitySettingsConfig getTwilioSendgridEmailActivitySettingsConfig() throws ClassCastException {
-        return (TwilioSendgridEmailActivitySettingsConfig)super.getActualInstance();
-    }
-
-    /**
      * Get the actual instance of `VoltioAuditLogsSettingsConfig`. If the actual instance is not `VoltioAuditLogsSettingsConfig`,
      * the ClassCastException will be thrown.
      *
@@ -1528,22 +1452,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesEventsLogsSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with TwilioEventsSettingsConfig
-        try {
-            TwilioEventsSettingsConfig.validateJsonElement(jsonElement);
-            validCount++;
-        } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioEventsSettingsConfig failed with `%s`.", e.getMessage()));
-            // continue to the next one
-        }
-        // validate the json string with TwilioSendgridEmailActivitySettingsConfig
-        try {
-            TwilioSendgridEmailActivitySettingsConfig.validateJsonElement(jsonElement);
-            validCount++;
-        } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioSendgridEmailActivitySettingsConfig failed with `%s`.", e.getMessage()));
-            // continue to the next one
-        }
         // validate the json string with VoltioAuditLogsSettingsConfig
         try {
             VoltioAuditLogsSettingsConfig.validateJsonElement(jsonElement);
@@ -1561,7 +1469,7 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, ObjectStorageInputSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

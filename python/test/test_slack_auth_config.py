@@ -53,6 +53,7 @@ class TestSlackAuthConfig(unittest.TestCase):
                     channel_id = '', ),
                 type = '',
                 webhook = monad.models.slack/webhook_variant.slack.WebhookVariant(
+                    channel_override = '', 
                     webhook_url = monad.models.models/secret.models.Secret(
                         created_at = '', 
                         description = '', 

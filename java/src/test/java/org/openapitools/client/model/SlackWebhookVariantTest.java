@@ -39,6 +39,14 @@ public class SlackWebhookVariantTest {
     }
 
     /**
+     * Test the property 'channelOverride'
+     */
+    @Test
+    public void channelOverrideTest() {
+        // TODO: test channelOverride
+    }
+
+    /**
      * Test the property 'webhookUrl'
      */
     @Test

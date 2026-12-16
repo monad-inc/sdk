@@ -195,10 +195,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 story_id = '',
                 team_id = '',
                 tenant_url = '',
-                actor_sid = '',
-                event_type = '',
-                replication_start_time = '',
-                resource_sid = '',
                 customer_id = '',
                 asset_status = [
                     'Active'

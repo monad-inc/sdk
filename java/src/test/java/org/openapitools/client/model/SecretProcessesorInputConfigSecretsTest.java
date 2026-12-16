@@ -41,8 +41,6 @@ import org.openapitools.client.model.ObjectStorageInputSecretsConfig;
 import org.openapitools.client.model.PaloAltoDataSecurityAlertsSecretsConfig;
 import org.openapitools.client.model.TaniumGraphqlInputSecretsConfig;
 import org.openapitools.client.model.TinesEventsLogsSecretsConfig;
-import org.openapitools.client.model.TwilioEventsSecretsConfig;
-import org.openapitools.client.model.TwilioSendgridEmailActivitySecretsConfig;
 import org.openapitools.client.model.VoltioAuditLogsSecretsConfig;
 import org.openapitools.client.model.VulnerabilityFindingsSecretsConfig;
 import org.junit.jupiter.api.Disabled;
@@ -164,22 +162,6 @@ public class SecretProcessesorInputConfigSecretsTest {
     @Test
     public void secretKeyTest() {
         // TODO: test secretKey
-    }
-
-    /**
-     * Test the property 'twilioAccountSid'
-     */
-    @Test
-    public void twilioAccountSidTest() {
-        // TODO: test twilioAccountSid
-    }
-
-    /**
-     * Test the property 'twilioAuthToken'
-     */
-    @Test
-    public void twilioAuthTokenTest() {
-        // TODO: test twilioAuthToken
     }
 
 }

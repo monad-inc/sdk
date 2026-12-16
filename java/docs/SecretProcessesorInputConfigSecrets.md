@@ -20,8 +20,6 @@
 |**oauthToken** | [**ModelsSecret**](ModelsSecret.md) |  |  [optional] |
 |**accessKey** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**secretKey** | [**ModelsSecret**](ModelsSecret.md) |  |  |
-|**twilioAccountSid** | [**ModelsSecret**](ModelsSecret.md) |  |  |
-|**twilioAuthToken** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 
 
 

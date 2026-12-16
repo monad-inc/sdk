@@ -20,6 +20,7 @@ var _ MappedNullable = &SlackWebhookVariant{}
 
 // SlackWebhookVariant struct for SlackWebhookVariant
 type SlackWebhookVariant struct {
+	ChannelOverride *string `json:"channel_override,omitempty"`
 	WebhookUrl *ModelsSecret `json:"webhook_url,omitempty"`
 }
 
@@ -38,6 +39,38 @@ func NewSlackWebhookVariant() *SlackWebhookVariant {
 func NewSlackWebhookVariantWithDefaults() *SlackWebhookVariant {
 	this := SlackWebhookVariant{}
 	return &this
+}
+
+// GetChannelOverride returns the ChannelOverride field value if set, zero value otherwise.
+func (o *SlackWebhookVariant) GetChannelOverride() string {
+	if o == nil || IsNil(o.ChannelOverride) {
+		var ret string
+		return ret
+	}
+	return *o.ChannelOverride
+}
+
+// GetChannelOverrideOk returns a tuple with the ChannelOverride field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SlackWebhookVariant) GetChannelOverrideOk() (*string, bool) {
+	if o == nil || IsNil(o.ChannelOverride) {
+		return nil, false
+	}
+	return o.ChannelOverride, true
+}
+
+// HasChannelOverride returns a boolean if a field has been set.
+func (o *SlackWebhookVariant) HasChannelOverride() bool {
+	if o != nil && !IsNil(o.ChannelOverride) {
+		return true
+	}
+
+	return false
+}
+
+// SetChannelOverride gets a reference to the given string and assigns it to the ChannelOverride field.
+func (o *SlackWebhookVariant) SetChannelOverride(v string) {
+	o.ChannelOverride = &v
 }
 
 // GetWebhookUrl returns the WebhookUrl field value if set, zero value otherwise.
@@ -82,6 +115,9 @@ func (o SlackWebhookVariant) MarshalJSON() ([]byte, error) {
 
 func (o SlackWebhookVariant) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ChannelOverride) {
+		toSerialize["channel_override"] = o.ChannelOverride
+	}
 	if !IsNil(o.WebhookUrl) {
 		toSerialize["webhook_url"] = o.WebhookUrl
 	}

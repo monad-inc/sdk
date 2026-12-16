@@ -51,6 +51,11 @@ import org.openapitools.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0")
 public class SlackWebhookVariant {
+  public static final String SERIALIZED_NAME_CHANNEL_OVERRIDE = "channel_override";
+  @SerializedName(SERIALIZED_NAME_CHANNEL_OVERRIDE)
+  @javax.annotation.Nullable
+  private String channelOverride;
+
   public static final String SERIALIZED_NAME_WEBHOOK_URL = "webhook_url";
   @SerializedName(SERIALIZED_NAME_WEBHOOK_URL)
   @javax.annotation.Nullable
@@ -58,6 +63,25 @@ public class SlackWebhookVariant {
 
   public SlackWebhookVariant() {
   }
+
+  public SlackWebhookVariant channelOverride(@javax.annotation.Nullable String channelOverride) {
+    this.channelOverride = channelOverride;
+    return this;
+  }
+
+  /**
+   * Get channelOverride
+   * @return channelOverride
+   */
+  @javax.annotation.Nullable
+  public String getChannelOverride() {
+    return channelOverride;
+  }
+
+  public void setChannelOverride(@javax.annotation.Nullable String channelOverride) {
+    this.channelOverride = channelOverride;
+  }
+
 
   public SlackWebhookVariant webhookUrl(@javax.annotation.Nullable ModelsSecret webhookUrl) {
     this.webhookUrl = webhookUrl;
@@ -88,18 +112,20 @@ public class SlackWebhookVariant {
       return false;
     }
     SlackWebhookVariant slackWebhookVariant = (SlackWebhookVariant) o;
-    return Objects.equals(this.webhookUrl, slackWebhookVariant.webhookUrl);
+    return Objects.equals(this.channelOverride, slackWebhookVariant.channelOverride) &&
+        Objects.equals(this.webhookUrl, slackWebhookVariant.webhookUrl);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(webhookUrl);
+    return Objects.hash(channelOverride, webhookUrl);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SlackWebhookVariant {\n");
+    sb.append("    channelOverride: ").append(toIndentedString(channelOverride)).append("\n");
     sb.append("    webhookUrl: ").append(toIndentedString(webhookUrl)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -119,7 +145,7 @@ public class SlackWebhookVariant {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("webhook_url"));
+    openapiFields = new HashSet<String>(Arrays.asList("channel_override", "webhook_url"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -146,6 +172,9 @@ public class SlackWebhookVariant {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("channel_override") != null && !jsonObj.get("channel_override").isJsonNull()) && !jsonObj.get("channel_override").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `channel_override` to be a primitive type in the JSON string but got `%s`", jsonObj.get("channel_override").toString()));
+      }
       // validate the optional field `webhook_url`
       if (jsonObj.get("webhook_url") != null && !jsonObj.get("webhook_url").isJsonNull()) {
         ModelsSecret.validateJsonElement(jsonObj.get("webhook_url"));

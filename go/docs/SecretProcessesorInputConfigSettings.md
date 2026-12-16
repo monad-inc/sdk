@@ -73,10 +73,6 @@ Name | Type | Description | Notes
 **StoryId** | Pointer to **string** | Filter by the given story. | [optional] 
 **TeamId** | Pointer to **string** | Filter by the given team. | [optional] 
 **TenantUrl** | **string** | Unique URL for your Tines instance | 
-**ActorSid** | Pointer to **string** | Only includes events initiated by this Actor. Useful for auditing actions taken by specific users or API credentials. | [optional] 
-**EventType** | Pointer to **string** | Only includes events of a specific event type: https://www.twilio.com/docs/usage/monitor-events#event-types | [optional] 
-**ReplicationStartTime** | Pointer to **string** | Only include events after this time for the initial sync. If not specified, returns all events from the start. Must be a valid ISO 8601 formatted datetime string: yyyy-MM-dd&#39;T&#39;HH:mm:ss&#39;Z&#39; | [optional] 
-**ResourceSid** | Pointer to **string** | Only include events that refer to this resource. Useful for discovering the history of a specific resource. | [optional] 
 **CustomerId** | Pointer to **string** | Optional: Filter audit logs by specific customer ID | [optional] 
 **AssetStatus** | Pointer to [**[]WizAssetStatus**](WizAssetStatus.md) | Asset status types for Wiz. Ex: &#39;ACTIVE&#39;, &#39;INACTIVE&#39;. | [optional] 
 **AssetTypes** | [**[]WizAssetType**](WizAssetType.md) | Asset types for Wiz. Ex: &#39;VIRTUAL_MACHINE&#39;, &#39;CONTAINER&#39;, etc. | 
@@ -1721,106 +1717,6 @@ and a boolean to check if the value has been set.
 
 SetTenantUrl sets TenantUrl field to given value.
 
-
-### GetActorSid
-
-`func (o *SecretProcessesorInputConfigSettings) GetActorSid() string`
-
-GetActorSid returns the ActorSid field if non-nil, zero value otherwise.
-
-### GetActorSidOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetActorSidOk() (*string, bool)`
-
-GetActorSidOk returns a tuple with the ActorSid field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetActorSid
-
-`func (o *SecretProcessesorInputConfigSettings) SetActorSid(v string)`
-
-SetActorSid sets ActorSid field to given value.
-
-### HasActorSid
-
-`func (o *SecretProcessesorInputConfigSettings) HasActorSid() bool`
-
-HasActorSid returns a boolean if a field has been set.
-
-### GetEventType
-
-`func (o *SecretProcessesorInputConfigSettings) GetEventType() string`
-
-GetEventType returns the EventType field if non-nil, zero value otherwise.
-
-### GetEventTypeOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetEventTypeOk() (*string, bool)`
-
-GetEventTypeOk returns a tuple with the EventType field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEventType
-
-`func (o *SecretProcessesorInputConfigSettings) SetEventType(v string)`
-
-SetEventType sets EventType field to given value.
-
-### HasEventType
-
-`func (o *SecretProcessesorInputConfigSettings) HasEventType() bool`
-
-HasEventType returns a boolean if a field has been set.
-
-### GetReplicationStartTime
-
-`func (o *SecretProcessesorInputConfigSettings) GetReplicationStartTime() string`
-
-GetReplicationStartTime returns the ReplicationStartTime field if non-nil, zero value otherwise.
-
-### GetReplicationStartTimeOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetReplicationStartTimeOk() (*string, bool)`
-
-GetReplicationStartTimeOk returns a tuple with the ReplicationStartTime field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetReplicationStartTime
-
-`func (o *SecretProcessesorInputConfigSettings) SetReplicationStartTime(v string)`
-
-SetReplicationStartTime sets ReplicationStartTime field to given value.
-
-### HasReplicationStartTime
-
-`func (o *SecretProcessesorInputConfigSettings) HasReplicationStartTime() bool`
-
-HasReplicationStartTime returns a boolean if a field has been set.
-
-### GetResourceSid
-
-`func (o *SecretProcessesorInputConfigSettings) GetResourceSid() string`
-
-GetResourceSid returns the ResourceSid field if non-nil, zero value otherwise.
-
-### GetResourceSidOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetResourceSidOk() (*string, bool)`
-
-GetResourceSidOk returns a tuple with the ResourceSid field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetResourceSid
-
-`func (o *SecretProcessesorInputConfigSettings) SetResourceSid(v string)`
-
-SetResourceSid sets ResourceSid field to given value.
-
-### HasResourceSid
-
-`func (o *SecretProcessesorInputConfigSettings) HasResourceSid() bool`
-
-HasResourceSid returns a boolean if a field has been set.
 
 ### GetCustomerId
 

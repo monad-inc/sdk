@@ -18,8 +18,6 @@ Name | Type | Description | Notes
 **oauth_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **access_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **secret_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**twilio_account_sid** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**twilio_auth_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
 
 ## Example
 

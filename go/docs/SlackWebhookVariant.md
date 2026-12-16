@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ChannelOverride** | Pointer to **string** |  | [optional] 
 **WebhookUrl** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 
 ## Methods
@@ -24,6 +25,31 @@ will change when the set of required properties is changed
 NewSlackWebhookVariantWithDefaults instantiates a new SlackWebhookVariant object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetChannelOverride
+
+`func (o *SlackWebhookVariant) GetChannelOverride() string`
+
+GetChannelOverride returns the ChannelOverride field if non-nil, zero value otherwise.
+
+### GetChannelOverrideOk
+
+`func (o *SlackWebhookVariant) GetChannelOverrideOk() (*string, bool)`
+
+GetChannelOverrideOk returns a tuple with the ChannelOverride field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChannelOverride
+
+`func (o *SlackWebhookVariant) SetChannelOverride(v string)`
+
+SetChannelOverride sets ChannelOverride field to given value.
+
+### HasChannelOverride
+
+`func (o *SlackWebhookVariant) HasChannelOverride() bool`
+
+HasChannelOverride returns a boolean if a field has been set.
 
 ### GetWebhookUrl
 

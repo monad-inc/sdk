@@ -54,8 +54,6 @@ import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
 import org.openapitools.client.model.SyntheticDataSettingsConfig;
 import org.openapitools.client.model.TaniumGraphqlInputSettingsConfig;
 import org.openapitools.client.model.TinesEventsLogsSettingsConfig;
-import org.openapitools.client.model.TwilioEventsSettingsConfig;
-import org.openapitools.client.model.TwilioSendgridEmailActivitySettingsConfig;
 import org.openapitools.client.model.VoltioAuditLogsSettingsConfig;
 import org.openapitools.client.model.VulnerabilityFindingsSettingsConfig;
 import org.openapitools.client.model.WizAssetStatus;
@@ -633,38 +631,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void tenantUrlTest() {
         // TODO: test tenantUrl
-    }
-
-    /**
-     * Test the property 'actorSid'
-     */
-    @Test
-    public void actorSidTest() {
-        // TODO: test actorSid
-    }
-
-    /**
-     * Test the property 'eventType'
-     */
-    @Test
-    public void eventTypeTest() {
-        // TODO: test eventType
-    }
-
-    /**
-     * Test the property 'replicationStartTime'
-     */
-    @Test
-    public void replicationStartTimeTest() {
-        // TODO: test replicationStartTime
-    }
-
-    /**
-     * Test the property 'resourceSid'
-     */
-    @Test
-    public void resourceSidTest() {
-        // TODO: test resourceSid
     }
 
     /**

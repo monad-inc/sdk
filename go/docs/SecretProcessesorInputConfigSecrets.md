@@ -17,14 +17,12 @@ Name | Type | Description | Notes
 **OauthToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **AccessKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **SecretKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**TwilioAccountSid** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**TwilioAuthToken** | [**ModelsSecret**](ModelsSecret.md) |  | 
 
 ## Methods
 
 ### NewSecretProcessesorInputConfigSecrets
 
-`func NewSecretProcessesorInputConfigSecrets(clientId ModelsSecret, clientSecret ModelsSecret, password ModelsSecret, username ModelsSecret, apiKey ModelsSecret, accessKey ModelsSecret, secretKey ModelsSecret, twilioAccountSid ModelsSecret, twilioAuthToken ModelsSecret, ) *SecretProcessesorInputConfigSecrets`
+`func NewSecretProcessesorInputConfigSecrets(clientId ModelsSecret, clientSecret ModelsSecret, password ModelsSecret, username ModelsSecret, apiKey ModelsSecret, accessKey ModelsSecret, secretKey ModelsSecret, ) *SecretProcessesorInputConfigSecrets`
 
 NewSecretProcessesorInputConfigSecrets instantiates a new SecretProcessesorInputConfigSecrets object
 This constructor will assign default values to properties that have it defined,
@@ -327,46 +325,6 @@ and a boolean to check if the value has been set.
 `func (o *SecretProcessesorInputConfigSecrets) SetSecretKey(v ModelsSecret)`
 
 SetSecretKey sets SecretKey field to given value.
-
-
-### GetTwilioAccountSid
-
-`func (o *SecretProcessesorInputConfigSecrets) GetTwilioAccountSid() ModelsSecret`
-
-GetTwilioAccountSid returns the TwilioAccountSid field if non-nil, zero value otherwise.
-
-### GetTwilioAccountSidOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetTwilioAccountSidOk() (*ModelsSecret, bool)`
-
-GetTwilioAccountSidOk returns a tuple with the TwilioAccountSid field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTwilioAccountSid
-
-`func (o *SecretProcessesorInputConfigSecrets) SetTwilioAccountSid(v ModelsSecret)`
-
-SetTwilioAccountSid sets TwilioAccountSid field to given value.
-
-
-### GetTwilioAuthToken
-
-`func (o *SecretProcessesorInputConfigSecrets) GetTwilioAuthToken() ModelsSecret`
-
-GetTwilioAuthToken returns the TwilioAuthToken field if non-nil, zero value otherwise.
-
-### GetTwilioAuthTokenOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetTwilioAuthTokenOk() (*ModelsSecret, bool)`
-
-GetTwilioAuthTokenOk returns a tuple with the TwilioAuthToken field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTwilioAuthToken
-
-`func (o *SecretProcessesorInputConfigSecrets) SetTwilioAuthToken(v ModelsSecret)`
-
-SetTwilioAuthToken sets TwilioAuthToken field to given value.
 
 
 

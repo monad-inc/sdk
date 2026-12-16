@@ -3186,9 +3186,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
-                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray"
+                    "payloadFormatJSONArray",
+                    "defaultPayloadFormat"
                 ]
             },
             "kafka.saslMechanism": {
@@ -9945,12 +9945,6 @@
                                 "$ref": "#/components/schemas/tines_events_logs.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/twilio_events.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/twilio_sendgrid_email_activity.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/voltio_audit_logs.SecretsConfig"
                             },
                             {
@@ -10039,12 +10033,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/tines_events_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/twilio_events.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/twilio_sendgrid_email_activity.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/voltio_audit_logs.SettingsConfig"
@@ -10470,6 +10458,9 @@
             },
             "slack.WebhookVariant": {
                 "properties": {
+                    "channel_override": {
+                        "type": "string"
+                    },
                     "webhook_url": {
                         "$ref": "#/components/schemas/models.Secret"
                     }
@@ -10857,75 +10848,6 @@
                 "required": [
                     "endpoint"
                 ],
-                "type": "object"
-            },
-            "twilio_events.SecretsConfig": {
-                "description": "Twilio Events secrets",
-                "properties": {
-                    "twilio_account_sid": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "twilio_auth_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "twilio_account_sid",
-                    "twilio_auth_token"
-                ],
-                "type": "object"
-            },
-            "twilio_events.SettingsConfig": {
-                "description": "Twilio Events settings",
-                "properties": {
-                    "actor_sid": {
-                        "description": "Only includes events initiated by this Actor. Useful for auditing actions taken by specific users or API credentials.",
-                        "type": "string"
-                    },
-                    "event_type": {
-                        "description": "Only includes events of a specific event type: https://www.twilio.com/docs/usage/monitor-events#event-types",
-                        "type": "string"
-                    },
-                    "replication_start_time": {
-                        "description": "Only include events after this time for the initial sync. If not specified, returns all events from the start. Must be a valid ISO 8601 formatted datetime string: yyyy-MM-dd'T'HH:mm:ss'Z'",
-                        "type": "string"
-                    },
-                    "resource_sid": {
-                        "description": "Only include events that refer to this resource. Useful for discovering the history of a specific resource.",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
-            "twilio_sendgrid_email_activity.SecretsConfig": {
-                "properties": {
-                    "api_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "api_key"
-                ],
-                "type": "object"
-            },
-            "twilio_sendgrid_email_activity.SettingsConfig": {
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
                 "type": "object"
             },
             "utc_timestamp.ArgumentsConfig": {

@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from monad.models.models_secret import ModelsSecret
 from typing import Optional, Set
@@ -29,8 +29,9 @@ class SlackWebhookVariant(BaseModel):
     """
     SlackWebhookVariant
     """ # noqa: E501
+    channel_override: Optional[StrictStr] = None
     webhook_url: Optional[ModelsSecret] = None
-    __properties: ClassVar[List[str]] = ["webhook_url"]
+    __properties: ClassVar[List[str]] = ["channel_override", "webhook_url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +87,7 @@ class SlackWebhookVariant(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "channel_override": obj.get("channel_override"),
             "webhook_url": ModelsSecret.from_dict(obj["webhook_url"]) if obj.get("webhook_url") is not None else None
         })
         return _obj
