@@ -26,7 +26,7 @@ from monad.models.models_pipeline_list import ModelsPipelineList
 from monad.models.models_pipeline_metrics import ModelsPipelineMetrics
 from monad.models.models_pipeline_node_status import ModelsPipelineNodeStatus
 from monad.models.models_pipeline_purge_response import ModelsPipelinePurgeResponse
-from monad.models.models_pipeline_status import ModelsPipelineStatus
+from monad.models.pipelines_status import PipelinesStatus
 from monad.models.routes_retry_queue_message import RoutesRetryQueueMessage
 from monad.models.routes_v2_get_organization_summary_response import RoutesV2GetOrganizationSummaryResponse
 from monad.models.routes_v2_metrics_response import RoutesV2MetricsResponse
@@ -4683,7 +4683,7 @@ class PipelinesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ModelsPipelineStatus:
+    ) -> PipelinesStatus:
         """Get pipeline status
 
         Get pipeline status
@@ -4733,7 +4733,7 @@ class PipelinesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ModelsPipelineStatus",
+            '200': "PipelinesStatus",
             '500': "str",
         }
         response_data = self.api_client.call_api(
@@ -4767,7 +4767,7 @@ class PipelinesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[ModelsPipelineStatus]:
+    ) -> ApiResponse[PipelinesStatus]:
         """Get pipeline status
 
         Get pipeline status
@@ -4817,7 +4817,7 @@ class PipelinesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ModelsPipelineStatus",
+            '200': "PipelinesStatus",
             '500': "str",
         }
         response_data = self.api_client.call_api(
@@ -4901,7 +4901,7 @@ class PipelinesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ModelsPipelineStatus",
+            '200': "PipelinesStatus",
             '500': "str",
         }
         response_data = self.api_client.call_api(

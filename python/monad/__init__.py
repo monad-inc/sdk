@@ -175,6 +175,7 @@ __all__ = [
     "DatabricksLakehouseZeroBusWriteMode",
     "DatadogSecretsConfig",
     "DatadogSettingsConfig",
+    "DatastoreDeadLetterSinkStatus",
     "DatastoreResourceKind",
     "DatastoreTaggedResource",
     "DedupArgumentsConfig",
@@ -409,6 +410,7 @@ __all__ = [
     "PantherSecretsConfig",
     "PantherSettingsConfig",
     "ParquetParquetFormatter",
+    "PipelinesStatus",
     "PostgresqlSecretsConfig",
     "PostgresqlSettingsConfig",
     "PreviewInputRequest",
@@ -797,6 +799,7 @@ from monad.models.databricks_lakehouse_write_mode import DatabricksLakehouseWrit
 from monad.models.databricks_lakehouse_zero_bus_write_mode import DatabricksLakehouseZeroBusWriteMode as DatabricksLakehouseZeroBusWriteMode
 from monad.models.datadog_secrets_config import DatadogSecretsConfig as DatadogSecretsConfig
 from monad.models.datadog_settings_config import DatadogSettingsConfig as DatadogSettingsConfig
+from monad.models.datastore_dead_letter_sink_status import DatastoreDeadLetterSinkStatus as DatastoreDeadLetterSinkStatus
 from monad.models.datastore_resource_kind import DatastoreResourceKind as DatastoreResourceKind
 from monad.models.datastore_tagged_resource import DatastoreTaggedResource as DatastoreTaggedResource
 from monad.models.dedup_arguments_config import DedupArgumentsConfig as DedupArgumentsConfig
@@ -1031,6 +1034,7 @@ from monad.models.palo_alto_data_security_alerts_settings_config import PaloAlto
 from monad.models.panther_secrets_config import PantherSecretsConfig as PantherSecretsConfig
 from monad.models.panther_settings_config import PantherSettingsConfig as PantherSettingsConfig
 from monad.models.parquet_parquet_formatter import ParquetParquetFormatter as ParquetParquetFormatter
+from monad.models.pipelines_status import PipelinesStatus as PipelinesStatus
 from monad.models.postgresql_secrets_config import PostgresqlSecretsConfig as PostgresqlSecretsConfig
 from monad.models.postgresql_settings_config import PostgresqlSettingsConfig as PostgresqlSettingsConfig
 from monad.models.preview_input_request import PreviewInputRequest as PreviewInputRequest

@@ -957,7 +957,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
 
 # **getPipelineStatus**
-> ModelsPipelineStatus getPipelineStatus()
+> PipelinesStatus getPipelineStatus()
 
 Get pipeline status
 
@@ -1004,7 +1004,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**ModelsPipelineStatus**
+**PipelinesStatus**
 
 ### Authorization
 

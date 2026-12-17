@@ -105,6 +105,7 @@ import { DatabricksLakehouseWriteMode } from '../models/DatabricksLakehouseWrite
 import { DatabricksLakehouseZeroBusWriteMode } from '../models/DatabricksLakehouseZeroBusWriteMode';
 import { DatadogSecretsConfig } from '../models/DatadogSecretsConfig';
 import { DatadogSettingsConfig } from '../models/DatadogSettingsConfig';
+import { DatastoreDeadLetterSinkStatus } from '../models/DatastoreDeadLetterSinkStatus';
 import { DatastoreResourceKind } from '../models/DatastoreResourceKind';
 import { DatastoreTaggedResource } from '../models/DatastoreTaggedResource';
 import { DedupArgumentsConfig } from '../models/DedupArgumentsConfig';
@@ -339,6 +340,7 @@ import { PaloAltoDataSecurityAlertsSettingsConfig } from '../models/PaloAltoData
 import { PantherSecretsConfig } from '../models/PantherSecretsConfig';
 import { PantherSettingsConfig } from '../models/PantherSettingsConfig';
 import { ParquetParquetFormatter } from '../models/ParquetParquetFormatter';
+import { PipelinesStatus } from '../models/PipelinesStatus';
 import { PostgresqlSecretsConfig } from '../models/PostgresqlSecretsConfig';
 import { PostgresqlSettingsConfig } from '../models/PostgresqlSettingsConfig';
 import { PreviewInputRequest } from '../models/PreviewInputRequest';
@@ -6555,7 +6557,7 @@ export class ObjectPipelinesApi {
      * Get pipeline status
      * @param param the request object
      */
-    public getPipelineStatusWithHttpInfo(param: PipelinesApiGetPipelineStatusRequest, options?: ConfigurationOptions): Promise<HttpInfo<ModelsPipelineStatus>> {
+    public getPipelineStatusWithHttpInfo(param: PipelinesApiGetPipelineStatusRequest, options?: ConfigurationOptions): Promise<HttpInfo<PipelinesStatus>> {
         return this.api.getPipelineStatusWithHttpInfo(param.organizationId, param.pipelineId, param.metrics, param.start, param.end,  options).toPromise();
     }
 
@@ -6564,7 +6566,7 @@ export class ObjectPipelinesApi {
      * Get pipeline status
      * @param param the request object
      */
-    public getPipelineStatus(param: PipelinesApiGetPipelineStatusRequest, options?: ConfigurationOptions): Promise<ModelsPipelineStatus> {
+    public getPipelineStatus(param: PipelinesApiGetPipelineStatusRequest, options?: ConfigurationOptions): Promise<PipelinesStatus> {
         return this.api.getPipelineStatus(param.organizationId, param.pipelineId, param.metrics, param.start, param.end,  options).toPromise();
     }
 

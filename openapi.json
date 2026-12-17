@@ -1879,6 +1879,21 @@
                 },
                 "type": "object"
             },
+            "datastore.DeadLetterSinkStatus": {
+                "description": "DeadLetterSink is set when the pipeline has a failure_settings sink.",
+                "properties": {
+                    "last_updated_at": {
+                        "type": "string"
+                    },
+                    "last_write_at": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/models.PipelineStatusValue"
+                    }
+                },
+                "type": "object"
+            },
             "datastore.ResourceKind": {
                 "enum": [
                     "pipeline",
@@ -3186,9 +3201,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
+                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray",
-                    "defaultPayloadFormat"
+                    "payloadFormatJSONArray"
                 ]
             },
             "kafka.saslMechanism": {
@@ -5264,6 +5279,7 @@
                 "type": "object"
             },
             "models.PipelineStatusValue": {
+                "description": "Pending until the writer's first heartbeat; Disabled with the pipeline.",
                 "enum": [
                     "Unknown",
                     "Pending",
@@ -6836,6 +6852,73 @@
                 "required": [
                     "schema"
                 ],
+                "type": "object"
+            },
+            "pipelines.Status": {
+                "properties": {
+                    "average_size_egressed": {
+                        "type": "integer"
+                    },
+                    "average_size_ingested": {
+                        "type": "integer"
+                    },
+                    "dead_letter_sink": {
+                        "$ref": "#/components/schemas/datastore.DeadLetterSinkStatus"
+                    },
+                    "edges": {
+                        "items": {
+                            "$ref": "#/components/schemas/models.PipelineEdgeStatus"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "egress": {
+                        "$ref": "#/components/schemas/models.DataUsage"
+                    },
+                    "errors": {
+                        "type": "integer"
+                    },
+                    "ingress": {
+                        "$ref": "#/components/schemas/models.DataUsage"
+                    },
+                    "last_ingested_time": {
+                        "type": "string"
+                    },
+                    "last_updated_at": {
+                        "type": "string"
+                    },
+                    "nodes": {
+                        "items": {
+                            "$ref": "#/components/schemas/models.PipelineNodeStatus"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "organization_id": {
+                        "type": "string"
+                    },
+                    "organization_name": {
+                        "type": "string"
+                    },
+                    "pipeline_id": {
+                        "type": "string"
+                    },
+                    "pipeline_name": {
+                        "type": "string"
+                    },
+                    "progress": {
+                        "$ref": "#/components/schemas/models.ProgressEntries"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/models.PipelineStatusValue"
+                    },
+                    "stream": {
+                        "$ref": "#/components/schemas/models.PipelineStreamInfo"
+                    },
+                    "warning": {
+                        "$ref": "#/components/schemas/models.PipelineStatusWarning"
+                    }
+                },
                 "type": "object"
             },
             "postgresql.SecretsConfig": {
@@ -19687,7 +19770,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/models.PipelineStatus"
+                                    "$ref": "#/components/schemas/pipelines.Status"
                                 }
                             }
                         },

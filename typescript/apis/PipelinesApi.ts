@@ -15,7 +15,7 @@ import { ModelsPipelineList } from '../models/ModelsPipelineList';
 import { ModelsPipelineMetrics } from '../models/ModelsPipelineMetrics';
 import { ModelsPipelineNodeStatus } from '../models/ModelsPipelineNodeStatus';
 import { ModelsPipelinePurgeResponse } from '../models/ModelsPipelinePurgeResponse';
-import { ModelsPipelineStatus } from '../models/ModelsPipelineStatus';
+import { PipelinesStatus } from '../models/PipelinesStatus';
 import { ResponderErrorResponse } from '../models/ResponderErrorResponse';
 import { RoutesRetryQueueMessage } from '../models/RoutesRetryQueueMessage';
 import { RoutesV2GetOrganizationSummaryResponse } from '../models/RoutesV2GetOrganizationSummaryResponse';
@@ -2485,13 +2485,13 @@ export class PipelinesApiResponseProcessor {
      * @params response Response returned by the server for a request to getPipelineStatus
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async getPipelineStatusWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ModelsPipelineStatus >> {
+     public async getPipelineStatusWithHttpInfo(response: ResponseContext): Promise<HttpInfo<PipelinesStatus >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: ModelsPipelineStatus = ObjectSerializer.deserialize(
+            const body: PipelinesStatus = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "ModelsPipelineStatus", ""
-            ) as ModelsPipelineStatus;
+                "PipelinesStatus", ""
+            ) as PipelinesStatus;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("500", response.httpStatusCode)) {
@@ -2504,10 +2504,10 @@ export class PipelinesApiResponseProcessor {
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: ModelsPipelineStatus = ObjectSerializer.deserialize(
+            const body: PipelinesStatus = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "ModelsPipelineStatus", ""
-            ) as ModelsPipelineStatus;
+                "PipelinesStatus", ""
+            ) as PipelinesStatus;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

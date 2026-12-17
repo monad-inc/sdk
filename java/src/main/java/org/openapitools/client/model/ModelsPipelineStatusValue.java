@@ -24,7 +24,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * Gets or Sets models.PipelineStatusValue
+ * Pending until the writer&#39;s first heartbeat; Disabled with the pipeline.
  */
 @JsonAdapter(ModelsPipelineStatusValue.Adapter.class)
 public enum ModelsPipelineStatusValue {

@@ -2560,7 +2560,7 @@ func (r ApiGetPipelineStatusRequest) End(end string) ApiGetPipelineStatusRequest
 	return r
 }
 
-func (r ApiGetPipelineStatusRequest) Execute() (*ModelsPipelineStatus, *http.Response, error) {
+func (r ApiGetPipelineStatusRequest) Execute() (*PipelinesStatus, *http.Response, error) {
 	return r.ApiService.GetPipelineStatusExecute(r)
 }
 
@@ -2584,13 +2584,13 @@ func (a *PipelinesAPIService) GetPipelineStatus(ctx context.Context, organizatio
 }
 
 // Execute executes the request
-//  @return ModelsPipelineStatus
-func (a *PipelinesAPIService) GetPipelineStatusExecute(r ApiGetPipelineStatusRequest) (*ModelsPipelineStatus, *http.Response, error) {
+//  @return PipelinesStatus
+func (a *PipelinesAPIService) GetPipelineStatusExecute(r ApiGetPipelineStatusRequest) (*PipelinesStatus, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ModelsPipelineStatus
+		localVarReturnValue  *PipelinesStatus
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PipelinesAPIService.GetPipelineStatus")

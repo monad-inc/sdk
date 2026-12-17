@@ -12,6 +12,9 @@
 
 import { HttpFile } from '../http/http';
 
+/**
+* Pending until the writer\'s first heartbeat; Disabled with the pipeline.
+*/
 export enum ModelsPipelineStatusValue {
     PipelineStatusUnknown = 'Unknown',
     PipelineStatusPending = 'Pending',

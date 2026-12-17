@@ -101,6 +101,7 @@ export * from '../models/DatabricksLakehouseWriteMode';
 export * from '../models/DatabricksLakehouseZeroBusWriteMode';
 export * from '../models/DatadogSecretsConfig';
 export * from '../models/DatadogSettingsConfig';
+export * from '../models/DatastoreDeadLetterSinkStatus';
 export * from '../models/DatastoreResourceKind';
 export * from '../models/DatastoreTaggedResource';
 export * from '../models/DedupArgumentsConfig';
@@ -335,6 +336,7 @@ export * from '../models/PaloAltoDataSecurityAlertsSettingsConfig';
 export * from '../models/PantherSecretsConfig';
 export * from '../models/PantherSettingsConfig';
 export * from '../models/ParquetParquetFormatter';
+export * from '../models/PipelinesStatus';
 export * from '../models/PostgresqlSecretsConfig';
 export * from '../models/PostgresqlSettingsConfig';
 export * from '../models/PreviewInputRequest';
@@ -664,6 +666,7 @@ import { DatabricksLakehouseWriteMode , DatabricksLakehouseWriteModeWriteModeEnu
 import { DatabricksLakehouseZeroBusWriteMode } from '../models/DatabricksLakehouseZeroBusWriteMode';
 import { DatadogSecretsConfig } from '../models/DatadogSecretsConfig';
 import { DatadogSettingsConfig } from '../models/DatadogSettingsConfig';
+import { DatastoreDeadLetterSinkStatus    } from '../models/DatastoreDeadLetterSinkStatus';
 import { DatastoreResourceKind } from '../models/DatastoreResourceKind';
 import { DatastoreTaggedResource     } from '../models/DatastoreTaggedResource';
 import { DedupArgumentsConfig } from '../models/DedupArgumentsConfig';
@@ -898,6 +901,7 @@ import { PaloAltoDataSecurityAlertsSettingsConfig } from '../models/PaloAltoData
 import { PantherSecretsConfig } from '../models/PantherSecretsConfig';
 import { PantherSettingsConfig } from '../models/PantherSettingsConfig';
 import { ParquetParquetFormatter } from '../models/ParquetParquetFormatter';
+import { PipelinesStatus                   } from '../models/PipelinesStatus';
 import { PostgresqlSecretsConfig } from '../models/PostgresqlSecretsConfig';
 import { PostgresqlSettingsConfig } from '../models/PostgresqlSettingsConfig';
 import { PreviewInputRequestClass } from '../models/PreviewInputRequest';
@@ -1309,6 +1313,7 @@ let typeMap: {[index: string]: any} = {
     "DatabricksLakehouseZeroBusWriteMode": DatabricksLakehouseZeroBusWriteMode,
     "DatadogSecretsConfig": DatadogSecretsConfig,
     "DatadogSettingsConfig": DatadogSettingsConfig,
+    "DatastoreDeadLetterSinkStatus": DatastoreDeadLetterSinkStatus,
     "DatastoreTaggedResource": DatastoreTaggedResource,
     "DedupArgumentsConfig": DedupArgumentsConfig,
     "DefenderForEndpointAlertsSecretsConfig": DefenderForEndpointAlertsSecretsConfig,
@@ -1515,6 +1520,7 @@ let typeMap: {[index: string]: any} = {
     "PantherSecretsConfig": PantherSecretsConfig,
     "PantherSettingsConfig": PantherSettingsConfig,
     "ParquetParquetFormatter": ParquetParquetFormatter,
+    "PipelinesStatus": PipelinesStatus,
     "PostgresqlSecretsConfig": PostgresqlSecretsConfig,
     "PostgresqlSettingsConfig": PostgresqlSettingsConfig,
     "PreviewInputRequest": PreviewInputRequestClass,

@@ -117,6 +117,7 @@ from monad.models.databricks_lakehouse_write_mode import DatabricksLakehouseWrit
 from monad.models.databricks_lakehouse_zero_bus_write_mode import DatabricksLakehouseZeroBusWriteMode
 from monad.models.datadog_secrets_config import DatadogSecretsConfig
 from monad.models.datadog_settings_config import DatadogSettingsConfig
+from monad.models.datastore_dead_letter_sink_status import DatastoreDeadLetterSinkStatus
 from monad.models.datastore_resource_kind import DatastoreResourceKind
 from monad.models.datastore_tagged_resource import DatastoreTaggedResource
 from monad.models.dedup_arguments_config import DedupArgumentsConfig
@@ -351,6 +352,7 @@ from monad.models.palo_alto_data_security_alerts_settings_config import PaloAlto
 from monad.models.panther_secrets_config import PantherSecretsConfig
 from monad.models.panther_settings_config import PantherSettingsConfig
 from monad.models.parquet_parquet_formatter import ParquetParquetFormatter
+from monad.models.pipelines_status import PipelinesStatus
 from monad.models.postgresql_secrets_config import PostgresqlSecretsConfig
 from monad.models.postgresql_settings_config import PostgresqlSettingsConfig
 from monad.models.preview_input_request import PreviewInputRequest

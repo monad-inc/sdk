@@ -1159,7 +1159,7 @@ Name | Type | Description  | Notes
 
 ## GetPipelineStatus
 
-> ModelsPipelineStatus GetPipelineStatus(ctx, organizationId, pipelineId).Metrics(metrics).Start(start).End(end).Execute()
+> PipelinesStatus GetPipelineStatus(ctx, organizationId, pipelineId).Metrics(metrics).Start(start).End(end).Execute()
 
 Get pipeline status
 
@@ -1191,7 +1191,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `PipelinesAPI.GetPipelineStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPipelineStatus`: ModelsPipelineStatus
+	// response from `GetPipelineStatus`: PipelinesStatus
 	fmt.Fprintf(os.Stdout, "Response from `PipelinesAPI.GetPipelineStatus`: %v\n", resp)
 }
 ```
@@ -1220,7 +1220,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ModelsPipelineStatus**](ModelsPipelineStatus.md)
+[**PipelinesStatus**](PipelinesStatus.md)
 
 ### Authorization
 

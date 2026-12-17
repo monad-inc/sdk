@@ -16,7 +16,7 @@ import (
 	"fmt"
 )
 
-// ModelsPipelineStatusValue the model 'ModelsPipelineStatusValue'
+// ModelsPipelineStatusValue Pending until the writer's first heartbeat; Disabled with the pipeline.
 type ModelsPipelineStatusValue string
 
 // List of models.PipelineStatusValue

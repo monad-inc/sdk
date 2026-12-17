@@ -1,5 +1,6 @@
 # ModelsPipelineStatusValue
 
+Pending until the writer's first heartbeat; Disabled with the pipeline.
 
 ## Enum
 

@@ -21,7 +21,7 @@ from typing_extensions import Self
 
 class ModelsPipelineStatusValue(str, Enum):
     """
-    ModelsPipelineStatusValue
+    Pending until the writer's first heartbeat; Disabled with the pipeline.
     """
 
     """
