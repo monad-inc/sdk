@@ -13,14 +13,12 @@
 import { AzureActivityLogsSecretsConfig } from '../models/AzureActivityLogsSecretsConfig';
 import { AzureBlobStorageSecretsConfig } from '../models/AzureBlobStorageSecretsConfig';
 import { AzureVnetFlowLogsSecretsConfig } from '../models/AzureVnetFlowLogsSecretsConfig';
-import { BackblazeB2SecretsConfig } from '../models/BackblazeB2SecretsConfig';
 import { BrinqaAuditLogsSecretsConfig } from '../models/BrinqaAuditLogsSecretsConfig';
 import { BuildkiteGraphqlInputSecretsConfig } from '../models/BuildkiteGraphqlInputSecretsConfig';
 import { CatoNetworksEventsSecretsConfig } from '../models/CatoNetworksEventsSecretsConfig';
 import { CloudConfigurationFindingsSecretsConfig } from '../models/CloudConfigurationFindingsSecretsConfig';
 import { CloudResourceInventorySecretsConfig } from '../models/CloudResourceInventorySecretsConfig';
 import { CortexXsoarManagementLogsSecretsConfig } from '../models/CortexXsoarManagementLogsSecretsConfig';
-import { DefenderForEndpointAlertsSecretsConfig } from '../models/DefenderForEndpointAlertsSecretsConfig';
 import { FullScansSecretsConfig } from '../models/FullScansSecretsConfig';
 import { GoogleCloudStorageSecretsConfig } from '../models/GoogleCloudStorageSecretsConfig';
 import { GoogleWorkspaceSecretsConfig } from '../models/GoogleWorkspaceSecretsConfig';
@@ -38,7 +36,7 @@ import { HttpFile } from '../http/http';
  * Type
  * @export
  */
-export type SecretProcessesorInputConfigSecrets = AzureActivityLogsSecretsConfig | AzureBlobStorageSecretsConfig | AzureVnetFlowLogsSecretsConfig | BackblazeB2SecretsConfig | BrinqaAuditLogsSecretsConfig | BuildkiteGraphqlInputSecretsConfig | CatoNetworksEventsSecretsConfig | CloudConfigurationFindingsSecretsConfig | CloudResourceInventorySecretsConfig | CortexXsoarManagementLogsSecretsConfig | DefenderForEndpointAlertsSecretsConfig | FullScansSecretsConfig | GoogleCloudStorageSecretsConfig | GoogleWorkspaceSecretsConfig | LogAnalyticsQuerySecretsConfig | ObjectStorageInputSecretsConfig | PaloAltoDataSecurityAlertsSecretsConfig | TaniumGraphqlInputSecretsConfig | TinesEventsLogsSecretsConfig | VoltioAuditLogsSecretsConfig | VulnerabilityFindingsSecretsConfig | any | { [key: string]: any; };
+export type SecretProcessesorInputConfigSecrets = AzureActivityLogsSecretsConfig | AzureBlobStorageSecretsConfig | AzureVnetFlowLogsSecretsConfig | BrinqaAuditLogsSecretsConfig | BuildkiteGraphqlInputSecretsConfig | CatoNetworksEventsSecretsConfig | CloudConfigurationFindingsSecretsConfig | CloudResourceInventorySecretsConfig | CortexXsoarManagementLogsSecretsConfig | FullScansSecretsConfig | GoogleCloudStorageSecretsConfig | GoogleWorkspaceSecretsConfig | LogAnalyticsQuerySecretsConfig | ObjectStorageInputSecretsConfig | PaloAltoDataSecurityAlertsSecretsConfig | TaniumGraphqlInputSecretsConfig | TinesEventsLogsSecretsConfig | VoltioAuditLogsSecretsConfig | VulnerabilityFindingsSecretsConfig | any | { [key: string]: any; };
 
 /**
 * @type SecretProcessesorInputConfigSecretsClass
@@ -49,8 +47,6 @@ export class SecretProcessesorInputConfigSecretsClass {
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 }
-
-
 
 
 

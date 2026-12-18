@@ -571,56 +571,6 @@
                 },
                 "type": "object"
             },
-            "backblaze_b2.SecretsConfig": {
-                "description": "Backblaze B2 secrets",
-                "properties": {
-                    "application_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "application_key_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "backblaze_b2.SettingsConfig": {
-                "description": "Backblaze B2 settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from",
-                        "type": "string"
-                    },
-                    "bucket": {
-                        "description": "Name of the B2 bucket",
-                        "type": "string"
-                    },
-                    "compression": {
-                        "description": "Compression format of the B2 objects",
-                        "type": "string"
-                    },
-                    "format": {
-                        "description": "File format of the B2 objects",
-                        "type": "string"
-                    },
-                    "partition_format": {
-                        "description": "Partition format of your B2 bucket. Options: hive compliant ('year=2024/month=01/day=01'), flat hive compliant ('dt=2024-01-01'), or simple date ('2024/01/01').",
-                        "type": "string"
-                    },
-                    "prefix": {
-                        "description": "Prefix of the B2 object keys to read",
-                        "type": "string"
-                    },
-                    "record_location": {
-                        "description": "Location of the record in the object. Applies only for JSON objects. Leave empty for the entire record.",
-                        "type": "string"
-                    },
-                    "region": {
-                        "description": "B2 Region of your bucket (e.g., us-west-001, us-west-002, eu-central-003)",
-                        "type": "string"
-                    }
-                },
-                "type": "object"
-            },
             "batch_config.BatchConfig": {
                 "description": "Controls when a batch of records is sent by limiting the number of records, total size, and maximum time elapsed.",
                 "properties": {
@@ -1942,38 +1892,6 @@
                     "window": {
                         "description": "dedup window / key TTL: one of 1m..5m",
                         "type": "string"
-                    }
-                },
-                "type": "object"
-            },
-            "defender_for_endpoint_alerts.SecretsConfig": {
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "defender_for_endpoint_alerts.SettingsConfig": {
-                "properties": {
-                    "category": {
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "severity": {
-                        "type": "string"
-                    },
-                    "tenant_id": {
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
                     }
                 },
                 "type": "object"
@@ -9972,9 +9890,6 @@
                                 "$ref": "#/components/schemas/azure_vnet_flow_logs.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/backblaze_b2.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/brinqa_audit_logs.SecretsConfig"
                             },
                             {
@@ -9994,9 +9909,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/cortex_xsoar_management_logs.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/defender_for_endpoint_alerts.SecretsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/full_scans.SecretsConfig"
@@ -10059,9 +9971,6 @@
                                 "$ref": "#/components/schemas/azure_vnet_flow_logs.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/backblaze_b2.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/brinqa_audit_logs.SettingsConfig"
                             },
                             {
@@ -10081,9 +9990,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/cortex_xsoar_management_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/defender_for_endpoint_alerts.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/full_scans.SettingsConfig"

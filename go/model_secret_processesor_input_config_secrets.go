@@ -22,14 +22,12 @@ type SecretProcessesorInputConfigSecrets struct {
 	AzureActivityLogsSecretsConfig *AzureActivityLogsSecretsConfig
 	AzureBlobStorageSecretsConfig *AzureBlobStorageSecretsConfig
 	AzureVnetFlowLogsSecretsConfig *AzureVnetFlowLogsSecretsConfig
-	BackblazeB2SecretsConfig *BackblazeB2SecretsConfig
 	BrinqaAuditLogsSecretsConfig *BrinqaAuditLogsSecretsConfig
 	BuildkiteGraphqlInputSecretsConfig *BuildkiteGraphqlInputSecretsConfig
 	CatoNetworksEventsSecretsConfig *CatoNetworksEventsSecretsConfig
 	CloudConfigurationFindingsSecretsConfig *CloudConfigurationFindingsSecretsConfig
 	CloudResourceInventorySecretsConfig *CloudResourceInventorySecretsConfig
 	CortexXsoarManagementLogsSecretsConfig *CortexXsoarManagementLogsSecretsConfig
-	DefenderForEndpointAlertsSecretsConfig *DefenderForEndpointAlertsSecretsConfig
 	FullScansSecretsConfig *FullScansSecretsConfig
 	GoogleCloudStorageSecretsConfig *GoogleCloudStorageSecretsConfig
 	GoogleWorkspaceSecretsConfig *GoogleWorkspaceSecretsConfig
@@ -61,13 +59,6 @@ func AzureBlobStorageSecretsConfigAsSecretProcessesorInputConfigSecrets(v *Azure
 func AzureVnetFlowLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *AzureVnetFlowLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		AzureVnetFlowLogsSecretsConfig: v,
-	}
-}
-
-// BackblazeB2SecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns BackblazeB2SecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func BackblazeB2SecretsConfigAsSecretProcessesorInputConfigSecrets(v *BackblazeB2SecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		BackblazeB2SecretsConfig: v,
 	}
 }
 
@@ -110,13 +101,6 @@ func CloudResourceInventorySecretsConfigAsSecretProcessesorInputConfigSecrets(v 
 func CortexXsoarManagementLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *CortexXsoarManagementLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		CortexXsoarManagementLogsSecretsConfig: v,
-	}
-}
-
-// DefenderForEndpointAlertsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns DefenderForEndpointAlertsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func DefenderForEndpointAlertsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *DefenderForEndpointAlertsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		DefenderForEndpointAlertsSecretsConfig: v,
 	}
 }
 
@@ -253,23 +237,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.AzureVnetFlowLogsSecretsConfig = nil
 	}
 
-	// try to unmarshal data into BackblazeB2SecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.BackblazeB2SecretsConfig)
-	if err == nil {
-		jsonBackblazeB2SecretsConfig, _ := json.Marshal(dst.BackblazeB2SecretsConfig)
-		if string(jsonBackblazeB2SecretsConfig) == "{}" { // empty struct
-			dst.BackblazeB2SecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.BackblazeB2SecretsConfig); err != nil {
-				dst.BackblazeB2SecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.BackblazeB2SecretsConfig = nil
-	}
-
 	// try to unmarshal data into BrinqaAuditLogsSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.BrinqaAuditLogsSecretsConfig)
 	if err == nil {
@@ -370,23 +337,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		}
 	} else {
 		dst.CortexXsoarManagementLogsSecretsConfig = nil
-	}
-
-	// try to unmarshal data into DefenderForEndpointAlertsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.DefenderForEndpointAlertsSecretsConfig)
-	if err == nil {
-		jsonDefenderForEndpointAlertsSecretsConfig, _ := json.Marshal(dst.DefenderForEndpointAlertsSecretsConfig)
-		if string(jsonDefenderForEndpointAlertsSecretsConfig) == "{}" { // empty struct
-			dst.DefenderForEndpointAlertsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.DefenderForEndpointAlertsSecretsConfig); err != nil {
-				dst.DefenderForEndpointAlertsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.DefenderForEndpointAlertsSecretsConfig = nil
 	}
 
 	// try to unmarshal data into FullScansSecretsConfig
@@ -581,14 +531,12 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.AzureActivityLogsSecretsConfig = nil
 		dst.AzureBlobStorageSecretsConfig = nil
 		dst.AzureVnetFlowLogsSecretsConfig = nil
-		dst.BackblazeB2SecretsConfig = nil
 		dst.BrinqaAuditLogsSecretsConfig = nil
 		dst.BuildkiteGraphqlInputSecretsConfig = nil
 		dst.CatoNetworksEventsSecretsConfig = nil
 		dst.CloudConfigurationFindingsSecretsConfig = nil
 		dst.CloudResourceInventorySecretsConfig = nil
 		dst.CortexXsoarManagementLogsSecretsConfig = nil
-		dst.DefenderForEndpointAlertsSecretsConfig = nil
 		dst.FullScansSecretsConfig = nil
 		dst.GoogleCloudStorageSecretsConfig = nil
 		dst.GoogleWorkspaceSecretsConfig = nil
@@ -623,10 +571,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.AzureVnetFlowLogsSecretsConfig)
 	}
 
-	if src.BackblazeB2SecretsConfig != nil {
-		return json.Marshal(&src.BackblazeB2SecretsConfig)
-	}
-
 	if src.BrinqaAuditLogsSecretsConfig != nil {
 		return json.Marshal(&src.BrinqaAuditLogsSecretsConfig)
 	}
@@ -649,10 +593,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.CortexXsoarManagementLogsSecretsConfig != nil {
 		return json.Marshal(&src.CortexXsoarManagementLogsSecretsConfig)
-	}
-
-	if src.DefenderForEndpointAlertsSecretsConfig != nil {
-		return json.Marshal(&src.DefenderForEndpointAlertsSecretsConfig)
 	}
 
 	if src.FullScansSecretsConfig != nil {
@@ -719,10 +659,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.AzureVnetFlowLogsSecretsConfig
 	}
 
-	if obj.BackblazeB2SecretsConfig != nil {
-		return obj.BackblazeB2SecretsConfig
-	}
-
 	if obj.BrinqaAuditLogsSecretsConfig != nil {
 		return obj.BrinqaAuditLogsSecretsConfig
 	}
@@ -745,10 +681,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 
 	if obj.CortexXsoarManagementLogsSecretsConfig != nil {
 		return obj.CortexXsoarManagementLogsSecretsConfig
-	}
-
-	if obj.DefenderForEndpointAlertsSecretsConfig != nil {
-		return obj.DefenderForEndpointAlertsSecretsConfig
 	}
 
 	if obj.FullScansSecretsConfig != nil {
@@ -813,10 +745,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 		return *obj.AzureVnetFlowLogsSecretsConfig
 	}
 
-	if obj.BackblazeB2SecretsConfig != nil {
-		return *obj.BackblazeB2SecretsConfig
-	}
-
 	if obj.BrinqaAuditLogsSecretsConfig != nil {
 		return *obj.BrinqaAuditLogsSecretsConfig
 	}
@@ -839,10 +767,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.CortexXsoarManagementLogsSecretsConfig != nil {
 		return *obj.CortexXsoarManagementLogsSecretsConfig
-	}
-
-	if obj.DefenderForEndpointAlertsSecretsConfig != nil {
-		return *obj.DefenderForEndpointAlertsSecretsConfig
 	}
 
 	if obj.FullScansSecretsConfig != nil {

@@ -28,7 +28,6 @@ import org.openapitools.client.model.AksAuditLogsSourceConfig;
 import org.openapitools.client.model.AzureActivityLogsSettingsConfig;
 import org.openapitools.client.model.AzureBlobStorageSettingsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSettingsConfig;
-import org.openapitools.client.model.BackblazeB2SettingsConfig;
 import org.openapitools.client.model.BrinqaAuditLogsSettingsConfig;
 import org.openapitools.client.model.BuildkiteGraphqlInputSettingsConfig;
 import org.openapitools.client.model.CatoNetworksEventsSettingsConfig;
@@ -36,7 +35,6 @@ import org.openapitools.client.model.CisaUserSettingsConfig;
 import org.openapitools.client.model.CloudConfigurationFindingsSettingsConfig;
 import org.openapitools.client.model.CloudResourceInventorySettingsConfig;
 import org.openapitools.client.model.CortexXsoarManagementLogsSettingsConfig;
-import org.openapitools.client.model.DefenderForEndpointAlertsSettingsConfig;
 import org.openapitools.client.model.FullScansSettingsConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookScopeConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookSettingsConfig;
@@ -282,14 +280,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'bucket'
-     */
-    @Test
-    public void bucketTest() {
-        // TODO: test bucket
-    }
-
-    /**
      * Test the property 'hostname'
      */
     @Test
@@ -434,14 +424,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'category'
-     */
-    @Test
-    public void categoryTest() {
-        // TODO: test category
-    }
-
-    /**
      * Test the property 'orgSlug'
      */
     @Test
@@ -551,6 +533,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void logTypeTest() {
         // TODO: test logType
+    }
+
+    /**
+     * Test the property 'bucket'
+     */
+    @Test
+    public void bucketTest() {
+        // TODO: test bucket
     }
 
     /**

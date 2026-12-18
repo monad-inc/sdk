@@ -8,8 +8,6 @@ Name | Type | Description | Notes
 **client_id** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **client_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **tenant_id** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**application_key** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**application_key_id** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **password** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **username** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **api_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 

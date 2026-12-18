@@ -99,8 +99,6 @@ __all__ = [
     "AzureBlobStorageSettingsConfig",
     "AzureVnetFlowLogsSecretsConfig",
     "AzureVnetFlowLogsSettingsConfig",
-    "BackblazeB2SecretsConfig",
-    "BackblazeB2SettingsConfig",
     "BackblazeSecretsConfig",
     "BackblazeSettingsConfig",
     "BatchConfigBatchConfig",
@@ -179,8 +177,6 @@ __all__ = [
     "DatastoreResourceKind",
     "DatastoreTaggedResource",
     "DedupArgumentsConfig",
-    "DefenderForEndpointAlertsSecretsConfig",
-    "DefenderForEndpointAlertsSettingsConfig",
     "DelimitedDelimiterFormatter",
     "DropKeyArgumentsConfig",
     "DropKeyWhereValueEqArgumentsConfig",
@@ -723,8 +719,6 @@ from monad.models.azure_blob_storage_secrets_config import AzureBlobStorageSecre
 from monad.models.azure_blob_storage_settings_config import AzureBlobStorageSettingsConfig as AzureBlobStorageSettingsConfig
 from monad.models.azure_vnet_flow_logs_secrets_config import AzureVnetFlowLogsSecretsConfig as AzureVnetFlowLogsSecretsConfig
 from monad.models.azure_vnet_flow_logs_settings_config import AzureVnetFlowLogsSettingsConfig as AzureVnetFlowLogsSettingsConfig
-from monad.models.backblaze_b2_secrets_config import BackblazeB2SecretsConfig as BackblazeB2SecretsConfig
-from monad.models.backblaze_b2_settings_config import BackblazeB2SettingsConfig as BackblazeB2SettingsConfig
 from monad.models.backblaze_secrets_config import BackblazeSecretsConfig as BackblazeSecretsConfig
 from monad.models.backblaze_settings_config import BackblazeSettingsConfig as BackblazeSettingsConfig
 from monad.models.batch_config_batch_config import BatchConfigBatchConfig as BatchConfigBatchConfig
@@ -803,8 +797,6 @@ from monad.models.datastore_dead_letter_sink_status import DatastoreDeadLetterSi
 from monad.models.datastore_resource_kind import DatastoreResourceKind as DatastoreResourceKind
 from monad.models.datastore_tagged_resource import DatastoreTaggedResource as DatastoreTaggedResource
 from monad.models.dedup_arguments_config import DedupArgumentsConfig as DedupArgumentsConfig
-from monad.models.defender_for_endpoint_alerts_secrets_config import DefenderForEndpointAlertsSecretsConfig as DefenderForEndpointAlertsSecretsConfig
-from monad.models.defender_for_endpoint_alerts_settings_config import DefenderForEndpointAlertsSettingsConfig as DefenderForEndpointAlertsSettingsConfig
 from monad.models.delimited_delimiter_formatter import DelimitedDelimiterFormatter as DelimitedDelimiterFormatter
 from monad.models.drop_key_arguments_config import DropKeyArgumentsConfig as DropKeyArgumentsConfig
 from monad.models.drop_key_where_value_eq_arguments_config import DropKeyWhereValueEqArgumentsConfig as DropKeyWhereValueEqArgumentsConfig

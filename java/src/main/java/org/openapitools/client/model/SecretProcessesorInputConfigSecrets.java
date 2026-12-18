@@ -25,14 +25,12 @@ import java.util.Map;
 import org.openapitools.client.model.AzureActivityLogsSecretsConfig;
 import org.openapitools.client.model.AzureBlobStorageSecretsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSecretsConfig;
-import org.openapitools.client.model.BackblazeB2SecretsConfig;
 import org.openapitools.client.model.BrinqaAuditLogsSecretsConfig;
 import org.openapitools.client.model.BuildkiteGraphqlInputSecretsConfig;
 import org.openapitools.client.model.CatoNetworksEventsSecretsConfig;
 import org.openapitools.client.model.CloudConfigurationFindingsSecretsConfig;
 import org.openapitools.client.model.CloudResourceInventorySecretsConfig;
 import org.openapitools.client.model.CortexXsoarManagementLogsSecretsConfig;
-import org.openapitools.client.model.DefenderForEndpointAlertsSecretsConfig;
 import org.openapitools.client.model.FullScansSecretsConfig;
 import org.openapitools.client.model.GoogleCloudStorageSecretsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSecretsConfig;
@@ -95,7 +93,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             final TypeAdapter<AzureActivityLogsSecretsConfig> adapterAzureActivityLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureActivityLogsSecretsConfig.class));
             final TypeAdapter<AzureBlobStorageSecretsConfig> adapterAzureBlobStorageSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureBlobStorageSecretsConfig.class));
             final TypeAdapter<AzureVnetFlowLogsSecretsConfig> adapterAzureVnetFlowLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureVnetFlowLogsSecretsConfig.class));
-            final TypeAdapter<BackblazeB2SecretsConfig> adapterBackblazeB2SecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BackblazeB2SecretsConfig.class));
             final TypeAdapter<BrinqaAuditLogsSecretsConfig> adapterBrinqaAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BrinqaAuditLogsSecretsConfig.class));
             final TypeAdapter<BuildkiteGraphqlInputSecretsConfig> adapterBuildkiteGraphqlInputSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BuildkiteGraphqlInputSecretsConfig.class));
             final TypeAdapter<CatoNetworksEventsSecretsConfig> adapterCatoNetworksEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CatoNetworksEventsSecretsConfig.class));
@@ -103,7 +100,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             final TypeAdapter<CloudConfigurationFindingsSecretsConfig> adapterCloudConfigurationFindingsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudConfigurationFindingsSecretsConfig.class));
             final TypeAdapter<CloudResourceInventorySecretsConfig> adapterCloudResourceInventorySecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudResourceInventorySecretsConfig.class));
             final TypeAdapter<CortexXsoarManagementLogsSecretsConfig> adapterCortexXsoarManagementLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CortexXsoarManagementLogsSecretsConfig.class));
-            final TypeAdapter<DefenderForEndpointAlertsSecretsConfig> adapterDefenderForEndpointAlertsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(DefenderForEndpointAlertsSecretsConfig.class));
             final TypeAdapter<FullScansSecretsConfig> adapterFullScansSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(FullScansSecretsConfig.class));
             final TypeAdapter<GoogleCloudStorageSecretsConfig> adapterGoogleCloudStorageSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GoogleCloudStorageSecretsConfig.class));
             final TypeAdapter<GoogleWorkspaceSecretsConfig> adapterGoogleWorkspaceSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GoogleWorkspaceSecretsConfig.class));
@@ -140,12 +136,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                     // check if the actual instance is of the type `AzureVnetFlowLogsSecretsConfig`
                     if (value.getActualInstance() instanceof AzureVnetFlowLogsSecretsConfig) {
                         JsonElement element = adapterAzureVnetFlowLogsSecretsConfig.toJsonTree((AzureVnetFlowLogsSecretsConfig)value.getActualInstance());
-                        elementAdapter.write(out, element);
-                        return;
-                    }
-                    // check if the actual instance is of the type `BackblazeB2SecretsConfig`
-                    if (value.getActualInstance() instanceof BackblazeB2SecretsConfig) {
-                        JsonElement element = adapterBackblazeB2SecretsConfig.toJsonTree((BackblazeB2SecretsConfig)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -188,12 +178,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                     // check if the actual instance is of the type `CortexXsoarManagementLogsSecretsConfig`
                     if (value.getActualInstance() instanceof CortexXsoarManagementLogsSecretsConfig) {
                         JsonElement element = adapterCortexXsoarManagementLogsSecretsConfig.toJsonTree((CortexXsoarManagementLogsSecretsConfig)value.getActualInstance());
-                        elementAdapter.write(out, element);
-                        return;
-                    }
-                    // check if the actual instance is of the type `DefenderForEndpointAlertsSecretsConfig`
-                    if (value.getActualInstance() instanceof DefenderForEndpointAlertsSecretsConfig) {
-                        JsonElement element = adapterDefenderForEndpointAlertsSecretsConfig.toJsonTree((DefenderForEndpointAlertsSecretsConfig)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -263,7 +247,7 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, DefenderForEndpointAlertsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map<String, Object>, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map<String, Object>, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig");
                 }
 
                 @Override
@@ -310,18 +294,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureVnetFlowLogsSecretsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'AzureVnetFlowLogsSecretsConfig'", e);
-                    }
-                    // deserialize BackblazeB2SecretsConfig
-                    try {
-                        // validate the JSON object to see if any exception is thrown
-                        BackblazeB2SecretsConfig.validateJsonElement(jsonElement);
-                        actualAdapter = adapterBackblazeB2SecretsConfig;
-                        match++;
-                        log.log(Level.FINER, "Input data matches schema 'BackblazeB2SecretsConfig'");
-                    } catch (Exception e) {
-                        // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BackblazeB2SecretsConfig failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'BackblazeB2SecretsConfig'", e);
                     }
                     // deserialize BrinqaAuditLogsSecretsConfig
                     try {
@@ -408,18 +380,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CortexXsoarManagementLogsSecretsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'CortexXsoarManagementLogsSecretsConfig'", e);
-                    }
-                    // deserialize DefenderForEndpointAlertsSecretsConfig
-                    try {
-                        // validate the JSON object to see if any exception is thrown
-                        DefenderForEndpointAlertsSecretsConfig.validateJsonElement(jsonElement);
-                        actualAdapter = adapterDefenderForEndpointAlertsSecretsConfig;
-                        match++;
-                        log.log(Level.FINER, "Input data matches schema 'DefenderForEndpointAlertsSecretsConfig'");
-                    } catch (Exception e) {
-                        // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderForEndpointAlertsSecretsConfig failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'DefenderForEndpointAlertsSecretsConfig'", e);
                     }
                     // deserialize FullScansSecretsConfig
                     try {
@@ -585,7 +545,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
         schemas.put("AzureActivityLogsSecretsConfig", AzureActivityLogsSecretsConfig.class);
         schemas.put("AzureBlobStorageSecretsConfig", AzureBlobStorageSecretsConfig.class);
         schemas.put("AzureVnetFlowLogsSecretsConfig", AzureVnetFlowLogsSecretsConfig.class);
-        schemas.put("BackblazeB2SecretsConfig", BackblazeB2SecretsConfig.class);
         schemas.put("BrinqaAuditLogsSecretsConfig", BrinqaAuditLogsSecretsConfig.class);
         schemas.put("BuildkiteGraphqlInputSecretsConfig", BuildkiteGraphqlInputSecretsConfig.class);
         schemas.put("CatoNetworksEventsSecretsConfig", CatoNetworksEventsSecretsConfig.class);
@@ -593,7 +552,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
         schemas.put("CloudConfigurationFindingsSecretsConfig", CloudConfigurationFindingsSecretsConfig.class);
         schemas.put("CloudResourceInventorySecretsConfig", CloudResourceInventorySecretsConfig.class);
         schemas.put("CortexXsoarManagementLogsSecretsConfig", CortexXsoarManagementLogsSecretsConfig.class);
-        schemas.put("DefenderForEndpointAlertsSecretsConfig", DefenderForEndpointAlertsSecretsConfig.class);
         schemas.put("FullScansSecretsConfig", FullScansSecretsConfig.class);
         schemas.put("GoogleCloudStorageSecretsConfig", GoogleCloudStorageSecretsConfig.class);
         schemas.put("GoogleWorkspaceSecretsConfig", GoogleWorkspaceSecretsConfig.class);
@@ -615,7 +573,7 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, DefenderForEndpointAlertsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map&lt;String, Object&gt;, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig
+     * AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map&lt;String, Object&gt;, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -632,11 +590,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
         }
 
         if (instance instanceof AzureVnetFlowLogsSecretsConfig) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (instance instanceof BackblazeB2SecretsConfig) {
             super.setActualInstance(instance);
             return;
         }
@@ -672,11 +625,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
         }
 
         if (instance instanceof CortexXsoarManagementLogsSecretsConfig) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (instance instanceof DefenderForEndpointAlertsSecretsConfig) {
             super.setActualInstance(instance);
             return;
         }
@@ -736,14 +684,14 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, DefenderForEndpointAlertsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map<String, Object>, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig");
+        throw new RuntimeException("Invalid instance type. Must be AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map<String, Object>, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, DefenderForEndpointAlertsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map&lt;String, Object&gt;, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig
+     * AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map&lt;String, Object&gt;, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig
      *
-     * @return The actual instance (AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, DefenderForEndpointAlertsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map&lt;String, Object&gt;, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig)
+     * @return The actual instance (AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map&lt;String, Object&gt;, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -785,18 +733,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     @SuppressWarnings("unchecked")
     public AzureVnetFlowLogsSecretsConfig getAzureVnetFlowLogsSecretsConfig() throws ClassCastException {
         return (AzureVnetFlowLogsSecretsConfig)super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `BackblazeB2SecretsConfig`. If the actual instance is not `BackblazeB2SecretsConfig`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `BackblazeB2SecretsConfig`
-     * @throws ClassCastException if the instance is not `BackblazeB2SecretsConfig`
-     */
-    @SuppressWarnings("unchecked")
-    public BackblazeB2SecretsConfig getBackblazeB2SecretsConfig() throws ClassCastException {
-        return (BackblazeB2SecretsConfig)super.getActualInstance();
     }
 
     /**
@@ -881,18 +817,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     @SuppressWarnings("unchecked")
     public CortexXsoarManagementLogsSecretsConfig getCortexXsoarManagementLogsSecretsConfig() throws ClassCastException {
         return (CortexXsoarManagementLogsSecretsConfig)super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `DefenderForEndpointAlertsSecretsConfig`. If the actual instance is not `DefenderForEndpointAlertsSecretsConfig`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `DefenderForEndpointAlertsSecretsConfig`
-     * @throws ClassCastException if the instance is not `DefenderForEndpointAlertsSecretsConfig`
-     */
-    @SuppressWarnings("unchecked")
-    public DefenderForEndpointAlertsSecretsConfig getDefenderForEndpointAlertsSecretsConfig() throws ClassCastException {
-        return (DefenderForEndpointAlertsSecretsConfig)super.getActualInstance();
     }
 
     /**
@@ -1061,14 +985,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureVnetFlowLogsSecretsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with BackblazeB2SecretsConfig
-        try {
-            BackblazeB2SecretsConfig.validateJsonElement(jsonElement);
-            validCount++;
-        } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BackblazeB2SecretsConfig failed with `%s`.", e.getMessage()));
-            // continue to the next one
-        }
         // validate the json string with BrinqaAuditLogsSecretsConfig
         try {
             BrinqaAuditLogsSecretsConfig.validateJsonElement(jsonElement);
@@ -1125,14 +1041,6 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CortexXsoarManagementLogsSecretsConfig failed with `%s`.", e.getMessage()));
-            // continue to the next one
-        }
-        // validate the json string with DefenderForEndpointAlertsSecretsConfig
-        try {
-            DefenderForEndpointAlertsSecretsConfig.validateJsonElement(jsonElement);
-            validCount++;
-        } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderForEndpointAlertsSecretsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         // validate the json string with FullScansSecretsConfig
@@ -1227,7 +1135,7 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, DefenderForEndpointAlertsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map<String, Object>, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, FullScansSecretsConfig, GoogleCloudStorageSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map<String, Object>, Object, ObjectStorageInputSecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilityFindingsSecretsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

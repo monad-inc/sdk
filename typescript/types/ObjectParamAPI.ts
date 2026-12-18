@@ -29,8 +29,6 @@ import { AzureBlobStorageSecretsConfig } from '../models/AzureBlobStorageSecrets
 import { AzureBlobStorageSettingsConfig } from '../models/AzureBlobStorageSettingsConfig';
 import { AzureVnetFlowLogsSecretsConfig } from '../models/AzureVnetFlowLogsSecretsConfig';
 import { AzureVnetFlowLogsSettingsConfig } from '../models/AzureVnetFlowLogsSettingsConfig';
-import { BackblazeB2SecretsConfig } from '../models/BackblazeB2SecretsConfig';
-import { BackblazeB2SettingsConfig } from '../models/BackblazeB2SettingsConfig';
 import { BackblazeSecretsConfig } from '../models/BackblazeSecretsConfig';
 import { BackblazeSettingsConfig } from '../models/BackblazeSettingsConfig';
 import { BatchConfigBatchConfig } from '../models/BatchConfigBatchConfig';
@@ -109,8 +107,6 @@ import { DatastoreDeadLetterSinkStatus } from '../models/DatastoreDeadLetterSink
 import { DatastoreResourceKind } from '../models/DatastoreResourceKind';
 import { DatastoreTaggedResource } from '../models/DatastoreTaggedResource';
 import { DedupArgumentsConfig } from '../models/DedupArgumentsConfig';
-import { DefenderForEndpointAlertsSecretsConfig } from '../models/DefenderForEndpointAlertsSecretsConfig';
-import { DefenderForEndpointAlertsSettingsConfig } from '../models/DefenderForEndpointAlertsSettingsConfig';
 import { DelimitedDelimiterFormatter } from '../models/DelimitedDelimiterFormatter';
 import { DropKeyArgumentsConfig } from '../models/DropKeyArgumentsConfig';
 import { DropKeyWhereValueEqArgumentsConfig } from '../models/DropKeyWhereValueEqArgumentsConfig';

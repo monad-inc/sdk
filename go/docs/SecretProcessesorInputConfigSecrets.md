@@ -7,8 +7,6 @@ Name | Type | Description | Notes
 **ClientId** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ClientSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **TenantId** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**ApplicationKey** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**ApplicationKeyId** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **Password** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **Username** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ApiToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
@@ -101,56 +99,6 @@ SetTenantId sets TenantId field to given value.
 `func (o *SecretProcessesorInputConfigSecrets) HasTenantId() bool`
 
 HasTenantId returns a boolean if a field has been set.
-
-### GetApplicationKey
-
-`func (o *SecretProcessesorInputConfigSecrets) GetApplicationKey() ModelsSecret`
-
-GetApplicationKey returns the ApplicationKey field if non-nil, zero value otherwise.
-
-### GetApplicationKeyOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetApplicationKeyOk() (*ModelsSecret, bool)`
-
-GetApplicationKeyOk returns a tuple with the ApplicationKey field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetApplicationKey
-
-`func (o *SecretProcessesorInputConfigSecrets) SetApplicationKey(v ModelsSecret)`
-
-SetApplicationKey sets ApplicationKey field to given value.
-
-### HasApplicationKey
-
-`func (o *SecretProcessesorInputConfigSecrets) HasApplicationKey() bool`
-
-HasApplicationKey returns a boolean if a field has been set.
-
-### GetApplicationKeyId
-
-`func (o *SecretProcessesorInputConfigSecrets) GetApplicationKeyId() ModelsSecret`
-
-GetApplicationKeyId returns the ApplicationKeyId field if non-nil, zero value otherwise.
-
-### GetApplicationKeyIdOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetApplicationKeyIdOk() (*ModelsSecret, bool)`
-
-GetApplicationKeyIdOk returns a tuple with the ApplicationKeyId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetApplicationKeyId
-
-`func (o *SecretProcessesorInputConfigSecrets) SetApplicationKeyId(v ModelsSecret)`
-
-SetApplicationKeyId sets ApplicationKeyId field to given value.
-
-### HasApplicationKeyId
-
-`func (o *SecretProcessesorInputConfigSecrets) HasApplicationKeyId() bool`
-
-HasApplicationKeyId returns a boolean if a field has been set.
 
 ### GetPassword
 

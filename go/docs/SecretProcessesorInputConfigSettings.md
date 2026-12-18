@@ -29,7 +29,6 @@ Name | Type | Description | Notes
 **Region** | Pointer to **string** | Optional region for the object storage service. This is often required for services like AWS S3. | [optional] 
 **StorageAccountUrl** | Pointer to **string** | The Azure storage account URL where flow logs are stored | [optional] 
 **VirtualNetworkName** | Pointer to **string** | The name of the virtual network for which flow logs are being collected | [optional] 
-**Bucket** | **string** | Name of the storage bucket | 
 **Hostname** | Pointer to **string** | The Brinqa environment hostname (e.g., \&quot;ssb.brinqa.net\&quot;) | [optional] 
 **EnablePagination** | Pointer to **bool** | Enable pagination support | [optional] 
 **GraphqlQuery** | Pointer to **string** | The GraphQL query to execute against the endpoint to fetch data | [optional] 
@@ -40,7 +39,7 @@ Name | Type | Description | Notes
 **AccountId** | Pointer to **string** | ID of account for which the events need to be fetched | [optional] 
 **EndpointUrl** | **string** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. | 
 **Result** | Pointer to [**[]WizResult**](WizResult.md) | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. | [optional] 
-**Severity** | Pointer to **string** |  | [optional] 
+**Severity** | Pointer to [**[]WizVendorSeverity**](WizVendorSeverity.md) | Severity types for Wiz. Ex: &#39;CRITICAL&#39;, &#39;HIGH&#39;, &#39;MEDIUM&#39;, &#39;LOW&#39;, &#39;NONE&#39;. | [optional] 
 **Status** | Pointer to [**[]WizStatus**](WizStatus.md) | Status types for Wiz. Ex: &#39;OPEN&#39;, &#39;RESOLVED&#39;. | [optional] 
 **CloudPlatform** | Pointer to [**[]WizCloudPlatform**](WizCloudPlatform.md) | Cloud Platform types for Wiz. Ex: &#39;AWS&#39;, &#39;AZURE&#39;, &#39;GCP&#39;. | [optional] 
 **EntityType** | [**[]WizEntityType**](WizEntityType.md) | Entity types for Wiz. | 
@@ -48,7 +47,6 @@ Name | Type | Description | Notes
 **Interval** | Pointer to **int32** | Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes. | [optional] 
 **ApiKeyId** | **string** | API Key ID for authentication | 
 **DomainName** | **string** | Domain name of the Cortex XSOAR instance | 
-**Category** | Pointer to **string** |  | [optional] 
 **OrgSlug** | **string** | Cron expression for scheduling the input | 
 **Repo** | Pointer to **string** | A repository slug to filter full-scans by. | [optional] 
 **AuthConfig** | Pointer to [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
@@ -63,6 +61,7 @@ Name | Type | Description | Notes
 **Query** | **string** | The query to run against the Log Analytics workspace | 
 **WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
 **LogType** | Pointer to **string** |  | [optional] 
+**Bucket** | **string** | Name of the storage bucket | 
 **Endpoint** | **string** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) | 
 **SkipSslVerification** | Pointer to **bool** | Skip SSL verification for self-signed certificates | [optional] 
 **UsePathStyle** | Pointer to **bool** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. | [optional] 
@@ -83,7 +82,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, compression string, format string, partitionFormat string, bucket string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, endpoint string, baseUrl string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, compression string, format string, partitionFormat string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, bucket string, endpoint string, baseUrl string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -688,26 +687,6 @@ SetVirtualNetworkName sets VirtualNetworkName field to given value.
 
 HasVirtualNetworkName returns a boolean if a field has been set.
 
-### GetBucket
-
-`func (o *SecretProcessesorInputConfigSettings) GetBucket() string`
-
-GetBucket returns the Bucket field if non-nil, zero value otherwise.
-
-### GetBucketOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetBucketOk() (*string, bool)`
-
-GetBucketOk returns a tuple with the Bucket field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBucket
-
-`func (o *SecretProcessesorInputConfigSettings) SetBucket(v string)`
-
-SetBucket sets Bucket field to given value.
-
-
 ### GetHostname
 
 `func (o *SecretProcessesorInputConfigSettings) GetHostname() string`
@@ -955,20 +934,20 @@ HasResult returns a boolean if a field has been set.
 
 ### GetSeverity
 
-`func (o *SecretProcessesorInputConfigSettings) GetSeverity() string`
+`func (o *SecretProcessesorInputConfigSettings) GetSeverity() []WizVendorSeverity`
 
 GetSeverity returns the Severity field if non-nil, zero value otherwise.
 
 ### GetSeverityOk
 
-`func (o *SecretProcessesorInputConfigSettings) GetSeverityOk() (*string, bool)`
+`func (o *SecretProcessesorInputConfigSettings) GetSeverityOk() (*[]WizVendorSeverity, bool)`
 
 GetSeverityOk returns a tuple with the Severity field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSeverity
 
-`func (o *SecretProcessesorInputConfigSettings) SetSeverity(v string)`
+`func (o *SecretProcessesorInputConfigSettings) SetSeverity(v []WizVendorSeverity)`
 
 SetSeverity sets Severity field to given value.
 
@@ -1137,31 +1116,6 @@ and a boolean to check if the value has been set.
 
 SetDomainName sets DomainName field to given value.
 
-
-### GetCategory
-
-`func (o *SecretProcessesorInputConfigSettings) GetCategory() string`
-
-GetCategory returns the Category field if non-nil, zero value otherwise.
-
-### GetCategoryOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetCategoryOk() (*string, bool)`
-
-GetCategoryOk returns a tuple with the Category field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCategory
-
-`func (o *SecretProcessesorInputConfigSettings) SetCategory(v string)`
-
-SetCategory sets Category field to given value.
-
-### HasCategory
-
-`func (o *SecretProcessesorInputConfigSettings) HasCategory() bool`
-
-HasCategory returns a boolean if a field has been set.
 
 ### GetOrgSlug
 
@@ -1482,6 +1436,26 @@ SetLogType sets LogType field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasLogType() bool`
 
 HasLogType returns a boolean if a field has been set.
+
+### GetBucket
+
+`func (o *SecretProcessesorInputConfigSettings) GetBucket() string`
+
+GetBucket returns the Bucket field if non-nil, zero value otherwise.
+
+### GetBucketOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetBucketOk() (*string, bool)`
+
+GetBucketOk returns a tuple with the Bucket field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBucket
+
+`func (o *SecretProcessesorInputConfigSettings) SetBucket(v string)`
+
+SetBucket sets Bucket field to given value.
+
 
 ### GetEndpoint
 

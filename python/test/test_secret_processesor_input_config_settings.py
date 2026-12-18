@@ -95,7 +95,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 region = '',
                 storage_account_url = '',
                 virtual_network_name = '',
-                bucket = '',
                 hostname = '',
                 enable_pagination = True,
                 graphql_query = '',
@@ -112,7 +111,9 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 result = [
                     'PASS'
                     ],
-                severity = '',
+                severity = [
+                    'NONE'
+                    ],
                 status = [
                     'OPEN'
                     ],
@@ -126,7 +127,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 interval = 56,
                 api_key_id = '',
                 domain_name = '',
-                category = '',
                 org_slug = '',
                 repo = '',
                 auth_config = monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common/auth_config.github_com_monad-inc_inputs_pkg_inputs_github_common.AuthConfig(
@@ -185,6 +185,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 query = '',
                 workspace_id = '',
                 log_type = '',
+                bucket = '',
                 endpoint = '',
                 skip_ssl_verification = True,
                 use_path_style = True,
@@ -242,7 +243,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 compression = 'auto',
                 format = 'json',
                 partition_format = 'flat hive compliant',
-                bucket = '',
                 endpoint_url = '',
                 entity_type = [
                     'ACCESS_ROLE'
@@ -267,6 +267,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 project_id = '',
                 query = '',
                 workspace_id = '',
+                bucket = '',
                 endpoint = '',
                 base_url = '',
                 tenant_url = '',

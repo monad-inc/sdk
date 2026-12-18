@@ -32,7 +32,6 @@
 |**region** | **String** | Optional region for the object storage service. This is often required for services like AWS S3. |  [optional] |
 |**storageAccountUrl** | **String** | The Azure storage account URL where flow logs are stored |  [optional] |
 |**virtualNetworkName** | **String** | The name of the virtual network for which flow logs are being collected |  [optional] |
-|**bucket** | **String** | Name of the storage bucket |  |
 |**hostname** | **String** | The Brinqa environment hostname (e.g., \&quot;ssb.brinqa.net\&quot;) |  [optional] |
 |**enablePagination** | **Boolean** | Enable pagination support |  [optional] |
 |**graphqlQuery** | **String** | The GraphQL query to execute against the endpoint to fetch data |  [optional] |
@@ -43,7 +42,7 @@
 |**accountId** | **String** | ID of account for which the events need to be fetched |  [optional] |
 |**endpointUrl** | **String** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. |  |
 |**result** | **List&lt;WizResult&gt;** | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. |  [optional] |
-|**severity** | **String** |  |  [optional] |
+|**severity** | **List&lt;WizVendorSeverity&gt;** | Severity types for Wiz. Ex: &#39;CRITICAL&#39;, &#39;HIGH&#39;, &#39;MEDIUM&#39;, &#39;LOW&#39;, &#39;NONE&#39;. |  [optional] |
 |**status** | **List&lt;WizStatus&gt;** | Status types for Wiz. Ex: &#39;OPEN&#39;, &#39;RESOLVED&#39;. |  [optional] |
 |**cloudPlatform** | **List&lt;WizCloudPlatform&gt;** | Cloud Platform types for Wiz. Ex: &#39;AWS&#39;, &#39;AZURE&#39;, &#39;GCP&#39;. |  [optional] |
 |**entityType** | **List&lt;WizEntityType&gt;** | Entity types for Wiz. |  |
@@ -51,7 +50,6 @@
 |**interval** | **Integer** | Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes. |  [optional] |
 |**apiKeyId** | **String** | API Key ID for authentication |  |
 |**domainName** | **String** | Domain name of the Cortex XSOAR instance |  |
-|**category** | **String** |  |  [optional] |
 |**orgSlug** | **String** | Cron expression for scheduling the input |  |
 |**repo** | **String** | A repository slug to filter full-scans by. |  [optional] |
 |**authConfig** | [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  |  [optional] |
@@ -66,6 +64,7 @@
 |**query** | **String** | The query to run against the Log Analytics workspace |  |
 |**workspaceId** | **String** | The workspace ID of the Log Analytics workspace |  |
 |**logType** | **String** |  |  [optional] |
+|**bucket** | **String** | Name of the storage bucket |  |
 |**endpoint** | **String** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) |  |
 |**skipSslVerification** | **Boolean** | Skip SSL verification for self-signed certificates |  [optional] |
 |**usePathStyle** | **Boolean** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. |  [optional] |

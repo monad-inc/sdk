@@ -24,14 +24,12 @@ import java.util.Map;
 import org.openapitools.client.model.AzureActivityLogsSecretsConfig;
 import org.openapitools.client.model.AzureBlobStorageSecretsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSecretsConfig;
-import org.openapitools.client.model.BackblazeB2SecretsConfig;
 import org.openapitools.client.model.BrinqaAuditLogsSecretsConfig;
 import org.openapitools.client.model.BuildkiteGraphqlInputSecretsConfig;
 import org.openapitools.client.model.CatoNetworksEventsSecretsConfig;
 import org.openapitools.client.model.CloudConfigurationFindingsSecretsConfig;
 import org.openapitools.client.model.CloudResourceInventorySecretsConfig;
 import org.openapitools.client.model.CortexXsoarManagementLogsSecretsConfig;
-import org.openapitools.client.model.DefenderForEndpointAlertsSecretsConfig;
 import org.openapitools.client.model.FullScansSecretsConfig;
 import org.openapitools.client.model.GoogleCloudStorageSecretsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSecretsConfig;
@@ -82,22 +80,6 @@ public class SecretProcessesorInputConfigSecretsTest {
     @Test
     public void tenantIdTest() {
         // TODO: test tenantId
-    }
-
-    /**
-     * Test the property 'applicationKey'
-     */
-    @Test
-    public void applicationKeyTest() {
-        // TODO: test applicationKey
-    }
-
-    /**
-     * Test the property 'applicationKeyId'
-     */
-    @Test
-    public void applicationKeyIdTest() {
-        // TODO: test applicationKeyId
     }
 
     /**

@@ -10,8 +10,6 @@
 |**clientId** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**clientSecret** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**tenantId** | [**ModelsSecret**](ModelsSecret.md) |  |  [optional] |
-|**applicationKey** | [**ModelsSecret**](ModelsSecret.md) |  |  [optional] |
-|**applicationKeyId** | [**ModelsSecret**](ModelsSecret.md) |  |  [optional] |
 |**password** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**username** | [**ModelsSecret**](ModelsSecret.md) |  |  |
 |**apiToken** | [**ModelsSecret**](ModelsSecret.md) |  |  [optional] |

@@ -25,8 +25,6 @@ export * from '../models/AzureBlobStorageSecretsConfig';
 export * from '../models/AzureBlobStorageSettingsConfig';
 export * from '../models/AzureVnetFlowLogsSecretsConfig';
 export * from '../models/AzureVnetFlowLogsSettingsConfig';
-export * from '../models/BackblazeB2SecretsConfig';
-export * from '../models/BackblazeB2SettingsConfig';
 export * from '../models/BackblazeSecretsConfig';
 export * from '../models/BackblazeSettingsConfig';
 export * from '../models/BatchConfigBatchConfig';
@@ -105,8 +103,6 @@ export * from '../models/DatastoreDeadLetterSinkStatus';
 export * from '../models/DatastoreResourceKind';
 export * from '../models/DatastoreTaggedResource';
 export * from '../models/DedupArgumentsConfig';
-export * from '../models/DefenderForEndpointAlertsSecretsConfig';
-export * from '../models/DefenderForEndpointAlertsSettingsConfig';
 export * from '../models/DelimitedDelimiterFormatter';
 export * from '../models/DropKeyArgumentsConfig';
 export * from '../models/DropKeyWhereValueEqArgumentsConfig';
@@ -590,8 +586,6 @@ import { AzureBlobStorageSecretsConfig } from '../models/AzureBlobStorageSecrets
 import { AzureBlobStorageSettingsConfig } from '../models/AzureBlobStorageSettingsConfig';
 import { AzureVnetFlowLogsSecretsConfig } from '../models/AzureVnetFlowLogsSecretsConfig';
 import { AzureVnetFlowLogsSettingsConfig } from '../models/AzureVnetFlowLogsSettingsConfig';
-import { BackblazeB2SecretsConfig } from '../models/BackblazeB2SecretsConfig';
-import { BackblazeB2SettingsConfig } from '../models/BackblazeB2SettingsConfig';
 import { BackblazeSecretsConfig } from '../models/BackblazeSecretsConfig';
 import { BackblazeSettingsConfig } from '../models/BackblazeSettingsConfig';
 import { BatchConfigBatchConfig } from '../models/BatchConfigBatchConfig';
@@ -670,8 +664,6 @@ import { DatastoreDeadLetterSinkStatus    } from '../models/DatastoreDeadLetterS
 import { DatastoreResourceKind } from '../models/DatastoreResourceKind';
 import { DatastoreTaggedResource     } from '../models/DatastoreTaggedResource';
 import { DedupArgumentsConfig } from '../models/DedupArgumentsConfig';
-import { DefenderForEndpointAlertsSecretsConfig } from '../models/DefenderForEndpointAlertsSecretsConfig';
-import { DefenderForEndpointAlertsSettingsConfig } from '../models/DefenderForEndpointAlertsSettingsConfig';
 import { DelimitedDelimiterFormatter } from '../models/DelimitedDelimiterFormatter';
 import { DropKeyArgumentsConfig } from '../models/DropKeyArgumentsConfig';
 import { DropKeyWhereValueEqArgumentsConfig } from '../models/DropKeyWhereValueEqArgumentsConfig';
@@ -1240,8 +1232,6 @@ let typeMap: {[index: string]: any} = {
     "AzureBlobStorageSettingsConfig": AzureBlobStorageSettingsConfig,
     "AzureVnetFlowLogsSecretsConfig": AzureVnetFlowLogsSecretsConfig,
     "AzureVnetFlowLogsSettingsConfig": AzureVnetFlowLogsSettingsConfig,
-    "BackblazeB2SecretsConfig": BackblazeB2SecretsConfig,
-    "BackblazeB2SettingsConfig": BackblazeB2SettingsConfig,
     "BackblazeSecretsConfig": BackblazeSecretsConfig,
     "BackblazeSettingsConfig": BackblazeSettingsConfig,
     "BatchConfigBatchConfig": BatchConfigBatchConfig,
@@ -1316,8 +1306,6 @@ let typeMap: {[index: string]: any} = {
     "DatastoreDeadLetterSinkStatus": DatastoreDeadLetterSinkStatus,
     "DatastoreTaggedResource": DatastoreTaggedResource,
     "DedupArgumentsConfig": DedupArgumentsConfig,
-    "DefenderForEndpointAlertsSecretsConfig": DefenderForEndpointAlertsSecretsConfig,
-    "DefenderForEndpointAlertsSettingsConfig": DefenderForEndpointAlertsSettingsConfig,
     "DelimitedDelimiterFormatter": DelimitedDelimiterFormatter,
     "DropKeyArgumentsConfig": DropKeyArgumentsConfig,
     "DropKeyWhereValueEqArgumentsConfig": DropKeyWhereValueEqArgumentsConfig,
