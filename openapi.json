@@ -6431,93 +6431,6 @@
                 },
                 "type": "object"
             },
-            "object_storage_input.SecretsConfig": {
-                "description": "Object storage secrets",
-                "properties": {
-                    "access_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "secret_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "access_key",
-                    "secret_key"
-                ],
-                "type": "object"
-            },
-            "object_storage_input.SettingsConfig": {
-                "description": "Object storage settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, no past objects are fetched and ingestion starts from now.",
-                        "type": "string"
-                    },
-                    "bucket": {
-                        "description": "Name of the storage bucket",
-                        "type": "string"
-                    },
-                    "compression": {
-                        "description": "Compression format of the objects",
-                        "enum": [
-                            "auto",
-                            "gzip",
-                            "none"
-                        ],
-                        "type": "string"
-                    },
-                    "endpoint": {
-                        "description": "Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com)",
-                        "type": "string"
-                    },
-                    "format": {
-                        "description": "File format of the objects",
-                        "enum": [
-                            "json",
-                            "jsonl",
-                            "wsv"
-                        ],
-                        "type": "string"
-                    },
-                    "partition_format": {
-                        "description": "Partition format of your bucket. Options: hive compliant ('year=2024/month=01/day=01'), flat hive compliant ('dt=2024-01-01'), or simple date ('2024/01/01').",
-                        "enum": [
-                            "flat hive compliant",
-                            "hive compliant",
-                            "simple date"
-                        ],
-                        "type": "string"
-                    },
-                    "prefix": {
-                        "description": "Prefix that leads to the start of the expected partition. For example: \"/foobar/year=2024/month=01/day=01/\". The prefix is `foobar`.",
-                        "type": "string"
-                    },
-                    "record_location": {
-                        "description": "Location of the record in the object. Applies only for JSON objects. Leave empty for the entire record.",
-                        "type": "string"
-                    },
-                    "region": {
-                        "description": "Optional region for the object storage service. This is often required for services like AWS S3.",
-                        "type": "string"
-                    },
-                    "skip_ssl_verification": {
-                        "description": "Skip SSL verification for self-signed certificates",
-                        "type": "boolean"
-                    },
-                    "use_path_style": {
-                        "description": "Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "bucket",
-                    "compression",
-                    "endpoint",
-                    "format"
-                ],
-                "type": "object"
-            },
             "opensearch.AuthMode": {
                 "description": "The authentication mode (basic, aws_role)",
                 "enum": [
@@ -9929,9 +9842,6 @@
                                 "$ref": "#/components/schemas/monad_log.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/object_storage_input.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/palo_alto_data_security_alerts.SecretsConfig"
                             },
                             {
@@ -9945,9 +9855,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/tines_events_logs.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/voltio_audit_logs.SecretsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/vulnerability_findings.SecretsConfig"
@@ -10013,9 +9920,6 @@
                                 "$ref": "#/components/schemas/monad_log.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/object_storage_input.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/palo_alto_data_security_alerts.SettingsConfig"
                             },
                             {
@@ -10029,9 +9933,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/tines_events_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/voltio_audit_logs.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/vulnerability_findings.SettingsConfig"
@@ -10875,58 +10776,6 @@
                     "UnixNano",
                     "ISO8601"
                 ]
-            },
-            "voltio_audit_logs.SecretsConfig": {
-                "description": "Volt.io Audit Logs secrets",
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "password": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "username": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "client_id",
-                    "client_secret",
-                    "password",
-                    "username"
-                ],
-                "type": "object"
-            },
-            "voltio_audit_logs.SettingsConfig": {
-                "description": "Volt.io Audit Logs settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, defaults to 90 days ago. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "base_url": {
-                        "description": "Base URL of your Volt.io API instance (e.g., https://api.volt.io)",
-                        "type": "string"
-                    },
-                    "customer_id": {
-                        "description": "Optional: Filter audit logs by specific customer ID",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "base_url"
-                ],
-                "type": "object"
             },
             "vulnerability_findings.SecretsConfig": {
                 "description": "Wiz vulnerability findings secrets",

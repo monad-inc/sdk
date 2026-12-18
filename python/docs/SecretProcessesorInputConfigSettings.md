@@ -20,14 +20,14 @@ Name | Type | Description | Notes
 **resource_uri** | **str** | The URI of the resource | [optional] 
 **subscription_id** | **str** | The Azure subscription ID where the virtual network and storage account are located | [optional] 
 **account_url** | **str** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. | [optional] 
-**compression** | **str** | Compression format of the objects | 
+**compression** | **str** | Compression format of the Google Cloud Storage objects. | 
 **container** | **str** | A container organizes a set of blobs, similar to a directory in a file system. | [optional] 
-**format** | **str** | File format of the objects | 
+**format** | **str** | The format of the files in the bucket, e.g., \&quot;json\&quot;, \&quot;csv\&quot;, etc. | 
 **partition_format** | **str** | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). | 
 **partition_format_template** | **str** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. | [optional] 
-**prefix** | **str** | Prefix that leads to the start of the expected partition. For example: \&quot;/foobar/year&#x3D;2024/month&#x3D;01/day&#x3D;01/\&quot;. The prefix is &#x60;foobar&#x60;. | [optional] 
+**prefix** | **str** | The prefix to use when reading from the bucket. This is used to filter objects in the bucket. | [optional] 
 **record_location** | **str** | JSONPath location of the records array in the GraphQL response | [optional] 
-**region** | **str** | Optional region for the object storage service. This is often required for services like AWS S3. | [optional] 
+**region** | **str** | The Azure region where the virtual network is located | [optional] 
 **storage_account_url** | **str** | The Azure storage account URL where flow logs are stored | [optional] 
 **virtual_network_name** | **str** | The name of the virtual network for which flow logs are being collected | [optional] 
 **hostname** | **str** | The Brinqa environment hostname (e.g., \&quot;ssb.brinqa.net\&quot;) | [optional] 
@@ -62,18 +62,13 @@ Name | Type | Description | Notes
 **query** | **str** | The query to run against the Log Analytics workspace | 
 **workspace_id** | **str** | The workspace ID of the Log Analytics workspace | 
 **log_type** | **str** |  | [optional] 
-**bucket** | **str** | Name of the storage bucket | 
-**endpoint** | **str** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) | 
-**skip_ssl_verification** | **bool** | Skip SSL verification for self-signed certificates | [optional] 
-**use_path_style** | **bool** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. | [optional] 
-**base_url** | **str** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
+**base_url** | **str** | The base URL of your GraphQL endpoint including the path | 
 **rate** | **int** | The rate at which to generate records (between 1 and 1000) per second | [optional] 
 **record_type** | **str** | The type of record to generate | [optional] 
 **custom_template** | **str** | A custom template using the functions we provide to generate demo data | [optional] 
 **story_id** | **str** | Filter by the given story. | [optional] 
 **team_id** | **str** | Filter by the given team. | [optional] 
 **tenant_url** | **str** | Unique URL for your Tines instance | 
-**customer_id** | **str** | Optional: Filter audit logs by specific customer ID | [optional] 
 **asset_status** | [**List[WizAssetStatus]**](WizAssetStatus.md) | Asset status types for Wiz. Ex: &#39;ACTIVE&#39;, &#39;INACTIVE&#39;. | [optional] 
 **asset_types** | [**List[WizAssetType]**](WizAssetType.md) | Asset types for Wiz. Ex: &#39;VIRTUAL_MACHINE&#39;, &#39;CONTAINER&#39;, etc. | 
 **detection_method** | [**List[WizDetectionMethod]**](WizDetectionMethod.md) | Detection method types for Wiz. Ex: &#39;AGENT&#39;, &#39;CLOUD&#39;, &#39;AGENT_CLOUD&#39;. | [optional] 

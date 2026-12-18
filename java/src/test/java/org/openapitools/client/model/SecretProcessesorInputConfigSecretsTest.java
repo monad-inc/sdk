@@ -35,11 +35,9 @@ import org.openapitools.client.model.GoogleCloudStorageSecretsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSecretsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySecretsConfig;
 import org.openapitools.client.model.ModelsSecret;
-import org.openapitools.client.model.ObjectStorageInputSecretsConfig;
 import org.openapitools.client.model.PaloAltoDataSecurityAlertsSecretsConfig;
 import org.openapitools.client.model.TaniumGraphqlInputSecretsConfig;
 import org.openapitools.client.model.TinesEventsLogsSecretsConfig;
-import org.openapitools.client.model.VoltioAuditLogsSecretsConfig;
 import org.openapitools.client.model.VulnerabilityFindingsSecretsConfig;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -128,22 +126,6 @@ public class SecretProcessesorInputConfigSecretsTest {
     @Test
     public void oauthTokenTest() {
         // TODO: test oauthToken
-    }
-
-    /**
-     * Test the property 'accessKey'
-     */
-    @Test
-    public void accessKeyTest() {
-        // TODO: test accessKey
-    }
-
-    /**
-     * Test the property 'secretKey'
-     */
-    @Test
-    public void secretKeyTest() {
-        // TODO: test secretKey
     }
 
 }

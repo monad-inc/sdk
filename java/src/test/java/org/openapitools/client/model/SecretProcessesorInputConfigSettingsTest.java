@@ -46,13 +46,11 @@ import org.openapitools.client.model.ModelsInputRateLimit;
 import org.openapitools.client.model.ModelsSecret;
 import org.openapitools.client.model.MonadGraphqlInputVariable;
 import org.openapitools.client.model.MonadLogSettingsConfig;
-import org.openapitools.client.model.ObjectStorageInputSettingsConfig;
 import org.openapitools.client.model.PaloAltoDataSecurityAlertsSettingsConfig;
 import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
 import org.openapitools.client.model.SyntheticDataSettingsConfig;
 import org.openapitools.client.model.TaniumGraphqlInputSettingsConfig;
 import org.openapitools.client.model.TinesEventsLogsSettingsConfig;
-import org.openapitools.client.model.VoltioAuditLogsSettingsConfig;
 import org.openapitools.client.model.VulnerabilityFindingsSettingsConfig;
 import org.openapitools.client.model.WizAssetStatus;
 import org.openapitools.client.model.WizAssetType;
@@ -536,38 +534,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'bucket'
-     */
-    @Test
-    public void bucketTest() {
-        // TODO: test bucket
-    }
-
-    /**
-     * Test the property 'endpoint'
-     */
-    @Test
-    public void endpointTest() {
-        // TODO: test endpoint
-    }
-
-    /**
-     * Test the property 'skipSslVerification'
-     */
-    @Test
-    public void skipSslVerificationTest() {
-        // TODO: test skipSslVerification
-    }
-
-    /**
-     * Test the property 'usePathStyle'
-     */
-    @Test
-    public void usePathStyleTest() {
-        // TODO: test usePathStyle
-    }
-
-    /**
      * Test the property 'baseUrl'
      */
     @Test
@@ -621,14 +587,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void tenantUrlTest() {
         // TODO: test tenantUrl
-    }
-
-    /**
-     * Test the property 'customerId'
-     */
-    @Test
-    public void customerIdTest() {
-        // TODO: test customerId
     }
 
     /**

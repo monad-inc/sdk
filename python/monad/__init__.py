@@ -387,8 +387,6 @@ __all__ = [
     "MutateValueWhereKeyEqArgumentsConfig",
     "NextGenSiemSecretsConfig",
     "NextGenSiemSettingsConfig",
-    "ObjectStorageInputSecretsConfig",
-    "ObjectStorageInputSettingsConfig",
     "ObjectStorageSecretsConfig",
     "ObjectStorageSettingsConfig",
     "OpensearchAuthMode",
@@ -617,8 +615,6 @@ __all__ = [
     "UpdateTagRequest",
     "UtcTimestampArgumentsConfig",
     "UtcTimestampTimestampFormat",
-    "VoltioAuditLogsSecretsConfig",
-    "VoltioAuditLogsSettingsConfig",
     "VulnerabilityFindingsSecretsConfig",
     "VulnerabilityFindingsSettingsConfig",
     "WazuhSecretsConfig",
@@ -1007,8 +1003,6 @@ from monad.models.mutate_value_where_key_eq_and_value_eq_arguments_config import
 from monad.models.mutate_value_where_key_eq_arguments_config import MutateValueWhereKeyEqArgumentsConfig as MutateValueWhereKeyEqArgumentsConfig
 from monad.models.next_gen_siem_secrets_config import NextGenSiemSecretsConfig as NextGenSiemSecretsConfig
 from monad.models.next_gen_siem_settings_config import NextGenSiemSettingsConfig as NextGenSiemSettingsConfig
-from monad.models.object_storage_input_secrets_config import ObjectStorageInputSecretsConfig as ObjectStorageInputSecretsConfig
-from monad.models.object_storage_input_settings_config import ObjectStorageInputSettingsConfig as ObjectStorageInputSettingsConfig
 from monad.models.object_storage_secrets_config import ObjectStorageSecretsConfig as ObjectStorageSecretsConfig
 from monad.models.object_storage_settings_config import ObjectStorageSettingsConfig as ObjectStorageSettingsConfig
 from monad.models.opensearch_auth_mode import OpensearchAuthMode as OpensearchAuthMode
@@ -1237,8 +1231,6 @@ from monad.models.update_role_request import UpdateRoleRequest as UpdateRoleRequ
 from monad.models.update_tag_request import UpdateTagRequest as UpdateTagRequest
 from monad.models.utc_timestamp_arguments_config import UtcTimestampArgumentsConfig as UtcTimestampArgumentsConfig
 from monad.models.utc_timestamp_timestamp_format import UtcTimestampTimestampFormat as UtcTimestampTimestampFormat
-from monad.models.voltio_audit_logs_secrets_config import VoltioAuditLogsSecretsConfig as VoltioAuditLogsSecretsConfig
-from monad.models.voltio_audit_logs_settings_config import VoltioAuditLogsSettingsConfig as VoltioAuditLogsSettingsConfig
 from monad.models.vulnerability_findings_secrets_config import VulnerabilityFindingsSecretsConfig as VulnerabilityFindingsSecretsConfig
 from monad.models.vulnerability_findings_settings_config import VulnerabilityFindingsSettingsConfig as VulnerabilityFindingsSettingsConfig
 from monad.models.wazuh_secrets_config import WazuhSecretsConfig as WazuhSecretsConfig

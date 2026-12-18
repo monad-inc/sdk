@@ -19,14 +19,14 @@ Name | Type | Description | Notes
 **ResourceUri** | Pointer to **string** | The URI of the resource | [optional] 
 **SubscriptionId** | Pointer to **string** | The Azure subscription ID where the virtual network and storage account are located | [optional] 
 **AccountUrl** | Pointer to **string** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. | [optional] 
-**Compression** | **string** | Compression format of the objects | 
+**Compression** | **string** | Compression format of the Google Cloud Storage objects. | 
 **Container** | Pointer to **string** | A container organizes a set of blobs, similar to a directory in a file system. | [optional] 
-**Format** | **string** | File format of the objects | 
+**Format** | **string** | The format of the files in the bucket, e.g., \&quot;json\&quot;, \&quot;csv\&quot;, etc. | 
 **PartitionFormat** | **string** | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). | 
 **PartitionFormatTemplate** | Pointer to **string** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. | [optional] 
-**Prefix** | Pointer to **string** | Prefix that leads to the start of the expected partition. For example: \&quot;/foobar/year&#x3D;2024/month&#x3D;01/day&#x3D;01/\&quot;. The prefix is &#x60;foobar&#x60;. | [optional] 
+**Prefix** | Pointer to **string** | The prefix to use when reading from the bucket. This is used to filter objects in the bucket. | [optional] 
 **RecordLocation** | Pointer to **string** | JSONPath location of the records array in the GraphQL response | [optional] 
-**Region** | Pointer to **string** | Optional region for the object storage service. This is often required for services like AWS S3. | [optional] 
+**Region** | Pointer to **string** | The Azure region where the virtual network is located | [optional] 
 **StorageAccountUrl** | Pointer to **string** | The Azure storage account URL where flow logs are stored | [optional] 
 **VirtualNetworkName** | Pointer to **string** | The name of the virtual network for which flow logs are being collected | [optional] 
 **Hostname** | Pointer to **string** | The Brinqa environment hostname (e.g., \&quot;ssb.brinqa.net\&quot;) | [optional] 
@@ -61,18 +61,13 @@ Name | Type | Description | Notes
 **Query** | **string** | The query to run against the Log Analytics workspace | 
 **WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
 **LogType** | Pointer to **string** |  | [optional] 
-**Bucket** | **string** | Name of the storage bucket | 
-**Endpoint** | **string** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) | 
-**SkipSslVerification** | Pointer to **bool** | Skip SSL verification for self-signed certificates | [optional] 
-**UsePathStyle** | Pointer to **bool** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. | [optional] 
-**BaseUrl** | **string** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) | 
+**BaseUrl** | **string** | The base URL of your GraphQL endpoint including the path | 
 **Rate** | Pointer to **int32** | The rate at which to generate records (between 1 and 1000) per second | [optional] 
 **RecordType** | Pointer to **string** | The type of record to generate | [optional] 
 **CustomTemplate** | Pointer to **string** | A custom template using the functions we provide to generate demo data | [optional] 
 **StoryId** | Pointer to **string** | Filter by the given story. | [optional] 
 **TeamId** | Pointer to **string** | Filter by the given team. | [optional] 
 **TenantUrl** | **string** | Unique URL for your Tines instance | 
-**CustomerId** | Pointer to **string** | Optional: Filter audit logs by specific customer ID | [optional] 
 **AssetStatus** | Pointer to [**[]WizAssetStatus**](WizAssetStatus.md) | Asset status types for Wiz. Ex: &#39;ACTIVE&#39;, &#39;INACTIVE&#39;. | [optional] 
 **AssetTypes** | [**[]WizAssetType**](WizAssetType.md) | Asset types for Wiz. Ex: &#39;VIRTUAL_MACHINE&#39;, &#39;CONTAINER&#39;, etc. | 
 **DetectionMethod** | Pointer to [**[]WizDetectionMethod**](WizDetectionMethod.md) | Detection method types for Wiz. Ex: &#39;AGENT&#39;, &#39;CLOUD&#39;, &#39;AGENT_CLOUD&#39;. | [optional] 
@@ -82,7 +77,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, compression string, format string, partitionFormat string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, bucket string, endpoint string, baseUrl string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, compression string, format string, partitionFormat string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, baseUrl string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -1437,96 +1432,6 @@ SetLogType sets LogType field to given value.
 
 HasLogType returns a boolean if a field has been set.
 
-### GetBucket
-
-`func (o *SecretProcessesorInputConfigSettings) GetBucket() string`
-
-GetBucket returns the Bucket field if non-nil, zero value otherwise.
-
-### GetBucketOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetBucketOk() (*string, bool)`
-
-GetBucketOk returns a tuple with the Bucket field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBucket
-
-`func (o *SecretProcessesorInputConfigSettings) SetBucket(v string)`
-
-SetBucket sets Bucket field to given value.
-
-
-### GetEndpoint
-
-`func (o *SecretProcessesorInputConfigSettings) GetEndpoint() string`
-
-GetEndpoint returns the Endpoint field if non-nil, zero value otherwise.
-
-### GetEndpointOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetEndpointOk() (*string, bool)`
-
-GetEndpointOk returns a tuple with the Endpoint field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEndpoint
-
-`func (o *SecretProcessesorInputConfigSettings) SetEndpoint(v string)`
-
-SetEndpoint sets Endpoint field to given value.
-
-
-### GetSkipSslVerification
-
-`func (o *SecretProcessesorInputConfigSettings) GetSkipSslVerification() bool`
-
-GetSkipSslVerification returns the SkipSslVerification field if non-nil, zero value otherwise.
-
-### GetSkipSslVerificationOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetSkipSslVerificationOk() (*bool, bool)`
-
-GetSkipSslVerificationOk returns a tuple with the SkipSslVerification field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSkipSslVerification
-
-`func (o *SecretProcessesorInputConfigSettings) SetSkipSslVerification(v bool)`
-
-SetSkipSslVerification sets SkipSslVerification field to given value.
-
-### HasSkipSslVerification
-
-`func (o *SecretProcessesorInputConfigSettings) HasSkipSslVerification() bool`
-
-HasSkipSslVerification returns a boolean if a field has been set.
-
-### GetUsePathStyle
-
-`func (o *SecretProcessesorInputConfigSettings) GetUsePathStyle() bool`
-
-GetUsePathStyle returns the UsePathStyle field if non-nil, zero value otherwise.
-
-### GetUsePathStyleOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetUsePathStyleOk() (*bool, bool)`
-
-GetUsePathStyleOk returns a tuple with the UsePathStyle field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUsePathStyle
-
-`func (o *SecretProcessesorInputConfigSettings) SetUsePathStyle(v bool)`
-
-SetUsePathStyle sets UsePathStyle field to given value.
-
-### HasUsePathStyle
-
-`func (o *SecretProcessesorInputConfigSettings) HasUsePathStyle() bool`
-
-HasUsePathStyle returns a boolean if a field has been set.
-
 ### GetBaseUrl
 
 `func (o *SecretProcessesorInputConfigSettings) GetBaseUrl() string`
@@ -1691,31 +1596,6 @@ and a boolean to check if the value has been set.
 
 SetTenantUrl sets TenantUrl field to given value.
 
-
-### GetCustomerId
-
-`func (o *SecretProcessesorInputConfigSettings) GetCustomerId() string`
-
-GetCustomerId returns the CustomerId field if non-nil, zero value otherwise.
-
-### GetCustomerIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetCustomerIdOk() (*string, bool)`
-
-GetCustomerIdOk returns a tuple with the CustomerId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCustomerId
-
-`func (o *SecretProcessesorInputConfigSettings) SetCustomerId(v string)`
-
-SetCustomerId sets CustomerId field to given value.
-
-### HasCustomerId
-
-`func (o *SecretProcessesorInputConfigSettings) HasCustomerId() bool`
-
-HasCustomerId returns a boolean if a field has been set.
 
 ### GetAssetStatus
 

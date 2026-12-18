@@ -8,14 +8,12 @@ Name | Type | Description | Notes
 **client_id** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **client_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **tenant_id** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**password** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**username** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**password** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**username** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **api_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **api_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **credentials_json** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **oauth_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**access_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**secret_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
 
 ## Example
 

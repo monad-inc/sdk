@@ -313,8 +313,6 @@ export * from '../models/MutateValueWhereKeyEqAndValueEqArgumentsConfig';
 export * from '../models/MutateValueWhereKeyEqArgumentsConfig';
 export * from '../models/NextGenSiemSecretsConfig';
 export * from '../models/NextGenSiemSettingsConfig';
-export * from '../models/ObjectStorageInputSecretsConfig';
-export * from '../models/ObjectStorageInputSettingsConfig';
 export * from '../models/ObjectStorageSecretsConfig';
 export * from '../models/ObjectStorageSettingsConfig';
 export * from '../models/OpensearchAuthMode';
@@ -543,8 +541,6 @@ export * from '../models/UpdateRoleRequest';
 export * from '../models/UpdateTagRequest';
 export * from '../models/UtcTimestampArgumentsConfig';
 export * from '../models/UtcTimestampTimestampFormat';
-export * from '../models/VoltioAuditLogsSecretsConfig';
-export * from '../models/VoltioAuditLogsSettingsConfig';
 export * from '../models/VulnerabilityFindingsSecretsConfig';
 export * from '../models/VulnerabilityFindingsSettingsConfig';
 export * from '../models/WazuhSecretsConfig';
@@ -874,8 +870,6 @@ import { MutateValueWhereKeyEqAndValueEqArgumentsConfig } from '../models/Mutate
 import { MutateValueWhereKeyEqArgumentsConfig } from '../models/MutateValueWhereKeyEqArgumentsConfig';
 import { NextGenSiemSecretsConfig } from '../models/NextGenSiemSecretsConfig';
 import { NextGenSiemSettingsConfig } from '../models/NextGenSiemSettingsConfig';
-import { ObjectStorageInputSecretsConfig } from '../models/ObjectStorageInputSecretsConfig';
-import { ObjectStorageInputSettingsConfig  , ObjectStorageInputSettingsConfigCompressionEnum   , ObjectStorageInputSettingsConfigFormatEnum  , ObjectStorageInputSettingsConfigPartitionFormatEnum        } from '../models/ObjectStorageInputSettingsConfig';
 import { ObjectStorageSecretsConfig } from '../models/ObjectStorageSecretsConfig';
 import { ObjectStorageSettingsConfig } from '../models/ObjectStorageSettingsConfig';
 import { OpensearchAuthMode } from '../models/OpensearchAuthMode';
@@ -1104,8 +1098,6 @@ import { UpdateRoleRequestClass } from '../models/UpdateRoleRequest';
 import { UpdateTagRequestClass } from '../models/UpdateTagRequest';
 import { UtcTimestampArgumentsConfig   } from '../models/UtcTimestampArgumentsConfig';
 import { UtcTimestampTimestampFormat } from '../models/UtcTimestampTimestampFormat';
-import { VoltioAuditLogsSecretsConfig } from '../models/VoltioAuditLogsSecretsConfig';
-import { VoltioAuditLogsSettingsConfig } from '../models/VoltioAuditLogsSettingsConfig';
 import { VulnerabilityFindingsSecretsConfig } from '../models/VulnerabilityFindingsSecretsConfig';
 import { VulnerabilityFindingsSettingsConfig } from '../models/VulnerabilityFindingsSettingsConfig';
 import { WazuhSecretsConfig } from '../models/WazuhSecretsConfig';
@@ -1182,9 +1174,6 @@ let enumsMap: Set<string> = new Set<string>([
     "ModelsQuotaLimitUnit",
     "ModelsQuotaTimeframe",
     "ModelsRateUnit",
-    "ObjectStorageInputSettingsConfigCompressionEnum",
-    "ObjectStorageInputSettingsConfigFormatEnum",
-    "ObjectStorageInputSettingsConfigPartitionFormatEnum",
     "OpensearchAuthMode",
     "PagerdutyEventType",
     "ScannerAuthConfigTypeEnum",
@@ -1192,9 +1181,6 @@ let enumsMap: Set<string> = new Set<string>([
     "ScannerJSONVariantTypeEnum",
     "ScannerSettingsConfigCompressionEnum",
     "SecretProcessesorInputConfigSettingsLogCategoryEnum",
-    "SecretProcessesorInputConfigSettingsCompressionEnum",
-    "SecretProcessesorInputConfigSettingsFormatEnum",
-    "SecretProcessesorInputConfigSettingsPartitionFormatEnum",
     "SecretProcessesorOutputConfigSettingsCompressionEnum",
     "Sentinelv2DCRConfigTypeEnum",
     "UtcTimestampTimestampFormat",
@@ -1491,8 +1477,6 @@ let typeMap: {[index: string]: any} = {
     "MutateValueWhereKeyEqArgumentsConfig": MutateValueWhereKeyEqArgumentsConfig,
     "NextGenSiemSecretsConfig": NextGenSiemSecretsConfig,
     "NextGenSiemSettingsConfig": NextGenSiemSettingsConfig,
-    "ObjectStorageInputSecretsConfig": ObjectStorageInputSecretsConfig,
-    "ObjectStorageInputSettingsConfig": ObjectStorageInputSettingsConfig,
     "ObjectStorageSecretsConfig": ObjectStorageSecretsConfig,
     "ObjectStorageSettingsConfig": ObjectStorageSettingsConfig,
     "OpensearchSecretsConfig": OpensearchSecretsConfig,
@@ -1718,8 +1702,6 @@ let typeMap: {[index: string]: any} = {
     "UpdateRoleRequest": UpdateRoleRequestClass,
     "UpdateTagRequest": UpdateTagRequestClass,
     "UtcTimestampArgumentsConfig": UtcTimestampArgumentsConfig,
-    "VoltioAuditLogsSecretsConfig": VoltioAuditLogsSecretsConfig,
-    "VoltioAuditLogsSettingsConfig": VoltioAuditLogsSettingsConfig,
     "VulnerabilityFindingsSecretsConfig": VulnerabilityFindingsSecretsConfig,
     "VulnerabilityFindingsSettingsConfig": VulnerabilityFindingsSettingsConfig,
     "WazuhSecretsConfig": WazuhSecretsConfig,

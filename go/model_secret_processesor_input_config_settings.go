@@ -36,13 +36,11 @@ type SecretProcessesorInputConfigSettings struct {
 	GoogleWorkspaceSettingsConfig *GoogleWorkspaceSettingsConfig
 	LogAnalyticsQuerySettingsConfig *LogAnalyticsQuerySettingsConfig
 	MonadLogSettingsConfig *MonadLogSettingsConfig
-	ObjectStorageInputSettingsConfig *ObjectStorageInputSettingsConfig
 	PaloAltoDataSecurityAlertsSettingsConfig *PaloAltoDataSecurityAlertsSettingsConfig
 	SyntheticDataCustomSettingsConfig *SyntheticDataCustomSettingsConfig
 	SyntheticDataSettingsConfig *SyntheticDataSettingsConfig
 	TaniumGraphqlInputSettingsConfig *TaniumGraphqlInputSettingsConfig
 	TinesEventsLogsSettingsConfig *TinesEventsLogsSettingsConfig
-	VoltioAuditLogsSettingsConfig *VoltioAuditLogsSettingsConfig
 	VulnerabilityFindingsSettingsConfig *VulnerabilityFindingsSettingsConfig
 	MapmapOfStringAny *map[string]interface{}
 }
@@ -166,13 +164,6 @@ func MonadLogSettingsConfigAsSecretProcessesorInputConfigSettings(v *MonadLogSet
 	}
 }
 
-// ObjectStorageInputSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns ObjectStorageInputSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func ObjectStorageInputSettingsConfigAsSecretProcessesorInputConfigSettings(v *ObjectStorageInputSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		ObjectStorageInputSettingsConfig: v,
-	}
-}
-
 // PaloAltoDataSecurityAlertsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns PaloAltoDataSecurityAlertsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
 func PaloAltoDataSecurityAlertsSettingsConfigAsSecretProcessesorInputConfigSettings(v *PaloAltoDataSecurityAlertsSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
@@ -205,13 +196,6 @@ func TaniumGraphqlInputSettingsConfigAsSecretProcessesorInputConfigSettings(v *T
 func TinesEventsLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *TinesEventsLogsSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		TinesEventsLogsSettingsConfig: v,
-	}
-}
-
-// VoltioAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns VoltioAuditLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func VoltioAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *VoltioAuditLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		VoltioAuditLogsSettingsConfig: v,
 	}
 }
 
@@ -523,23 +507,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.MonadLogSettingsConfig = nil
 	}
 
-	// try to unmarshal data into ObjectStorageInputSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.ObjectStorageInputSettingsConfig)
-	if err == nil {
-		jsonObjectStorageInputSettingsConfig, _ := json.Marshal(dst.ObjectStorageInputSettingsConfig)
-		if string(jsonObjectStorageInputSettingsConfig) == "{}" { // empty struct
-			dst.ObjectStorageInputSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.ObjectStorageInputSettingsConfig); err != nil {
-				dst.ObjectStorageInputSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.ObjectStorageInputSettingsConfig = nil
-	}
-
 	// try to unmarshal data into PaloAltoDataSecurityAlertsSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.PaloAltoDataSecurityAlertsSettingsConfig)
 	if err == nil {
@@ -625,23 +592,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.TinesEventsLogsSettingsConfig = nil
 	}
 
-	// try to unmarshal data into VoltioAuditLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.VoltioAuditLogsSettingsConfig)
-	if err == nil {
-		jsonVoltioAuditLogsSettingsConfig, _ := json.Marshal(dst.VoltioAuditLogsSettingsConfig)
-		if string(jsonVoltioAuditLogsSettingsConfig) == "{}" { // empty struct
-			dst.VoltioAuditLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.VoltioAuditLogsSettingsConfig); err != nil {
-				dst.VoltioAuditLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.VoltioAuditLogsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into VulnerabilityFindingsSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.VulnerabilityFindingsSettingsConfig)
 	if err == nil {
@@ -695,13 +645,11 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.GoogleWorkspaceSettingsConfig = nil
 		dst.LogAnalyticsQuerySettingsConfig = nil
 		dst.MonadLogSettingsConfig = nil
-		dst.ObjectStorageInputSettingsConfig = nil
 		dst.PaloAltoDataSecurityAlertsSettingsConfig = nil
 		dst.SyntheticDataCustomSettingsConfig = nil
 		dst.SyntheticDataSettingsConfig = nil
 		dst.TaniumGraphqlInputSettingsConfig = nil
 		dst.TinesEventsLogsSettingsConfig = nil
-		dst.VoltioAuditLogsSettingsConfig = nil
 		dst.VulnerabilityFindingsSettingsConfig = nil
 		dst.MapmapOfStringAny = nil
 
@@ -783,10 +731,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.MonadLogSettingsConfig)
 	}
 
-	if src.ObjectStorageInputSettingsConfig != nil {
-		return json.Marshal(&src.ObjectStorageInputSettingsConfig)
-	}
-
 	if src.PaloAltoDataSecurityAlertsSettingsConfig != nil {
 		return json.Marshal(&src.PaloAltoDataSecurityAlertsSettingsConfig)
 	}
@@ -805,10 +749,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.TinesEventsLogsSettingsConfig != nil {
 		return json.Marshal(&src.TinesEventsLogsSettingsConfig)
-	}
-
-	if src.VoltioAuditLogsSettingsConfig != nil {
-		return json.Marshal(&src.VoltioAuditLogsSettingsConfig)
 	}
 
 	if src.VulnerabilityFindingsSettingsConfig != nil {
@@ -895,10 +835,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.MonadLogSettingsConfig
 	}
 
-	if obj.ObjectStorageInputSettingsConfig != nil {
-		return obj.ObjectStorageInputSettingsConfig
-	}
-
 	if obj.PaloAltoDataSecurityAlertsSettingsConfig != nil {
 		return obj.PaloAltoDataSecurityAlertsSettingsConfig
 	}
@@ -917,10 +853,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 
 	if obj.TinesEventsLogsSettingsConfig != nil {
 		return obj.TinesEventsLogsSettingsConfig
-	}
-
-	if obj.VoltioAuditLogsSettingsConfig != nil {
-		return obj.VoltioAuditLogsSettingsConfig
 	}
 
 	if obj.VulnerabilityFindingsSettingsConfig != nil {
@@ -1005,10 +937,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 		return *obj.MonadLogSettingsConfig
 	}
 
-	if obj.ObjectStorageInputSettingsConfig != nil {
-		return *obj.ObjectStorageInputSettingsConfig
-	}
-
 	if obj.PaloAltoDataSecurityAlertsSettingsConfig != nil {
 		return *obj.PaloAltoDataSecurityAlertsSettingsConfig
 	}
@@ -1027,10 +955,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.TinesEventsLogsSettingsConfig != nil {
 		return *obj.TinesEventsLogsSettingsConfig
-	}
-
-	if obj.VoltioAuditLogsSettingsConfig != nil {
-		return *obj.VoltioAuditLogsSettingsConfig
 	}
 
 	if obj.VulnerabilityFindingsSettingsConfig != nil {

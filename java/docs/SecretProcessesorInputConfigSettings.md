@@ -22,14 +22,14 @@
 |**resourceUri** | **String** | The URI of the resource |  [optional] |
 |**subscriptionId** | **String** | The Azure subscription ID where the virtual network and storage account are located |  [optional] |
 |**accountUrl** | **String** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. |  [optional] |
-|**compression** | [**CompressionEnum**](#CompressionEnum) | Compression format of the objects |  |
+|**compression** | **String** | Compression format of the Google Cloud Storage objects. |  |
 |**container** | **String** | A container organizes a set of blobs, similar to a directory in a file system. |  [optional] |
-|**format** | [**FormatEnum**](#FormatEnum) | File format of the objects |  |
-|**partitionFormat** | [**PartitionFormatEnum**](#PartitionFormatEnum) | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). |  |
+|**format** | **String** | The format of the files in the bucket, e.g., \&quot;json\&quot;, \&quot;csv\&quot;, etc. |  |
+|**partitionFormat** | **String** | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). |  |
 |**partitionFormatTemplate** | **String** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. |  [optional] |
-|**prefix** | **String** | Prefix that leads to the start of the expected partition. For example: \&quot;/foobar/year&#x3D;2024/month&#x3D;01/day&#x3D;01/\&quot;. The prefix is &#x60;foobar&#x60;. |  [optional] |
+|**prefix** | **String** | The prefix to use when reading from the bucket. This is used to filter objects in the bucket. |  [optional] |
 |**recordLocation** | **String** | JSONPath location of the records array in the GraphQL response |  [optional] |
-|**region** | **String** | Optional region for the object storage service. This is often required for services like AWS S3. |  [optional] |
+|**region** | **String** | The Azure region where the virtual network is located |  [optional] |
 |**storageAccountUrl** | **String** | The Azure storage account URL where flow logs are stored |  [optional] |
 |**virtualNetworkName** | **String** | The name of the virtual network for which flow logs are being collected |  [optional] |
 |**hostname** | **String** | The Brinqa environment hostname (e.g., \&quot;ssb.brinqa.net\&quot;) |  [optional] |
@@ -64,18 +64,13 @@
 |**query** | **String** | The query to run against the Log Analytics workspace |  |
 |**workspaceId** | **String** | The workspace ID of the Log Analytics workspace |  |
 |**logType** | **String** |  |  [optional] |
-|**bucket** | **String** | Name of the storage bucket |  |
-|**endpoint** | **String** | Endpoint URL for the object storage service (e.g., https://minio.example.com, https://s3.amazonaws.com) |  |
-|**skipSslVerification** | **Boolean** | Skip SSL verification for self-signed certificates |  [optional] |
-|**usePathStyle** | **Boolean** | Whether to use path-style URLs (bucket.endpoint.com/object vs endpoint.com/bucket/object). Most S3-compatible services require this to be true. |  [optional] |
-|**baseUrl** | **String** | Base URL of your Volt.io API instance (e.g., https://api.volt.io) |  |
+|**baseUrl** | **String** | The base URL of your GraphQL endpoint including the path |  |
 |**rate** | **Integer** | The rate at which to generate records (between 1 and 1000) per second |  [optional] |
 |**recordType** | **String** | The type of record to generate |  [optional] |
 |**customTemplate** | **String** | A custom template using the functions we provide to generate demo data |  [optional] |
 |**storyId** | **String** | Filter by the given story. |  [optional] |
 |**teamId** | **String** | Filter by the given team. |  [optional] |
 |**tenantUrl** | **String** | Unique URL for your Tines instance |  |
-|**customerId** | **String** | Optional: Filter audit logs by specific customer ID |  [optional] |
 |**assetStatus** | **List&lt;WizAssetStatus&gt;** | Asset status types for Wiz. Ex: &#39;ACTIVE&#39;, &#39;INACTIVE&#39;. |  [optional] |
 |**assetTypes** | **List&lt;WizAssetType&gt;** | Asset types for Wiz. Ex: &#39;VIRTUAL_MACHINE&#39;, &#39;CONTAINER&#39;, etc. |  |
 |**detectionMethod** | **List&lt;WizDetectionMethod&gt;** | Detection method types for Wiz. Ex: &#39;AGENT&#39;, &#39;CLOUD&#39;, &#39;AGENT_CLOUD&#39;. |  [optional] |
@@ -89,36 +84,6 @@
 |---- | -----|
 | KUBE_AUDIT_ADMIN | &quot;kube-audit-admin&quot; |
 | KUBE_AUDIT | &quot;kube-audit&quot; |
-
-
-
-## Enum: CompressionEnum
-
-| Name | Value |
-|---- | -----|
-| AUTO | &quot;auto&quot; |
-| GZIP | &quot;gzip&quot; |
-| NONE | &quot;none&quot; |
-
-
-
-## Enum: FormatEnum
-
-| Name | Value |
-|---- | -----|
-| JSON | &quot;json&quot; |
-| JSONL | &quot;jsonl&quot; |
-| WSV | &quot;wsv&quot; |
-
-
-
-## Enum: PartitionFormatEnum
-
-| Name | Value |
-|---- | -----|
-| FLAT_HIVE_COMPLIANT | &quot;flat hive compliant&quot; |
-| HIVE_COMPLIANT | &quot;hive compliant&quot; |
-| SIMPLE_DATE | &quot;simple date&quot; |
 
 
 

@@ -317,8 +317,6 @@ import { MutateValueWhereKeyEqAndValueEqArgumentsConfig } from '../models/Mutate
 import { MutateValueWhereKeyEqArgumentsConfig } from '../models/MutateValueWhereKeyEqArgumentsConfig';
 import { NextGenSiemSecretsConfig } from '../models/NextGenSiemSecretsConfig';
 import { NextGenSiemSettingsConfig } from '../models/NextGenSiemSettingsConfig';
-import { ObjectStorageInputSecretsConfig } from '../models/ObjectStorageInputSecretsConfig';
-import { ObjectStorageInputSettingsConfig } from '../models/ObjectStorageInputSettingsConfig';
 import { ObjectStorageSecretsConfig } from '../models/ObjectStorageSecretsConfig';
 import { ObjectStorageSettingsConfig } from '../models/ObjectStorageSettingsConfig';
 import { OpensearchAuthMode } from '../models/OpensearchAuthMode';
@@ -547,8 +545,6 @@ import { UpdateRoleRequest } from '../models/UpdateRoleRequest';
 import { UpdateTagRequest } from '../models/UpdateTagRequest';
 import { UtcTimestampArgumentsConfig } from '../models/UtcTimestampArgumentsConfig';
 import { UtcTimestampTimestampFormat } from '../models/UtcTimestampTimestampFormat';
-import { VoltioAuditLogsSecretsConfig } from '../models/VoltioAuditLogsSecretsConfig';
-import { VoltioAuditLogsSettingsConfig } from '../models/VoltioAuditLogsSettingsConfig';
 import { VulnerabilityFindingsSecretsConfig } from '../models/VulnerabilityFindingsSecretsConfig';
 import { VulnerabilityFindingsSettingsConfig } from '../models/VulnerabilityFindingsSettingsConfig';
 import { WazuhSecretsConfig } from '../models/WazuhSecretsConfig';
