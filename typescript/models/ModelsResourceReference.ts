@@ -14,7 +14,7 @@ import { HttpFile } from '../http/http';
 
 export class ModelsResourceReference {
     /**
-    * e.g., pipeline ID if resource is a node
+    * e.g., pipeline ID if resource is a node or edge
     */
     'parentId'?: string;
     /**
@@ -31,7 +31,7 @@ export class ModelsResourceReference {
     */
     'resourceName'?: string;
     /**
-    * \"pipeline\", \"node\", \"organization\"
+    * \"pipeline\", \"node\", \"edge\", \"organization\"
     */
     'resourceType'?: string;
 

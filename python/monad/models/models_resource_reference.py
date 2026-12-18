@@ -28,12 +28,12 @@ class ModelsResourceReference(BaseModel):
     """
     ModelsResourceReference
     """ # noqa: E501
-    parent_id: Optional[StrictStr] = Field(default=None, description="e.g., pipeline ID if resource is a node")
+    parent_id: Optional[StrictStr] = Field(default=None, description="e.g., pipeline ID if resource is a node or edge")
     parent_name: Optional[StrictStr] = Field(default=None, description="Human-readable name for ParentID")
     parent_type: Optional[StrictStr] = Field(default=None, description="For hierarchical resources")
     resource_id: Optional[StrictStr] = None
     resource_name: Optional[StrictStr] = Field(default=None, description="Human-readable name for ResourceID; omitted when unresolved")
-    resource_type: Optional[StrictStr] = Field(default=None, description="\"pipeline\", \"node\", \"organization\"")
+    resource_type: Optional[StrictStr] = Field(default=None, description="\"pipeline\", \"node\", \"edge\", \"organization\"")
     __properties: ClassVar[List[str]] = ["parent_id", "parent_name", "parent_type", "resource_id", "resource_name", "resource_type"]
 
     model_config = ConfigDict(

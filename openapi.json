@@ -5540,7 +5540,7 @@
             "models.ResourceReference": {
                 "properties": {
                     "parent_id": {
-                        "description": "e.g., pipeline ID if resource is a node",
+                        "description": "e.g., pipeline ID if resource is a node or edge",
                         "type": "string"
                     },
                     "parent_name": {
@@ -5559,7 +5559,7 @@
                         "type": "string"
                     },
                     "resource_type": {
-                        "description": "\"pipeline\", \"node\", \"organization\"",
+                        "description": "\"pipeline\", \"node\", \"edge\", \"organization\"",
                         "type": "string"
                     }
                 },

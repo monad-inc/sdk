@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ParentId** | Pointer to **string** | e.g., pipeline ID if resource is a node | [optional] 
+**ParentId** | Pointer to **string** | e.g., pipeline ID if resource is a node or edge | [optional] 
 **ParentName** | Pointer to **string** | Human-readable name for ParentID | [optional] 
 **ParentType** | Pointer to **string** | For hierarchical resources | [optional] 
 **ResourceId** | Pointer to **string** |  | [optional] 
 **ResourceName** | Pointer to **string** | Human-readable name for ResourceID; omitted when unresolved | [optional] 
-**ResourceType** | Pointer to **string** | \&quot;pipeline\&quot;, \&quot;node\&quot;, \&quot;organization\&quot; | [optional] 
+**ResourceType** | Pointer to **string** | \&quot;pipeline\&quot;, \&quot;node\&quot;, \&quot;edge\&quot;, \&quot;organization\&quot; | [optional] 
 
 ## Methods
 

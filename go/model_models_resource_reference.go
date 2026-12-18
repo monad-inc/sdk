@@ -20,7 +20,7 @@ var _ MappedNullable = &ModelsResourceReference{}
 
 // ModelsResourceReference struct for ModelsResourceReference
 type ModelsResourceReference struct {
-	// e.g., pipeline ID if resource is a node
+	// e.g., pipeline ID if resource is a node or edge
 	ParentId *string `json:"parent_id,omitempty"`
 	// Human-readable name for ParentID
 	ParentName *string `json:"parent_name,omitempty"`
@@ -29,7 +29,7 @@ type ModelsResourceReference struct {
 	ResourceId *string `json:"resource_id,omitempty"`
 	// Human-readable name for ResourceID; omitted when unresolved
 	ResourceName *string `json:"resource_name,omitempty"`
-	// \"pipeline\", \"node\", \"organization\"
+	// \"pipeline\", \"node\", \"edge\", \"organization\"
 	ResourceType *string `json:"resource_type,omitempty"`
 }
 

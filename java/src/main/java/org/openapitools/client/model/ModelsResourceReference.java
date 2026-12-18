@@ -89,7 +89,7 @@ public class ModelsResourceReference {
   }
 
   /**
-   * e.g., pipeline ID if resource is a node
+   * e.g., pipeline ID if resource is a node or edge
    * @return parentId
    */
   @javax.annotation.Nullable
@@ -184,7 +184,7 @@ public class ModelsResourceReference {
   }
 
   /**
-   * \&quot;pipeline\&quot;, \&quot;node\&quot;, \&quot;organization\&quot;
+   * \&quot;pipeline\&quot;, \&quot;node\&quot;, \&quot;edge\&quot;, \&quot;organization\&quot;
    * @return resourceType
    */
   @javax.annotation.Nullable
