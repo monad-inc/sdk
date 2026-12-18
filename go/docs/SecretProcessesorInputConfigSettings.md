@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 **ResourceUri** | Pointer to **string** | The URI of the resource | [optional] 
 **SubscriptionId** | Pointer to **string** | The Azure subscription ID where the virtual network and storage account are located | [optional] 
 **AccountUrl** | Pointer to **string** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. | [optional] 
-**Compression** | **string** | Compression format of the Google Cloud Storage objects. | 
+**Compression** | Pointer to **string** | The compression format of objects in the Azure container | [optional] 
 **Container** | Pointer to **string** | A container organizes a set of blobs, similar to a directory in a file system. | [optional] 
-**Format** | **string** | The format of the files in the bucket, e.g., \&quot;json\&quot;, \&quot;csv\&quot;, etc. | 
-**PartitionFormat** | **string** | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). | 
+**Format** | Pointer to **string** | File format of the Blob storage objects in Azure. | [optional] 
+**PartitionFormat** | Pointer to **string** | Partition format of your Azure container. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), simple date (&#39;2024/01/01&#39;), or custom (specify your own template in PartitionFormatTemplate). | [optional] 
 **PartitionFormatTemplate** | Pointer to **string** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. | [optional] 
-**Prefix** | Pointer to **string** | The prefix to use when reading from the bucket. This is used to filter objects in the bucket. | [optional] 
+**Prefix** | Pointer to **string** | An optional prefix for Azure object keys to organize data within the container | [optional] 
 **RecordLocation** | Pointer to **string** | JSONPath location of the records array in the GraphQL response | [optional] 
 **Region** | Pointer to **string** | The Azure region where the virtual network is located | [optional] 
 **StorageAccountUrl** | Pointer to **string** | The Azure storage account URL where flow logs are stored | [optional] 
@@ -52,9 +52,6 @@ Name | Type | Description | Notes
 **AuthConfig** | Pointer to [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
 **Scope** | Pointer to [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  | [optional] 
 **WebhookSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**BucketName** | **string** | The name of the Google Cloud Storage bucket to use | 
-**Cron** | Pointer to **string** | Optional cron schedule to control polling cadence. Blank keeps the default continuous polling. | [optional] 
-**ProjectId** | **string** | The Google Cloud project ID to use | 
 **AuthType** | Pointer to **string** | Authentication type (service_account or oauth) | [optional] 
 **Email** | Pointer to **string** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
 **IngestionDelay** | Pointer to **int32** | The ingestion delay in seconds for the data source | [optional] 
@@ -77,7 +74,7 @@ Name | Type | Description | Notes
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, compression string, format string, partitionFormat string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, bucketName string, projectId string, query string, workspaceId string, baseUrl string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, query string, workspaceId string, baseUrl string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -466,6 +463,11 @@ and a boolean to check if the value has been set.
 
 SetCompression sets Compression field to given value.
 
+### HasCompression
+
+`func (o *SecretProcessesorInputConfigSettings) HasCompression() bool`
+
+HasCompression returns a boolean if a field has been set.
 
 ### GetContainer
 
@@ -511,6 +513,11 @@ and a boolean to check if the value has been set.
 
 SetFormat sets Format field to given value.
 
+### HasFormat
+
+`func (o *SecretProcessesorInputConfigSettings) HasFormat() bool`
+
+HasFormat returns a boolean if a field has been set.
 
 ### GetPartitionFormat
 
@@ -531,6 +538,11 @@ and a boolean to check if the value has been set.
 
 SetPartitionFormat sets PartitionFormat field to given value.
 
+### HasPartitionFormat
+
+`func (o *SecretProcessesorInputConfigSettings) HasPartitionFormat() bool`
+
+HasPartitionFormat returns a boolean if a field has been set.
 
 ### GetPartitionFormatTemplate
 
@@ -1225,71 +1237,6 @@ and a boolean to check if the value has been set.
 `func (o *SecretProcessesorInputConfigSettings) SetWebhookSecret(v ModelsSecret)`
 
 SetWebhookSecret sets WebhookSecret field to given value.
-
-
-### GetBucketName
-
-`func (o *SecretProcessesorInputConfigSettings) GetBucketName() string`
-
-GetBucketName returns the BucketName field if non-nil, zero value otherwise.
-
-### GetBucketNameOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetBucketNameOk() (*string, bool)`
-
-GetBucketNameOk returns a tuple with the BucketName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBucketName
-
-`func (o *SecretProcessesorInputConfigSettings) SetBucketName(v string)`
-
-SetBucketName sets BucketName field to given value.
-
-
-### GetCron
-
-`func (o *SecretProcessesorInputConfigSettings) GetCron() string`
-
-GetCron returns the Cron field if non-nil, zero value otherwise.
-
-### GetCronOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetCronOk() (*string, bool)`
-
-GetCronOk returns a tuple with the Cron field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCron
-
-`func (o *SecretProcessesorInputConfigSettings) SetCron(v string)`
-
-SetCron sets Cron field to given value.
-
-### HasCron
-
-`func (o *SecretProcessesorInputConfigSettings) HasCron() bool`
-
-HasCron returns a boolean if a field has been set.
-
-### GetProjectId
-
-`func (o *SecretProcessesorInputConfigSettings) GetProjectId() string`
-
-GetProjectId returns the ProjectId field if non-nil, zero value otherwise.
-
-### GetProjectIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetProjectIdOk() (*string, bool)`
-
-GetProjectIdOk returns a tuple with the ProjectId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetProjectId
-
-`func (o *SecretProcessesorInputConfigSettings) SetProjectId(v string)`
-
-SetProjectId sets ProjectId field to given value.
 
 
 ### GetAuthType

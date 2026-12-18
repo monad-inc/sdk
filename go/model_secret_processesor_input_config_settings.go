@@ -32,7 +32,6 @@ type SecretProcessesorInputConfigSettings struct {
 	CortexXsoarManagementLogsSettingsConfig *CortexXsoarManagementLogsSettingsConfig
 	FullScansSettingsConfig *FullScansSettingsConfig
 	GithubActionsWorkflowLogsWebhookSettingsConfig *GithubActionsWorkflowLogsWebhookSettingsConfig
-	GoogleCloudStorageSettingsConfig *GoogleCloudStorageSettingsConfig
 	GoogleWorkspaceSettingsConfig *GoogleWorkspaceSettingsConfig
 	LogAnalyticsQuerySettingsConfig *LogAnalyticsQuerySettingsConfig
 	MonadLogSettingsConfig *MonadLogSettingsConfig
@@ -133,13 +132,6 @@ func FullScansSettingsConfigAsSecretProcessesorInputConfigSettings(v *FullScansS
 func GithubActionsWorkflowLogsWebhookSettingsConfigAsSecretProcessesorInputConfigSettings(v *GithubActionsWorkflowLogsWebhookSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		GithubActionsWorkflowLogsWebhookSettingsConfig: v,
-	}
-}
-
-// GoogleCloudStorageSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns GoogleCloudStorageSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func GoogleCloudStorageSettingsConfigAsSecretProcessesorInputConfigSettings(v *GoogleCloudStorageSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		GoogleCloudStorageSettingsConfig: v,
 	}
 }
 
@@ -439,23 +431,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.GithubActionsWorkflowLogsWebhookSettingsConfig = nil
 	}
 
-	// try to unmarshal data into GoogleCloudStorageSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.GoogleCloudStorageSettingsConfig)
-	if err == nil {
-		jsonGoogleCloudStorageSettingsConfig, _ := json.Marshal(dst.GoogleCloudStorageSettingsConfig)
-		if string(jsonGoogleCloudStorageSettingsConfig) == "{}" { // empty struct
-			dst.GoogleCloudStorageSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.GoogleCloudStorageSettingsConfig); err != nil {
-				dst.GoogleCloudStorageSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.GoogleCloudStorageSettingsConfig = nil
-	}
-
 	// try to unmarshal data into GoogleWorkspaceSettingsConfig
 	err = newStrictDecoder(data).Decode(&dst.GoogleWorkspaceSettingsConfig)
 	if err == nil {
@@ -641,7 +616,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.CortexXsoarManagementLogsSettingsConfig = nil
 		dst.FullScansSettingsConfig = nil
 		dst.GithubActionsWorkflowLogsWebhookSettingsConfig = nil
-		dst.GoogleCloudStorageSettingsConfig = nil
 		dst.GoogleWorkspaceSettingsConfig = nil
 		dst.LogAnalyticsQuerySettingsConfig = nil
 		dst.MonadLogSettingsConfig = nil
@@ -713,10 +687,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.GithubActionsWorkflowLogsWebhookSettingsConfig != nil {
 		return json.Marshal(&src.GithubActionsWorkflowLogsWebhookSettingsConfig)
-	}
-
-	if src.GoogleCloudStorageSettingsConfig != nil {
-		return json.Marshal(&src.GoogleCloudStorageSettingsConfig)
 	}
 
 	if src.GoogleWorkspaceSettingsConfig != nil {
@@ -819,10 +789,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.GithubActionsWorkflowLogsWebhookSettingsConfig
 	}
 
-	if obj.GoogleCloudStorageSettingsConfig != nil {
-		return obj.GoogleCloudStorageSettingsConfig
-	}
-
 	if obj.GoogleWorkspaceSettingsConfig != nil {
 		return obj.GoogleWorkspaceSettingsConfig
 	}
@@ -919,10 +885,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.GithubActionsWorkflowLogsWebhookSettingsConfig != nil {
 		return *obj.GithubActionsWorkflowLogsWebhookSettingsConfig
-	}
-
-	if obj.GoogleCloudStorageSettingsConfig != nil {
-		return *obj.GoogleCloudStorageSettingsConfig
 	}
 
 	if obj.GoogleWorkspaceSettingsConfig != nil {

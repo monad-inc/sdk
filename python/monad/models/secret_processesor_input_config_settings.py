@@ -31,7 +31,6 @@ from monad.models.cloud_resource_inventory_settings_config import CloudResourceI
 from monad.models.cortex_xsoar_management_logs_settings_config import CortexXsoarManagementLogsSettingsConfig
 from monad.models.full_scans_settings_config import FullScansSettingsConfig
 from monad.models.github_actions_workflow_logs_webhook_settings_config import GithubActionsWorkflowLogsWebhookSettingsConfig
-from monad.models.google_cloud_storage_settings_config import GoogleCloudStorageSettingsConfig
 from monad.models.google_workspace_settings_config import GoogleWorkspaceSettingsConfig
 from monad.models.log_analytics_query_settings_config import LogAnalyticsQuerySettingsConfig
 from monad.models.monad_log_settings_config import MonadLogSettingsConfig
@@ -45,7 +44,7 @@ from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-SECRETPROCESSESORINPUTCONFIGSETTINGS_ONE_OF_SCHEMAS = ["AksAuditLogsSettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "BrinqaAuditLogsSettingsConfig", "BuildkiteGraphqlInputSettingsConfig", "CatoNetworksEventsSettingsConfig", "CisaUserSettingsConfig", "CloudConfigurationFindingsSettingsConfig", "CloudResourceInventorySettingsConfig", "CortexXsoarManagementLogsSettingsConfig", "Dict[str, object]", "FullScansSettingsConfig", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleCloudStorageSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "PaloAltoDataSecurityAlertsSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TaniumGraphqlInputSettingsConfig", "TinesEventsLogsSettingsConfig", "VulnerabilityFindingsSettingsConfig"]
+SECRETPROCESSESORINPUTCONFIGSETTINGS_ONE_OF_SCHEMAS = ["AksAuditLogsSettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "BrinqaAuditLogsSettingsConfig", "BuildkiteGraphqlInputSettingsConfig", "CatoNetworksEventsSettingsConfig", "CisaUserSettingsConfig", "CloudConfigurationFindingsSettingsConfig", "CloudResourceInventorySettingsConfig", "CortexXsoarManagementLogsSettingsConfig", "Dict[str, object]", "FullScansSettingsConfig", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "PaloAltoDataSecurityAlertsSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TaniumGraphqlInputSettingsConfig", "TinesEventsLogsSettingsConfig", "VulnerabilityFindingsSettingsConfig"]
 
 class SecretProcessesorInputConfigSettings(BaseModel):
     """
@@ -77,30 +76,28 @@ class SecretProcessesorInputConfigSettings(BaseModel):
     oneof_schema_12_validator: Optional[FullScansSettingsConfig] = None
     # data type: GithubActionsWorkflowLogsWebhookSettingsConfig
     oneof_schema_13_validator: Optional[GithubActionsWorkflowLogsWebhookSettingsConfig] = None
-    # data type: GoogleCloudStorageSettingsConfig
-    oneof_schema_14_validator: Optional[GoogleCloudStorageSettingsConfig] = None
     # data type: GoogleWorkspaceSettingsConfig
-    oneof_schema_15_validator: Optional[GoogleWorkspaceSettingsConfig] = None
+    oneof_schema_14_validator: Optional[GoogleWorkspaceSettingsConfig] = None
     # data type: LogAnalyticsQuerySettingsConfig
-    oneof_schema_16_validator: Optional[LogAnalyticsQuerySettingsConfig] = None
+    oneof_schema_15_validator: Optional[LogAnalyticsQuerySettingsConfig] = None
     # data type: Dict[str, object]
-    oneof_schema_17_validator: Optional[Dict[str, Any]] = None
+    oneof_schema_16_validator: Optional[Dict[str, Any]] = None
     # data type: MonadLogSettingsConfig
-    oneof_schema_18_validator: Optional[MonadLogSettingsConfig] = None
+    oneof_schema_17_validator: Optional[MonadLogSettingsConfig] = None
     # data type: PaloAltoDataSecurityAlertsSettingsConfig
-    oneof_schema_19_validator: Optional[PaloAltoDataSecurityAlertsSettingsConfig] = None
+    oneof_schema_18_validator: Optional[PaloAltoDataSecurityAlertsSettingsConfig] = None
     # data type: SyntheticDataSettingsConfig
-    oneof_schema_20_validator: Optional[SyntheticDataSettingsConfig] = None
+    oneof_schema_19_validator: Optional[SyntheticDataSettingsConfig] = None
     # data type: SyntheticDataCustomSettingsConfig
-    oneof_schema_21_validator: Optional[SyntheticDataCustomSettingsConfig] = None
+    oneof_schema_20_validator: Optional[SyntheticDataCustomSettingsConfig] = None
     # data type: TaniumGraphqlInputSettingsConfig
-    oneof_schema_22_validator: Optional[TaniumGraphqlInputSettingsConfig] = None
+    oneof_schema_21_validator: Optional[TaniumGraphqlInputSettingsConfig] = None
     # data type: TinesEventsLogsSettingsConfig
-    oneof_schema_23_validator: Optional[TinesEventsLogsSettingsConfig] = None
+    oneof_schema_22_validator: Optional[TinesEventsLogsSettingsConfig] = None
     # data type: VulnerabilityFindingsSettingsConfig
-    oneof_schema_24_validator: Optional[VulnerabilityFindingsSettingsConfig] = None
-    actual_instance: Optional[Union[AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig]] = None
-    one_of_schemas: Set[str] = { "AksAuditLogsSettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "BrinqaAuditLogsSettingsConfig", "BuildkiteGraphqlInputSettingsConfig", "CatoNetworksEventsSettingsConfig", "CisaUserSettingsConfig", "CloudConfigurationFindingsSettingsConfig", "CloudResourceInventorySettingsConfig", "CortexXsoarManagementLogsSettingsConfig", "Dict[str, object]", "FullScansSettingsConfig", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleCloudStorageSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "PaloAltoDataSecurityAlertsSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TaniumGraphqlInputSettingsConfig", "TinesEventsLogsSettingsConfig", "VulnerabilityFindingsSettingsConfig" }
+    oneof_schema_23_validator: Optional[VulnerabilityFindingsSettingsConfig] = None
+    actual_instance: Optional[Union[AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig]] = None
+    one_of_schemas: Set[str] = { "AksAuditLogsSettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "BrinqaAuditLogsSettingsConfig", "BuildkiteGraphqlInputSettingsConfig", "CatoNetworksEventsSettingsConfig", "CisaUserSettingsConfig", "CloudConfigurationFindingsSettingsConfig", "CloudResourceInventorySettingsConfig", "CortexXsoarManagementLogsSettingsConfig", "Dict[str, object]", "FullScansSettingsConfig", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "PaloAltoDataSecurityAlertsSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TaniumGraphqlInputSettingsConfig", "TinesEventsLogsSettingsConfig", "VulnerabilityFindingsSettingsConfig" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -188,11 +185,6 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `GithubActionsWorkflowLogsWebhookSettingsConfig`")
         else:
             match += 1
-        # validate data type: GoogleCloudStorageSettingsConfig
-        if not isinstance(v, GoogleCloudStorageSettingsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `GoogleCloudStorageSettingsConfig`")
-        else:
-            match += 1
         # validate data type: GoogleWorkspaceSettingsConfig
         if not isinstance(v, GoogleWorkspaceSettingsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `GoogleWorkspaceSettingsConfig`")
@@ -205,7 +197,7 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             match += 1
         # validate data type: Dict[str, object]
         try:
-            instance.oneof_schema_17_validator = v
+            instance.oneof_schema_16_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -246,10 +238,10 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -342,12 +334,6 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into GoogleCloudStorageSettingsConfig
-        try:
-            instance.actual_instance = GoogleCloudStorageSettingsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
         # deserialize data into GoogleWorkspaceSettingsConfig
         try:
             instance.actual_instance = GoogleWorkspaceSettingsConfig.from_json(json_str)
@@ -363,9 +349,9 @@ class SecretProcessesorInputConfigSettings(BaseModel):
         # deserialize data into Dict[str, object]
         try:
             # validation
-            instance.oneof_schema_17_validator = json.loads(json_str)
+            instance.oneof_schema_16_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_17_validator
+            instance.actual_instance = instance.oneof_schema_16_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -414,10 +400,10 @@ class SecretProcessesorInputConfigSettings(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -431,7 +417,7 @@ class SecretProcessesorInputConfigSettings(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleCloudStorageSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudResourceInventorySettingsConfig, CortexXsoarManagementLogsSettingsConfig, Dict[str, object], FullScansSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TaniumGraphqlInputSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

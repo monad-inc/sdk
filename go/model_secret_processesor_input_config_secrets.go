@@ -29,7 +29,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	CloudResourceInventorySecretsConfig *CloudResourceInventorySecretsConfig
 	CortexXsoarManagementLogsSecretsConfig *CortexXsoarManagementLogsSecretsConfig
 	FullScansSecretsConfig *FullScansSecretsConfig
-	GoogleCloudStorageSecretsConfig *GoogleCloudStorageSecretsConfig
 	GoogleWorkspaceSecretsConfig *GoogleWorkspaceSecretsConfig
 	LogAnalyticsQuerySecretsConfig *LogAnalyticsQuerySecretsConfig
 	PaloAltoDataSecurityAlertsSecretsConfig *PaloAltoDataSecurityAlertsSecretsConfig
@@ -106,13 +105,6 @@ func CortexXsoarManagementLogsSecretsConfigAsSecretProcessesorInputConfigSecrets
 func FullScansSecretsConfigAsSecretProcessesorInputConfigSecrets(v *FullScansSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		FullScansSecretsConfig: v,
-	}
-}
-
-// GoogleCloudStorageSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns GoogleCloudStorageSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func GoogleCloudStorageSecretsConfigAsSecretProcessesorInputConfigSecrets(v *GoogleCloudStorageSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		GoogleCloudStorageSecretsConfig: v,
 	}
 }
 
@@ -340,23 +332,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.FullScansSecretsConfig = nil
 	}
 
-	// try to unmarshal data into GoogleCloudStorageSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.GoogleCloudStorageSecretsConfig)
-	if err == nil {
-		jsonGoogleCloudStorageSecretsConfig, _ := json.Marshal(dst.GoogleCloudStorageSecretsConfig)
-		if string(jsonGoogleCloudStorageSecretsConfig) == "{}" { // empty struct
-			dst.GoogleCloudStorageSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.GoogleCloudStorageSecretsConfig); err != nil {
-				dst.GoogleCloudStorageSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.GoogleCloudStorageSecretsConfig = nil
-	}
-
 	// try to unmarshal data into GoogleWorkspaceSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.GoogleWorkspaceSecretsConfig)
 	if err == nil {
@@ -488,7 +463,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.CloudResourceInventorySecretsConfig = nil
 		dst.CortexXsoarManagementLogsSecretsConfig = nil
 		dst.FullScansSecretsConfig = nil
-		dst.GoogleCloudStorageSecretsConfig = nil
 		dst.GoogleWorkspaceSecretsConfig = nil
 		dst.LogAnalyticsQuerySecretsConfig = nil
 		dst.PaloAltoDataSecurityAlertsSecretsConfig = nil
@@ -545,10 +519,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.FullScansSecretsConfig != nil {
 		return json.Marshal(&src.FullScansSecretsConfig)
-	}
-
-	if src.GoogleCloudStorageSecretsConfig != nil {
-		return json.Marshal(&src.GoogleCloudStorageSecretsConfig)
 	}
 
 	if src.GoogleWorkspaceSecretsConfig != nil {
@@ -627,10 +597,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.FullScansSecretsConfig
 	}
 
-	if obj.GoogleCloudStorageSecretsConfig != nil {
-		return obj.GoogleCloudStorageSecretsConfig
-	}
-
 	if obj.GoogleWorkspaceSecretsConfig != nil {
 		return obj.GoogleWorkspaceSecretsConfig
 	}
@@ -703,10 +669,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.FullScansSecretsConfig != nil {
 		return *obj.FullScansSecretsConfig
-	}
-
-	if obj.GoogleCloudStorageSecretsConfig != nil {
-		return *obj.GoogleCloudStorageSecretsConfig
 	}
 
 	if obj.GoogleWorkspaceSecretsConfig != nil {

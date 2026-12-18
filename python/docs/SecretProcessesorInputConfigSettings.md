@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 **resource_uri** | **str** | The URI of the resource | [optional] 
 **subscription_id** | **str** | The Azure subscription ID where the virtual network and storage account are located | [optional] 
 **account_url** | **str** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. | [optional] 
-**compression** | **str** | Compression format of the Google Cloud Storage objects. | 
+**compression** | **str** | The compression format of objects in the Azure container | [optional] 
 **container** | **str** | A container organizes a set of blobs, similar to a directory in a file system. | [optional] 
-**format** | **str** | The format of the files in the bucket, e.g., \&quot;json\&quot;, \&quot;csv\&quot;, etc. | 
-**partition_format** | **str** | Partition format of your bucket. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), or simple date (&#39;2024/01/01&#39;). | 
+**format** | **str** | File format of the Blob storage objects in Azure. | [optional] 
+**partition_format** | **str** | Partition format of your Azure container. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), simple date (&#39;2024/01/01&#39;), or custom (specify your own template in PartitionFormatTemplate). | [optional] 
 **partition_format_template** | **str** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. | [optional] 
-**prefix** | **str** | The prefix to use when reading from the bucket. This is used to filter objects in the bucket. | [optional] 
+**prefix** | **str** | An optional prefix for Azure object keys to organize data within the container | [optional] 
 **record_location** | **str** | JSONPath location of the records array in the GraphQL response | [optional] 
 **region** | **str** | The Azure region where the virtual network is located | [optional] 
 **storage_account_url** | **str** | The Azure storage account URL where flow logs are stored | [optional] 
@@ -53,9 +53,6 @@ Name | Type | Description | Notes
 **auth_config** | [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
 **scope** | [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  | [optional] 
 **webhook_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**bucket_name** | **str** | The name of the Google Cloud Storage bucket to use | 
-**cron** | **str** | Optional cron schedule to control polling cadence. Blank keeps the default continuous polling. | [optional] 
-**project_id** | **str** | The Google Cloud project ID to use | 
 **auth_type** | **str** | Authentication type (service_account or oauth) | [optional] 
 **email** | **str** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
 **ingestion_delay** | **int** | The ingestion delay in seconds for the data source | [optional] 

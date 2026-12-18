@@ -212,8 +212,6 @@ __all__ = [
     "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig",
     "GoogleCloudStorageOutputSecretsConfig",
     "GoogleCloudStorageOutputSettingsConfig",
-    "GoogleCloudStorageSecretsConfig",
-    "GoogleCloudStorageSettingsConfig",
     "GoogleSecopsSettingsConfig",
     "GoogleWorkspaceSecretsConfig",
     "GoogleWorkspaceSettingsConfig",
@@ -828,8 +826,6 @@ from monad.models.github_actions_workflow_logs_webhook_settings_config import Gi
 from monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common_auth_config import GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig as GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
 from monad.models.google_cloud_storage_output_secrets_config import GoogleCloudStorageOutputSecretsConfig as GoogleCloudStorageOutputSecretsConfig
 from monad.models.google_cloud_storage_output_settings_config import GoogleCloudStorageOutputSettingsConfig as GoogleCloudStorageOutputSettingsConfig
-from monad.models.google_cloud_storage_secrets_config import GoogleCloudStorageSecretsConfig as GoogleCloudStorageSecretsConfig
-from monad.models.google_cloud_storage_settings_config import GoogleCloudStorageSettingsConfig as GoogleCloudStorageSettingsConfig
 from monad.models.google_secops_settings_config import GoogleSecopsSettingsConfig as GoogleSecopsSettingsConfig
 from monad.models.google_workspace_secrets_config import GoogleWorkspaceSecretsConfig as GoogleWorkspaceSecretsConfig
 from monad.models.google_workspace_settings_config import GoogleWorkspaceSettingsConfig as GoogleWorkspaceSettingsConfig

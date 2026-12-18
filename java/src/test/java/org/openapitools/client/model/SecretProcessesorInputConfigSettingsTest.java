@@ -39,7 +39,6 @@ import org.openapitools.client.model.FullScansSettingsConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookScopeConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookSettingsConfig;
 import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig;
-import org.openapitools.client.model.GoogleCloudStorageSettingsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSettingsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySettingsConfig;
 import org.openapitools.client.model.ModelsInputRateLimit;
@@ -459,30 +458,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void webhookSecretTest() {
         // TODO: test webhookSecret
-    }
-
-    /**
-     * Test the property 'bucketName'
-     */
-    @Test
-    public void bucketNameTest() {
-        // TODO: test bucketName
-    }
-
-    /**
-     * Test the property 'cron'
-     */
-    @Test
-    public void cronTest() {
-        // TODO: test cron
-    }
-
-    /**
-     * Test the property 'projectId'
-     */
-    @Test
-    public void projectIdTest() {
-        // TODO: test projectId
     }
 
     /**

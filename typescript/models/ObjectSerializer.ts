@@ -138,8 +138,6 @@ export * from '../models/GithubActionsWorkflowLogsWebhookSettingsConfig';
 export * from '../models/GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig';
 export * from '../models/GoogleCloudStorageOutputSecretsConfig';
 export * from '../models/GoogleCloudStorageOutputSettingsConfig';
-export * from '../models/GoogleCloudStorageSecretsConfig';
-export * from '../models/GoogleCloudStorageSettingsConfig';
 export * from '../models/GoogleSecopsSettingsConfig';
 export * from '../models/GoogleWorkspaceSecretsConfig';
 export * from '../models/GoogleWorkspaceSettingsConfig';
@@ -695,8 +693,6 @@ import { GithubActionsWorkflowLogsWebhookSettingsConfig } from '../models/Github
 import { GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig  , GithubComMonadIncInputsPkgInputsGithubCommonAuthConfigTypeEnum   } from '../models/GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig';
 import { GoogleCloudStorageOutputSecretsConfig } from '../models/GoogleCloudStorageOutputSecretsConfig';
 import { GoogleCloudStorageOutputSettingsConfig } from '../models/GoogleCloudStorageOutputSettingsConfig';
-import { GoogleCloudStorageSecretsConfig } from '../models/GoogleCloudStorageSecretsConfig';
-import { GoogleCloudStorageSettingsConfig } from '../models/GoogleCloudStorageSettingsConfig';
 import { GoogleSecopsSettingsConfig } from '../models/GoogleSecopsSettingsConfig';
 import { GoogleWorkspaceSecretsConfig } from '../models/GoogleWorkspaceSecretsConfig';
 import { GoogleWorkspaceSettingsConfig } from '../models/GoogleWorkspaceSettingsConfig';
@@ -1326,8 +1322,6 @@ let typeMap: {[index: string]: any} = {
     "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig": GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig,
     "GoogleCloudStorageOutputSecretsConfig": GoogleCloudStorageOutputSecretsConfig,
     "GoogleCloudStorageOutputSettingsConfig": GoogleCloudStorageOutputSettingsConfig,
-    "GoogleCloudStorageSecretsConfig": GoogleCloudStorageSecretsConfig,
-    "GoogleCloudStorageSettingsConfig": GoogleCloudStorageSettingsConfig,
     "GoogleSecopsSettingsConfig": GoogleSecopsSettingsConfig,
     "GoogleWorkspaceSecretsConfig": GoogleWorkspaceSecretsConfig,
     "GoogleWorkspaceSettingsConfig": GoogleWorkspaceSettingsConfig,

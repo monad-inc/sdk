@@ -528,8 +528,6 @@ Class | Method | HTTP request | Description
  - [GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig](docs/GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md)
  - [GoogleCloudStorageOutputSecretsConfig](docs/GoogleCloudStorageOutputSecretsConfig.md)
  - [GoogleCloudStorageOutputSettingsConfig](docs/GoogleCloudStorageOutputSettingsConfig.md)
- - [GoogleCloudStorageSecretsConfig](docs/GoogleCloudStorageSecretsConfig.md)
- - [GoogleCloudStorageSettingsConfig](docs/GoogleCloudStorageSettingsConfig.md)
  - [GoogleSecopsSettingsConfig](docs/GoogleSecopsSettingsConfig.md)
  - [GoogleWorkspaceSecretsConfig](docs/GoogleWorkspaceSecretsConfig.md)
  - [GoogleWorkspaceSettingsConfig](docs/GoogleWorkspaceSettingsConfig.md)

@@ -176,9 +176,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                         shared_with_me = True, ), 
                     updated_at = '', 
                     value = '', ),
-                bucket_name = '',
-                cron = '',
-                project_id = '',
                 auth_type = '',
                 email = '',
                 ingestion_delay = 56,
@@ -235,9 +232,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     value = '', ),
                 log_category = 'kube-audit-admin',
                 tenant_id = '',
-                compression = '',
-                format = '',
-                partition_format = '',
                 endpoint_url = '',
                 entity_type = [
                     'ACCESS_ROLE'
@@ -258,8 +252,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                         shared_with_me = True, ), 
                     updated_at = '', 
                     value = '', ),
-                bucket_name = '',
-                project_id = '',
                 query = '',
                 workspace_id = '',
                 base_url = '',

@@ -143,8 +143,6 @@ import { GithubActionsWorkflowLogsWebhookSettingsConfig } from '../models/Github
 import { GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig } from '../models/GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig';
 import { GoogleCloudStorageOutputSecretsConfig } from '../models/GoogleCloudStorageOutputSecretsConfig';
 import { GoogleCloudStorageOutputSettingsConfig } from '../models/GoogleCloudStorageOutputSettingsConfig';
-import { GoogleCloudStorageSecretsConfig } from '../models/GoogleCloudStorageSecretsConfig';
-import { GoogleCloudStorageSettingsConfig } from '../models/GoogleCloudStorageSettingsConfig';
 import { GoogleSecopsSettingsConfig } from '../models/GoogleSecopsSettingsConfig';
 import { GoogleWorkspaceSecretsConfig } from '../models/GoogleWorkspaceSecretsConfig';
 import { GoogleWorkspaceSettingsConfig } from '../models/GoogleWorkspaceSettingsConfig';
