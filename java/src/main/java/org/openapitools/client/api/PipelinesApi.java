@@ -32,13 +32,13 @@ import org.openapitools.client.model.ModelsPipeline;
 import org.openapitools.client.model.ModelsPipelineConfigV2;
 import org.openapitools.client.model.ModelsPipelineList;
 import org.openapitools.client.model.ModelsPipelineMetrics;
-import org.openapitools.client.model.ModelsPipelineNodeStatus;
 import org.openapitools.client.model.ModelsPipelinePurgeResponse;
 import org.openapitools.client.model.PipelinesStatus;
 import org.openapitools.client.model.ResponderErrorResponse;
 import org.openapitools.client.model.RoutesRetryQueueMessage;
 import org.openapitools.client.model.RoutesV2GetOrganizationSummaryResponse;
 import org.openapitools.client.model.RoutesV2MetricsResponse;
+import org.openapitools.client.model.RoutesV2PipelineNodeStatusResponse;
 import org.openapitools.client.model.RoutesV2PipelineWithStatus;
 import org.openapitools.client.model.RoutesV2SuccessResponse;
 import org.openapitools.client.model.RoutesV3SchemaHistoryEntryResponse;
@@ -2375,7 +2375,7 @@ public class PipelinesApi {
      * @param metrics Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure) (optional)
      * @param start ISO3339 start time, default 24 hours ago (optional)
      * @param end ISO3339 end time, default now (optional)
-     * @return ModelsPipelineNodeStatus
+     * @return RoutesV2PipelineNodeStatusResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2385,8 +2385,8 @@ public class PipelinesApi {
         <tr><td> 500 </td><td> Failed to get pipeline node status </td><td>  -  </td></tr>
      </table>
      */
-    public ModelsPipelineNodeStatus getPipelineNodeStatus(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String nodeId, @javax.annotation.Nullable List<String> metrics, @javax.annotation.Nullable String start, @javax.annotation.Nullable String end) throws ApiException {
-        ApiResponse<ModelsPipelineNodeStatus> localVarResp = getPipelineNodeStatusWithHttpInfo(organizationId, pipelineId, nodeId, metrics, start, end);
+    public RoutesV2PipelineNodeStatusResponse getPipelineNodeStatus(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String nodeId, @javax.annotation.Nullable List<String> metrics, @javax.annotation.Nullable String start, @javax.annotation.Nullable String end) throws ApiException {
+        ApiResponse<RoutesV2PipelineNodeStatusResponse> localVarResp = getPipelineNodeStatusWithHttpInfo(organizationId, pipelineId, nodeId, metrics, start, end);
         return localVarResp.getData();
     }
 
@@ -2399,7 +2399,7 @@ public class PipelinesApi {
      * @param metrics Metrics to retrieve (all|health|ingress_bytes|egress_bytes|ingress_records|egress_records|backpressure) (optional)
      * @param start ISO3339 start time, default 24 hours ago (optional)
      * @param end ISO3339 end time, default now (optional)
-     * @return ApiResponse&lt;ModelsPipelineNodeStatus&gt;
+     * @return ApiResponse&lt;RoutesV2PipelineNodeStatusResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2409,9 +2409,9 @@ public class PipelinesApi {
         <tr><td> 500 </td><td> Failed to get pipeline node status </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ModelsPipelineNodeStatus> getPipelineNodeStatusWithHttpInfo(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String nodeId, @javax.annotation.Nullable List<String> metrics, @javax.annotation.Nullable String start, @javax.annotation.Nullable String end) throws ApiException {
+    public ApiResponse<RoutesV2PipelineNodeStatusResponse> getPipelineNodeStatusWithHttpInfo(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String nodeId, @javax.annotation.Nullable List<String> metrics, @javax.annotation.Nullable String start, @javax.annotation.Nullable String end) throws ApiException {
         okhttp3.Call localVarCall = getPipelineNodeStatusValidateBeforeCall(organizationId, pipelineId, nodeId, metrics, start, end, null);
-        Type localVarReturnType = new TypeToken<ModelsPipelineNodeStatus>(){}.getType();
+        Type localVarReturnType = new TypeToken<RoutesV2PipelineNodeStatusResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -2435,10 +2435,10 @@ public class PipelinesApi {
         <tr><td> 500 </td><td> Failed to get pipeline node status </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getPipelineNodeStatusAsync(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String nodeId, @javax.annotation.Nullable List<String> metrics, @javax.annotation.Nullable String start, @javax.annotation.Nullable String end, final ApiCallback<ModelsPipelineNodeStatus> _callback) throws ApiException {
+    public okhttp3.Call getPipelineNodeStatusAsync(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String nodeId, @javax.annotation.Nullable List<String> metrics, @javax.annotation.Nullable String start, @javax.annotation.Nullable String end, final ApiCallback<RoutesV2PipelineNodeStatusResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getPipelineNodeStatusValidateBeforeCall(organizationId, pipelineId, nodeId, metrics, start, end, _callback);
-        Type localVarReturnType = new TypeToken<ModelsPipelineNodeStatus>(){}.getType();
+        Type localVarReturnType = new TypeToken<RoutesV2PipelineNodeStatusResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

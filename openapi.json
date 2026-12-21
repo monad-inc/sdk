@@ -8434,6 +8434,59 @@
                 ],
                 "type": "object"
             },
+            "routesV2.pipelineNodeStatusResponse": {
+                "properties": {
+                    "avg_bytes_per_record_egress": {
+                        "type": "integer"
+                    },
+                    "avg_bytes_per_record_ingress": {
+                        "type": "integer"
+                    },
+                    "backpressure": {
+                        "$ref": "#/components/schemas/models.NodeBackpressure"
+                    },
+                    "component_type": {
+                        "type": "string"
+                    },
+                    "component_type_id": {
+                        "type": "string"
+                    },
+                    "egress": {
+                        "$ref": "#/components/schemas/models.DataUsage"
+                    },
+                    "errors": {
+                        "type": "integer"
+                    },
+                    "ingress": {
+                        "$ref": "#/components/schemas/models.DataUsage"
+                    },
+                    "last_ingested_time": {
+                        "type": "string"
+                    },
+                    "last_record_processed_time": {
+                        "type": "string"
+                    },
+                    "last_updated_at": {
+                        "type": "string"
+                    },
+                    "node_id": {
+                        "type": "string"
+                    },
+                    "node_slug": {
+                        "type": "string"
+                    },
+                    "progress": {
+                        "$ref": "#/components/schemas/models.ProgressEntries"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/models.PipelineStatusValue"
+                    },
+                    "warning": {
+                        "$ref": "#/components/schemas/models.PipelineStatusWarning"
+                    }
+                },
+                "type": "object"
+            },
             "routesV2.pipelineStatus": {
                 "properties": {
                     "egress": {
@@ -19557,7 +19610,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/models.PipelineNodeStatus"
+                                    "$ref": "#/components/schemas/routesV2.pipelineNodeStatusResponse"
                                 }
                             }
                         },

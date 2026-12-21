@@ -1315,7 +1315,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_pipeline_node_status**
-> ModelsPipelineNodeStatus get_pipeline_node_status(organization_id, pipeline_id, node_id, metrics=metrics, start=start, end=end)
+> RoutesV2PipelineNodeStatusResponse get_pipeline_node_status(organization_id, pipeline_id, node_id, metrics=metrics, start=start, end=end)
 
 Get pipeline node status
 
@@ -1328,7 +1328,7 @@ Get pipeline node status
 
 ```python
 import monad
-from monad.models.models_pipeline_node_status import ModelsPipelineNodeStatus
+from monad.models.routes_v2_pipeline_node_status_response import RoutesV2PipelineNodeStatusResponse
 from monad.rest import ApiException
 from pprint import pprint
 
@@ -1391,7 +1391,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ModelsPipelineNodeStatus**](ModelsPipelineNodeStatus.md)
+[**RoutesV2PipelineNodeStatusResponse**](RoutesV2PipelineNodeStatusResponse.md)
 
 ### Authorization
 

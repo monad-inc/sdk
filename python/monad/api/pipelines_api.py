@@ -24,12 +24,12 @@ from monad.models.models_pipeline import ModelsPipeline
 from monad.models.models_pipeline_config_v2 import ModelsPipelineConfigV2
 from monad.models.models_pipeline_list import ModelsPipelineList
 from monad.models.models_pipeline_metrics import ModelsPipelineMetrics
-from monad.models.models_pipeline_node_status import ModelsPipelineNodeStatus
 from monad.models.models_pipeline_purge_response import ModelsPipelinePurgeResponse
 from monad.models.pipelines_status import PipelinesStatus
 from monad.models.routes_retry_queue_message import RoutesRetryQueueMessage
 from monad.models.routes_v2_get_organization_summary_response import RoutesV2GetOrganizationSummaryResponse
 from monad.models.routes_v2_metrics_response import RoutesV2MetricsResponse
+from monad.models.routes_v2_pipeline_node_status_response import RoutesV2PipelineNodeStatusResponse
 from monad.models.routes_v2_pipeline_with_status import RoutesV2PipelineWithStatus
 from monad.models.routes_v2_success_response import RoutesV2SuccessResponse
 from monad.models.routes_v3_schema_history_entry_response import RoutesV3SchemaHistoryEntryResponse
@@ -4337,7 +4337,7 @@ class PipelinesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ModelsPipelineNodeStatus:
+    ) -> RoutesV2PipelineNodeStatusResponse:
         """Get pipeline node status
 
         Get pipeline node status
@@ -4390,7 +4390,7 @@ class PipelinesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ModelsPipelineNodeStatus",
+            '200': "RoutesV2PipelineNodeStatusResponse",
             '500': "str",
         }
         response_data = self.api_client.call_api(
@@ -4425,7 +4425,7 @@ class PipelinesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[ModelsPipelineNodeStatus]:
+    ) -> ApiResponse[RoutesV2PipelineNodeStatusResponse]:
         """Get pipeline node status
 
         Get pipeline node status
@@ -4478,7 +4478,7 @@ class PipelinesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ModelsPipelineNodeStatus",
+            '200': "RoutesV2PipelineNodeStatusResponse",
             '500': "str",
         }
         response_data = self.api_client.call_api(
@@ -4566,7 +4566,7 @@ class PipelinesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ModelsPipelineNodeStatus",
+            '200': "RoutesV2PipelineNodeStatusResponse",
             '500': "str",
         }
         response_data = self.api_client.call_api(

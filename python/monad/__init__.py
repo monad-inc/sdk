@@ -468,6 +468,7 @@ __all__ = [
     "RoutesV2OrganizationOverview",
     "RoutesV2PatchPipelineEdgeRequest",
     "RoutesV2PipelineMetric",
+    "RoutesV2PipelineNodeStatusResponse",
     "RoutesV2PipelineRequestEdge",
     "RoutesV2PipelineRequestNode",
     "RoutesV2PipelineRoutingDrop",
@@ -1082,6 +1083,7 @@ from monad.models.routes_v2_metrics_value import RoutesV2MetricsValue as RoutesV
 from monad.models.routes_v2_organization_overview import RoutesV2OrganizationOverview as RoutesV2OrganizationOverview
 from monad.models.routes_v2_patch_pipeline_edge_request import RoutesV2PatchPipelineEdgeRequest as RoutesV2PatchPipelineEdgeRequest
 from monad.models.routes_v2_pipeline_metric import RoutesV2PipelineMetric as RoutesV2PipelineMetric
+from monad.models.routes_v2_pipeline_node_status_response import RoutesV2PipelineNodeStatusResponse as RoutesV2PipelineNodeStatusResponse
 from monad.models.routes_v2_pipeline_request_edge import RoutesV2PipelineRequestEdge as RoutesV2PipelineRequestEdge
 from monad.models.routes_v2_pipeline_request_node import RoutesV2PipelineRequestNode as RoutesV2PipelineRequestNode
 from monad.models.routes_v2_pipeline_routing_drop import RoutesV2PipelineRoutingDrop as RoutesV2PipelineRoutingDrop

@@ -733,6 +733,7 @@ Class | Method | HTTP request | Description
  - [RoutesV2OrganizationOverview](docs/RoutesV2OrganizationOverview.md)
  - [RoutesV2PatchPipelineEdgeRequest](docs/RoutesV2PatchPipelineEdgeRequest.md)
  - [RoutesV2PipelineMetric](docs/RoutesV2PipelineMetric.md)
+ - [RoutesV2PipelineNodeStatusResponse](docs/RoutesV2PipelineNodeStatusResponse.md)
  - [RoutesV2PipelineRequestEdge](docs/RoutesV2PipelineRequestEdge.md)
  - [RoutesV2PipelineRequestNode](docs/RoutesV2PipelineRequestNode.md)
  - [RoutesV2PipelineRoutingDrop](docs/RoutesV2PipelineRoutingDrop.md)

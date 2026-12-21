@@ -1167,7 +1167,7 @@ public class Example {
 
 <a id="getPipelineNodeStatus"></a>
 # **getPipelineNodeStatus**
-> ModelsPipelineNodeStatus getPipelineNodeStatus(organizationId, pipelineId, nodeId, metrics, start, end)
+> RoutesV2PipelineNodeStatusResponse getPipelineNodeStatus(organizationId, pipelineId, nodeId, metrics, start, end)
 
 Get pipeline node status
 
@@ -1208,7 +1208,7 @@ public class Example {
     String start = "start_example"; // String | ISO3339 start time, default 24 hours ago
     String end = "end_example"; // String | ISO3339 end time, default now
     try {
-      ModelsPipelineNodeStatus result = apiInstance.getPipelineNodeStatus(organizationId, pipelineId, nodeId, metrics, start, end);
+      RoutesV2PipelineNodeStatusResponse result = apiInstance.getPipelineNodeStatus(organizationId, pipelineId, nodeId, metrics, start, end);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PipelinesApi#getPipelineNodeStatus");
@@ -1234,7 +1234,7 @@ public class Example {
 
 ### Return type
 
-[**ModelsPipelineNodeStatus**](ModelsPipelineNodeStatus.md)
+[**RoutesV2PipelineNodeStatusResponse**](RoutesV2PipelineNodeStatusResponse.md)
 
 ### Authorization
 

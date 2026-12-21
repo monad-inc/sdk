@@ -394,6 +394,7 @@ export * from '../models/RoutesV2MetricsValue';
 export * from '../models/RoutesV2OrganizationOverview';
 export * from '../models/RoutesV2PatchPipelineEdgeRequest';
 export * from '../models/RoutesV2PipelineMetric';
+export * from '../models/RoutesV2PipelineNodeStatusResponse';
 export * from '../models/RoutesV2PipelineRequestEdge';
 export * from '../models/RoutesV2PipelineRequestNode';
 export * from '../models/RoutesV2PipelineRoutingDrop';
@@ -949,6 +950,7 @@ import { RoutesV2MetricsValue } from '../models/RoutesV2MetricsValue';
 import { RoutesV2OrganizationOverview } from '../models/RoutesV2OrganizationOverview';
 import { RoutesV2PatchPipelineEdgeRequest } from '../models/RoutesV2PatchPipelineEdgeRequest';
 import { RoutesV2PipelineMetric } from '../models/RoutesV2PipelineMetric';
+import { RoutesV2PipelineNodeStatusResponse                 } from '../models/RoutesV2PipelineNodeStatusResponse';
 import { RoutesV2PipelineRequestEdge } from '../models/RoutesV2PipelineRequestEdge';
 import { RoutesV2PipelineRequestNode       } from '../models/RoutesV2PipelineRequestNode';
 import { RoutesV2PipelineRoutingDrop } from '../models/RoutesV2PipelineRoutingDrop';
@@ -1552,6 +1554,7 @@ let typeMap: {[index: string]: any} = {
     "RoutesV2OrganizationOverview": RoutesV2OrganizationOverview,
     "RoutesV2PatchPipelineEdgeRequest": RoutesV2PatchPipelineEdgeRequest,
     "RoutesV2PipelineMetric": RoutesV2PipelineMetric,
+    "RoutesV2PipelineNodeStatusResponse": RoutesV2PipelineNodeStatusResponse,
     "RoutesV2PipelineRequestEdge": RoutesV2PipelineRequestEdge,
     "RoutesV2PipelineRequestNode": RoutesV2PipelineRequestNode,
     "RoutesV2PipelineRoutingDrop": RoutesV2PipelineRoutingDrop,

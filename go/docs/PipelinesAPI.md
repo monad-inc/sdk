@@ -1077,7 +1077,7 @@ Name | Type | Description  | Notes
 
 ## GetPipelineNodeStatus
 
-> ModelsPipelineNodeStatus GetPipelineNodeStatus(ctx, organizationId, pipelineId, nodeId).Metrics(metrics).Start(start).End(end).Execute()
+> RoutesV2PipelineNodeStatusResponse GetPipelineNodeStatus(ctx, organizationId, pipelineId, nodeId).Metrics(metrics).Start(start).End(end).Execute()
 
 Get pipeline node status
 
@@ -1110,7 +1110,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `PipelinesAPI.GetPipelineNodeStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPipelineNodeStatus`: ModelsPipelineNodeStatus
+	// response from `GetPipelineNodeStatus`: RoutesV2PipelineNodeStatusResponse
 	fmt.Fprintf(os.Stdout, "Response from `PipelinesAPI.GetPipelineNodeStatus`: %v\n", resp)
 }
 ```
@@ -1141,7 +1141,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ModelsPipelineNodeStatus**](ModelsPipelineNodeStatus.md)
+[**RoutesV2PipelineNodeStatusResponse**](RoutesV2PipelineNodeStatusResponse.md)
 
 ### Authorization
 

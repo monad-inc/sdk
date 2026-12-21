@@ -13,13 +13,13 @@ import { ModelsPipeline } from '../models/ModelsPipeline';
 import { ModelsPipelineConfigV2 } from '../models/ModelsPipelineConfigV2';
 import { ModelsPipelineList } from '../models/ModelsPipelineList';
 import { ModelsPipelineMetrics } from '../models/ModelsPipelineMetrics';
-import { ModelsPipelineNodeStatus } from '../models/ModelsPipelineNodeStatus';
 import { ModelsPipelinePurgeResponse } from '../models/ModelsPipelinePurgeResponse';
 import { PipelinesStatus } from '../models/PipelinesStatus';
 import { ResponderErrorResponse } from '../models/ResponderErrorResponse';
 import { RoutesRetryQueueMessage } from '../models/RoutesRetryQueueMessage';
 import { RoutesV2GetOrganizationSummaryResponse } from '../models/RoutesV2GetOrganizationSummaryResponse';
 import { RoutesV2MetricsResponse } from '../models/RoutesV2MetricsResponse';
+import { RoutesV2PipelineNodeStatusResponse } from '../models/RoutesV2PipelineNodeStatusResponse';
 import { RoutesV2PipelineWithStatus } from '../models/RoutesV2PipelineWithStatus';
 import { RoutesV2SuccessResponse } from '../models/RoutesV2SuccessResponse';
 import { RoutesV3SchemaHistoryEntryResponse } from '../models/RoutesV3SchemaHistoryEntryResponse';
@@ -2449,13 +2449,13 @@ export class PipelinesApiResponseProcessor {
      * @params response Response returned by the server for a request to getPipelineNodeStatus
      * @throws ApiException if the response code was not in [200, 299]
      */
-     public async getPipelineNodeStatusWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ModelsPipelineNodeStatus >> {
+     public async getPipelineNodeStatusWithHttpInfo(response: ResponseContext): Promise<HttpInfo<RoutesV2PipelineNodeStatusResponse >> {
         const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
         if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: ModelsPipelineNodeStatus = ObjectSerializer.deserialize(
+            const body: RoutesV2PipelineNodeStatusResponse = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "ModelsPipelineNodeStatus", ""
-            ) as ModelsPipelineNodeStatus;
+                "RoutesV2PipelineNodeStatusResponse", ""
+            ) as RoutesV2PipelineNodeStatusResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
         if (isCodeInRange("500", response.httpStatusCode)) {
@@ -2468,10 +2468,10 @@ export class PipelinesApiResponseProcessor {
 
         // Work around for missing responses in specification, e.g. for petstore.yaml
         if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: ModelsPipelineNodeStatus = ObjectSerializer.deserialize(
+            const body: RoutesV2PipelineNodeStatusResponse = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
-                "ModelsPipelineNodeStatus", ""
-            ) as ModelsPipelineNodeStatus;
+                "RoutesV2PipelineNodeStatusResponse", ""
+            ) as RoutesV2PipelineNodeStatusResponse;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

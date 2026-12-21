@@ -398,6 +398,7 @@ import { RoutesV2MetricsValue } from '../models/RoutesV2MetricsValue';
 import { RoutesV2OrganizationOverview } from '../models/RoutesV2OrganizationOverview';
 import { RoutesV2PatchPipelineEdgeRequest } from '../models/RoutesV2PatchPipelineEdgeRequest';
 import { RoutesV2PipelineMetric } from '../models/RoutesV2PipelineMetric';
+import { RoutesV2PipelineNodeStatusResponse } from '../models/RoutesV2PipelineNodeStatusResponse';
 import { RoutesV2PipelineRequestEdge } from '../models/RoutesV2PipelineRequestEdge';
 import { RoutesV2PipelineRequestNode } from '../models/RoutesV2PipelineRequestNode';
 import { RoutesV2PipelineRoutingDrop } from '../models/RoutesV2PipelineRoutingDrop';
@@ -6529,7 +6530,7 @@ export class ObjectPipelinesApi {
      * Get pipeline node status
      * @param param the request object
      */
-    public getPipelineNodeStatusWithHttpInfo(param: PipelinesApiGetPipelineNodeStatusRequest, options?: ConfigurationOptions): Promise<HttpInfo<ModelsPipelineNodeStatus>> {
+    public getPipelineNodeStatusWithHttpInfo(param: PipelinesApiGetPipelineNodeStatusRequest, options?: ConfigurationOptions): Promise<HttpInfo<RoutesV2PipelineNodeStatusResponse>> {
         return this.api.getPipelineNodeStatusWithHttpInfo(param.organizationId, param.pipelineId, param.nodeId, param.metrics, param.start, param.end,  options).toPromise();
     }
 
@@ -6538,7 +6539,7 @@ export class ObjectPipelinesApi {
      * Get pipeline node status
      * @param param the request object
      */
-    public getPipelineNodeStatus(param: PipelinesApiGetPipelineNodeStatusRequest, options?: ConfigurationOptions): Promise<ModelsPipelineNodeStatus> {
+    public getPipelineNodeStatus(param: PipelinesApiGetPipelineNodeStatusRequest, options?: ConfigurationOptions): Promise<RoutesV2PipelineNodeStatusResponse> {
         return this.api.getPipelineNodeStatus(param.organizationId, param.pipelineId, param.nodeId, param.metrics, param.start, param.end,  options).toPromise();
     }
 
