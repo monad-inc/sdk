@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **BytesFiltered** | Pointer to **int32** |  | [optional] 
 **BytesPassed** | Pointer to **int32** |  | [optional] 
 **EdgeId** | Pointer to **string** |  | [optional] 
+**RecordsDeadLettered** | Pointer to **int32** |  | [optional] 
 **RecordsFiltered** | Pointer to **int32** |  | [optional] 
 **RecordsPassed** | Pointer to **int32** |  | [optional] 
 
@@ -103,6 +104,31 @@ SetEdgeId sets EdgeId field to given value.
 `func (o *ModelsPipelineEdgeStatus) HasEdgeId() bool`
 
 HasEdgeId returns a boolean if a field has been set.
+
+### GetRecordsDeadLettered
+
+`func (o *ModelsPipelineEdgeStatus) GetRecordsDeadLettered() int32`
+
+GetRecordsDeadLettered returns the RecordsDeadLettered field if non-nil, zero value otherwise.
+
+### GetRecordsDeadLetteredOk
+
+`func (o *ModelsPipelineEdgeStatus) GetRecordsDeadLetteredOk() (*int32, bool)`
+
+GetRecordsDeadLetteredOk returns a tuple with the RecordsDeadLettered field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRecordsDeadLettered
+
+`func (o *ModelsPipelineEdgeStatus) SetRecordsDeadLettered(v int32)`
+
+SetRecordsDeadLettered sets RecordsDeadLettered field to given value.
+
+### HasRecordsDeadLettered
+
+`func (o *ModelsPipelineEdgeStatus) HasRecordsDeadLettered() bool`
+
+HasRecordsDeadLettered returns a boolean if a field has been set.
 
 ### GetRecordsFiltered
 

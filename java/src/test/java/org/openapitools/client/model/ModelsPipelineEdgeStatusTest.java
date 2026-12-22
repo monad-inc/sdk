@@ -62,6 +62,14 @@ public class ModelsPipelineEdgeStatusTest {
     }
 
     /**
+     * Test the property 'recordsDeadLettered'
+     */
+    @Test
+    public void recordsDeadLetteredTest() {
+        // TODO: test recordsDeadLettered
+    }
+
+    /**
      * Test the property 'recordsFiltered'
      */
     @Test

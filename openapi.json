@@ -4871,6 +4871,9 @@
                     "edge_id": {
                         "type": "string"
                     },
+                    "records_dead_lettered": {
+                        "type": "integer"
+                    },
                     "records_filtered": {
                         "type": "integer"
                     },

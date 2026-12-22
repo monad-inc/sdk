@@ -31,9 +31,10 @@ class ModelsPipelineEdgeStatus(BaseModel):
     bytes_filtered: Optional[StrictInt] = None
     bytes_passed: Optional[StrictInt] = None
     edge_id: Optional[StrictStr] = None
+    records_dead_lettered: Optional[StrictInt] = None
     records_filtered: Optional[StrictInt] = None
     records_passed: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["bytes_filtered", "bytes_passed", "edge_id", "records_filtered", "records_passed"]
+    __properties: ClassVar[List[str]] = ["bytes_filtered", "bytes_passed", "edge_id", "records_dead_lettered", "records_filtered", "records_passed"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +90,7 @@ class ModelsPipelineEdgeStatus(BaseModel):
             "bytes_filtered": obj.get("bytes_filtered"),
             "bytes_passed": obj.get("bytes_passed"),
             "edge_id": obj.get("edge_id"),
+            "records_dead_lettered": obj.get("records_dead_lettered"),
             "records_filtered": obj.get("records_filtered"),
             "records_passed": obj.get("records_passed")
         })

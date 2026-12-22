@@ -43,6 +43,7 @@ class TestModelsPipelineStatus(unittest.TestCase):
                         bytes_filtered = 56, 
                         bytes_passed = 56, 
                         edge_id = '', 
+                        records_dead_lettered = 56, 
                         records_filtered = 56, 
                         records_passed = 56, )
                     ],

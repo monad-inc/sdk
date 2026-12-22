@@ -65,6 +65,11 @@ public class ModelsPipelineEdgeStatus {
   @javax.annotation.Nullable
   private String edgeId;
 
+  public static final String SERIALIZED_NAME_RECORDS_DEAD_LETTERED = "records_dead_lettered";
+  @SerializedName(SERIALIZED_NAME_RECORDS_DEAD_LETTERED)
+  @javax.annotation.Nullable
+  private Integer recordsDeadLettered;
+
   public static final String SERIALIZED_NAME_RECORDS_FILTERED = "records_filtered";
   @SerializedName(SERIALIZED_NAME_RECORDS_FILTERED)
   @javax.annotation.Nullable
@@ -135,6 +140,25 @@ public class ModelsPipelineEdgeStatus {
   }
 
 
+  public ModelsPipelineEdgeStatus recordsDeadLettered(@javax.annotation.Nullable Integer recordsDeadLettered) {
+    this.recordsDeadLettered = recordsDeadLettered;
+    return this;
+  }
+
+  /**
+   * Get recordsDeadLettered
+   * @return recordsDeadLettered
+   */
+  @javax.annotation.Nullable
+  public Integer getRecordsDeadLettered() {
+    return recordsDeadLettered;
+  }
+
+  public void setRecordsDeadLettered(@javax.annotation.Nullable Integer recordsDeadLettered) {
+    this.recordsDeadLettered = recordsDeadLettered;
+  }
+
+
   public ModelsPipelineEdgeStatus recordsFiltered(@javax.annotation.Nullable Integer recordsFiltered) {
     this.recordsFiltered = recordsFiltered;
     return this;
@@ -186,13 +210,14 @@ public class ModelsPipelineEdgeStatus {
     return Objects.equals(this.bytesFiltered, modelsPipelineEdgeStatus.bytesFiltered) &&
         Objects.equals(this.bytesPassed, modelsPipelineEdgeStatus.bytesPassed) &&
         Objects.equals(this.edgeId, modelsPipelineEdgeStatus.edgeId) &&
+        Objects.equals(this.recordsDeadLettered, modelsPipelineEdgeStatus.recordsDeadLettered) &&
         Objects.equals(this.recordsFiltered, modelsPipelineEdgeStatus.recordsFiltered) &&
         Objects.equals(this.recordsPassed, modelsPipelineEdgeStatus.recordsPassed);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bytesFiltered, bytesPassed, edgeId, recordsFiltered, recordsPassed);
+    return Objects.hash(bytesFiltered, bytesPassed, edgeId, recordsDeadLettered, recordsFiltered, recordsPassed);
   }
 
   @Override
@@ -202,6 +227,7 @@ public class ModelsPipelineEdgeStatus {
     sb.append("    bytesFiltered: ").append(toIndentedString(bytesFiltered)).append("\n");
     sb.append("    bytesPassed: ").append(toIndentedString(bytesPassed)).append("\n");
     sb.append("    edgeId: ").append(toIndentedString(edgeId)).append("\n");
+    sb.append("    recordsDeadLettered: ").append(toIndentedString(recordsDeadLettered)).append("\n");
     sb.append("    recordsFiltered: ").append(toIndentedString(recordsFiltered)).append("\n");
     sb.append("    recordsPassed: ").append(toIndentedString(recordsPassed)).append("\n");
     sb.append("}");
@@ -222,7 +248,7 @@ public class ModelsPipelineEdgeStatus {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("bytes_filtered", "bytes_passed", "edge_id", "records_filtered", "records_passed"));
+    openapiFields = new HashSet<String>(Arrays.asList("bytes_filtered", "bytes_passed", "edge_id", "records_dead_lettered", "records_filtered", "records_passed"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

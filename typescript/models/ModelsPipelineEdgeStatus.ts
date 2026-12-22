@@ -16,6 +16,7 @@ export class ModelsPipelineEdgeStatus {
     'bytesFiltered'?: number;
     'bytesPassed'?: number;
     'edgeId'?: string;
+    'recordsDeadLettered'?: number;
     'recordsFiltered'?: number;
     'recordsPassed'?: number;
 
@@ -40,6 +41,12 @@ export class ModelsPipelineEdgeStatus {
             "name": "edgeId",
             "baseName": "edge_id",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "recordsDeadLettered",
+            "baseName": "records_dead_lettered",
+            "type": "number",
             "format": ""
         },
         {

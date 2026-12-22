@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **bytes_filtered** | **int** |  | [optional] 
 **bytes_passed** | **int** |  | [optional] 
 **edge_id** | **str** |  | [optional] 
+**records_dead_lettered** | **int** |  | [optional] 
 **records_filtered** | **int** |  | [optional] 
 **records_passed** | **int** |  | [optional] 
 

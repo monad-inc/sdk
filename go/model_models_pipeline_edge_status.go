@@ -23,6 +23,7 @@ type ModelsPipelineEdgeStatus struct {
 	BytesFiltered *int32 `json:"bytes_filtered,omitempty"`
 	BytesPassed *int32 `json:"bytes_passed,omitempty"`
 	EdgeId *string `json:"edge_id,omitempty"`
+	RecordsDeadLettered *int32 `json:"records_dead_lettered,omitempty"`
 	RecordsFiltered *int32 `json:"records_filtered,omitempty"`
 	RecordsPassed *int32 `json:"records_passed,omitempty"`
 }
@@ -140,6 +141,38 @@ func (o *ModelsPipelineEdgeStatus) SetEdgeId(v string) {
 	o.EdgeId = &v
 }
 
+// GetRecordsDeadLettered returns the RecordsDeadLettered field value if set, zero value otherwise.
+func (o *ModelsPipelineEdgeStatus) GetRecordsDeadLettered() int32 {
+	if o == nil || IsNil(o.RecordsDeadLettered) {
+		var ret int32
+		return ret
+	}
+	return *o.RecordsDeadLettered
+}
+
+// GetRecordsDeadLetteredOk returns a tuple with the RecordsDeadLettered field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelsPipelineEdgeStatus) GetRecordsDeadLetteredOk() (*int32, bool) {
+	if o == nil || IsNil(o.RecordsDeadLettered) {
+		return nil, false
+	}
+	return o.RecordsDeadLettered, true
+}
+
+// HasRecordsDeadLettered returns a boolean if a field has been set.
+func (o *ModelsPipelineEdgeStatus) HasRecordsDeadLettered() bool {
+	if o != nil && !IsNil(o.RecordsDeadLettered) {
+		return true
+	}
+
+	return false
+}
+
+// SetRecordsDeadLettered gets a reference to the given int32 and assigns it to the RecordsDeadLettered field.
+func (o *ModelsPipelineEdgeStatus) SetRecordsDeadLettered(v int32) {
+	o.RecordsDeadLettered = &v
+}
+
 // GetRecordsFiltered returns the RecordsFiltered field value if set, zero value otherwise.
 func (o *ModelsPipelineEdgeStatus) GetRecordsFiltered() int32 {
 	if o == nil || IsNil(o.RecordsFiltered) {
@@ -222,6 +255,9 @@ func (o ModelsPipelineEdgeStatus) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.EdgeId) {
 		toSerialize["edge_id"] = o.EdgeId
+	}
+	if !IsNil(o.RecordsDeadLettered) {
+		toSerialize["records_dead_lettered"] = o.RecordsDeadLettered
 	}
 	if !IsNil(o.RecordsFiltered) {
 		toSerialize["records_filtered"] = o.RecordsFiltered
