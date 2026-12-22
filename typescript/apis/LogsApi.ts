@@ -385,7 +385,7 @@ export class LogsApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "string", ""
             ) as string;
-            throw new ApiException<string>(response.httpStatusCode, "Failed to enable node watching", body, response.headers);
+            throw new ApiException<string>(response.httpStatusCode, "Node ID is not a UUID", body, response.headers);
         }
         if (isCodeInRange("500", response.httpStatusCode)) {
             const body: string = ObjectSerializer.deserialize(

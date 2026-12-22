@@ -6311,6 +6311,44 @@ export class ObservablePipelinesApi {
     }
 
     /**
+     * Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge edge dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     * @param edgeId Edge ID
+     */
+    public purgeEdgeDeadLettersWithHttpInfo(organizationId: string, pipelineId: string, edgeId: string, _options?: ConfigurationOptions): Observable<HttpInfo<ModelsPipelinePurgeResponse>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.purgeEdgeDeadLetters(organizationId, pipelineId, edgeId, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.purgeEdgeDeadLettersWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge edge dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     * @param edgeId Edge ID
+     */
+    public purgeEdgeDeadLetters(organizationId: string, pipelineId: string, edgeId: string, _options?: ConfigurationOptions): Observable<ModelsPipelinePurgeResponse> {
+        return this.purgeEdgeDeadLettersWithHttpInfo(organizationId, pipelineId, edgeId, _options).pipe(map((apiResponse: HttpInfo<ModelsPipelinePurgeResponse>) => apiResponse.data));
+    }
+
+    /**
      * Purge all messages from a pipeline\'s NATS stream
      * Purge pipeline data
      * @param organizationId Organization ID
@@ -6344,6 +6382,42 @@ export class ObservablePipelinesApi {
      */
     public purgePipeline(organizationId: string, pipelineId: string, _options?: ConfigurationOptions): Observable<ModelsPipelinePurgeResponse> {
         return this.purgePipelineWithHttpInfo(organizationId, pipelineId, _options).pipe(map((apiResponse: HttpInfo<ModelsPipelinePurgeResponse>) => apiResponse.data));
+    }
+
+    /**
+     * Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge pipeline dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     */
+    public purgePipelineDeadLettersWithHttpInfo(organizationId: string, pipelineId: string, _options?: ConfigurationOptions): Observable<HttpInfo<ModelsPipelinePurgeResponse>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.purgePipelineDeadLetters(organizationId, pipelineId, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.purgePipelineDeadLettersWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge pipeline dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     */
+    public purgePipelineDeadLetters(organizationId: string, pipelineId: string, _options?: ConfigurationOptions): Observable<ModelsPipelinePurgeResponse> {
+        return this.purgePipelineDeadLettersWithHttpInfo(organizationId, pipelineId, _options).pipe(map((apiResponse: HttpInfo<ModelsPipelinePurgeResponse>) => apiResponse.data));
     }
 
     /**
@@ -6420,6 +6494,44 @@ export class ObservablePipelinesApi {
      */
     public resetSchemaState(organizationId: string, pipelineId: string, edgeId: string, _options?: ConfigurationOptions): Observable<void> {
         return this.resetSchemaStateWithHttpInfo(organizationId, pipelineId, edgeId, _options).pipe(map((apiResponse: HttpInfo<void>) => apiResponse.data));
+    }
+
+    /**
+     * Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+     * Stream edge dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     * @param edgeId Edge ID
+     */
+    public streamDeadLettersWithHttpInfo(organizationId: string, pipelineId: string, edgeId: string, _options?: ConfigurationOptions): Observable<HttpInfo<string>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.streamDeadLetters(organizationId, pipelineId, edgeId, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.streamDeadLettersWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+     * Stream edge dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     * @param edgeId Edge ID
+     */
+    public streamDeadLetters(organizationId: string, pipelineId: string, edgeId: string, _options?: ConfigurationOptions): Observable<string> {
+        return this.streamDeadLettersWithHttpInfo(organizationId, pipelineId, edgeId, _options).pipe(map((apiResponse: HttpInfo<string>) => apiResponse.data));
     }
 
     /**

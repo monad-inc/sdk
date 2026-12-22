@@ -25,9 +25,12 @@ Method | HTTP request | Description
 [**list_pipelines**](PipelinesApi.md#list_pipelines) | **GET** /v2/{organization_id}/pipelines | List pipelines
 [**list_pipelines_v1**](PipelinesApi.md#list_pipelines_v1) | **GET** /v1/{organization_id}/pipelines | List pipelines
 [**list_schema_history**](PipelinesApi.md#list_schema_history) | **GET** /v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/schema-detection/events | List schema history
+[**purge_edge_dead_letters**](PipelinesApi.md#purge_edge_dead_letters) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/dead-letters/purge | Purge edge dead letters
 [**purge_pipeline**](PipelinesApi.md#purge_pipeline) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/purge | Purge pipeline data
+[**purge_pipeline_dead_letters**](PipelinesApi.md#purge_pipeline_dead_letters) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/dead-letters/purge | Purge pipeline dead letters
 [**purge_pipeline_node**](PipelinesApi.md#purge_pipeline_node) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/nodes/{node_id}/purge | Purge pipeline node data
 [**reset_schema_state**](PipelinesApi.md#reset_schema_state) | **POST** /v2/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/schema/reset | Reset schema state
+[**stream_dead_letters**](PipelinesApi.md#stream_dead_letters) | **GET** /v1/{organization_id}/data/dead-letters/{pipeline_id}/{edge_id} | Stream edge dead letters
 [**test_pipeline_node_connection**](PipelinesApi.md#test_pipeline_node_connection) | **POST** /v2/{organization_id}/pipelines/{pipeline_id}/test-connection | Test a pipeline node connection
 [**trigger_pipeline**](PipelinesApi.md#trigger_pipeline) | **POST** /v2/{organization_id}/pipelines/{pipeline_id}/trigger | Trigger pipeline manually
 [**update_pipeline**](PipelinesApi.md#update_pipeline) | **PATCH** /v2/{organization_id}/pipelines/{pipeline_id} | Update pipeline
@@ -1971,6 +1974,100 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **purge_edge_dead_letters**
+> ModelsPipelinePurgeResponse purge_edge_dead_letters(organization_id, pipeline_id, edge_id)
+
+Purge edge dead letters
+
+Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Api Key Authentication (Bearer):
+
+```python
+import monad
+from monad.models.models_pipeline_purge_response import ModelsPipelinePurgeResponse
+from monad.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://monad.com/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = monad.Configuration(
+    host = "https://monad.com/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with monad.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = monad.PipelinesApi(api_client)
+    organization_id = 'organization_id_example' # str | Organization ID
+    pipeline_id = 'pipeline_id_example' # str | Pipeline ID
+    edge_id = 'edge_id_example' # str | Edge ID
+
+    try:
+        # Purge edge dead letters
+        api_response = api_instance.purge_edge_dead_letters(organization_id, pipeline_id, edge_id)
+        print("The response of PipelinesApi->purge_edge_dead_letters:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PipelinesApi->purge_edge_dead_letters: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **organization_id** | **str**| Organization ID | 
+ **pipeline_id** | **str**| Pipeline ID | 
+ **edge_id** | **str**| Edge ID | 
+
+### Return type
+
+[**ModelsPipelinePurgeResponse**](ModelsPipelinePurgeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Purge completed |  -  |
+**403** | Insufficient permissions or feature not enabled |  -  |
+**404** | Pipeline or edge not found |  -  |
+**500** | Operator returned an error or NATS transport failed |  -  |
+**504** | No leaf operator answered in time |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **purge_pipeline**
 > ModelsPipelinePurgeResponse purge_pipeline(organization_id, pipeline_id)
 
@@ -2060,6 +2157,98 @@ Name | Type | Description  | Notes
 **404** | Pipeline not found |  -  |
 **500** | Operator returned an error or NATS transport failed |  -  |
 **504** | No leaf operator answered (pipeline not scheduled) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **purge_pipeline_dead_letters**
+> ModelsPipelinePurgeResponse purge_pipeline_dead_letters(organization_id, pipeline_id)
+
+Purge pipeline dead letters
+
+Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Api Key Authentication (Bearer):
+
+```python
+import monad
+from monad.models.models_pipeline_purge_response import ModelsPipelinePurgeResponse
+from monad.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://monad.com/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = monad.Configuration(
+    host = "https://monad.com/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with monad.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = monad.PipelinesApi(api_client)
+    organization_id = 'organization_id_example' # str | Organization ID
+    pipeline_id = 'pipeline_id_example' # str | Pipeline ID
+
+    try:
+        # Purge pipeline dead letters
+        api_response = api_instance.purge_pipeline_dead_letters(organization_id, pipeline_id)
+        print("The response of PipelinesApi->purge_pipeline_dead_letters:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PipelinesApi->purge_pipeline_dead_letters: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **organization_id** | **str**| Organization ID | 
+ **pipeline_id** | **str**| Pipeline ID | 
+
+### Return type
+
+[**ModelsPipelinePurgeResponse**](ModelsPipelinePurgeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Purge completed |  -  |
+**403** | Insufficient permissions or feature not enabled |  -  |
+**404** | Pipeline not found |  -  |
+**500** | Operator returned an error or NATS transport failed |  -  |
+**504** | No leaf operator answered in time |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2242,6 +2431,98 @@ void (empty response body)
 |-------------|-------------|------------------|
 **204** | Schema state reset successfully |  -  |
 **500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **stream_dead_letters**
+> str stream_dead_letters(organization_id, pipeline_id, edge_id)
+
+Stream edge dead letters
+
+Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Api Key Authentication (Bearer):
+
+```python
+import monad
+from monad.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://monad.com/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = monad.Configuration(
+    host = "https://monad.com/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with monad.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = monad.PipelinesApi(api_client)
+    organization_id = 'organization_id_example' # str | Organization ID
+    pipeline_id = 'pipeline_id_example' # str | Pipeline ID
+    edge_id = 'edge_id_example' # str | Edge ID
+
+    try:
+        # Stream edge dead letters
+        api_response = api_instance.stream_dead_letters(organization_id, pipeline_id, edge_id)
+        print("The response of PipelinesApi->stream_dead_letters:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PipelinesApi->stream_dead_letters: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **organization_id** | **str**| Organization ID | 
+ **pipeline_id** | **str**| Pipeline ID | 
+ **edge_id** | **str**| Edge ID | 
+
+### Return type
+
+**str**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/event-stream
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Dead letter stream |  -  |
+**403** | Insufficient permissions or feature not enabled |  -  |
+**404** | Pipeline or edge not found |  -  |
+**500** | Failed to create consumer |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

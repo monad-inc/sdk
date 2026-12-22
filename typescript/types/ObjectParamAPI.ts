@@ -6056,6 +6056,30 @@ export interface PipelinesApiListSchemaHistoryRequest {
     edgeId: string
 }
 
+export interface PipelinesApiPurgeEdgeDeadLettersRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof PipelinesApipurgeEdgeDeadLetters
+     */
+    organizationId: string
+    /**
+     * Pipeline ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof PipelinesApipurgeEdgeDeadLetters
+     */
+    pipelineId: string
+    /**
+     * Edge ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof PipelinesApipurgeEdgeDeadLetters
+     */
+    edgeId: string
+}
+
 export interface PipelinesApiPurgePipelineRequest {
     /**
      * Organization ID
@@ -6069,6 +6093,23 @@ export interface PipelinesApiPurgePipelineRequest {
      * Defaults to: undefined
      * @type string
      * @memberof PipelinesApipurgePipeline
+     */
+    pipelineId: string
+}
+
+export interface PipelinesApiPurgePipelineDeadLettersRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof PipelinesApipurgePipelineDeadLetters
+     */
+    organizationId: string
+    /**
+     * Pipeline ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof PipelinesApipurgePipelineDeadLetters
      */
     pipelineId: string
 }
@@ -6117,6 +6158,30 @@ export interface PipelinesApiResetSchemaStateRequest {
      * Defaults to: undefined
      * @type string
      * @memberof PipelinesApiresetSchemaState
+     */
+    edgeId: string
+}
+
+export interface PipelinesApiStreamDeadLettersRequest {
+    /**
+     * Organization ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof PipelinesApistreamDeadLetters
+     */
+    organizationId: string
+    /**
+     * Pipeline ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof PipelinesApistreamDeadLetters
+     */
+    pipelineId: string
+    /**
+     * Edge ID
+     * Defaults to: undefined
+     * @type string
+     * @memberof PipelinesApistreamDeadLetters
      */
     edgeId: string
 }
@@ -6623,6 +6688,24 @@ export class ObjectPipelinesApi {
     }
 
     /**
+     * Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge edge dead letters
+     * @param param the request object
+     */
+    public purgeEdgeDeadLettersWithHttpInfo(param: PipelinesApiPurgeEdgeDeadLettersRequest, options?: ConfigurationOptions): Promise<HttpInfo<ModelsPipelinePurgeResponse>> {
+        return this.api.purgeEdgeDeadLettersWithHttpInfo(param.organizationId, param.pipelineId, param.edgeId,  options).toPromise();
+    }
+
+    /**
+     * Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge edge dead letters
+     * @param param the request object
+     */
+    public purgeEdgeDeadLetters(param: PipelinesApiPurgeEdgeDeadLettersRequest, options?: ConfigurationOptions): Promise<ModelsPipelinePurgeResponse> {
+        return this.api.purgeEdgeDeadLetters(param.organizationId, param.pipelineId, param.edgeId,  options).toPromise();
+    }
+
+    /**
      * Purge all messages from a pipeline\'s NATS stream
      * Purge pipeline data
      * @param param the request object
@@ -6638,6 +6721,24 @@ export class ObjectPipelinesApi {
      */
     public purgePipeline(param: PipelinesApiPurgePipelineRequest, options?: ConfigurationOptions): Promise<ModelsPipelinePurgeResponse> {
         return this.api.purgePipeline(param.organizationId, param.pipelineId,  options).toPromise();
+    }
+
+    /**
+     * Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge pipeline dead letters
+     * @param param the request object
+     */
+    public purgePipelineDeadLettersWithHttpInfo(param: PipelinesApiPurgePipelineDeadLettersRequest, options?: ConfigurationOptions): Promise<HttpInfo<ModelsPipelinePurgeResponse>> {
+        return this.api.purgePipelineDeadLettersWithHttpInfo(param.organizationId, param.pipelineId,  options).toPromise();
+    }
+
+    /**
+     * Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge pipeline dead letters
+     * @param param the request object
+     */
+    public purgePipelineDeadLetters(param: PipelinesApiPurgePipelineDeadLettersRequest, options?: ConfigurationOptions): Promise<ModelsPipelinePurgeResponse> {
+        return this.api.purgePipelineDeadLetters(param.organizationId, param.pipelineId,  options).toPromise();
     }
 
     /**
@@ -6674,6 +6775,24 @@ export class ObjectPipelinesApi {
      */
     public resetSchemaState(param: PipelinesApiResetSchemaStateRequest, options?: ConfigurationOptions): Promise<void> {
         return this.api.resetSchemaState(param.organizationId, param.pipelineId, param.edgeId,  options).toPromise();
+    }
+
+    /**
+     * Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+     * Stream edge dead letters
+     * @param param the request object
+     */
+    public streamDeadLettersWithHttpInfo(param: PipelinesApiStreamDeadLettersRequest, options?: ConfigurationOptions): Promise<HttpInfo<string>> {
+        return this.api.streamDeadLettersWithHttpInfo(param.organizationId, param.pipelineId, param.edgeId,  options).toPromise();
+    }
+
+    /**
+     * Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+     * Stream edge dead letters
+     * @param param the request object
+     */
+    public streamDeadLetters(param: PipelinesApiStreamDeadLettersRequest, options?: ConfigurationOptions): Promise<string> {
+        return this.api.streamDeadLetters(param.organizationId, param.pipelineId, param.edgeId,  options).toPromise();
     }
 
     /**

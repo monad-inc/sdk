@@ -25,9 +25,12 @@ Method | HTTP request | Description
 [**listPipelines**](PipelinesApi.md#listPipelines) | **GET** /v2/{organization_id}/pipelines | List pipelines
 [**listPipelinesV1**](PipelinesApi.md#listPipelinesV1) | **GET** /v1/{organization_id}/pipelines | List pipelines
 [**listSchemaHistory**](PipelinesApi.md#listSchemaHistory) | **GET** /v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/schema-detection/events | List schema history
+[**purgeEdgeDeadLetters**](PipelinesApi.md#purgeEdgeDeadLetters) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/dead-letters/purge | Purge edge dead letters
 [**purgePipeline**](PipelinesApi.md#purgePipeline) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/purge | Purge pipeline data
+[**purgePipelineDeadLetters**](PipelinesApi.md#purgePipelineDeadLetters) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/dead-letters/purge | Purge pipeline dead letters
 [**purgePipelineNode**](PipelinesApi.md#purgePipelineNode) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/nodes/{node_id}/purge | Purge pipeline node data
 [**resetSchemaState**](PipelinesApi.md#resetSchemaState) | **POST** /v2/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/schema/reset | Reset schema state
+[**streamDeadLetters**](PipelinesApi.md#streamDeadLetters) | **GET** /v1/{organization_id}/data/dead-letters/{pipeline_id}/{edge_id} | Stream edge dead letters
 [**testPipelineNodeConnection**](PipelinesApi.md#testPipelineNodeConnection) | **POST** /v2/{organization_id}/pipelines/{pipeline_id}/test-connection | Test a pipeline node connection
 [**triggerPipeline**](PipelinesApi.md#triggerPipeline) | **POST** /v2/{organization_id}/pipelines/{pipeline_id}/trigger | Trigger pipeline manually
 [**updatePipeline**](PipelinesApi.md#updatePipeline) | **PATCH** /v2/{organization_id}/pipelines/{pipeline_id} | Update pipeline
@@ -1337,6 +1340,69 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
 
+# **purgeEdgeDeadLetters**
+> ModelsPipelinePurgeResponse purgeEdgeDeadLetters()
+
+Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+
+### Example
+
+
+```typescript
+import { createConfiguration, PipelinesApi } from '';
+import type { PipelinesApiPurgeEdgeDeadLettersRequest } from '';
+
+const configuration = createConfiguration();
+const apiInstance = new PipelinesApi(configuration);
+
+const request: PipelinesApiPurgeEdgeDeadLettersRequest = {
+    // Organization ID
+  organizationId: "organization_id_example",
+    // Pipeline ID
+  pipelineId: "pipeline_id_example",
+    // Edge ID
+  edgeId: "edge_id_example",
+};
+
+const data = await apiInstance.purgeEdgeDeadLetters(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **organizationId** | [**string**] | Organization ID | defaults to undefined
+ **pipelineId** | [**string**] | Pipeline ID | defaults to undefined
+ **edgeId** | [**string**] | Edge ID | defaults to undefined
+
+
+### Return type
+
+**ModelsPipelinePurgeResponse**
+
+### Authorization
+
+[ApiKeyAuth](README.md#ApiKeyAuth), [Bearer](README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Purge completed |  -  |
+**403** | Insufficient permissions or feature not enabled |  -  |
+**404** | Pipeline or edge not found |  -  |
+**500** | Operator returned an error or NATS transport failed |  -  |
+**504** | No leaf operator answered in time |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
+
 # **purgePipeline**
 > ModelsPipelinePurgeResponse purgePipeline()
 
@@ -1394,6 +1460,66 @@ Name | Type | Description  | Notes
 **404** | Pipeline not found |  -  |
 **500** | Operator returned an error or NATS transport failed |  -  |
 **504** | No leaf operator answered (pipeline not scheduled) |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
+
+# **purgePipelineDeadLetters**
+> ModelsPipelinePurgeResponse purgePipelineDeadLetters()
+
+Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+
+### Example
+
+
+```typescript
+import { createConfiguration, PipelinesApi } from '';
+import type { PipelinesApiPurgePipelineDeadLettersRequest } from '';
+
+const configuration = createConfiguration();
+const apiInstance = new PipelinesApi(configuration);
+
+const request: PipelinesApiPurgePipelineDeadLettersRequest = {
+    // Organization ID
+  organizationId: "organization_id_example",
+    // Pipeline ID
+  pipelineId: "pipeline_id_example",
+};
+
+const data = await apiInstance.purgePipelineDeadLetters(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **organizationId** | [**string**] | Organization ID | defaults to undefined
+ **pipelineId** | [**string**] | Pipeline ID | defaults to undefined
+
+
+### Return type
+
+**ModelsPipelinePurgeResponse**
+
+### Authorization
+
+[ApiKeyAuth](README.md#ApiKeyAuth), [Bearer](README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Purge completed |  -  |
+**403** | Insufficient permissions or feature not enabled |  -  |
+**404** | Pipeline not found |  -  |
+**500** | Operator returned an error or NATS transport failed |  -  |
+**504** | No leaf operator answered in time |  -  |
 
 [[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
 
@@ -1517,6 +1643,68 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **204** | Schema state reset successfully |  -  |
 **500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
+
+# **streamDeadLetters**
+> string streamDeadLetters()
+
+Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+
+### Example
+
+
+```typescript
+import { createConfiguration, PipelinesApi } from '';
+import type { PipelinesApiStreamDeadLettersRequest } from '';
+
+const configuration = createConfiguration();
+const apiInstance = new PipelinesApi(configuration);
+
+const request: PipelinesApiStreamDeadLettersRequest = {
+    // Organization ID
+  organizationId: "organization_id_example",
+    // Pipeline ID
+  pipelineId: "pipeline_id_example",
+    // Edge ID
+  edgeId: "edge_id_example",
+};
+
+const data = await apiInstance.streamDeadLetters(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **organizationId** | [**string**] | Organization ID | defaults to undefined
+ **pipelineId** | [**string**] | Pipeline ID | defaults to undefined
+ **edgeId** | [**string**] | Edge ID | defaults to undefined
+
+
+### Return type
+
+**string**
+
+### Authorization
+
+[ApiKeyAuth](README.md#ApiKeyAuth), [Bearer](README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/event-stream
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Dead letter stream |  -  |
+**403** | Insufficient permissions or feature not enabled |  -  |
+**404** | Pipeline or edge not found |  -  |
+**500** | Failed to create consumer |  -  |
 
 [[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
 

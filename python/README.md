@@ -304,9 +304,12 @@ Class | Method | HTTP request | Description
 *PipelinesApi* | [**list_pipelines**](docs/PipelinesApi.md#list_pipelines) | **GET** /v2/{organization_id}/pipelines | List pipelines
 *PipelinesApi* | [**list_pipelines_v1**](docs/PipelinesApi.md#list_pipelines_v1) | **GET** /v1/{organization_id}/pipelines | List pipelines
 *PipelinesApi* | [**list_schema_history**](docs/PipelinesApi.md#list_schema_history) | **GET** /v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/schema-detection/events | List schema history
+*PipelinesApi* | [**purge_edge_dead_letters**](docs/PipelinesApi.md#purge_edge_dead_letters) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/dead-letters/purge | Purge edge dead letters
 *PipelinesApi* | [**purge_pipeline**](docs/PipelinesApi.md#purge_pipeline) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/purge | Purge pipeline data
+*PipelinesApi* | [**purge_pipeline_dead_letters**](docs/PipelinesApi.md#purge_pipeline_dead_letters) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/dead-letters/purge | Purge pipeline dead letters
 *PipelinesApi* | [**purge_pipeline_node**](docs/PipelinesApi.md#purge_pipeline_node) | **POST** /v3/{organization_id}/pipelines/{pipeline_id}/nodes/{node_id}/purge | Purge pipeline node data
 *PipelinesApi* | [**reset_schema_state**](docs/PipelinesApi.md#reset_schema_state) | **POST** /v2/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/schema/reset | Reset schema state
+*PipelinesApi* | [**stream_dead_letters**](docs/PipelinesApi.md#stream_dead_letters) | **GET** /v1/{organization_id}/data/dead-letters/{pipeline_id}/{edge_id} | Stream edge dead letters
 *PipelinesApi* | [**test_pipeline_node_connection**](docs/PipelinesApi.md#test_pipeline_node_connection) | **POST** /v2/{organization_id}/pipelines/{pipeline_id}/test-connection | Test a pipeline node connection
 *PipelinesApi* | [**trigger_pipeline**](docs/PipelinesApi.md#trigger_pipeline) | **POST** /v2/{organization_id}/pipelines/{pipeline_id}/trigger | Trigger pipeline manually
 *PipelinesApi* | [**update_pipeline**](docs/PipelinesApi.md#update_pipeline) | **PATCH** /v2/{organization_id}/pipelines/{pipeline_id} | Update pipeline

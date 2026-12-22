@@ -88,7 +88,7 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Data stream |  -  |
-| **400** | Failed to enable node watching |  -  |
+| **400** | Node ID is not a UUID |  -  |
 | **500** | Failed to create consumer |  -  |
 
 <a id="streamNodeLogs"></a>

@@ -279,9 +279,12 @@ Class | Method | HTTP request | Description
 *PipelinesAPI* | [**ListPipelines**](docs/PipelinesAPI.md#listpipelines) | **Get** /v2/{organization_id}/pipelines | List pipelines
 *PipelinesAPI* | [**ListPipelinesV1**](docs/PipelinesAPI.md#listpipelinesv1) | **Get** /v1/{organization_id}/pipelines | List pipelines
 *PipelinesAPI* | [**ListSchemaHistory**](docs/PipelinesAPI.md#listschemahistory) | **Get** /v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/schema-detection/events | List schema history
+*PipelinesAPI* | [**PurgeEdgeDeadLetters**](docs/PipelinesAPI.md#purgeedgedeadletters) | **Post** /v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/dead-letters/purge | Purge edge dead letters
 *PipelinesAPI* | [**PurgePipeline**](docs/PipelinesAPI.md#purgepipeline) | **Post** /v3/{organization_id}/pipelines/{pipeline_id}/purge | Purge pipeline data
+*PipelinesAPI* | [**PurgePipelineDeadLetters**](docs/PipelinesAPI.md#purgepipelinedeadletters) | **Post** /v3/{organization_id}/pipelines/{pipeline_id}/dead-letters/purge | Purge pipeline dead letters
 *PipelinesAPI* | [**PurgePipelineNode**](docs/PipelinesAPI.md#purgepipelinenode) | **Post** /v3/{organization_id}/pipelines/{pipeline_id}/nodes/{node_id}/purge | Purge pipeline node data
 *PipelinesAPI* | [**ResetSchemaState**](docs/PipelinesAPI.md#resetschemastate) | **Post** /v2/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/schema/reset | Reset schema state
+*PipelinesAPI* | [**StreamDeadLetters**](docs/PipelinesAPI.md#streamdeadletters) | **Get** /v1/{organization_id}/data/dead-letters/{pipeline_id}/{edge_id} | Stream edge dead letters
 *PipelinesAPI* | [**TestPipelineNodeConnection**](docs/PipelinesAPI.md#testpipelinenodeconnection) | **Post** /v2/{organization_id}/pipelines/{pipeline_id}/test-connection | Test a pipeline node connection
 *PipelinesAPI* | [**TriggerPipeline**](docs/PipelinesAPI.md#triggerpipeline) | **Post** /v2/{organization_id}/pipelines/{pipeline_id}/trigger | Trigger pipeline manually
 *PipelinesAPI* | [**UpdatePipeline**](docs/PipelinesAPI.md#updatepipeline) | **Patch** /v2/{organization_id}/pipelines/{pipeline_id} | Update pipeline

@@ -25,9 +25,12 @@ Method | HTTP request | Description
 [**ListPipelines**](PipelinesAPI.md#ListPipelines) | **Get** /v2/{organization_id}/pipelines | List pipelines
 [**ListPipelinesV1**](PipelinesAPI.md#ListPipelinesV1) | **Get** /v1/{organization_id}/pipelines | List pipelines
 [**ListSchemaHistory**](PipelinesAPI.md#ListSchemaHistory) | **Get** /v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/schema-detection/events | List schema history
+[**PurgeEdgeDeadLetters**](PipelinesAPI.md#PurgeEdgeDeadLetters) | **Post** /v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/dead-letters/purge | Purge edge dead letters
 [**PurgePipeline**](PipelinesAPI.md#PurgePipeline) | **Post** /v3/{organization_id}/pipelines/{pipeline_id}/purge | Purge pipeline data
+[**PurgePipelineDeadLetters**](PipelinesAPI.md#PurgePipelineDeadLetters) | **Post** /v3/{organization_id}/pipelines/{pipeline_id}/dead-letters/purge | Purge pipeline dead letters
 [**PurgePipelineNode**](PipelinesAPI.md#PurgePipelineNode) | **Post** /v3/{organization_id}/pipelines/{pipeline_id}/nodes/{node_id}/purge | Purge pipeline node data
 [**ResetSchemaState**](PipelinesAPI.md#ResetSchemaState) | **Post** /v2/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/schema/reset | Reset schema state
+[**StreamDeadLetters**](PipelinesAPI.md#StreamDeadLetters) | **Get** /v1/{organization_id}/data/dead-letters/{pipeline_id}/{edge_id} | Stream edge dead letters
 [**TestPipelineNodeConnection**](PipelinesAPI.md#TestPipelineNodeConnection) | **Post** /v2/{organization_id}/pipelines/{pipeline_id}/test-connection | Test a pipeline node connection
 [**TriggerPipeline**](PipelinesAPI.md#TriggerPipeline) | **Post** /v2/{organization_id}/pipelines/{pipeline_id}/trigger | Trigger pipeline manually
 [**UpdatePipeline**](PipelinesAPI.md#UpdatePipeline) | **Patch** /v2/{organization_id}/pipelines/{pipeline_id} | Update pipeline
@@ -1616,6 +1619,82 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## PurgeEdgeDeadLetters
+
+> ModelsPipelinePurgeResponse PurgeEdgeDeadLetters(ctx, organizationId, pipelineId, edgeId).Execute()
+
+Purge edge dead letters
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/monad-inc/sdk/go"
+)
+
+func main() {
+	organizationId := "organizationId_example" // string | Organization ID
+	pipelineId := "pipelineId_example" // string | Pipeline ID
+	edgeId := "edgeId_example" // string | Edge ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PipelinesAPI.PurgeEdgeDeadLetters(context.Background(), organizationId, pipelineId, edgeId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PipelinesAPI.PurgeEdgeDeadLetters``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PurgeEdgeDeadLetters`: ModelsPipelinePurgeResponse
+	fmt.Fprintf(os.Stdout, "Response from `PipelinesAPI.PurgeEdgeDeadLetters`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**organizationId** | **string** | Organization ID | 
+**pipelineId** | **string** | Pipeline ID | 
+**edgeId** | **string** | Edge ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPurgeEdgeDeadLettersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**ModelsPipelinePurgeResponse**](ModelsPipelinePurgeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## PurgePipeline
 
 > ModelsPipelinePurgeResponse PurgePipeline(ctx, organizationId, pipelineId).Execute()
@@ -1664,6 +1743,79 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiPurgePipelineRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**ModelsPipelinePurgeResponse**](ModelsPipelinePurgeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PurgePipelineDeadLetters
+
+> ModelsPipelinePurgeResponse PurgePipelineDeadLetters(ctx, organizationId, pipelineId).Execute()
+
+Purge pipeline dead letters
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/monad-inc/sdk/go"
+)
+
+func main() {
+	organizationId := "organizationId_example" // string | Organization ID
+	pipelineId := "pipelineId_example" // string | Pipeline ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PipelinesAPI.PurgePipelineDeadLetters(context.Background(), organizationId, pipelineId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PipelinesAPI.PurgePipelineDeadLetters``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PurgePipelineDeadLetters`: ModelsPipelinePurgeResponse
+	fmt.Fprintf(os.Stdout, "Response from `PipelinesAPI.PurgePipelineDeadLetters`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**organizationId** | **string** | Organization ID | 
+**pipelineId** | **string** | Pipeline ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPurgePipelineDeadLettersRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1833,6 +1985,82 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## StreamDeadLetters
+
+> string StreamDeadLetters(ctx, organizationId, pipelineId, edgeId).Execute()
+
+Stream edge dead letters
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/monad-inc/sdk/go"
+)
+
+func main() {
+	organizationId := "organizationId_example" // string | Organization ID
+	pipelineId := "pipelineId_example" // string | Pipeline ID
+	edgeId := "edgeId_example" // string | Edge ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PipelinesAPI.StreamDeadLetters(context.Background(), organizationId, pipelineId, edgeId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PipelinesAPI.StreamDeadLetters``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `StreamDeadLetters`: string
+	fmt.Fprintf(os.Stdout, "Response from `PipelinesAPI.StreamDeadLetters`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**organizationId** | **string** | Organization ID | 
+**pipelineId** | **string** | Pipeline ID | 
+**edgeId** | **string** | Edge ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiStreamDeadLettersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+**string**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/event-stream
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

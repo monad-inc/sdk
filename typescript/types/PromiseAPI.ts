@@ -4670,6 +4670,32 @@ export class PromisePipelinesApi {
     }
 
     /**
+     * Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge edge dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     * @param edgeId Edge ID
+     */
+    public purgeEdgeDeadLettersWithHttpInfo(organizationId: string, pipelineId: string, edgeId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ModelsPipelinePurgeResponse>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.purgeEdgeDeadLettersWithHttpInfo(organizationId, pipelineId, edgeId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge edge dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     * @param edgeId Edge ID
+     */
+    public purgeEdgeDeadLetters(organizationId: string, pipelineId: string, edgeId: string, _options?: PromiseConfigurationOptions): Promise<ModelsPipelinePurgeResponse> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.purgeEdgeDeadLetters(organizationId, pipelineId, edgeId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
      * Purge all messages from a pipeline\'s NATS stream
      * Purge pipeline data
      * @param organizationId Organization ID
@@ -4690,6 +4716,30 @@ export class PromisePipelinesApi {
     public purgePipeline(organizationId: string, pipelineId: string, _options?: PromiseConfigurationOptions): Promise<ModelsPipelinePurgeResponse> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.purgePipeline(organizationId, pipelineId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge pipeline dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     */
+    public purgePipelineDeadLettersWithHttpInfo(organizationId: string, pipelineId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ModelsPipelinePurgeResponse>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.purgePipelineDeadLettersWithHttpInfo(organizationId, pipelineId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * Purge pipeline dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     */
+    public purgePipelineDeadLetters(organizationId: string, pipelineId: string, _options?: PromiseConfigurationOptions): Promise<ModelsPipelinePurgeResponse> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.purgePipelineDeadLetters(organizationId, pipelineId, observableOptions);
         return result.toPromise();
     }
 
@@ -4742,6 +4792,32 @@ export class PromisePipelinesApi {
     public resetSchemaState(organizationId: string, pipelineId: string, edgeId: string, _options?: PromiseConfigurationOptions): Promise<void> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.resetSchemaState(organizationId, pipelineId, edgeId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+     * Stream edge dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     * @param edgeId Edge ID
+     */
+    public streamDeadLettersWithHttpInfo(organizationId: string, pipelineId: string, edgeId: string, _options?: PromiseConfigurationOptions): Promise<HttpInfo<string>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.streamDeadLettersWithHttpInfo(organizationId, pipelineId, edgeId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+     * Stream edge dead letters
+     * @param organizationId Organization ID
+     * @param pipelineId Pipeline ID
+     * @param edgeId Edge ID
+     */
+    public streamDeadLetters(organizationId: string, pipelineId: string, edgeId: string, _options?: PromiseConfigurationOptions): Promise<string> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.streamDeadLetters(organizationId, pipelineId, edgeId, observableOptions);
         return result.toPromise();
     }
 

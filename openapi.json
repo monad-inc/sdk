@@ -2743,9 +2743,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
-                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray"
+                    "payloadFormatJSONArray",
+                    "defaultPayloadFormat"
                 ]
             },
             "kafka.saslMechanism": {
@@ -11312,6 +11312,98 @@
                 "x-required-permissions": []
             }
         },
+        "/v1/{organization_id}/data/dead-letters/{pipeline_id}/{edge_id}": {
+            "get": {
+                "description": "Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.",
+                "operationId": "StreamDeadLetters",
+                "parameters": [
+                    {
+                        "description": "Organization ID",
+                        "in": "path",
+                        "name": "organization_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Pipeline ID",
+                        "in": "path",
+                        "name": "pipeline_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Edge ID",
+                        "in": "path",
+                        "name": "edge_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/event-stream": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Dead letter stream"
+                    },
+                    "403": {
+                        "content": {
+                            "text/event-stream": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Insufficient permissions or feature not enabled"
+                    },
+                    "404": {
+                        "content": {
+                            "text/event-stream": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Pipeline or edge not found"
+                    },
+                    "500": {
+                        "content": {
+                            "text/event-stream": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Failed to create consumer"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "summary": "Stream edge dead letters",
+                "tags": [
+                    "Pipelines"
+                ],
+                "x-required-permissions": [
+                    "pipeline:data:read"
+                ]
+            }
+        },
         "/v1/{organization_id}/data/retry/{pipeline_id}/{node_id}": {
             "get": {
                 "description": "Return records currently queued for retry on a pipeline node",
@@ -11446,7 +11538,7 @@
                                 }
                             }
                         },
-                        "description": "Failed to enable node watching"
+                        "description": "Node ID is not a UUID"
                     },
                     "500": {
                         "content": {
@@ -23613,6 +23705,201 @@
                 ],
                 "x-required-permissions": [
                     "sub_org:write"
+                ]
+            }
+        },
+        "/v3/{organization_id}/pipelines/{pipeline_id}/dead-letters/purge": {
+            "post": {
+                "description": "Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.",
+                "operationId": "PurgePipelineDeadLetters",
+                "parameters": [
+                    {
+                        "description": "Organization ID",
+                        "in": "path",
+                        "name": "organization_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Pipeline ID",
+                        "in": "path",
+                        "name": "pipeline_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/models.PipelinePurgeResponse"
+                                }
+                            }
+                        },
+                        "description": "Purge completed"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Insufficient permissions or feature not enabled"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Pipeline not found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Operator returned an error or NATS transport failed"
+                    },
+                    "504": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "No leaf operator answered in time"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "summary": "Purge pipeline dead letters",
+                "tags": [
+                    "Pipelines"
+                ],
+                "x-required-permissions": [
+                    "pipeline:data:delete"
+                ]
+            }
+        },
+        "/v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/dead-letters/purge": {
+            "post": {
+                "description": "Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.",
+                "operationId": "PurgeEdgeDeadLetters",
+                "parameters": [
+                    {
+                        "description": "Organization ID",
+                        "in": "path",
+                        "name": "organization_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Pipeline ID",
+                        "in": "path",
+                        "name": "pipeline_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Edge ID",
+                        "in": "path",
+                        "name": "edge_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/models.PipelinePurgeResponse"
+                                }
+                            }
+                        },
+                        "description": "Purge completed"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Insufficient permissions or feature not enabled"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Pipeline or edge not found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Operator returned an error or NATS transport failed"
+                    },
+                    "504": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "No leaf operator answered in time"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    },
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "summary": "Purge edge dead letters",
+                "tags": [
+                    "Pipelines"
+                ],
+                "x-required-permissions": [
+                    "pipeline:data:delete"
                 ]
             }
         },

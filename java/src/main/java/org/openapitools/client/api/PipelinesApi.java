@@ -3400,6 +3400,169 @@ public class PipelinesApi {
         return localVarCall;
     }
     /**
+     * Build call for purgeEdgeDeadLetters
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @param edgeId Edge ID (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Purge completed </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline or edge not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operator returned an error or NATS transport failed </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> No leaf operator answered in time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call purgeEdgeDeadLettersCall(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String edgeId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/{organization_id}/pipelines/{pipeline_id}/edges/{edge_id}/dead-letters/purge"
+            .replace("{" + "organization_id" + "}", localVarApiClient.escapeString(organizationId.toString()))
+            .replace("{" + "pipeline_id" + "}", localVarApiClient.escapeString(pipelineId.toString()))
+            .replace("{" + "edge_id" + "}", localVarApiClient.escapeString(edgeId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "Bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call purgeEdgeDeadLettersValidateBeforeCall(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String edgeId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'organizationId' is set
+        if (organizationId == null) {
+            throw new ApiException("Missing the required parameter 'organizationId' when calling purgeEdgeDeadLetters(Async)");
+        }
+
+        // verify the required parameter 'pipelineId' is set
+        if (pipelineId == null) {
+            throw new ApiException("Missing the required parameter 'pipelineId' when calling purgeEdgeDeadLetters(Async)");
+        }
+
+        // verify the required parameter 'edgeId' is set
+        if (edgeId == null) {
+            throw new ApiException("Missing the required parameter 'edgeId' when calling purgeEdgeDeadLetters(Async)");
+        }
+
+        return purgeEdgeDeadLettersCall(organizationId, pipelineId, edgeId, _callback);
+
+    }
+
+    /**
+     * Purge edge dead letters
+     * Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @param edgeId Edge ID (required)
+     * @return ModelsPipelinePurgeResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Purge completed </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline or edge not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operator returned an error or NATS transport failed </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> No leaf operator answered in time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ModelsPipelinePurgeResponse purgeEdgeDeadLetters(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String edgeId) throws ApiException {
+        ApiResponse<ModelsPipelinePurgeResponse> localVarResp = purgeEdgeDeadLettersWithHttpInfo(organizationId, pipelineId, edgeId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Purge edge dead letters
+     * Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @param edgeId Edge ID (required)
+     * @return ApiResponse&lt;ModelsPipelinePurgeResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Purge completed </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline or edge not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operator returned an error or NATS transport failed </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> No leaf operator answered in time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ModelsPipelinePurgeResponse> purgeEdgeDeadLettersWithHttpInfo(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String edgeId) throws ApiException {
+        okhttp3.Call localVarCall = purgeEdgeDeadLettersValidateBeforeCall(organizationId, pipelineId, edgeId, null);
+        Type localVarReturnType = new TypeToken<ModelsPipelinePurgeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Purge edge dead letters (asynchronously)
+     * Purge the dead letters held on a pipeline edge. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @param edgeId Edge ID (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Purge completed </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline or edge not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operator returned an error or NATS transport failed </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> No leaf operator answered in time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call purgeEdgeDeadLettersAsync(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String edgeId, final ApiCallback<ModelsPipelinePurgeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = purgeEdgeDeadLettersValidateBeforeCall(organizationId, pipelineId, edgeId, _callback);
+        Type localVarReturnType = new TypeToken<ModelsPipelinePurgeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for purgePipeline
      * @param organizationId Organization ID (required)
      * @param pipelineId Pipeline ID (required)
@@ -3548,6 +3711,159 @@ public class PipelinesApi {
     public okhttp3.Call purgePipelineAsync(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, final ApiCallback<ModelsPipelinePurgeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = purgePipelineValidateBeforeCall(organizationId, pipelineId, _callback);
+        Type localVarReturnType = new TypeToken<ModelsPipelinePurgeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for purgePipelineDeadLetters
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Purge completed </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operator returned an error or NATS transport failed </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> No leaf operator answered in time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call purgePipelineDeadLettersCall(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3/{organization_id}/pipelines/{pipeline_id}/dead-letters/purge"
+            .replace("{" + "organization_id" + "}", localVarApiClient.escapeString(organizationId.toString()))
+            .replace("{" + "pipeline_id" + "}", localVarApiClient.escapeString(pipelineId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "Bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call purgePipelineDeadLettersValidateBeforeCall(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'organizationId' is set
+        if (organizationId == null) {
+            throw new ApiException("Missing the required parameter 'organizationId' when calling purgePipelineDeadLetters(Async)");
+        }
+
+        // verify the required parameter 'pipelineId' is set
+        if (pipelineId == null) {
+            throw new ApiException("Missing the required parameter 'pipelineId' when calling purgePipelineDeadLetters(Async)");
+        }
+
+        return purgePipelineDeadLettersCall(organizationId, pipelineId, _callback);
+
+    }
+
+    /**
+     * Purge pipeline dead letters
+     * Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @return ModelsPipelinePurgeResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Purge completed </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operator returned an error or NATS transport failed </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> No leaf operator answered in time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ModelsPipelinePurgeResponse purgePipelineDeadLetters(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId) throws ApiException {
+        ApiResponse<ModelsPipelinePurgeResponse> localVarResp = purgePipelineDeadLettersWithHttpInfo(organizationId, pipelineId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Purge pipeline dead letters
+     * Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @return ApiResponse&lt;ModelsPipelinePurgeResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Purge completed </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operator returned an error or NATS transport failed </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> No leaf operator answered in time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ModelsPipelinePurgeResponse> purgePipelineDeadLettersWithHttpInfo(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId) throws ApiException {
+        okhttp3.Call localVarCall = purgePipelineDeadLettersValidateBeforeCall(organizationId, pipelineId, null);
+        Type localVarReturnType = new TypeToken<ModelsPipelinePurgeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Purge pipeline dead letters (asynchronously)
+     * Purge the dead letters held on every edge of a pipeline. Live, retry and backoff data is kept. Requires the dead_letters feature.
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Purge completed </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operator returned an error or NATS transport failed </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> No leaf operator answered in time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call purgePipelineDeadLettersAsync(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, final ApiCallback<ModelsPipelinePurgeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = purgePipelineDeadLettersValidateBeforeCall(organizationId, pipelineId, _callback);
         Type localVarReturnType = new TypeToken<ModelsPipelinePurgeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3860,6 +4176,165 @@ public class PipelinesApi {
 
         okhttp3.Call localVarCall = resetSchemaStateValidateBeforeCall(organizationId, pipelineId, edgeId, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for streamDeadLetters
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @param edgeId Edge ID (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Dead letter stream </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline or edge not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Failed to create consumer </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call streamDeadLettersCall(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String edgeId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v1/{organization_id}/data/dead-letters/{pipeline_id}/{edge_id}"
+            .replace("{" + "organization_id" + "}", localVarApiClient.escapeString(organizationId.toString()))
+            .replace("{" + "pipeline_id" + "}", localVarApiClient.escapeString(pipelineId.toString()))
+            .replace("{" + "edge_id" + "}", localVarApiClient.escapeString(edgeId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/event-stream"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "Bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call streamDeadLettersValidateBeforeCall(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String edgeId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'organizationId' is set
+        if (organizationId == null) {
+            throw new ApiException("Missing the required parameter 'organizationId' when calling streamDeadLetters(Async)");
+        }
+
+        // verify the required parameter 'pipelineId' is set
+        if (pipelineId == null) {
+            throw new ApiException("Missing the required parameter 'pipelineId' when calling streamDeadLetters(Async)");
+        }
+
+        // verify the required parameter 'edgeId' is set
+        if (edgeId == null) {
+            throw new ApiException("Missing the required parameter 'edgeId' when calling streamDeadLetters(Async)");
+        }
+
+        return streamDeadLettersCall(organizationId, pipelineId, edgeId, _callback);
+
+    }
+
+    /**
+     * Stream edge dead letters
+     * Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @param edgeId Edge ID (required)
+     * @return String
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Dead letter stream </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline or edge not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Failed to create consumer </td><td>  -  </td></tr>
+     </table>
+     */
+    public String streamDeadLetters(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String edgeId) throws ApiException {
+        ApiResponse<String> localVarResp = streamDeadLettersWithHttpInfo(organizationId, pipelineId, edgeId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Stream edge dead letters
+     * Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @param edgeId Edge ID (required)
+     * @return ApiResponse&lt;String&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Dead letter stream </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline or edge not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Failed to create consumer </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<String> streamDeadLettersWithHttpInfo(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String edgeId) throws ApiException {
+        okhttp3.Call localVarCall = streamDeadLettersValidateBeforeCall(organizationId, pipelineId, edgeId, null);
+        Type localVarReturnType = new TypeToken<String>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Stream edge dead letters (asynchronously)
+     * Stream a sample of the records dead-lettered on a pipeline edge, each with its error. A dead letter over 1 MiB has at most the first 1 MiB of its record, as text, and record_truncated says whether that cut it. Requires the dead_letters feature.
+     * @param organizationId Organization ID (required)
+     * @param pipelineId Pipeline ID (required)
+     * @param edgeId Edge ID (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Dead letter stream </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Insufficient permissions or feature not enabled </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Pipeline or edge not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Failed to create consumer </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call streamDeadLettersAsync(@javax.annotation.Nonnull String organizationId, @javax.annotation.Nonnull String pipelineId, @javax.annotation.Nonnull String edgeId, final ApiCallback<String> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = streamDeadLettersValidateBeforeCall(organizationId, pipelineId, edgeId, _callback);
+        Type localVarReturnType = new TypeToken<String>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**

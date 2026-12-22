@@ -83,7 +83,7 @@ public class LogsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Data stream </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Failed to enable node watching </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Node ID is not a UUID </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Failed to create consumer </td><td>  -  </td></tr>
      </table>
      */
@@ -161,7 +161,7 @@ public class LogsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Data stream </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Failed to enable node watching </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Node ID is not a UUID </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Failed to create consumer </td><td>  -  </td></tr>
      </table>
      */
@@ -182,7 +182,7 @@ public class LogsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Data stream </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Failed to enable node watching </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Node ID is not a UUID </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Failed to create consumer </td><td>  -  </td></tr>
      </table>
      */
@@ -205,7 +205,7 @@ public class LogsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Data stream </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Failed to enable node watching </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Node ID is not a UUID </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Failed to create consumer </td><td>  -  </td></tr>
      </table>
      */
