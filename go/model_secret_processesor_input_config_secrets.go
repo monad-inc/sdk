@@ -25,7 +25,6 @@ type SecretProcessesorInputConfigSecrets struct {
 	GoogleWorkspaceSecretsConfig *GoogleWorkspaceSecretsConfig
 	LogAnalyticsQuerySecretsConfig *LogAnalyticsQuerySecretsConfig
 	TinesEventsLogsSecretsConfig *TinesEventsLogsSecretsConfig
-	VulnerabilityFindingsSecretsConfig *VulnerabilityFindingsSecretsConfig
 	MapmapOfStringAny *map[string]interface{}
 }
 
@@ -68,13 +67,6 @@ func LogAnalyticsQuerySecretsConfigAsSecretProcessesorInputConfigSecrets(v *LogA
 func TinesEventsLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *TinesEventsLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		TinesEventsLogsSecretsConfig: v,
-	}
-}
-
-// VulnerabilityFindingsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns VulnerabilityFindingsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func VulnerabilityFindingsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *VulnerabilityFindingsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		VulnerabilityFindingsSecretsConfig: v,
 	}
 }
 
@@ -192,23 +184,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.TinesEventsLogsSecretsConfig = nil
 	}
 
-	// try to unmarshal data into VulnerabilityFindingsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.VulnerabilityFindingsSecretsConfig)
-	if err == nil {
-		jsonVulnerabilityFindingsSecretsConfig, _ := json.Marshal(dst.VulnerabilityFindingsSecretsConfig)
-		if string(jsonVulnerabilityFindingsSecretsConfig) == "{}" { // empty struct
-			dst.VulnerabilityFindingsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.VulnerabilityFindingsSecretsConfig); err != nil {
-				dst.VulnerabilityFindingsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.VulnerabilityFindingsSecretsConfig = nil
-	}
-
 	// try to unmarshal data into MapmapOfStringAny
 	err = newStrictDecoder(data).Decode(&dst.MapmapOfStringAny)
 	if err == nil {
@@ -234,7 +209,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.GoogleWorkspaceSecretsConfig = nil
 		dst.LogAnalyticsQuerySecretsConfig = nil
 		dst.TinesEventsLogsSecretsConfig = nil
-		dst.VulnerabilityFindingsSecretsConfig = nil
 		dst.MapmapOfStringAny = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(SecretProcessesorInputConfigSecrets)")
@@ -269,10 +243,6 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 
 	if src.TinesEventsLogsSecretsConfig != nil {
 		return json.Marshal(&src.TinesEventsLogsSecretsConfig)
-	}
-
-	if src.VulnerabilityFindingsSecretsConfig != nil {
-		return json.Marshal(&src.VulnerabilityFindingsSecretsConfig)
 	}
 
 	if src.MapmapOfStringAny != nil {
@@ -311,10 +281,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.TinesEventsLogsSecretsConfig
 	}
 
-	if obj.VulnerabilityFindingsSecretsConfig != nil {
-		return obj.VulnerabilityFindingsSecretsConfig
-	}
-
 	if obj.MapmapOfStringAny != nil {
 		return obj.MapmapOfStringAny
 	}
@@ -347,10 +313,6 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 
 	if obj.TinesEventsLogsSecretsConfig != nil {
 		return *obj.TinesEventsLogsSecretsConfig
-	}
-
-	if obj.VulnerabilityFindingsSecretsConfig != nil {
-		return *obj.VulnerabilityFindingsSecretsConfig
 	}
 
 	if obj.MapmapOfStringAny != nil {

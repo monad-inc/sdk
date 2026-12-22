@@ -31,7 +31,6 @@ type SecretProcessesorInputConfigSettings struct {
 	SyntheticDataCustomSettingsConfig *SyntheticDataCustomSettingsConfig
 	SyntheticDataSettingsConfig *SyntheticDataSettingsConfig
 	TinesEventsLogsSettingsConfig *TinesEventsLogsSettingsConfig
-	VulnerabilityFindingsSettingsConfig *VulnerabilityFindingsSettingsConfig
 	MapmapOfStringAny *map[string]interface{}
 }
 
@@ -116,13 +115,6 @@ func SyntheticDataSettingsConfigAsSecretProcessesorInputConfigSettings(v *Synthe
 func TinesEventsLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *TinesEventsLogsSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		TinesEventsLogsSettingsConfig: v,
-	}
-}
-
-// VulnerabilityFindingsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns VulnerabilityFindingsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func VulnerabilityFindingsSettingsConfigAsSecretProcessesorInputConfigSettings(v *VulnerabilityFindingsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		VulnerabilityFindingsSettingsConfig: v,
 	}
 }
 
@@ -342,23 +334,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.TinesEventsLogsSettingsConfig = nil
 	}
 
-	// try to unmarshal data into VulnerabilityFindingsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.VulnerabilityFindingsSettingsConfig)
-	if err == nil {
-		jsonVulnerabilityFindingsSettingsConfig, _ := json.Marshal(dst.VulnerabilityFindingsSettingsConfig)
-		if string(jsonVulnerabilityFindingsSettingsConfig) == "{}" { // empty struct
-			dst.VulnerabilityFindingsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.VulnerabilityFindingsSettingsConfig); err != nil {
-				dst.VulnerabilityFindingsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.VulnerabilityFindingsSettingsConfig = nil
-	}
-
 	// try to unmarshal data into MapmapOfStringAny
 	err = newStrictDecoder(data).Decode(&dst.MapmapOfStringAny)
 	if err == nil {
@@ -390,7 +365,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		dst.SyntheticDataCustomSettingsConfig = nil
 		dst.SyntheticDataSettingsConfig = nil
 		dst.TinesEventsLogsSettingsConfig = nil
-		dst.VulnerabilityFindingsSettingsConfig = nil
 		dst.MapmapOfStringAny = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(SecretProcessesorInputConfigSettings)")
@@ -449,10 +423,6 @@ func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 
 	if src.TinesEventsLogsSettingsConfig != nil {
 		return json.Marshal(&src.TinesEventsLogsSettingsConfig)
-	}
-
-	if src.VulnerabilityFindingsSettingsConfig != nil {
-		return json.Marshal(&src.VulnerabilityFindingsSettingsConfig)
 	}
 
 	if src.MapmapOfStringAny != nil {
@@ -515,10 +485,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.TinesEventsLogsSettingsConfig
 	}
 
-	if obj.VulnerabilityFindingsSettingsConfig != nil {
-		return obj.VulnerabilityFindingsSettingsConfig
-	}
-
 	if obj.MapmapOfStringAny != nil {
 		return obj.MapmapOfStringAny
 	}
@@ -575,10 +541,6 @@ func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interf
 
 	if obj.TinesEventsLogsSettingsConfig != nil {
 		return *obj.TinesEventsLogsSettingsConfig
-	}
-
-	if obj.VulnerabilityFindingsSettingsConfig != nil {
-		return *obj.VulnerabilityFindingsSettingsConfig
 	}
 
 	if obj.MapmapOfStringAny != nil {

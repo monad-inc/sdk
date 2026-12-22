@@ -28,7 +28,6 @@ import org.openapitools.client.model.GoogleWorkspaceSecretsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySecretsConfig;
 import org.openapitools.client.model.ModelsSecret;
 import org.openapitools.client.model.TinesEventsLogsSecretsConfig;
-import org.openapitools.client.model.VulnerabilityFindingsSecretsConfig;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

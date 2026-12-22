@@ -22,7 +22,6 @@ import { MonadLogSettingsConfig } from '../models/MonadLogSettingsConfig';
 import { SyntheticDataCustomSettingsConfig } from '../models/SyntheticDataCustomSettingsConfig';
 import { SyntheticDataSettingsConfig } from '../models/SyntheticDataSettingsConfig';
 import { TinesEventsLogsSettingsConfig } from '../models/TinesEventsLogsSettingsConfig';
-import { VulnerabilityFindingsSettingsConfig } from '../models/VulnerabilityFindingsSettingsConfig';
 import { HttpFile } from '../http/http';
 
 /**
@@ -30,7 +29,7 @@ import { HttpFile } from '../http/http';
  * Type
  * @export
  */
-export type SecretProcessesorInputConfigSettings = AksAuditLogsSettingsConfig | AzureActivityLogsSettingsConfig | AzureBlobStorageSettingsConfig | AzureVnetFlowLogsSettingsConfig | CisaUserSettingsConfig | GithubActionsWorkflowLogsWebhookSettingsConfig | GoogleWorkspaceSettingsConfig | LogAnalyticsQuerySettingsConfig | MonadLogSettingsConfig | SyntheticDataCustomSettingsConfig | SyntheticDataSettingsConfig | TinesEventsLogsSettingsConfig | VulnerabilityFindingsSettingsConfig | { [key: string]: any; };
+export type SecretProcessesorInputConfigSettings = AksAuditLogsSettingsConfig | AzureActivityLogsSettingsConfig | AzureBlobStorageSettingsConfig | AzureVnetFlowLogsSettingsConfig | CisaUserSettingsConfig | GithubActionsWorkflowLogsWebhookSettingsConfig | GoogleWorkspaceSettingsConfig | LogAnalyticsQuerySettingsConfig | MonadLogSettingsConfig | SyntheticDataCustomSettingsConfig | SyntheticDataSettingsConfig | TinesEventsLogsSettingsConfig | { [key: string]: any; };
 
 /**
 * @type SecretProcessesorInputConfigSettingsClass
@@ -41,7 +40,6 @@ export class SecretProcessesorInputConfigSettingsClass {
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 }
-
 
 
 

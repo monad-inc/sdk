@@ -525,15 +525,8 @@ import { UpdateRoleRequest } from '../models/UpdateRoleRequest';
 import { UpdateTagRequest } from '../models/UpdateTagRequest';
 import { UtcTimestampArgumentsConfig } from '../models/UtcTimestampArgumentsConfig';
 import { UtcTimestampTimestampFormat } from '../models/UtcTimestampTimestampFormat';
-import { VulnerabilityFindingsSecretsConfig } from '../models/VulnerabilityFindingsSecretsConfig';
-import { VulnerabilityFindingsSettingsConfig } from '../models/VulnerabilityFindingsSettingsConfig';
 import { WazuhSecretsConfig } from '../models/WazuhSecretsConfig';
 import { WazuhSettingsConfig } from '../models/WazuhSettingsConfig';
-import { WizAssetStatus } from '../models/WizAssetStatus';
-import { WizAssetType } from '../models/WizAssetType';
-import { WizDetectionMethod } from '../models/WizDetectionMethod';
-import { WizStatus } from '../models/WizStatus';
-import { WizVendorSeverity } from '../models/WizVendorSeverity';
 import { XsiamSettingsConfig } from '../models/XsiamSettingsConfig';
 
 import { ObservableAlertRulesApi } from "./ObservableAPI";

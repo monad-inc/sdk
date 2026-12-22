@@ -153,23 +153,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 custom_template = '',
                 story_id = '',
                 team_id = '',
-                tenant_url = '',
-                asset_status = [
-                    'Active'
-                    ],
-                asset_types = [
-                    'SERVERLESS'
-                    ],
-                detection_method = [
-                    'PACKAGE'
-                    ],
-                endpoint_url = '',
-                status = [
-                    'OPEN'
-                    ],
-                vendor_severity = [
-                    'NONE'
-                    ]
+                tenant_url = ''
             )
         else:
             return SecretProcessesorInputConfigSettings(
@@ -217,10 +201,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 query = '',
                 workspace_id = '',
                 tenant_url = '',
-                asset_types = [
-                    'SERVERLESS'
-                    ],
-                endpoint_url = '',
         )
         """
 

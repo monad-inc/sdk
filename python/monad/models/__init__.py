@@ -537,14 +537,7 @@ from monad.models.update_role_request import UpdateRoleRequest
 from monad.models.update_tag_request import UpdateTagRequest
 from monad.models.utc_timestamp_arguments_config import UtcTimestampArgumentsConfig
 from monad.models.utc_timestamp_timestamp_format import UtcTimestampTimestampFormat
-from monad.models.vulnerability_findings_secrets_config import VulnerabilityFindingsSecretsConfig
-from monad.models.vulnerability_findings_settings_config import VulnerabilityFindingsSettingsConfig
 from monad.models.wazuh_secrets_config import WazuhSecretsConfig
 from monad.models.wazuh_settings_config import WazuhSettingsConfig
-from monad.models.wiz_asset_status import WizAssetStatus
-from monad.models.wiz_asset_type import WizAssetType
-from monad.models.wiz_detection_method import WizDetectionMethod
-from monad.models.wiz_status import WizStatus
-from monad.models.wiz_vendor_severity import WizVendorSeverity
 from monad.models.xsiam_settings_config import XsiamSettingsConfig
 

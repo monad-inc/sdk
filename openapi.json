@@ -2743,9 +2743,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
-                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray"
+                    "payloadFormatJSONArray",
+                    "defaultPayloadFormat"
                 ]
             },
             "kafka.saslMechanism": {
@@ -3942,7 +3942,7 @@
                 ]
             },
             "models.InputRateLimit": {
-                "description": "Optional outbound request rate limit. Falls back to the Wiz default when unset.",
+                "description": "Optional outbound request rate limit. Unlimited when unset.",
                 "properties": {
                     "rate": {
                         "type": "number"
@@ -9458,9 +9458,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/tines_events_logs.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/vulnerability_findings.SecretsConfig"
                             }
                         ],
                         "type": "object"
@@ -9506,9 +9503,6 @@
                             },
                             {
                                 "$ref": "#/components/schemas/tines_events_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/vulnerability_findings.SettingsConfig"
                             }
                         ],
                         "type": "object"
@@ -10301,88 +10295,6 @@
                     "ISO8601"
                 ]
             },
-            "vulnerability_findings.SecretsConfig": {
-                "description": "Wiz vulnerability findings secrets",
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "client_id",
-                    "client_secret"
-                ],
-                "type": "object"
-            },
-            "vulnerability_findings.SettingsConfig": {
-                "description": "Wiz vulnerability findings settings",
-                "properties": {
-                    "asset_status": {
-                        "description": "Asset status types for Wiz. Ex: 'ACTIVE', 'INACTIVE'.",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.AssetStatus"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "asset_types": {
-                        "description": "Asset types for Wiz. Ex: 'VIRTUAL_MACHINE', 'CONTAINER', etc.",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.AssetType"
-                        },
-                        "minItems": 1,
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, Data is fetched since one year ago. All syncs thereafter will be of incremental data.",
-                        "type": "string"
-                    },
-                    "detection_method": {
-                        "description": "Detection method types for Wiz. Ex: 'AGENT', 'CLOUD', 'AGENT_CLOUD'.",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.DetectionMethod"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "endpoint_url": {
-                        "description": "Endpoint URL for the Wiz API. Ex: 'https://api.wiz.io/v1/vulnerability-findings'.",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "status": {
-                        "description": "Status types for Wiz. Ex: 'OPEN', 'RESOLVED'.",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.Status"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    },
-                    "vendor_severity": {
-                        "description": "Vendor severity types for Wiz. Ex: 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.VendorSeverity"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    }
-                },
-                "required": [
-                    "asset_types",
-                    "endpoint_url"
-                ],
-                "type": "object"
-            },
             "wazuh.SecretsConfig": {
                 "description": "Wazuh Output Secrets",
                 "properties": {
@@ -10428,85 +10340,6 @@
                     "username"
                 ],
                 "type": "object"
-            },
-            "wiz.AssetStatus": {
-                "enum": [
-                    "Active",
-                    "Inactive",
-                    "Error"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "Active",
-                    "Inactive",
-                    "Error"
-                ]
-            },
-            "wiz.AssetType": {
-                "enum": [
-                    "SERVERLESS",
-                    "CONTAINER_IMAGE",
-                    "CONTAINER",
-                    "VIRTUAL_MACHINE"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "Serverless",
-                    "ContainerImage",
-                    "Container",
-                    "VirtualMachine"
-                ]
-            },
-            "wiz.DetectionMethod": {
-                "enum": [
-                    "PACKAGE",
-                    "DEFAULT_PACKAGE",
-                    "LIBRARY",
-                    "OS",
-                    "INSTALLED_PROGRAM",
-                    "INSTALLED_PROGRAM_BY_SERVICE",
-                    "FILE_PATH"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "Package",
-                    "DefaultPackage",
-                    "Library",
-                    "OS",
-                    "InstalledProgram",
-                    "InstalledProgramByService",
-                    "FilePath"
-                ]
-            },
-            "wiz.Status": {
-                "enum": [
-                    "OPEN",
-                    "RESOLVED",
-                    "REJECTED"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "Open",
-                    "Resolved",
-                    "Rejected"
-                ]
-            },
-            "wiz.VendorSeverity": {
-                "enum": [
-                    "NONE",
-                    "LOW",
-                    "MEDIUM",
-                    "HIGH",
-                    "CRITICAL"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "None",
-                    "Low",
-                    "Medium",
-                    "High",
-                    "Critical"
-                ]
             },
             "xsiam.SettingsConfig": {
                 "description": "Palo Alto XSIAM Output Settings",

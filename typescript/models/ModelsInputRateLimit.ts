@@ -14,7 +14,7 @@ import { ModelsRateUnit } from '../models/ModelsRateUnit';
 import { HttpFile } from '../http/http';
 
 /**
-* Optional outbound request rate limit. Falls back to the Wiz default when unset.
+* Optional outbound request rate limit. Unlimited when unset.
 */
 export class ModelsInputRateLimit {
     'rate'?: number;

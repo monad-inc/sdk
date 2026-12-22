@@ -20,9 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.Map;
 import org.openapitools.client.model.AksAuditLogsSettingsConfig;
 import org.openapitools.client.model.AksAuditLogsSourceConfig;
@@ -41,12 +39,6 @@ import org.openapitools.client.model.MonadLogSettingsConfig;
 import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
 import org.openapitools.client.model.SyntheticDataSettingsConfig;
 import org.openapitools.client.model.TinesEventsLogsSettingsConfig;
-import org.openapitools.client.model.VulnerabilityFindingsSettingsConfig;
-import org.openapitools.client.model.WizAssetStatus;
-import org.openapitools.client.model.WizAssetType;
-import org.openapitools.client.model.WizDetectionMethod;
-import org.openapitools.client.model.WizStatus;
-import org.openapitools.client.model.WizVendorSeverity;
 
 
 
@@ -109,7 +101,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             final TypeAdapter<SyntheticDataSettingsConfig> adapterSyntheticDataSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SyntheticDataSettingsConfig.class));
             final TypeAdapter<SyntheticDataCustomSettingsConfig> adapterSyntheticDataCustomSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SyntheticDataCustomSettingsConfig.class));
             final TypeAdapter<TinesEventsLogsSettingsConfig> adapterTinesEventsLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TinesEventsLogsSettingsConfig.class));
-            final TypeAdapter<VulnerabilityFindingsSettingsConfig> adapterVulnerabilityFindingsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(VulnerabilityFindingsSettingsConfig.class));
 
             return (TypeAdapter<T>) new TypeAdapter<SecretProcessesorInputConfigSettings>() {
                 @Override
@@ -197,13 +188,7 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `VulnerabilityFindingsSettingsConfig`
-                    if (value.getActualInstance() instanceof VulnerabilityFindingsSettingsConfig) {
-                        JsonElement element = adapterVulnerabilityFindingsSettingsConfig.toJsonTree((VulnerabilityFindingsSettingsConfig)value.getActualInstance());
-                        elementAdapter.write(out, element);
-                        return;
-                    }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig");
                 }
 
                 @Override
@@ -374,18 +359,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesEventsLogsSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'TinesEventsLogsSettingsConfig'", e);
                     }
-                    // deserialize VulnerabilityFindingsSettingsConfig
-                    try {
-                        // validate the JSON object to see if any exception is thrown
-                        VulnerabilityFindingsSettingsConfig.validateJsonElement(jsonElement);
-                        actualAdapter = adapterVulnerabilityFindingsSettingsConfig;
-                        match++;
-                        log.log(Level.FINER, "Input data matches schema 'VulnerabilityFindingsSettingsConfig'");
-                    } catch (Exception e) {
-                        // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilityFindingsSettingsConfig failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'VulnerabilityFindingsSettingsConfig'", e);
-                    }
 
                     if (match == 1) {
                         SecretProcessesorInputConfigSettings ret = new SecretProcessesorInputConfigSettings();
@@ -425,7 +398,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
         schemas.put("SyntheticDataSettingsConfig", SyntheticDataSettingsConfig.class);
         schemas.put("SyntheticDataCustomSettingsConfig", SyntheticDataCustomSettingsConfig.class);
         schemas.put("TinesEventsLogsSettingsConfig", TinesEventsLogsSettingsConfig.class);
-        schemas.put("VulnerabilityFindingsSettingsConfig", VulnerabilityFindingsSettingsConfig.class);
     }
 
     @Override
@@ -436,7 +408,7 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig
+     * AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -507,19 +479,14 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             return;
         }
 
-        if (instance instanceof VulnerabilityFindingsSettingsConfig) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        throw new RuntimeException("Invalid instance type. Must be AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig");
+        throw new RuntimeException("Invalid instance type. Must be AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig
+     * AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig
      *
-     * @return The actual instance (AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig)
+     * @return The actual instance (AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -684,18 +651,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     }
 
     /**
-     * Get the actual instance of `VulnerabilityFindingsSettingsConfig`. If the actual instance is not `VulnerabilityFindingsSettingsConfig`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `VulnerabilityFindingsSettingsConfig`
-     * @throws ClassCastException if the instance is not `VulnerabilityFindingsSettingsConfig`
-     */
-    @SuppressWarnings("unchecked")
-    public VulnerabilityFindingsSettingsConfig getVulnerabilityFindingsSettingsConfig() throws ClassCastException {
-        return (VulnerabilityFindingsSettingsConfig)super.getActualInstance();
-    }
-
-    /**
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
@@ -812,16 +767,8 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesEventsLogsSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with VulnerabilityFindingsSettingsConfig
-        try {
-            VulnerabilityFindingsSettingsConfig.validateJsonElement(jsonElement);
-            validCount++;
-        } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilityFindingsSettingsConfig failed with `%s`.", e.getMessage()));
-            // continue to the next one
-        }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

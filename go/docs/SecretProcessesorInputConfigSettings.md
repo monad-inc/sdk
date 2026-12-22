@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BackfillStartTime** | Pointer to **string** | Date to start fetching data from. If not specified, Data is fetched since one year ago. All syncs thereafter will be of incremental data. | [optional] 
+**BackfillStartTime** | Pointer to **string** | Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental. | [optional] 
 **ClientId** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ClientSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ClusterResourceId** | Pointer to **string** |  | [optional] 
@@ -44,18 +44,12 @@ Name | Type | Description | Notes
 **StoryId** | Pointer to **string** | Filter by the given story. | [optional] 
 **TeamId** | Pointer to **string** | Filter by the given team. | [optional] 
 **TenantUrl** | **string** | Unique URL for your Tines instance | 
-**AssetStatus** | Pointer to [**[]WizAssetStatus**](WizAssetStatus.md) | Asset status types for Wiz. Ex: &#39;ACTIVE&#39;, &#39;INACTIVE&#39;. | [optional] 
-**AssetTypes** | [**[]WizAssetType**](WizAssetType.md) | Asset types for Wiz. Ex: &#39;VIRTUAL_MACHINE&#39;, &#39;CONTAINER&#39;, etc. | 
-**DetectionMethod** | Pointer to [**[]WizDetectionMethod**](WizDetectionMethod.md) | Detection method types for Wiz. Ex: &#39;AGENT&#39;, &#39;CLOUD&#39;, &#39;AGENT_CLOUD&#39;. | [optional] 
-**EndpointUrl** | **string** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. | 
-**Status** | Pointer to [**[]WizStatus**](WizStatus.md) | Status types for Wiz. Ex: &#39;OPEN&#39;, &#39;RESOLVED&#39;. | [optional] 
-**VendorSeverity** | Pointer to [**[]WizVendorSeverity**](WizVendorSeverity.md) | Vendor severity types for Wiz. Ex: &#39;CRITICAL&#39;, &#39;HIGH&#39;, &#39;MEDIUM&#39;, &#39;LOW&#39; | [optional] 
 
 ## Methods
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, webhookSecret ModelsSecret, query string, workspaceId string, tenantUrl string, assetTypes []WizAssetType, endpointUrl string, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, webhookSecret ModelsSecret, query string, workspaceId string, tenantUrl string, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -1029,146 +1023,6 @@ and a boolean to check if the value has been set.
 
 SetTenantUrl sets TenantUrl field to given value.
 
-
-### GetAssetStatus
-
-`func (o *SecretProcessesorInputConfigSettings) GetAssetStatus() []WizAssetStatus`
-
-GetAssetStatus returns the AssetStatus field if non-nil, zero value otherwise.
-
-### GetAssetStatusOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetAssetStatusOk() (*[]WizAssetStatus, bool)`
-
-GetAssetStatusOk returns a tuple with the AssetStatus field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAssetStatus
-
-`func (o *SecretProcessesorInputConfigSettings) SetAssetStatus(v []WizAssetStatus)`
-
-SetAssetStatus sets AssetStatus field to given value.
-
-### HasAssetStatus
-
-`func (o *SecretProcessesorInputConfigSettings) HasAssetStatus() bool`
-
-HasAssetStatus returns a boolean if a field has been set.
-
-### GetAssetTypes
-
-`func (o *SecretProcessesorInputConfigSettings) GetAssetTypes() []WizAssetType`
-
-GetAssetTypes returns the AssetTypes field if non-nil, zero value otherwise.
-
-### GetAssetTypesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetAssetTypesOk() (*[]WizAssetType, bool)`
-
-GetAssetTypesOk returns a tuple with the AssetTypes field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAssetTypes
-
-`func (o *SecretProcessesorInputConfigSettings) SetAssetTypes(v []WizAssetType)`
-
-SetAssetTypes sets AssetTypes field to given value.
-
-
-### GetDetectionMethod
-
-`func (o *SecretProcessesorInputConfigSettings) GetDetectionMethod() []WizDetectionMethod`
-
-GetDetectionMethod returns the DetectionMethod field if non-nil, zero value otherwise.
-
-### GetDetectionMethodOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetDetectionMethodOk() (*[]WizDetectionMethod, bool)`
-
-GetDetectionMethodOk returns a tuple with the DetectionMethod field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDetectionMethod
-
-`func (o *SecretProcessesorInputConfigSettings) SetDetectionMethod(v []WizDetectionMethod)`
-
-SetDetectionMethod sets DetectionMethod field to given value.
-
-### HasDetectionMethod
-
-`func (o *SecretProcessesorInputConfigSettings) HasDetectionMethod() bool`
-
-HasDetectionMethod returns a boolean if a field has been set.
-
-### GetEndpointUrl
-
-`func (o *SecretProcessesorInputConfigSettings) GetEndpointUrl() string`
-
-GetEndpointUrl returns the EndpointUrl field if non-nil, zero value otherwise.
-
-### GetEndpointUrlOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetEndpointUrlOk() (*string, bool)`
-
-GetEndpointUrlOk returns a tuple with the EndpointUrl field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEndpointUrl
-
-`func (o *SecretProcessesorInputConfigSettings) SetEndpointUrl(v string)`
-
-SetEndpointUrl sets EndpointUrl field to given value.
-
-
-### GetStatus
-
-`func (o *SecretProcessesorInputConfigSettings) GetStatus() []WizStatus`
-
-GetStatus returns the Status field if non-nil, zero value otherwise.
-
-### GetStatusOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetStatusOk() (*[]WizStatus, bool)`
-
-GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStatus
-
-`func (o *SecretProcessesorInputConfigSettings) SetStatus(v []WizStatus)`
-
-SetStatus sets Status field to given value.
-
-### HasStatus
-
-`func (o *SecretProcessesorInputConfigSettings) HasStatus() bool`
-
-HasStatus returns a boolean if a field has been set.
-
-### GetVendorSeverity
-
-`func (o *SecretProcessesorInputConfigSettings) GetVendorSeverity() []WizVendorSeverity`
-
-GetVendorSeverity returns the VendorSeverity field if non-nil, zero value otherwise.
-
-### GetVendorSeverityOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetVendorSeverityOk() (*[]WizVendorSeverity, bool)`
-
-GetVendorSeverityOk returns a tuple with the VendorSeverity field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetVendorSeverity
-
-`func (o *SecretProcessesorInputConfigSettings) SetVendorSeverity(v []WizVendorSeverity)`
-
-SetVendorSeverity sets VendorSeverity field to given value.
-
-### HasVendorSeverity
-
-`func (o *SecretProcessesorInputConfigSettings) HasVendorSeverity() bool`
-
-HasVendorSeverity returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -30,12 +30,11 @@ from monad.models.monad_log_settings_config import MonadLogSettingsConfig
 from monad.models.synthetic_data_custom_settings_config import SyntheticDataCustomSettingsConfig
 from monad.models.synthetic_data_settings_config import SyntheticDataSettingsConfig
 from monad.models.tines_events_logs_settings_config import TinesEventsLogsSettingsConfig
-from monad.models.vulnerability_findings_settings_config import VulnerabilityFindingsSettingsConfig
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-SECRETPROCESSESORINPUTCONFIGSETTINGS_ONE_OF_SCHEMAS = ["AksAuditLogsSettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "CisaUserSettingsConfig", "Dict[str, object]", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TinesEventsLogsSettingsConfig", "VulnerabilityFindingsSettingsConfig"]
+SECRETPROCESSESORINPUTCONFIGSETTINGS_ONE_OF_SCHEMAS = ["AksAuditLogsSettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "CisaUserSettingsConfig", "Dict[str, object]", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TinesEventsLogsSettingsConfig"]
 
 class SecretProcessesorInputConfigSettings(BaseModel):
     """
@@ -67,10 +66,8 @@ class SecretProcessesorInputConfigSettings(BaseModel):
     oneof_schema_12_validator: Optional[SyntheticDataCustomSettingsConfig] = None
     # data type: TinesEventsLogsSettingsConfig
     oneof_schema_13_validator: Optional[TinesEventsLogsSettingsConfig] = None
-    # data type: VulnerabilityFindingsSettingsConfig
-    oneof_schema_14_validator: Optional[VulnerabilityFindingsSettingsConfig] = None
-    actual_instance: Optional[Union[AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig]] = None
-    one_of_schemas: Set[str] = { "AksAuditLogsSettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "CisaUserSettingsConfig", "Dict[str, object]", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TinesEventsLogsSettingsConfig", "VulnerabilityFindingsSettingsConfig" }
+    actual_instance: Optional[Union[AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig]] = None
+    one_of_schemas: Set[str] = { "AksAuditLogsSettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "CisaUserSettingsConfig", "Dict[str, object]", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TinesEventsLogsSettingsConfig" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -159,17 +156,12 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `TinesEventsLogsSettingsConfig`")
         else:
             match += 1
-        # validate data type: VulnerabilityFindingsSettingsConfig
-        if not isinstance(v, VulnerabilityFindingsSettingsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `VulnerabilityFindingsSettingsConfig`")
-        else:
-            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -265,19 +257,13 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into VulnerabilityFindingsSettingsConfig
-        try:
-            instance.actual_instance = VulnerabilityFindingsSettingsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -291,7 +277,7 @@ class SecretProcessesorInputConfigSettings(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig, VulnerabilityFindingsSettingsConfig]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

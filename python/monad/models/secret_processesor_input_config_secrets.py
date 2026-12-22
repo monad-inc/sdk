@@ -24,12 +24,11 @@ from monad.models.azure_vnet_flow_logs_secrets_config import AzureVnetFlowLogsSe
 from monad.models.google_workspace_secrets_config import GoogleWorkspaceSecretsConfig
 from monad.models.log_analytics_query_secrets_config import LogAnalyticsQuerySecretsConfig
 from monad.models.tines_events_logs_secrets_config import TinesEventsLogsSecretsConfig
-from monad.models.vulnerability_findings_secrets_config import VulnerabilityFindingsSecretsConfig
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-SECRETPROCESSESORINPUTCONFIGSECRETS_ONE_OF_SCHEMAS = ["AzureActivityLogsSecretsConfig", "AzureBlobStorageSecretsConfig", "AzureVnetFlowLogsSecretsConfig", "Dict[str, object]", "GoogleWorkspaceSecretsConfig", "LogAnalyticsQuerySecretsConfig", "TinesEventsLogsSecretsConfig", "VulnerabilityFindingsSecretsConfig", "object"]
+SECRETPROCESSESORINPUTCONFIGSECRETS_ONE_OF_SCHEMAS = ["AzureActivityLogsSecretsConfig", "AzureBlobStorageSecretsConfig", "AzureVnetFlowLogsSecretsConfig", "Dict[str, object]", "GoogleWorkspaceSecretsConfig", "LogAnalyticsQuerySecretsConfig", "TinesEventsLogsSecretsConfig", "object"]
 
 class SecretProcessesorInputConfigSecrets(BaseModel):
     """
@@ -57,10 +56,8 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
     oneof_schema_10_validator: Optional[Dict[str, Any]] = Field(default=None, description="Demo Custom secrets")
     # data type: TinesEventsLogsSecretsConfig
     oneof_schema_11_validator: Optional[TinesEventsLogsSecretsConfig] = None
-    # data type: VulnerabilityFindingsSecretsConfig
-    oneof_schema_12_validator: Optional[VulnerabilityFindingsSecretsConfig] = None
-    actual_instance: Optional[Union[AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object]] = None
-    one_of_schemas: Set[str] = { "AzureActivityLogsSecretsConfig", "AzureBlobStorageSecretsConfig", "AzureVnetFlowLogsSecretsConfig", "Dict[str, object]", "GoogleWorkspaceSecretsConfig", "LogAnalyticsQuerySecretsConfig", "TinesEventsLogsSecretsConfig", "VulnerabilityFindingsSecretsConfig", "object" }
+    actual_instance: Optional[Union[AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object]] = None
+    one_of_schemas: Set[str] = { "AzureActivityLogsSecretsConfig", "AzureBlobStorageSecretsConfig", "AzureVnetFlowLogsSecretsConfig", "Dict[str, object]", "GoogleWorkspaceSecretsConfig", "LogAnalyticsQuerySecretsConfig", "TinesEventsLogsSecretsConfig", "object" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -143,17 +140,12 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `TinesEventsLogsSecretsConfig`")
         else:
             match += 1
-        # validate data type: VulnerabilityFindingsSecretsConfig
-        if not isinstance(v, VulnerabilityFindingsSecretsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `VulnerabilityFindingsSecretsConfig`")
-        else:
-            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -249,19 +241,13 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into VulnerabilityFindingsSecretsConfig
-        try:
-            instance.actual_instance = VulnerabilityFindingsSecretsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -275,7 +261,7 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

@@ -521,15 +521,8 @@ export * from '../models/UpdateRoleRequest';
 export * from '../models/UpdateTagRequest';
 export * from '../models/UtcTimestampArgumentsConfig';
 export * from '../models/UtcTimestampTimestampFormat';
-export * from '../models/VulnerabilityFindingsSecretsConfig';
-export * from '../models/VulnerabilityFindingsSettingsConfig';
 export * from '../models/WazuhSecretsConfig';
 export * from '../models/WazuhSettingsConfig';
-export * from '../models/WizAssetStatus';
-export * from '../models/WizAssetType';
-export * from '../models/WizDetectionMethod';
-export * from '../models/WizStatus';
-export * from '../models/WizVendorSeverity';
 export * from '../models/XsiamSettingsConfig';
 
 import { AbsSecretsConfig } from '../models/AbsSecretsConfig';
@@ -1055,15 +1048,8 @@ import { UpdateRoleRequestClass } from '../models/UpdateRoleRequest';
 import { UpdateTagRequestClass } from '../models/UpdateTagRequest';
 import { UtcTimestampArgumentsConfig   } from '../models/UtcTimestampArgumentsConfig';
 import { UtcTimestampTimestampFormat } from '../models/UtcTimestampTimestampFormat';
-import { VulnerabilityFindingsSecretsConfig } from '../models/VulnerabilityFindingsSecretsConfig';
-import { VulnerabilityFindingsSettingsConfig } from '../models/VulnerabilityFindingsSettingsConfig';
 import { WazuhSecretsConfig } from '../models/WazuhSecretsConfig';
 import { WazuhSettingsConfig } from '../models/WazuhSettingsConfig';
-import { WizAssetStatus } from '../models/WizAssetStatus';
-import { WizAssetType } from '../models/WizAssetType';
-import { WizDetectionMethod } from '../models/WizDetectionMethod';
-import { WizStatus } from '../models/WizStatus';
-import { WizVendorSeverity } from '../models/WizVendorSeverity';
 import { XsiamSettingsConfig } from '../models/XsiamSettingsConfig';
 
 /* tslint:disable:no-unused-variable */
@@ -1138,11 +1124,6 @@ let enumsMap: Set<string> = new Set<string>([
     "SecretProcessesorOutputConfigSettingsCompressionEnum",
     "Sentinelv2DCRConfigTypeEnum",
     "UtcTimestampTimestampFormat",
-    "WizAssetStatus",
-    "WizAssetType",
-    "WizDetectionMethod",
-    "WizStatus",
-    "WizVendorSeverity",
 ]);
 
 let typeMap: {[index: string]: any} = {
@@ -1633,8 +1614,6 @@ let typeMap: {[index: string]: any} = {
     "UpdateRoleRequest": UpdateRoleRequestClass,
     "UpdateTagRequest": UpdateTagRequestClass,
     "UtcTimestampArgumentsConfig": UtcTimestampArgumentsConfig,
-    "VulnerabilityFindingsSecretsConfig": VulnerabilityFindingsSecretsConfig,
-    "VulnerabilityFindingsSettingsConfig": VulnerabilityFindingsSettingsConfig,
     "WazuhSecretsConfig": WazuhSecretsConfig,
     "WazuhSettingsConfig": WazuhSettingsConfig,
     "XsiamSettingsConfig": XsiamSettingsConfig,

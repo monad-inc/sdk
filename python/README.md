@@ -885,15 +885,8 @@ Class | Method | HTTP request | Description
  - [UpdateTagRequest](docs/UpdateTagRequest.md)
  - [UtcTimestampArgumentsConfig](docs/UtcTimestampArgumentsConfig.md)
  - [UtcTimestampTimestampFormat](docs/UtcTimestampTimestampFormat.md)
- - [VulnerabilityFindingsSecretsConfig](docs/VulnerabilityFindingsSecretsConfig.md)
- - [VulnerabilityFindingsSettingsConfig](docs/VulnerabilityFindingsSettingsConfig.md)
  - [WazuhSecretsConfig](docs/WazuhSecretsConfig.md)
  - [WazuhSettingsConfig](docs/WazuhSettingsConfig.md)
- - [WizAssetStatus](docs/WizAssetStatus.md)
- - [WizAssetType](docs/WizAssetType.md)
- - [WizDetectionMethod](docs/WizDetectionMethod.md)
- - [WizStatus](docs/WizStatus.md)
- - [WizVendorSeverity](docs/WizVendorSeverity.md)
  - [XsiamSettingsConfig](docs/XsiamSettingsConfig.md)
 
 

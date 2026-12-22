@@ -2,7 +2,7 @@
 
 # ModelsInputRateLimit
 
-Optional outbound request rate limit. Falls back to the Wiz default when unset.
+Optional outbound request rate limit. Unlimited when unset.
 
 ## Properties
 

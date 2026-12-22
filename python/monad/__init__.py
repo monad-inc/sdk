@@ -595,15 +595,8 @@ __all__ = [
     "UpdateTagRequest",
     "UtcTimestampArgumentsConfig",
     "UtcTimestampTimestampFormat",
-    "VulnerabilityFindingsSecretsConfig",
-    "VulnerabilityFindingsSettingsConfig",
     "WazuhSecretsConfig",
     "WazuhSettingsConfig",
-    "WizAssetStatus",
-    "WizAssetType",
-    "WizDetectionMethod",
-    "WizStatus",
-    "WizVendorSeverity",
     "XsiamSettingsConfig",
 ]
 
@@ -1188,14 +1181,7 @@ from monad.models.update_role_request import UpdateRoleRequest as UpdateRoleRequ
 from monad.models.update_tag_request import UpdateTagRequest as UpdateTagRequest
 from monad.models.utc_timestamp_arguments_config import UtcTimestampArgumentsConfig as UtcTimestampArgumentsConfig
 from monad.models.utc_timestamp_timestamp_format import UtcTimestampTimestampFormat as UtcTimestampTimestampFormat
-from monad.models.vulnerability_findings_secrets_config import VulnerabilityFindingsSecretsConfig as VulnerabilityFindingsSecretsConfig
-from monad.models.vulnerability_findings_settings_config import VulnerabilityFindingsSettingsConfig as VulnerabilityFindingsSettingsConfig
 from monad.models.wazuh_secrets_config import WazuhSecretsConfig as WazuhSecretsConfig
 from monad.models.wazuh_settings_config import WazuhSettingsConfig as WazuhSettingsConfig
-from monad.models.wiz_asset_status import WizAssetStatus as WizAssetStatus
-from monad.models.wiz_asset_type import WizAssetType as WizAssetType
-from monad.models.wiz_detection_method import WizDetectionMethod as WizDetectionMethod
-from monad.models.wiz_status import WizStatus as WizStatus
-from monad.models.wiz_vendor_severity import WizVendorSeverity as WizVendorSeverity
 from monad.models.xsiam_settings_config import XsiamSettingsConfig as XsiamSettingsConfig
 

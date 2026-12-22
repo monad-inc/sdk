@@ -19,9 +19,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.Map;
 import org.openapitools.client.model.AksAuditLogsSettingsConfig;
 import org.openapitools.client.model.AksAuditLogsSourceConfig;
@@ -40,12 +38,6 @@ import org.openapitools.client.model.MonadLogSettingsConfig;
 import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
 import org.openapitools.client.model.SyntheticDataSettingsConfig;
 import org.openapitools.client.model.TinesEventsLogsSettingsConfig;
-import org.openapitools.client.model.VulnerabilityFindingsSettingsConfig;
-import org.openapitools.client.model.WizAssetStatus;
-import org.openapitools.client.model.WizAssetType;
-import org.openapitools.client.model.WizDetectionMethod;
-import org.openapitools.client.model.WizStatus;
-import org.openapitools.client.model.WizVendorSeverity;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -381,54 +373,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void tenantUrlTest() {
         // TODO: test tenantUrl
-    }
-
-    /**
-     * Test the property 'assetStatus'
-     */
-    @Test
-    public void assetStatusTest() {
-        // TODO: test assetStatus
-    }
-
-    /**
-     * Test the property 'assetTypes'
-     */
-    @Test
-    public void assetTypesTest() {
-        // TODO: test assetTypes
-    }
-
-    /**
-     * Test the property 'detectionMethod'
-     */
-    @Test
-    public void detectionMethodTest() {
-        // TODO: test detectionMethod
-    }
-
-    /**
-     * Test the property 'endpointUrl'
-     */
-    @Test
-    public void endpointUrlTest() {
-        // TODO: test endpointUrl
-    }
-
-    /**
-     * Test the property 'status'
-     */
-    @Test
-    public void statusTest() {
-        // TODO: test status
-    }
-
-    /**
-     * Test the property 'vendorSeverity'
-     */
-    @Test
-    public void vendorSeverityTest() {
-        // TODO: test vendorSeverity
     }
 
 }
