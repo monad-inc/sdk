@@ -24,18 +24,9 @@ import java.util.Map;
 import org.openapitools.client.model.AzureActivityLogsSecretsConfig;
 import org.openapitools.client.model.AzureBlobStorageSecretsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSecretsConfig;
-import org.openapitools.client.model.BrinqaAuditLogsSecretsConfig;
-import org.openapitools.client.model.BuildkiteGraphqlInputSecretsConfig;
-import org.openapitools.client.model.CatoNetworksEventsSecretsConfig;
-import org.openapitools.client.model.CloudConfigurationFindingsSecretsConfig;
-import org.openapitools.client.model.CloudResourceInventorySecretsConfig;
-import org.openapitools.client.model.CortexXsoarManagementLogsSecretsConfig;
-import org.openapitools.client.model.FullScansSecretsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSecretsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySecretsConfig;
 import org.openapitools.client.model.ModelsSecret;
-import org.openapitools.client.model.PaloAltoDataSecurityAlertsSecretsConfig;
-import org.openapitools.client.model.TaniumGraphqlInputSecretsConfig;
 import org.openapitools.client.model.TinesEventsLogsSecretsConfig;
 import org.openapitools.client.model.VulnerabilityFindingsSecretsConfig;
 import org.junit.jupiter.api.Disabled;
@@ -80,38 +71,6 @@ public class SecretProcessesorInputConfigSecretsTest {
     }
 
     /**
-     * Test the property 'password'
-     */
-    @Test
-    public void passwordTest() {
-        // TODO: test password
-    }
-
-    /**
-     * Test the property 'username'
-     */
-    @Test
-    public void usernameTest() {
-        // TODO: test username
-    }
-
-    /**
-     * Test the property 'apiToken'
-     */
-    @Test
-    public void apiTokenTest() {
-        // TODO: test apiToken
-    }
-
-    /**
-     * Test the property 'apiKey'
-     */
-    @Test
-    public void apiKeyTest() {
-        // TODO: test apiKey
-    }
-
-    /**
      * Test the property 'credentialsJson'
      */
     @Test
@@ -125,6 +84,14 @@ public class SecretProcessesorInputConfigSecretsTest {
     @Test
     public void oauthTokenTest() {
         // TODO: test oauthToken
+    }
+
+    /**
+     * Test the property 'apiKey'
+     */
+    @Test
+    public void apiKeyTest() {
+        // TODO: test apiKey
     }
 
 }

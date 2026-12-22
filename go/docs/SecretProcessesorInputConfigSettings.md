@@ -25,30 +25,10 @@ Name | Type | Description | Notes
 **PartitionFormat** | Pointer to **string** | Partition format of your Azure container. Options: hive compliant (&#39;year&#x3D;2024/month&#x3D;01/day&#x3D;01&#39;), flat hive compliant (&#39;dt&#x3D;2024-01-01&#39;), simple date (&#39;2024/01/01&#39;), or custom (specify your own template in PartitionFormatTemplate). | [optional] 
 **PartitionFormatTemplate** | Pointer to **string** | Only used when PartitionFormat is \&quot;custom\&quot;: the template describing your bucket&#39;s partition path, e.g. &#39;y&#x3D;{yyyy}/m&#x3D;{mm}/d&#x3D;{dd}&#39;. | [optional] 
 **Prefix** | Pointer to **string** | An optional prefix for Azure object keys to organize data within the container | [optional] 
-**RecordLocation** | Pointer to **string** | JSONPath location of the records array in the GraphQL response | [optional] 
+**RecordLocation** | Pointer to **string** | Location of the record in the object. Applies only for JSON objects. Leave empty for the entire record. | [optional] 
 **Region** | Pointer to **string** | The Azure region where the virtual network is located | [optional] 
 **StorageAccountUrl** | Pointer to **string** | The Azure storage account URL where flow logs are stored | [optional] 
 **VirtualNetworkName** | Pointer to **string** | The name of the virtual network for which flow logs are being collected | [optional] 
-**Hostname** | Pointer to **string** | The Brinqa environment hostname (e.g., \&quot;ssb.brinqa.net\&quot;) | [optional] 
-**EnablePagination** | Pointer to **bool** | Enable pagination support | [optional] 
-**GraphqlQuery** | Pointer to **string** | The GraphQL query to execute against the endpoint to fetch data | [optional] 
-**HasNextPagePath** | Pointer to **string** | JSONPath location to check if there are more pages | [optional] 
-**IntervalSeconds** | Pointer to **int32** | Time interval in seconds between consecutive GraphQL API calls | [optional] 
-**PaginationCursorPath** | Pointer to **string** | JSONPath location for pagination cursor/token | [optional] 
-**Variables** | Pointer to [**[]MonadGraphqlInputVariable**](MonadGraphqlInputVariable.md) | GraphQL query variables to pass with each request | [optional] 
-**AccountId** | Pointer to **string** | ID of account for which the events need to be fetched | [optional] 
-**EndpointUrl** | **string** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. | 
-**Result** | Pointer to [**[]WizResult**](WizResult.md) | Result types for Wiz. Ex: &#39;PASSED&#39;, &#39;FAILED&#39;, &#39;ERROR&#39;, &#39;NOT ASSESSED&#39;. | [optional] 
-**Severity** | Pointer to [**[]WizVendorSeverity**](WizVendorSeverity.md) | Severity types for Wiz. Ex: &#39;CRITICAL&#39;, &#39;HIGH&#39;, &#39;MEDIUM&#39;, &#39;LOW&#39;, &#39;NONE&#39;. | [optional] 
-**Status** | Pointer to [**[]WizStatus**](WizStatus.md) | Status types for Wiz. Ex: &#39;OPEN&#39;, &#39;RESOLVED&#39;. | [optional] 
-**CloudPlatform** | Pointer to [**[]WizCloudPlatform**](WizCloudPlatform.md) | Cloud Platform types for Wiz. Ex: &#39;AWS&#39;, &#39;AZURE&#39;, &#39;GCP&#39;. | [optional] 
-**EntityType** | [**[]WizEntityType**](WizEntityType.md) | Entity types for Wiz. | 
-**FullSnapshot** | Pointer to **bool** | Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync. | [optional] 
-**Interval** | Pointer to **int32** | Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes. | [optional] 
-**ApiKeyId** | **string** | API Key ID for authentication | 
-**DomainName** | **string** | Domain name of the Cortex XSOAR instance | 
-**OrgSlug** | **string** | Cron expression for scheduling the input | 
-**Repo** | Pointer to **string** | A repository slug to filter full-scans by. | [optional] 
 **AuthConfig** | Pointer to [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
 **Scope** | Pointer to [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  | [optional] 
 **WebhookSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
@@ -58,7 +38,6 @@ Name | Type | Description | Notes
 **Query** | **string** | The query to run against the Log Analytics workspace | 
 **WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
 **LogType** | Pointer to **string** |  | [optional] 
-**BaseUrl** | **string** | The base URL of your GraphQL endpoint including the path | 
 **Rate** | Pointer to **int32** | The rate at which to generate records (between 1 and 1000) per second | [optional] 
 **RecordType** | Pointer to **string** | The type of record to generate | [optional] 
 **CustomTemplate** | Pointer to **string** | A custom template using the functions we provide to generate demo data | [optional] 
@@ -68,13 +47,15 @@ Name | Type | Description | Notes
 **AssetStatus** | Pointer to [**[]WizAssetStatus**](WizAssetStatus.md) | Asset status types for Wiz. Ex: &#39;ACTIVE&#39;, &#39;INACTIVE&#39;. | [optional] 
 **AssetTypes** | [**[]WizAssetType**](WizAssetType.md) | Asset types for Wiz. Ex: &#39;VIRTUAL_MACHINE&#39;, &#39;CONTAINER&#39;, etc. | 
 **DetectionMethod** | Pointer to [**[]WizDetectionMethod**](WizDetectionMethod.md) | Detection method types for Wiz. Ex: &#39;AGENT&#39;, &#39;CLOUD&#39;, &#39;AGENT_CLOUD&#39;. | [optional] 
+**EndpointUrl** | **string** | Endpoint URL for the Wiz API. Ex: &#39;https://api.wiz.io/v1/vulnerability-findings&#39;. | 
+**Status** | Pointer to [**[]WizStatus**](WizStatus.md) | Status types for Wiz. Ex: &#39;OPEN&#39;, &#39;RESOLVED&#39;. | [optional] 
 **VendorSeverity** | Pointer to [**[]WizVendorSeverity**](WizVendorSeverity.md) | Vendor severity types for Wiz. Ex: &#39;CRITICAL&#39;, &#39;HIGH&#39;, &#39;MEDIUM&#39;, &#39;LOW&#39; | [optional] 
 
 ## Methods
 
 ### NewSecretProcessesorInputConfigSettings
 
-`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, endpointUrl string, entityType []WizEntityType, apiKeyId string, domainName string, orgSlug string, webhookSecret ModelsSecret, query string, workspaceId string, baseUrl string, tenantUrl string, assetTypes []WizAssetType, ) *SecretProcessesorInputConfigSettings`
+`func NewSecretProcessesorInputConfigSettings(clientId ModelsSecret, clientSecret ModelsSecret, logCategory string, tenantId string, webhookSecret ModelsSecret, query string, workspaceId string, tenantUrl string, assetTypes []WizAssetType, endpointUrl string, ) *SecretProcessesorInputConfigSettings`
 
 NewSecretProcessesorInputConfigSettings instantiates a new SecretProcessesorInputConfigSettings object
 This constructor will assign default values to properties that have it defined,
@@ -694,481 +675,6 @@ SetVirtualNetworkName sets VirtualNetworkName field to given value.
 
 HasVirtualNetworkName returns a boolean if a field has been set.
 
-### GetHostname
-
-`func (o *SecretProcessesorInputConfigSettings) GetHostname() string`
-
-GetHostname returns the Hostname field if non-nil, zero value otherwise.
-
-### GetHostnameOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetHostnameOk() (*string, bool)`
-
-GetHostnameOk returns a tuple with the Hostname field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetHostname
-
-`func (o *SecretProcessesorInputConfigSettings) SetHostname(v string)`
-
-SetHostname sets Hostname field to given value.
-
-### HasHostname
-
-`func (o *SecretProcessesorInputConfigSettings) HasHostname() bool`
-
-HasHostname returns a boolean if a field has been set.
-
-### GetEnablePagination
-
-`func (o *SecretProcessesorInputConfigSettings) GetEnablePagination() bool`
-
-GetEnablePagination returns the EnablePagination field if non-nil, zero value otherwise.
-
-### GetEnablePaginationOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetEnablePaginationOk() (*bool, bool)`
-
-GetEnablePaginationOk returns a tuple with the EnablePagination field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEnablePagination
-
-`func (o *SecretProcessesorInputConfigSettings) SetEnablePagination(v bool)`
-
-SetEnablePagination sets EnablePagination field to given value.
-
-### HasEnablePagination
-
-`func (o *SecretProcessesorInputConfigSettings) HasEnablePagination() bool`
-
-HasEnablePagination returns a boolean if a field has been set.
-
-### GetGraphqlQuery
-
-`func (o *SecretProcessesorInputConfigSettings) GetGraphqlQuery() string`
-
-GetGraphqlQuery returns the GraphqlQuery field if non-nil, zero value otherwise.
-
-### GetGraphqlQueryOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetGraphqlQueryOk() (*string, bool)`
-
-GetGraphqlQueryOk returns a tuple with the GraphqlQuery field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetGraphqlQuery
-
-`func (o *SecretProcessesorInputConfigSettings) SetGraphqlQuery(v string)`
-
-SetGraphqlQuery sets GraphqlQuery field to given value.
-
-### HasGraphqlQuery
-
-`func (o *SecretProcessesorInputConfigSettings) HasGraphqlQuery() bool`
-
-HasGraphqlQuery returns a boolean if a field has been set.
-
-### GetHasNextPagePath
-
-`func (o *SecretProcessesorInputConfigSettings) GetHasNextPagePath() string`
-
-GetHasNextPagePath returns the HasNextPagePath field if non-nil, zero value otherwise.
-
-### GetHasNextPagePathOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetHasNextPagePathOk() (*string, bool)`
-
-GetHasNextPagePathOk returns a tuple with the HasNextPagePath field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetHasNextPagePath
-
-`func (o *SecretProcessesorInputConfigSettings) SetHasNextPagePath(v string)`
-
-SetHasNextPagePath sets HasNextPagePath field to given value.
-
-### HasHasNextPagePath
-
-`func (o *SecretProcessesorInputConfigSettings) HasHasNextPagePath() bool`
-
-HasHasNextPagePath returns a boolean if a field has been set.
-
-### GetIntervalSeconds
-
-`func (o *SecretProcessesorInputConfigSettings) GetIntervalSeconds() int32`
-
-GetIntervalSeconds returns the IntervalSeconds field if non-nil, zero value otherwise.
-
-### GetIntervalSecondsOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetIntervalSecondsOk() (*int32, bool)`
-
-GetIntervalSecondsOk returns a tuple with the IntervalSeconds field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIntervalSeconds
-
-`func (o *SecretProcessesorInputConfigSettings) SetIntervalSeconds(v int32)`
-
-SetIntervalSeconds sets IntervalSeconds field to given value.
-
-### HasIntervalSeconds
-
-`func (o *SecretProcessesorInputConfigSettings) HasIntervalSeconds() bool`
-
-HasIntervalSeconds returns a boolean if a field has been set.
-
-### GetPaginationCursorPath
-
-`func (o *SecretProcessesorInputConfigSettings) GetPaginationCursorPath() string`
-
-GetPaginationCursorPath returns the PaginationCursorPath field if non-nil, zero value otherwise.
-
-### GetPaginationCursorPathOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetPaginationCursorPathOk() (*string, bool)`
-
-GetPaginationCursorPathOk returns a tuple with the PaginationCursorPath field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPaginationCursorPath
-
-`func (o *SecretProcessesorInputConfigSettings) SetPaginationCursorPath(v string)`
-
-SetPaginationCursorPath sets PaginationCursorPath field to given value.
-
-### HasPaginationCursorPath
-
-`func (o *SecretProcessesorInputConfigSettings) HasPaginationCursorPath() bool`
-
-HasPaginationCursorPath returns a boolean if a field has been set.
-
-### GetVariables
-
-`func (o *SecretProcessesorInputConfigSettings) GetVariables() []MonadGraphqlInputVariable`
-
-GetVariables returns the Variables field if non-nil, zero value otherwise.
-
-### GetVariablesOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetVariablesOk() (*[]MonadGraphqlInputVariable, bool)`
-
-GetVariablesOk returns a tuple with the Variables field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetVariables
-
-`func (o *SecretProcessesorInputConfigSettings) SetVariables(v []MonadGraphqlInputVariable)`
-
-SetVariables sets Variables field to given value.
-
-### HasVariables
-
-`func (o *SecretProcessesorInputConfigSettings) HasVariables() bool`
-
-HasVariables returns a boolean if a field has been set.
-
-### GetAccountId
-
-`func (o *SecretProcessesorInputConfigSettings) GetAccountId() string`
-
-GetAccountId returns the AccountId field if non-nil, zero value otherwise.
-
-### GetAccountIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetAccountIdOk() (*string, bool)`
-
-GetAccountIdOk returns a tuple with the AccountId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAccountId
-
-`func (o *SecretProcessesorInputConfigSettings) SetAccountId(v string)`
-
-SetAccountId sets AccountId field to given value.
-
-### HasAccountId
-
-`func (o *SecretProcessesorInputConfigSettings) HasAccountId() bool`
-
-HasAccountId returns a boolean if a field has been set.
-
-### GetEndpointUrl
-
-`func (o *SecretProcessesorInputConfigSettings) GetEndpointUrl() string`
-
-GetEndpointUrl returns the EndpointUrl field if non-nil, zero value otherwise.
-
-### GetEndpointUrlOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetEndpointUrlOk() (*string, bool)`
-
-GetEndpointUrlOk returns a tuple with the EndpointUrl field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEndpointUrl
-
-`func (o *SecretProcessesorInputConfigSettings) SetEndpointUrl(v string)`
-
-SetEndpointUrl sets EndpointUrl field to given value.
-
-
-### GetResult
-
-`func (o *SecretProcessesorInputConfigSettings) GetResult() []WizResult`
-
-GetResult returns the Result field if non-nil, zero value otherwise.
-
-### GetResultOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetResultOk() (*[]WizResult, bool)`
-
-GetResultOk returns a tuple with the Result field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetResult
-
-`func (o *SecretProcessesorInputConfigSettings) SetResult(v []WizResult)`
-
-SetResult sets Result field to given value.
-
-### HasResult
-
-`func (o *SecretProcessesorInputConfigSettings) HasResult() bool`
-
-HasResult returns a boolean if a field has been set.
-
-### GetSeverity
-
-`func (o *SecretProcessesorInputConfigSettings) GetSeverity() []WizVendorSeverity`
-
-GetSeverity returns the Severity field if non-nil, zero value otherwise.
-
-### GetSeverityOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetSeverityOk() (*[]WizVendorSeverity, bool)`
-
-GetSeverityOk returns a tuple with the Severity field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSeverity
-
-`func (o *SecretProcessesorInputConfigSettings) SetSeverity(v []WizVendorSeverity)`
-
-SetSeverity sets Severity field to given value.
-
-### HasSeverity
-
-`func (o *SecretProcessesorInputConfigSettings) HasSeverity() bool`
-
-HasSeverity returns a boolean if a field has been set.
-
-### GetStatus
-
-`func (o *SecretProcessesorInputConfigSettings) GetStatus() []WizStatus`
-
-GetStatus returns the Status field if non-nil, zero value otherwise.
-
-### GetStatusOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetStatusOk() (*[]WizStatus, bool)`
-
-GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStatus
-
-`func (o *SecretProcessesorInputConfigSettings) SetStatus(v []WizStatus)`
-
-SetStatus sets Status field to given value.
-
-### HasStatus
-
-`func (o *SecretProcessesorInputConfigSettings) HasStatus() bool`
-
-HasStatus returns a boolean if a field has been set.
-
-### GetCloudPlatform
-
-`func (o *SecretProcessesorInputConfigSettings) GetCloudPlatform() []WizCloudPlatform`
-
-GetCloudPlatform returns the CloudPlatform field if non-nil, zero value otherwise.
-
-### GetCloudPlatformOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetCloudPlatformOk() (*[]WizCloudPlatform, bool)`
-
-GetCloudPlatformOk returns a tuple with the CloudPlatform field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCloudPlatform
-
-`func (o *SecretProcessesorInputConfigSettings) SetCloudPlatform(v []WizCloudPlatform)`
-
-SetCloudPlatform sets CloudPlatform field to given value.
-
-### HasCloudPlatform
-
-`func (o *SecretProcessesorInputConfigSettings) HasCloudPlatform() bool`
-
-HasCloudPlatform returns a boolean if a field has been set.
-
-### GetEntityType
-
-`func (o *SecretProcessesorInputConfigSettings) GetEntityType() []WizEntityType`
-
-GetEntityType returns the EntityType field if non-nil, zero value otherwise.
-
-### GetEntityTypeOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetEntityTypeOk() (*[]WizEntityType, bool)`
-
-GetEntityTypeOk returns a tuple with the EntityType field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEntityType
-
-`func (o *SecretProcessesorInputConfigSettings) SetEntityType(v []WizEntityType)`
-
-SetEntityType sets EntityType field to given value.
-
-
-### GetFullSnapshot
-
-`func (o *SecretProcessesorInputConfigSettings) GetFullSnapshot() bool`
-
-GetFullSnapshot returns the FullSnapshot field if non-nil, zero value otherwise.
-
-### GetFullSnapshotOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetFullSnapshotOk() (*bool, bool)`
-
-GetFullSnapshotOk returns a tuple with the FullSnapshot field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetFullSnapshot
-
-`func (o *SecretProcessesorInputConfigSettings) SetFullSnapshot(v bool)`
-
-SetFullSnapshot sets FullSnapshot field to given value.
-
-### HasFullSnapshot
-
-`func (o *SecretProcessesorInputConfigSettings) HasFullSnapshot() bool`
-
-HasFullSnapshot returns a boolean if a field has been set.
-
-### GetInterval
-
-`func (o *SecretProcessesorInputConfigSettings) GetInterval() int32`
-
-GetInterval returns the Interval field if non-nil, zero value otherwise.
-
-### GetIntervalOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetIntervalOk() (*int32, bool)`
-
-GetIntervalOk returns a tuple with the Interval field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetInterval
-
-`func (o *SecretProcessesorInputConfigSettings) SetInterval(v int32)`
-
-SetInterval sets Interval field to given value.
-
-### HasInterval
-
-`func (o *SecretProcessesorInputConfigSettings) HasInterval() bool`
-
-HasInterval returns a boolean if a field has been set.
-
-### GetApiKeyId
-
-`func (o *SecretProcessesorInputConfigSettings) GetApiKeyId() string`
-
-GetApiKeyId returns the ApiKeyId field if non-nil, zero value otherwise.
-
-### GetApiKeyIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetApiKeyIdOk() (*string, bool)`
-
-GetApiKeyIdOk returns a tuple with the ApiKeyId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetApiKeyId
-
-`func (o *SecretProcessesorInputConfigSettings) SetApiKeyId(v string)`
-
-SetApiKeyId sets ApiKeyId field to given value.
-
-
-### GetDomainName
-
-`func (o *SecretProcessesorInputConfigSettings) GetDomainName() string`
-
-GetDomainName returns the DomainName field if non-nil, zero value otherwise.
-
-### GetDomainNameOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetDomainNameOk() (*string, bool)`
-
-GetDomainNameOk returns a tuple with the DomainName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDomainName
-
-`func (o *SecretProcessesorInputConfigSettings) SetDomainName(v string)`
-
-SetDomainName sets DomainName field to given value.
-
-
-### GetOrgSlug
-
-`func (o *SecretProcessesorInputConfigSettings) GetOrgSlug() string`
-
-GetOrgSlug returns the OrgSlug field if non-nil, zero value otherwise.
-
-### GetOrgSlugOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetOrgSlugOk() (*string, bool)`
-
-GetOrgSlugOk returns a tuple with the OrgSlug field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetOrgSlug
-
-`func (o *SecretProcessesorInputConfigSettings) SetOrgSlug(v string)`
-
-SetOrgSlug sets OrgSlug field to given value.
-
-
-### GetRepo
-
-`func (o *SecretProcessesorInputConfigSettings) GetRepo() string`
-
-GetRepo returns the Repo field if non-nil, zero value otherwise.
-
-### GetRepoOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetRepoOk() (*string, bool)`
-
-GetRepoOk returns a tuple with the Repo field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRepo
-
-`func (o *SecretProcessesorInputConfigSettings) SetRepo(v string)`
-
-SetRepo sets Repo field to given value.
-
-### HasRepo
-
-`func (o *SecretProcessesorInputConfigSettings) HasRepo() bool`
-
-HasRepo returns a boolean if a field has been set.
-
 ### GetAuthConfig
 
 `func (o *SecretProcessesorInputConfigSettings) GetAuthConfig() GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig`
@@ -1378,26 +884,6 @@ SetLogType sets LogType field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasLogType() bool`
 
 HasLogType returns a boolean if a field has been set.
-
-### GetBaseUrl
-
-`func (o *SecretProcessesorInputConfigSettings) GetBaseUrl() string`
-
-GetBaseUrl returns the BaseUrl field if non-nil, zero value otherwise.
-
-### GetBaseUrlOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetBaseUrlOk() (*string, bool)`
-
-GetBaseUrlOk returns a tuple with the BaseUrl field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBaseUrl
-
-`func (o *SecretProcessesorInputConfigSettings) SetBaseUrl(v string)`
-
-SetBaseUrl sets BaseUrl field to given value.
-
 
 ### GetRate
 
@@ -1613,6 +1099,51 @@ SetDetectionMethod sets DetectionMethod field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasDetectionMethod() bool`
 
 HasDetectionMethod returns a boolean if a field has been set.
+
+### GetEndpointUrl
+
+`func (o *SecretProcessesorInputConfigSettings) GetEndpointUrl() string`
+
+GetEndpointUrl returns the EndpointUrl field if non-nil, zero value otherwise.
+
+### GetEndpointUrlOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetEndpointUrlOk() (*string, bool)`
+
+GetEndpointUrlOk returns a tuple with the EndpointUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEndpointUrl
+
+`func (o *SecretProcessesorInputConfigSettings) SetEndpointUrl(v string)`
+
+SetEndpointUrl sets EndpointUrl field to given value.
+
+
+### GetStatus
+
+`func (o *SecretProcessesorInputConfigSettings) GetStatus() []WizStatus`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetStatusOk() (*[]WizStatus, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *SecretProcessesorInputConfigSettings) SetStatus(v []WizStatus)`
+
+SetStatus sets Status field to given value.
+
+### HasStatus
+
+`func (o *SecretProcessesorInputConfigSettings) HasStatus() bool`
+
+HasStatus returns a boolean if a field has been set.
 
 ### GetVendorSeverity
 

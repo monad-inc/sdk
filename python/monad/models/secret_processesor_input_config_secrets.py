@@ -21,24 +21,15 @@ from typing import Any, Dict, List, Optional
 from monad.models.azure_activity_logs_secrets_config import AzureActivityLogsSecretsConfig
 from monad.models.azure_blob_storage_secrets_config import AzureBlobStorageSecretsConfig
 from monad.models.azure_vnet_flow_logs_secrets_config import AzureVnetFlowLogsSecretsConfig
-from monad.models.brinqa_audit_logs_secrets_config import BrinqaAuditLogsSecretsConfig
-from monad.models.buildkite_graphql_input_secrets_config import BuildkiteGraphqlInputSecretsConfig
-from monad.models.cato_networks_events_secrets_config import CatoNetworksEventsSecretsConfig
-from monad.models.cloud_configuration_findings_secrets_config import CloudConfigurationFindingsSecretsConfig
-from monad.models.cloud_resource_inventory_secrets_config import CloudResourceInventorySecretsConfig
-from monad.models.cortex_xsoar_management_logs_secrets_config import CortexXsoarManagementLogsSecretsConfig
-from monad.models.full_scans_secrets_config import FullScansSecretsConfig
 from monad.models.google_workspace_secrets_config import GoogleWorkspaceSecretsConfig
 from monad.models.log_analytics_query_secrets_config import LogAnalyticsQuerySecretsConfig
-from monad.models.palo_alto_data_security_alerts_secrets_config import PaloAltoDataSecurityAlertsSecretsConfig
-from monad.models.tanium_graphql_input_secrets_config import TaniumGraphqlInputSecretsConfig
 from monad.models.tines_events_logs_secrets_config import TinesEventsLogsSecretsConfig
 from monad.models.vulnerability_findings_secrets_config import VulnerabilityFindingsSecretsConfig
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-SECRETPROCESSESORINPUTCONFIGSECRETS_ONE_OF_SCHEMAS = ["AzureActivityLogsSecretsConfig", "AzureBlobStorageSecretsConfig", "AzureVnetFlowLogsSecretsConfig", "BrinqaAuditLogsSecretsConfig", "BuildkiteGraphqlInputSecretsConfig", "CatoNetworksEventsSecretsConfig", "CloudConfigurationFindingsSecretsConfig", "CloudResourceInventorySecretsConfig", "CortexXsoarManagementLogsSecretsConfig", "Dict[str, object]", "FullScansSecretsConfig", "GoogleWorkspaceSecretsConfig", "LogAnalyticsQuerySecretsConfig", "PaloAltoDataSecurityAlertsSecretsConfig", "TaniumGraphqlInputSecretsConfig", "TinesEventsLogsSecretsConfig", "VulnerabilityFindingsSecretsConfig", "object"]
+SECRETPROCESSESORINPUTCONFIGSECRETS_ONE_OF_SCHEMAS = ["AzureActivityLogsSecretsConfig", "AzureBlobStorageSecretsConfig", "AzureVnetFlowLogsSecretsConfig", "Dict[str, object]", "GoogleWorkspaceSecretsConfig", "LogAnalyticsQuerySecretsConfig", "TinesEventsLogsSecretsConfig", "VulnerabilityFindingsSecretsConfig", "object"]
 
 class SecretProcessesorInputConfigSecrets(BaseModel):
     """
@@ -50,44 +41,26 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
     oneof_schema_2_validator: Optional[AzureBlobStorageSecretsConfig] = None
     # data type: AzureVnetFlowLogsSecretsConfig
     oneof_schema_3_validator: Optional[AzureVnetFlowLogsSecretsConfig] = None
-    # data type: BrinqaAuditLogsSecretsConfig
-    oneof_schema_4_validator: Optional[BrinqaAuditLogsSecretsConfig] = None
-    # data type: BuildkiteGraphqlInputSecretsConfig
-    oneof_schema_5_validator: Optional[BuildkiteGraphqlInputSecretsConfig] = None
-    # data type: CatoNetworksEventsSecretsConfig
-    oneof_schema_6_validator: Optional[CatoNetworksEventsSecretsConfig] = None
     # data type: object
-    oneof_schema_7_validator: Optional[Dict[str, Any]] = Field(default=None, description="CISA KEV secrets")
-    # data type: CloudConfigurationFindingsSecretsConfig
-    oneof_schema_8_validator: Optional[CloudConfigurationFindingsSecretsConfig] = None
-    # data type: CloudResourceInventorySecretsConfig
-    oneof_schema_9_validator: Optional[CloudResourceInventorySecretsConfig] = None
-    # data type: CortexXsoarManagementLogsSecretsConfig
-    oneof_schema_10_validator: Optional[CortexXsoarManagementLogsSecretsConfig] = None
-    # data type: FullScansSecretsConfig
-    oneof_schema_11_validator: Optional[FullScansSecretsConfig] = None
+    oneof_schema_4_validator: Optional[Dict[str, Any]] = Field(default=None, description="CISA KEV secrets")
     # data type: GoogleWorkspaceSecretsConfig
-    oneof_schema_12_validator: Optional[GoogleWorkspaceSecretsConfig] = None
+    oneof_schema_5_validator: Optional[GoogleWorkspaceSecretsConfig] = None
     # data type: LogAnalyticsQuerySecretsConfig
-    oneof_schema_13_validator: Optional[LogAnalyticsQuerySecretsConfig] = None
+    oneof_schema_6_validator: Optional[LogAnalyticsQuerySecretsConfig] = None
     # data type: Dict[str, object]
-    oneof_schema_14_validator: Optional[Dict[str, Any]] = None
+    oneof_schema_7_validator: Optional[Dict[str, Any]] = None
     # data type: object
-    oneof_schema_15_validator: Optional[Dict[str, Any]] = Field(default=None, description="Monad Log secrets")
-    # data type: PaloAltoDataSecurityAlertsSecretsConfig
-    oneof_schema_16_validator: Optional[PaloAltoDataSecurityAlertsSecretsConfig] = None
+    oneof_schema_8_validator: Optional[Dict[str, Any]] = Field(default=None, description="Monad Log secrets")
     # data type: object
-    oneof_schema_17_validator: Optional[Dict[str, Any]] = Field(default=None, description="Demo secrets")
+    oneof_schema_9_validator: Optional[Dict[str, Any]] = Field(default=None, description="Demo secrets")
     # data type: object
-    oneof_schema_18_validator: Optional[Dict[str, Any]] = Field(default=None, description="Demo Custom secrets")
-    # data type: TaniumGraphqlInputSecretsConfig
-    oneof_schema_19_validator: Optional[TaniumGraphqlInputSecretsConfig] = None
+    oneof_schema_10_validator: Optional[Dict[str, Any]] = Field(default=None, description="Demo Custom secrets")
     # data type: TinesEventsLogsSecretsConfig
-    oneof_schema_20_validator: Optional[TinesEventsLogsSecretsConfig] = None
+    oneof_schema_11_validator: Optional[TinesEventsLogsSecretsConfig] = None
     # data type: VulnerabilityFindingsSecretsConfig
-    oneof_schema_21_validator: Optional[VulnerabilityFindingsSecretsConfig] = None
-    actual_instance: Optional[Union[AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, Dict[str, object], FullScansSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object]] = None
-    one_of_schemas: Set[str] = { "AzureActivityLogsSecretsConfig", "AzureBlobStorageSecretsConfig", "AzureVnetFlowLogsSecretsConfig", "BrinqaAuditLogsSecretsConfig", "BuildkiteGraphqlInputSecretsConfig", "CatoNetworksEventsSecretsConfig", "CloudConfigurationFindingsSecretsConfig", "CloudResourceInventorySecretsConfig", "CortexXsoarManagementLogsSecretsConfig", "Dict[str, object]", "FullScansSecretsConfig", "GoogleWorkspaceSecretsConfig", "LogAnalyticsQuerySecretsConfig", "PaloAltoDataSecurityAlertsSecretsConfig", "TaniumGraphqlInputSecretsConfig", "TinesEventsLogsSecretsConfig", "VulnerabilityFindingsSecretsConfig", "object" }
+    oneof_schema_12_validator: Optional[VulnerabilityFindingsSecretsConfig] = None
+    actual_instance: Optional[Union[AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object]] = None
+    one_of_schemas: Set[str] = { "AzureActivityLogsSecretsConfig", "AzureBlobStorageSecretsConfig", "AzureVnetFlowLogsSecretsConfig", "Dict[str, object]", "GoogleWorkspaceSecretsConfig", "LogAnalyticsQuerySecretsConfig", "TinesEventsLogsSecretsConfig", "VulnerabilityFindingsSecretsConfig", "object" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -125,47 +98,12 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `AzureVnetFlowLogsSecretsConfig`")
         else:
             match += 1
-        # validate data type: BrinqaAuditLogsSecretsConfig
-        if not isinstance(v, BrinqaAuditLogsSecretsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `BrinqaAuditLogsSecretsConfig`")
-        else:
-            match += 1
-        # validate data type: BuildkiteGraphqlInputSecretsConfig
-        if not isinstance(v, BuildkiteGraphqlInputSecretsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `BuildkiteGraphqlInputSecretsConfig`")
-        else:
-            match += 1
-        # validate data type: CatoNetworksEventsSecretsConfig
-        if not isinstance(v, CatoNetworksEventsSecretsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `CatoNetworksEventsSecretsConfig`")
-        else:
-            match += 1
         # validate data type: object
         try:
-            instance.oneof_schema_7_validator = v
+            instance.oneof_schema_4_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # validate data type: CloudConfigurationFindingsSecretsConfig
-        if not isinstance(v, CloudConfigurationFindingsSecretsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudConfigurationFindingsSecretsConfig`")
-        else:
-            match += 1
-        # validate data type: CloudResourceInventorySecretsConfig
-        if not isinstance(v, CloudResourceInventorySecretsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudResourceInventorySecretsConfig`")
-        else:
-            match += 1
-        # validate data type: CortexXsoarManagementLogsSecretsConfig
-        if not isinstance(v, CortexXsoarManagementLogsSecretsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `CortexXsoarManagementLogsSecretsConfig`")
-        else:
-            match += 1
-        # validate data type: FullScansSecretsConfig
-        if not isinstance(v, FullScansSecretsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `FullScansSecretsConfig`")
-        else:
-            match += 1
         # validate data type: GoogleWorkspaceSecretsConfig
         if not isinstance(v, GoogleWorkspaceSecretsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `GoogleWorkspaceSecretsConfig`")
@@ -178,38 +116,28 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             match += 1
         # validate data type: Dict[str, object]
         try:
-            instance.oneof_schema_14_validator = v
+            instance.oneof_schema_7_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # validate data type: object
         try:
-            instance.oneof_schema_15_validator = v
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # validate data type: PaloAltoDataSecurityAlertsSecretsConfig
-        if not isinstance(v, PaloAltoDataSecurityAlertsSecretsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `PaloAltoDataSecurityAlertsSecretsConfig`")
-        else:
-            match += 1
-        # validate data type: object
-        try:
-            instance.oneof_schema_17_validator = v
+            instance.oneof_schema_8_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # validate data type: object
         try:
-            instance.oneof_schema_18_validator = v
+            instance.oneof_schema_9_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # validate data type: TaniumGraphqlInputSecretsConfig
-        if not isinstance(v, TaniumGraphqlInputSecretsConfig):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `TaniumGraphqlInputSecretsConfig`")
-        else:
+        # validate data type: object
+        try:
+            instance.oneof_schema_10_validator = v
             match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # validate data type: TinesEventsLogsSecretsConfig
         if not isinstance(v, TinesEventsLogsSecretsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `TinesEventsLogsSecretsConfig`")
@@ -222,10 +150,10 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, Dict[str, object], FullScansSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, Dict[str, object], FullScansSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -258,54 +186,12 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into BrinqaAuditLogsSecretsConfig
-        try:
-            instance.actual_instance = BrinqaAuditLogsSecretsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into BuildkiteGraphqlInputSecretsConfig
-        try:
-            instance.actual_instance = BuildkiteGraphqlInputSecretsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into CatoNetworksEventsSecretsConfig
-        try:
-            instance.actual_instance = CatoNetworksEventsSecretsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
         # deserialize data into object
         try:
             # validation
-            instance.oneof_schema_7_validator = json.loads(json_str)
+            instance.oneof_schema_4_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_7_validator
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into CloudConfigurationFindingsSecretsConfig
-        try:
-            instance.actual_instance = CloudConfigurationFindingsSecretsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into CloudResourceInventorySecretsConfig
-        try:
-            instance.actual_instance = CloudResourceInventorySecretsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into CortexXsoarManagementLogsSecretsConfig
-        try:
-            instance.actual_instance = CortexXsoarManagementLogsSecretsConfig.from_json(json_str)
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into FullScansSecretsConfig
-        try:
-            instance.actual_instance = FullScansSecretsConfig.from_json(json_str)
+            instance.actual_instance = instance.oneof_schema_4_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -324,48 +210,36 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
         # deserialize data into Dict[str, object]
         try:
             # validation
-            instance.oneof_schema_14_validator = json.loads(json_str)
+            instance.oneof_schema_7_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_14_validator
+            instance.actual_instance = instance.oneof_schema_7_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # deserialize data into object
         try:
             # validation
-            instance.oneof_schema_15_validator = json.loads(json_str)
+            instance.oneof_schema_8_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_15_validator
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into PaloAltoDataSecurityAlertsSecretsConfig
-        try:
-            instance.actual_instance = PaloAltoDataSecurityAlertsSecretsConfig.from_json(json_str)
+            instance.actual_instance = instance.oneof_schema_8_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # deserialize data into object
         try:
             # validation
-            instance.oneof_schema_17_validator = json.loads(json_str)
+            instance.oneof_schema_9_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_17_validator
+            instance.actual_instance = instance.oneof_schema_9_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # deserialize data into object
         try:
             # validation
-            instance.oneof_schema_18_validator = json.loads(json_str)
+            instance.oneof_schema_10_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_18_validator
-            match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
-        # deserialize data into TaniumGraphqlInputSecretsConfig
-        try:
-            instance.actual_instance = TaniumGraphqlInputSecretsConfig.from_json(json_str)
+            instance.actual_instance = instance.oneof_schema_10_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -384,10 +258,10 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, Dict[str, object], FullScansSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, Dict[str, object], FullScansSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -401,7 +275,7 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, BrinqaAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CatoNetworksEventsSecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudResourceInventorySecretsConfig, CortexXsoarManagementLogsSecretsConfig, Dict[str, object], FullScansSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, TaniumGraphqlInputSecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, VulnerabilityFindingsSecretsConfig, object]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

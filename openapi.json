@@ -703,110 +703,6 @@
                     "SeverityInfo"
                 ]
             },
-            "brinqa_audit_logs.SecretsConfig": {
-                "description": "Brinqa Audit Logs secrets",
-                "properties": {
-                    "password": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "username": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "brinqa_audit_logs.SettingsConfig": {
-                "description": "Brinqa Audit Logs settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "hostname": {
-                        "description": "The Brinqa environment hostname (e.g., \"ssb.brinqa.net\")",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
-            "buildkite_graphql_input.SecretsConfig": {
-                "properties": {
-                    "api_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "buildkite_graphql_input.SettingsConfig": {
-                "properties": {
-                    "enable_pagination": {
-                        "description": "Enable pagination support",
-                        "type": "boolean"
-                    },
-                    "graphql_query": {
-                        "description": "The GraphQL query to execute against the endpoint to fetch data",
-                        "type": "string"
-                    },
-                    "has_next_page_path": {
-                        "description": "JSONPath location to check if there are more pages",
-                        "type": "string"
-                    },
-                    "interval_seconds": {
-                        "description": "Time interval in seconds between consecutive GraphQL API calls",
-                        "type": "integer"
-                    },
-                    "pagination_cursor_path": {
-                        "description": "JSONPath location for pagination cursor/token",
-                        "type": "string"
-                    },
-                    "record_location": {
-                        "description": "JSONPath location of the records array in the GraphQL response",
-                        "type": "string"
-                    },
-                    "variables": {
-                        "description": "GraphQL query variables to pass with each request",
-                        "items": {
-                            "$ref": "#/components/schemas/monad_graphql_input.Variable"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    }
-                },
-                "type": "object"
-            },
-            "cato_networks_events.SecretsConfig": {
-                "description": "Cato Networks secrets",
-                "properties": {
-                    "api_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "cato_networks_events.SettingsConfig": {
-                "description": "Cato Networks settings",
-                "properties": {
-                    "account_id": {
-                        "description": "ID of account for which the events need to be fetched",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
             "cisa_user.SecretsConfig": {
                 "description": "CISA KEV secrets",
                 "type": "object"
@@ -823,136 +719,6 @@
                         "type": "boolean"
                     }
                 },
-                "type": "object"
-            },
-            "cloud_configuration_findings.SecretsConfig": {
-                "description": "Wiz cloud configuration findings secrets",
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "client_id",
-                    "client_secret"
-                ],
-                "type": "object"
-            },
-            "cloud_configuration_findings.SettingsConfig": {
-                "description": "Wiz cloud configuration findings settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "endpoint_url": {
-                        "description": "Endpoint URL for the Wiz API. Ex: 'https://api.wiz.io/v1/cloud-configuration-findings'.",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "result": {
-                        "description": "Result types for Wiz. Ex: 'PASSED', 'FAILED', 'ERROR', 'NOT ASSESSED'.",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.Result"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "severity": {
-                        "description": "Severity types for Wiz. Ex: 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'NONE'.",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.VendorSeverity"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "status": {
-                        "description": "Status types for Wiz. Ex: 'OPEN', 'RESOLVED', 'REJECTED'.",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.Status"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "endpoint_url"
-                ],
-                "type": "object"
-            },
-            "cloud_resource_inventory.SecretsConfig": {
-                "description": "Wiz cloud resource inventory secrets",
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "client_id",
-                    "client_secret"
-                ],
-                "type": "object"
-            },
-            "cloud_resource_inventory.SettingsConfig": {
-                "description": "Wiz cloud resource inventory settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from when no saved state exists. If not specified, syncing starts from now; historical data is not backfilled.",
-                        "type": "string"
-                    },
-                    "cloudPlatform": {
-                        "description": "Cloud Platform types for Wiz. Ex: 'AWS', 'AZURE', 'GCP'.",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.CloudPlatform"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "endpoint_url": {
-                        "description": "Endpoint URL for the Wiz API. Ex: 'https://api.wiz.io/v1/cloud-resource-inventory'.",
-                        "type": "string"
-                    },
-                    "entityType": {
-                        "description": "Entity types for Wiz.",
-                        "items": {
-                            "$ref": "#/components/schemas/wiz.EntityType"
-                        },
-                        "minItems": 1,
-                        "type": "array",
-                        "uniqueItems": false
-                    },
-                    "full_snapshot": {
-                        "description": "Re-fetch every resource of the selected entity types on each sync instead of only resources updated since the last sync.",
-                        "type": "boolean"
-                    },
-                    "interval": {
-                        "description": "Minimum number of hours between syncs, in both incremental and full snapshot modes. Values below 24 are raised to 24. The interval timer begins after each sync operation completes.",
-                        "type": "integer"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "endpoint_url",
-                    "entityType"
-                ],
                 "type": "object"
             },
             "common.GitHubAppVariant": {
@@ -1430,47 +1196,6 @@
                     "application_name",
                     "region",
                     "subsystem_name"
-                ],
-                "type": "object"
-            },
-            "cortex_xsoar_management_logs.SecretsConfig": {
-                "description": "Palo Alto Cortex Xsoar Management Logs secrets",
-                "properties": {
-                    "api_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "api_key"
-                ],
-                "type": "object"
-            },
-            "cortex_xsoar_management_logs.SettingsConfig": {
-                "description": "Palo Alto Cortex Xsoar Management Logs settings",
-                "properties": {
-                    "api_key_id": {
-                        "description": "API Key ID for authentication",
-                        "type": "string"
-                    },
-                    "backfill_start_time": {
-                        "description": "Start time for backfilling data",
-                        "type": "string"
-                    },
-                    "domain_name": {
-                        "description": "Domain name of the Cortex XSOAR instance",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "api_key_id",
-                    "domain_name"
                 ],
                 "type": "object"
             },
@@ -2223,46 +1948,6 @@
                     "Parquet",
                     "Json"
                 ]
-            },
-            "full_scans.SecretsConfig": {
-                "description": "Socket Full Scans secrets",
-                "properties": {
-                    "api_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "api_key"
-                ],
-                "type": "object"
-            },
-            "full_scans.SettingsConfig": {
-                "description": "Socket Full Scans settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "org_slug": {
-                        "description": "Cron expression for scheduling the input",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "repo": {
-                        "description": "A repository slug to filter full-scans by.",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "org_slug"
-                ],
-                "type": "object"
             },
             "geolocus.SecretsConfig": {
                 "description": "Geolocus secrets (currently none required for file-based lookup)",
@@ -6233,17 +5918,6 @@
                 },
                 "type": "object"
             },
-            "monad_graphql_input.Variable": {
-                "properties": {
-                    "name": {
-                        "type": "string"
-                    },
-                    "value": {
-                        "type": "string"
-                    }
-                },
-                "type": "object"
-            },
             "monad_log.SecretsConfig": {
                 "description": "Monad Log secrets",
                 "type": "object"
@@ -6561,42 +6235,6 @@
                         "type": "string"
                     }
                 },
-                "type": "object"
-            },
-            "palo_alto_data_security_alerts.SecretsConfig": {
-                "description": "Palo Alto Data Security Alerts secrets",
-                "properties": {
-                    "api_key": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "required": [
-                    "api_key"
-                ],
-                "type": "object"
-            },
-            "palo_alto_data_security_alerts.SettingsConfig": {
-                "description": "Palo Alto Data Security Alerts settings",
-                "properties": {
-                    "backfill_start_time": {
-                        "description": "Date to start fetching data from. If not specified, a full sync of is fetched on the first sync. All syncs thereafter will be incremental.",
-                        "type": "string"
-                    },
-                    "base_url": {
-                        "description": "URL of the organization",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "base_url"
-                ],
                 "type": "object"
             },
             "panther.SecretsConfig": {
@@ -9798,28 +9436,7 @@
                                 "$ref": "#/components/schemas/azure_vnet_flow_logs.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/brinqa_audit_logs.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/buildkite_graphql_input.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cato_networks_events.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/cisa_user.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloud_configuration_findings.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloud_resource_inventory.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cortex_xsoar_management_logs.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/full_scans.SecretsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/google_workspace.SecretsConfig"
@@ -9834,16 +9451,10 @@
                                 "$ref": "#/components/schemas/monad_log.SecretsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/palo_alto_data_security_alerts.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/synthetic_data.SecretsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/synthetic_data_custom.SecretsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/tanium_graphql_input.SecretsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/tines_events_logs.SecretsConfig"
@@ -9870,28 +9481,7 @@
                                 "$ref": "#/components/schemas/azure_vnet_flow_logs.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/brinqa_audit_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/buildkite_graphql_input.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cato_networks_events.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/cisa_user.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloud_configuration_findings.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cloud_resource_inventory.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/cortex_xsoar_management_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/full_scans.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/github_actions_workflow_logs_webhook.SettingsConfig"
@@ -9909,16 +9499,10 @@
                                 "$ref": "#/components/schemas/monad_log.SettingsConfig"
                             },
                             {
-                                "$ref": "#/components/schemas/palo_alto_data_security_alerts.SettingsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/synthetic_data.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/synthetic_data_custom.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/tanium_graphql_input.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/tines_events_logs.SettingsConfig"
@@ -10618,55 +10202,6 @@
                 },
                 "type": "object"
             },
-            "tanium_graphql_input.SecretsConfig": {
-                "properties": {
-                    "api_token": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "tanium_graphql_input.SettingsConfig": {
-                "properties": {
-                    "base_url": {
-                        "description": "The base URL of your GraphQL endpoint including the path",
-                        "type": "string"
-                    },
-                    "enable_pagination": {
-                        "description": "Enable pagination support",
-                        "type": "boolean"
-                    },
-                    "graphql_query": {
-                        "description": "The GraphQL query to execute against the endpoint to fetch data",
-                        "type": "string"
-                    },
-                    "has_next_page_path": {
-                        "description": "JSONPath location to check if there are more pages",
-                        "type": "string"
-                    },
-                    "interval_seconds": {
-                        "description": "Time interval in seconds between consecutive GraphQL API calls",
-                        "type": "integer"
-                    },
-                    "pagination_cursor_path": {
-                        "description": "JSONPath location for pagination cursor/token",
-                        "type": "string"
-                    },
-                    "record_location": {
-                        "description": "JSONPath location of the records array in the GraphQL response",
-                        "type": "string"
-                    },
-                    "variables": {
-                        "description": "GraphQL query variables to pass with each request",
-                        "items": {
-                            "$ref": "#/components/schemas/monad_graphql_input.Variable"
-                        },
-                        "type": "array",
-                        "uniqueItems": false
-                    }
-                },
-                "type": "object"
-            },
             "tines_events_logs.SecretsConfig": {
                 "description": "Tines Events Logs secrets",
                 "properties": {
@@ -10922,39 +10457,6 @@
                     "VirtualMachine"
                 ]
             },
-            "wiz.CloudPlatform": {
-                "enum": [
-                    "Alibaba",
-                    "AKS",
-                    "AWS",
-                    "Azure",
-                    "EKS",
-                    "GCP",
-                    "GKE",
-                    "Kubernetes",
-                    "Linode",
-                    "OCI",
-                    "OKE",
-                    "OpenShift",
-                    "vSphere"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "Alibaba",
-                    "AKS",
-                    "AWS",
-                    "Azure",
-                    "EKS",
-                    "GCP",
-                    "GKE",
-                    "Kubernetes",
-                    "Linode",
-                    "OCI",
-                    "OKE",
-                    "OpenShift",
-                    "vSphere"
-                ]
-            },
             "wiz.DetectionMethod": {
                 "enum": [
                     "PACKAGE",
@@ -10974,196 +10476,6 @@
                     "InstalledProgram",
                     "InstalledProgramByService",
                     "FilePath"
-                ]
-            },
-            "wiz.EntityType": {
-                "enum": [
-                    "ACCESS_ROLE",
-                    "ACCESS_ROLE_BINDING",
-                    "ACCESS_ROLE_PERMISSION",
-                    "API_GATEWAY",
-                    "BACKUP_SERVICE",
-                    "BUCKET",
-                    "CICD_SERVICE",
-                    "CLOUD_LOG_CONFIGURATION",
-                    "CLOUD_ORGANIZATION",
-                    "CDN",
-                    "COMPUTE_INSTANCE_GROUP",
-                    "CONFIG_MAP",
-                    "CONTAINER",
-                    "CONTAINER_GROUP",
-                    "CONTAINER_IMAGE",
-                    "CONTAINER_REGISTRY",
-                    "CONTAINER_REPOSITORY",
-                    "CONTAINER_SERVICE",
-                    "CONTROLLER_REVISION",
-                    "DATA_WORKFLOW",
-                    "DATA_WORKLOAD",
-                    "DATABASE",
-                    "DAEMON_SET",
-                    "DEPLOYMENT",
-                    "DNS_RECORD",
-                    "DNS_ZONE",
-                    "DOMAIN",
-                    "EMAIL_SERVICE",
-                    "ENCRYPTION_KEY",
-                    "FILE_SYSTEM_SERVICE",
-                    "FIREWALL",
-                    "GATEWAY",
-                    "GOVERNANCE_POLICY",
-                    "GOVERNANCE_POLICY_GROUP",
-                    "KUBERNETES_CLUSTER",
-                    "KUBERNETES_CRON_JOB",
-                    "KUBERNETES_INGRESS",
-                    "KUBERNETES_INGRESS_CONTROLLER",
-                    "KUBERNETES_JOB",
-                    "KUBERNETES_NETWORK_POLICY",
-                    "KUBERNETES_NODE",
-                    "KUBERNETES_PERSISTENT_VOLUME",
-                    "KUBERNETES_PERSISTENT_VOLUME_CLAIM",
-                    "KUBERNETES_POD_SECURITY_POLICY",
-                    "KUBERNETES_SERVICE",
-                    "KUBERNETES_STORAGE_CLASS",
-                    "KUBERNETES_VOLUME",
-                    "LOAD_BALANCER",
-                    "MANAGED_CERTIFICATE",
-                    "MANAGEMENT_SERVICE",
-                    "MAP_REDUCE_CLUSTER",
-                    "MESSAGING_SERVICE",
-                    "MONITOR_ALERT",
-                    "NAMESPACE",
-                    "NETWORK_ADDRESS",
-                    "NETWORK_INTERFACE",
-                    "PEERING",
-                    "POD",
-                    "PRIVATE_ENDPOINT",
-                    "PRIVATE_LINK",
-                    "RAW_ACCESS_POLICY",
-                    "REGION",
-                    "REGISTERED_DOMAIN",
-                    "REPLICA_SET",
-                    "RESOURCE_GROUP",
-                    "ROUTE_TABLE",
-                    "SEARCH_INDEX",
-                    "SECRET",
-                    "SECRET_CONTAINER",
-                    "SERVERLESS",
-                    "SERVERLESS_PACKAGE",
-                    "SERVICE_CONFIGURATION",
-                    "SERVICE_USAGE_TECHNOLOGY",
-                    "SNAPSHOT",
-                    "STATEFUL_SET",
-                    "STORAGE_ACCOUNT",
-                    "SUBNET",
-                    "SUBSCRIPTION",
-                    "VIRTUAL_DESKTOP",
-                    "VIRTUAL_MACHINE",
-                    "VIRTUAL_MACHINE_IMAGE",
-                    "VIRTUAL_NETWORK",
-                    "VOLUME",
-                    "WEB_SERVICE"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "AccessRole",
-                    "AccessRoleBinding",
-                    "AccessRolePermission",
-                    "APIGateway",
-                    "BackupService",
-                    "Bucket",
-                    "CICDService",
-                    "CloudLogConfiguration",
-                    "CloudOrganization",
-                    "CDN",
-                    "ComputeInstanceGroup",
-                    "ConfigMap",
-                    "ContainerEntityType",
-                    "ContainerGroup",
-                    "ContainerImageEntityType",
-                    "ContainerRegistry",
-                    "ContainerRepository",
-                    "ContainerService",
-                    "ControllerRevision",
-                    "DataWorkflow",
-                    "DataWorkload",
-                    "Database",
-                    "DaemonSet",
-                    "Deployment",
-                    "DNSRecord",
-                    "DNSZone",
-                    "Domain",
-                    "EmailService",
-                    "EncryptionKey",
-                    "FileSystemService",
-                    "Firewall",
-                    "Gateway",
-                    "GovernancePolicy",
-                    "GovernancePolicyGroup",
-                    "KubernetesCluster",
-                    "KubernetesCronJob",
-                    "KubernetesIngress",
-                    "KubernetesIngressController",
-                    "KubernetesJob",
-                    "KubernetesNetworkPolicy",
-                    "KubernetesNode",
-                    "KubernetesPersistentVolume",
-                    "KubernetesPersistentVolumeClaim",
-                    "KubernetesPodSecurityPolicy",
-                    "KubernetesService",
-                    "KubernetesStorageClass",
-                    "KubernetesVolume",
-                    "LoadBalancer",
-                    "ManagedCertificate",
-                    "ManagementService",
-                    "MapReduceCluster",
-                    "MessagingService",
-                    "MonitorAlert",
-                    "Namespace",
-                    "NetworkAddress",
-                    "NetworkInterface",
-                    "Peering",
-                    "Pod",
-                    "PrivateEndpoint",
-                    "PrivateLink",
-                    "RawAccessPolicy",
-                    "Region",
-                    "RegisteredDomain",
-                    "ReplicaSet",
-                    "ResourceGroup",
-                    "RouteTable",
-                    "SearchIndex",
-                    "Secret",
-                    "SecretContainer",
-                    "ServerlessEntityType",
-                    "ServerlessPackage",
-                    "ServiceConfiguration",
-                    "ServiceUsageTechnology",
-                    "Snapshot",
-                    "StatefulSet",
-                    "StorageAccount",
-                    "Subnet",
-                    "Subscription",
-                    "VirtualDesktop",
-                    "VirtualMachineEntityType",
-                    "VirtualMachineImage",
-                    "VirtualNetwork",
-                    "Volume",
-                    "WebService"
-                ]
-            },
-            "wiz.Result": {
-                "enum": [
-                    "PASS",
-                    "FAIL",
-                    "ERROR",
-                    "NOT_ASSESSED"
-                ],
-                "type": "string",
-                "x-enum-varnames": [
-                    "Pass",
-                    "Fail",
-                    "Err",
-                    "NotAssessed"
                 ]
             },
             "wiz.Status": {

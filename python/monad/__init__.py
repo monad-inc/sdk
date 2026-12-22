@@ -108,17 +108,7 @@ __all__ = [
     "BlastradiusFinding",
     "BlastradiusInstanceImpact",
     "BlastradiusSeverity",
-    "BrinqaAuditLogsSecretsConfig",
-    "BrinqaAuditLogsSettingsConfig",
-    "BuildkiteGraphqlInputSecretsConfig",
-    "BuildkiteGraphqlInputSettingsConfig",
-    "CatoNetworksEventsSecretsConfig",
-    "CatoNetworksEventsSettingsConfig",
     "CisaUserSettingsConfig",
-    "CloudConfigurationFindingsSecretsConfig",
-    "CloudConfigurationFindingsSettingsConfig",
-    "CloudResourceInventorySecretsConfig",
-    "CloudResourceInventorySettingsConfig",
     "CommonGitHubAppVariant",
     "CommonPersonalAccessTokenVariant",
     "CommunityEditionSecretsConfig",
@@ -135,8 +125,6 @@ __all__ = [
     "CoralogixCommunicationConfig",
     "CoralogixRESTVariant",
     "CoralogixSettingsConfig",
-    "CortexXsoarManagementLogsSecretsConfig",
-    "CortexXsoarManagementLogsSettingsConfig",
     "CreateAPIKeyRequest",
     "CreateAlertRuleRequest",
     "CreateBillingAccountRequest",
@@ -200,8 +188,6 @@ __all__ = [
     "FlattenallArgumentsConfig",
     "FormatterFormatConfig",
     "FormatterType",
-    "FullScansSecretsConfig",
-    "FullScansSettingsConfig",
     "GenerateRecordRequest",
     "GeolocusSettingsConfig",
     "GetTokenRequest",
@@ -378,7 +364,6 @@ __all__ = [
     "ModelsUserOrganization",
     "ModelsUserOrganizationList",
     "ModelsUserRoleWithPermissions",
-    "MonadGraphqlInputVariable",
     "MonadLogSettingsConfig",
     "MutateTypeArgumentsConfig",
     "MutateValueWhereKeyEqAndValueEqArgumentsConfig",
@@ -397,8 +382,6 @@ __all__ = [
     "PagerdutySecretsConfig",
     "PagerdutySettingsConfig",
     "PagerdutySummaryConfig",
-    "PaloAltoDataSecurityAlertsSecretsConfig",
-    "PaloAltoDataSecurityAlertsSettingsConfig",
     "PantherSecretsConfig",
     "PantherSettingsConfig",
     "ParquetParquetFormatter",
@@ -588,8 +571,6 @@ __all__ = [
     "SumologicSumoField",
     "SyntheticDataCustomSettingsConfig",
     "SyntheticDataSettingsConfig",
-    "TaniumGraphqlInputSecretsConfig",
-    "TaniumGraphqlInputSettingsConfig",
     "TestEnrichmentConnectionRequest",
     "TestInputConnectionRequest",
     "TestOutputConnectionRequest",
@@ -620,10 +601,7 @@ __all__ = [
     "WazuhSettingsConfig",
     "WizAssetStatus",
     "WizAssetType",
-    "WizCloudPlatform",
     "WizDetectionMethod",
-    "WizEntityType",
-    "WizResult",
     "WizStatus",
     "WizVendorSeverity",
     "XsiamSettingsConfig",
@@ -723,17 +701,7 @@ from monad.models.blastradius_blast_radius import BlastradiusBlastRadius as Blas
 from monad.models.blastradius_finding import BlastradiusFinding as BlastradiusFinding
 from monad.models.blastradius_instance_impact import BlastradiusInstanceImpact as BlastradiusInstanceImpact
 from monad.models.blastradius_severity import BlastradiusSeverity as BlastradiusSeverity
-from monad.models.brinqa_audit_logs_secrets_config import BrinqaAuditLogsSecretsConfig as BrinqaAuditLogsSecretsConfig
-from monad.models.brinqa_audit_logs_settings_config import BrinqaAuditLogsSettingsConfig as BrinqaAuditLogsSettingsConfig
-from monad.models.buildkite_graphql_input_secrets_config import BuildkiteGraphqlInputSecretsConfig as BuildkiteGraphqlInputSecretsConfig
-from monad.models.buildkite_graphql_input_settings_config import BuildkiteGraphqlInputSettingsConfig as BuildkiteGraphqlInputSettingsConfig
-from monad.models.cato_networks_events_secrets_config import CatoNetworksEventsSecretsConfig as CatoNetworksEventsSecretsConfig
-from monad.models.cato_networks_events_settings_config import CatoNetworksEventsSettingsConfig as CatoNetworksEventsSettingsConfig
 from monad.models.cisa_user_settings_config import CisaUserSettingsConfig as CisaUserSettingsConfig
-from monad.models.cloud_configuration_findings_secrets_config import CloudConfigurationFindingsSecretsConfig as CloudConfigurationFindingsSecretsConfig
-from monad.models.cloud_configuration_findings_settings_config import CloudConfigurationFindingsSettingsConfig as CloudConfigurationFindingsSettingsConfig
-from monad.models.cloud_resource_inventory_secrets_config import CloudResourceInventorySecretsConfig as CloudResourceInventorySecretsConfig
-from monad.models.cloud_resource_inventory_settings_config import CloudResourceInventorySettingsConfig as CloudResourceInventorySettingsConfig
 from monad.models.common_git_hub_app_variant import CommonGitHubAppVariant as CommonGitHubAppVariant
 from monad.models.common_personal_access_token_variant import CommonPersonalAccessTokenVariant as CommonPersonalAccessTokenVariant
 from monad.models.community_edition_secrets_config import CommunityEditionSecretsConfig as CommunityEditionSecretsConfig
@@ -750,8 +718,6 @@ from monad.models.convert_timestamp_timestamp_format import ConvertTimestampTime
 from monad.models.coralogix_communication_config import CoralogixCommunicationConfig as CoralogixCommunicationConfig
 from monad.models.coralogix_rest_variant import CoralogixRESTVariant as CoralogixRESTVariant
 from monad.models.coralogix_settings_config import CoralogixSettingsConfig as CoralogixSettingsConfig
-from monad.models.cortex_xsoar_management_logs_secrets_config import CortexXsoarManagementLogsSecretsConfig as CortexXsoarManagementLogsSecretsConfig
-from monad.models.cortex_xsoar_management_logs_settings_config import CortexXsoarManagementLogsSettingsConfig as CortexXsoarManagementLogsSettingsConfig
 from monad.models.create_api_key_request import CreateAPIKeyRequest as CreateAPIKeyRequest
 from monad.models.create_alert_rule_request import CreateAlertRuleRequest as CreateAlertRuleRequest
 from monad.models.create_billing_account_request import CreateBillingAccountRequest as CreateBillingAccountRequest
@@ -815,8 +781,6 @@ from monad.models.flatten_arguments_config import FlattenArgumentsConfig as Flat
 from monad.models.flattenall_arguments_config import FlattenallArgumentsConfig as FlattenallArgumentsConfig
 from monad.models.formatter_format_config import FormatterFormatConfig as FormatterFormatConfig
 from monad.models.formatter_type import FormatterType as FormatterType
-from monad.models.full_scans_secrets_config import FullScansSecretsConfig as FullScansSecretsConfig
-from monad.models.full_scans_settings_config import FullScansSettingsConfig as FullScansSettingsConfig
 from monad.models.generate_record_request import GenerateRecordRequest as GenerateRecordRequest
 from monad.models.geolocus_settings_config import GeolocusSettingsConfig as GeolocusSettingsConfig
 from monad.models.get_token_request import GetTokenRequest as GetTokenRequest
@@ -993,7 +957,6 @@ from monad.models.models_user_auth_provider import ModelsUserAuthProvider as Mod
 from monad.models.models_user_organization import ModelsUserOrganization as ModelsUserOrganization
 from monad.models.models_user_organization_list import ModelsUserOrganizationList as ModelsUserOrganizationList
 from monad.models.models_user_role_with_permissions import ModelsUserRoleWithPermissions as ModelsUserRoleWithPermissions
-from monad.models.monad_graphql_input_variable import MonadGraphqlInputVariable as MonadGraphqlInputVariable
 from monad.models.monad_log_settings_config import MonadLogSettingsConfig as MonadLogSettingsConfig
 from monad.models.mutate_type_arguments_config import MutateTypeArgumentsConfig as MutateTypeArgumentsConfig
 from monad.models.mutate_value_where_key_eq_and_value_eq_arguments_config import MutateValueWhereKeyEqAndValueEqArgumentsConfig as MutateValueWhereKeyEqAndValueEqArgumentsConfig
@@ -1012,8 +975,6 @@ from monad.models.pagerduty_event_type import PagerdutyEventType as PagerdutyEve
 from monad.models.pagerduty_secrets_config import PagerdutySecretsConfig as PagerdutySecretsConfig
 from monad.models.pagerduty_settings_config import PagerdutySettingsConfig as PagerdutySettingsConfig
 from monad.models.pagerduty_summary_config import PagerdutySummaryConfig as PagerdutySummaryConfig
-from monad.models.palo_alto_data_security_alerts_secrets_config import PaloAltoDataSecurityAlertsSecretsConfig as PaloAltoDataSecurityAlertsSecretsConfig
-from monad.models.palo_alto_data_security_alerts_settings_config import PaloAltoDataSecurityAlertsSettingsConfig as PaloAltoDataSecurityAlertsSettingsConfig
 from monad.models.panther_secrets_config import PantherSecretsConfig as PantherSecretsConfig
 from monad.models.panther_settings_config import PantherSettingsConfig as PantherSettingsConfig
 from monad.models.parquet_parquet_formatter import ParquetParquetFormatter as ParquetParquetFormatter
@@ -1203,8 +1164,6 @@ from monad.models.sumologic_source_metadata import SumologicSourceMetadata as Su
 from monad.models.sumologic_sumo_field import SumologicSumoField as SumologicSumoField
 from monad.models.synthetic_data_custom_settings_config import SyntheticDataCustomSettingsConfig as SyntheticDataCustomSettingsConfig
 from monad.models.synthetic_data_settings_config import SyntheticDataSettingsConfig as SyntheticDataSettingsConfig
-from monad.models.tanium_graphql_input_secrets_config import TaniumGraphqlInputSecretsConfig as TaniumGraphqlInputSecretsConfig
-from monad.models.tanium_graphql_input_settings_config import TaniumGraphqlInputSettingsConfig as TaniumGraphqlInputSettingsConfig
 from monad.models.test_enrichment_connection_request import TestEnrichmentConnectionRequest as TestEnrichmentConnectionRequest
 from monad.models.test_input_connection_request import TestInputConnectionRequest as TestInputConnectionRequest
 from monad.models.test_output_connection_request import TestOutputConnectionRequest as TestOutputConnectionRequest
@@ -1235,10 +1194,7 @@ from monad.models.wazuh_secrets_config import WazuhSecretsConfig as WazuhSecrets
 from monad.models.wazuh_settings_config import WazuhSettingsConfig as WazuhSettingsConfig
 from monad.models.wiz_asset_status import WizAssetStatus as WizAssetStatus
 from monad.models.wiz_asset_type import WizAssetType as WizAssetType
-from monad.models.wiz_cloud_platform import WizCloudPlatform as WizCloudPlatform
 from monad.models.wiz_detection_method import WizDetectionMethod as WizDetectionMethod
-from monad.models.wiz_entity_type import WizEntityType as WizEntityType
-from monad.models.wiz_result import WizResult as WizResult
 from monad.models.wiz_status import WizStatus as WizStatus
 from monad.models.wiz_vendor_severity import WizVendorSeverity as WizVendorSeverity
 from monad.models.xsiam_settings_config import XsiamSettingsConfig as XsiamSettingsConfig

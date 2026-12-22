@@ -7,12 +7,9 @@ Name | Type | Description | Notes
 **ClientId** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **ClientSecret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **TenantId** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**Password** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**Username** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**ApiToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**ApiKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **CredentialsJson** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **OauthToken** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**ApiKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
 
 ## Methods
 
@@ -98,101 +95,6 @@ SetTenantId sets TenantId field to given value.
 
 HasTenantId returns a boolean if a field has been set.
 
-### GetPassword
-
-`func (o *SecretProcessesorInputConfigSecrets) GetPassword() ModelsSecret`
-
-GetPassword returns the Password field if non-nil, zero value otherwise.
-
-### GetPasswordOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetPasswordOk() (*ModelsSecret, bool)`
-
-GetPasswordOk returns a tuple with the Password field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPassword
-
-`func (o *SecretProcessesorInputConfigSecrets) SetPassword(v ModelsSecret)`
-
-SetPassword sets Password field to given value.
-
-### HasPassword
-
-`func (o *SecretProcessesorInputConfigSecrets) HasPassword() bool`
-
-HasPassword returns a boolean if a field has been set.
-
-### GetUsername
-
-`func (o *SecretProcessesorInputConfigSecrets) GetUsername() ModelsSecret`
-
-GetUsername returns the Username field if non-nil, zero value otherwise.
-
-### GetUsernameOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetUsernameOk() (*ModelsSecret, bool)`
-
-GetUsernameOk returns a tuple with the Username field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUsername
-
-`func (o *SecretProcessesorInputConfigSecrets) SetUsername(v ModelsSecret)`
-
-SetUsername sets Username field to given value.
-
-### HasUsername
-
-`func (o *SecretProcessesorInputConfigSecrets) HasUsername() bool`
-
-HasUsername returns a boolean if a field has been set.
-
-### GetApiToken
-
-`func (o *SecretProcessesorInputConfigSecrets) GetApiToken() ModelsSecret`
-
-GetApiToken returns the ApiToken field if non-nil, zero value otherwise.
-
-### GetApiTokenOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetApiTokenOk() (*ModelsSecret, bool)`
-
-GetApiTokenOk returns a tuple with the ApiToken field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetApiToken
-
-`func (o *SecretProcessesorInputConfigSecrets) SetApiToken(v ModelsSecret)`
-
-SetApiToken sets ApiToken field to given value.
-
-### HasApiToken
-
-`func (o *SecretProcessesorInputConfigSecrets) HasApiToken() bool`
-
-HasApiToken returns a boolean if a field has been set.
-
-### GetApiKey
-
-`func (o *SecretProcessesorInputConfigSecrets) GetApiKey() ModelsSecret`
-
-GetApiKey returns the ApiKey field if non-nil, zero value otherwise.
-
-### GetApiKeyOk
-
-`func (o *SecretProcessesorInputConfigSecrets) GetApiKeyOk() (*ModelsSecret, bool)`
-
-GetApiKeyOk returns a tuple with the ApiKey field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetApiKey
-
-`func (o *SecretProcessesorInputConfigSecrets) SetApiKey(v ModelsSecret)`
-
-SetApiKey sets ApiKey field to given value.
-
-
 ### GetCredentialsJson
 
 `func (o *SecretProcessesorInputConfigSecrets) GetCredentialsJson() ModelsSecret`
@@ -242,6 +144,26 @@ SetOauthToken sets OauthToken field to given value.
 `func (o *SecretProcessesorInputConfigSecrets) HasOauthToken() bool`
 
 HasOauthToken returns a boolean if a field has been set.
+
+### GetApiKey
+
+`func (o *SecretProcessesorInputConfigSecrets) GetApiKey() ModelsSecret`
+
+GetApiKey returns the ApiKey field if non-nil, zero value otherwise.
+
+### GetApiKeyOk
+
+`func (o *SecretProcessesorInputConfigSecrets) GetApiKeyOk() (*ModelsSecret, bool)`
+
+GetApiKeyOk returns a tuple with the ApiKey field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApiKey
+
+`func (o *SecretProcessesorInputConfigSecrets) SetApiKey(v ModelsSecret)`
+
+SetApiKey sets ApiKey field to given value.
+
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

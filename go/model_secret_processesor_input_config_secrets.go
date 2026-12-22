@@ -22,17 +22,8 @@ type SecretProcessesorInputConfigSecrets struct {
 	AzureActivityLogsSecretsConfig *AzureActivityLogsSecretsConfig
 	AzureBlobStorageSecretsConfig *AzureBlobStorageSecretsConfig
 	AzureVnetFlowLogsSecretsConfig *AzureVnetFlowLogsSecretsConfig
-	BrinqaAuditLogsSecretsConfig *BrinqaAuditLogsSecretsConfig
-	BuildkiteGraphqlInputSecretsConfig *BuildkiteGraphqlInputSecretsConfig
-	CatoNetworksEventsSecretsConfig *CatoNetworksEventsSecretsConfig
-	CloudConfigurationFindingsSecretsConfig *CloudConfigurationFindingsSecretsConfig
-	CloudResourceInventorySecretsConfig *CloudResourceInventorySecretsConfig
-	CortexXsoarManagementLogsSecretsConfig *CortexXsoarManagementLogsSecretsConfig
-	FullScansSecretsConfig *FullScansSecretsConfig
 	GoogleWorkspaceSecretsConfig *GoogleWorkspaceSecretsConfig
 	LogAnalyticsQuerySecretsConfig *LogAnalyticsQuerySecretsConfig
-	PaloAltoDataSecurityAlertsSecretsConfig *PaloAltoDataSecurityAlertsSecretsConfig
-	TaniumGraphqlInputSecretsConfig *TaniumGraphqlInputSecretsConfig
 	TinesEventsLogsSecretsConfig *TinesEventsLogsSecretsConfig
 	VulnerabilityFindingsSecretsConfig *VulnerabilityFindingsSecretsConfig
 	MapmapOfStringAny *map[string]interface{}
@@ -59,55 +50,6 @@ func AzureVnetFlowLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *Azur
 	}
 }
 
-// BrinqaAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns BrinqaAuditLogsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func BrinqaAuditLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *BrinqaAuditLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		BrinqaAuditLogsSecretsConfig: v,
-	}
-}
-
-// BuildkiteGraphqlInputSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns BuildkiteGraphqlInputSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func BuildkiteGraphqlInputSecretsConfigAsSecretProcessesorInputConfigSecrets(v *BuildkiteGraphqlInputSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		BuildkiteGraphqlInputSecretsConfig: v,
-	}
-}
-
-// CatoNetworksEventsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns CatoNetworksEventsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func CatoNetworksEventsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *CatoNetworksEventsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		CatoNetworksEventsSecretsConfig: v,
-	}
-}
-
-// CloudConfigurationFindingsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns CloudConfigurationFindingsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func CloudConfigurationFindingsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *CloudConfigurationFindingsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		CloudConfigurationFindingsSecretsConfig: v,
-	}
-}
-
-// CloudResourceInventorySecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns CloudResourceInventorySecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func CloudResourceInventorySecretsConfigAsSecretProcessesorInputConfigSecrets(v *CloudResourceInventorySecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		CloudResourceInventorySecretsConfig: v,
-	}
-}
-
-// CortexXsoarManagementLogsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns CortexXsoarManagementLogsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func CortexXsoarManagementLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *CortexXsoarManagementLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		CortexXsoarManagementLogsSecretsConfig: v,
-	}
-}
-
-// FullScansSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns FullScansSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func FullScansSecretsConfigAsSecretProcessesorInputConfigSecrets(v *FullScansSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		FullScansSecretsConfig: v,
-	}
-}
-
 // GoogleWorkspaceSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns GoogleWorkspaceSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
 func GoogleWorkspaceSecretsConfigAsSecretProcessesorInputConfigSecrets(v *GoogleWorkspaceSecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
@@ -119,20 +61,6 @@ func GoogleWorkspaceSecretsConfigAsSecretProcessesorInputConfigSecrets(v *Google
 func LogAnalyticsQuerySecretsConfigAsSecretProcessesorInputConfigSecrets(v *LogAnalyticsQuerySecretsConfig) SecretProcessesorInputConfigSecrets {
 	return SecretProcessesorInputConfigSecrets{
 		LogAnalyticsQuerySecretsConfig: v,
-	}
-}
-
-// PaloAltoDataSecurityAlertsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns PaloAltoDataSecurityAlertsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func PaloAltoDataSecurityAlertsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *PaloAltoDataSecurityAlertsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		PaloAltoDataSecurityAlertsSecretsConfig: v,
-	}
-}
-
-// TaniumGraphqlInputSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns TaniumGraphqlInputSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func TaniumGraphqlInputSecretsConfigAsSecretProcessesorInputConfigSecrets(v *TaniumGraphqlInputSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		TaniumGraphqlInputSecretsConfig: v,
 	}
 }
 
@@ -213,125 +141,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.AzureVnetFlowLogsSecretsConfig = nil
 	}
 
-	// try to unmarshal data into BrinqaAuditLogsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.BrinqaAuditLogsSecretsConfig)
-	if err == nil {
-		jsonBrinqaAuditLogsSecretsConfig, _ := json.Marshal(dst.BrinqaAuditLogsSecretsConfig)
-		if string(jsonBrinqaAuditLogsSecretsConfig) == "{}" { // empty struct
-			dst.BrinqaAuditLogsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.BrinqaAuditLogsSecretsConfig); err != nil {
-				dst.BrinqaAuditLogsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.BrinqaAuditLogsSecretsConfig = nil
-	}
-
-	// try to unmarshal data into BuildkiteGraphqlInputSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.BuildkiteGraphqlInputSecretsConfig)
-	if err == nil {
-		jsonBuildkiteGraphqlInputSecretsConfig, _ := json.Marshal(dst.BuildkiteGraphqlInputSecretsConfig)
-		if string(jsonBuildkiteGraphqlInputSecretsConfig) == "{}" { // empty struct
-			dst.BuildkiteGraphqlInputSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.BuildkiteGraphqlInputSecretsConfig); err != nil {
-				dst.BuildkiteGraphqlInputSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.BuildkiteGraphqlInputSecretsConfig = nil
-	}
-
-	// try to unmarshal data into CatoNetworksEventsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.CatoNetworksEventsSecretsConfig)
-	if err == nil {
-		jsonCatoNetworksEventsSecretsConfig, _ := json.Marshal(dst.CatoNetworksEventsSecretsConfig)
-		if string(jsonCatoNetworksEventsSecretsConfig) == "{}" { // empty struct
-			dst.CatoNetworksEventsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CatoNetworksEventsSecretsConfig); err != nil {
-				dst.CatoNetworksEventsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CatoNetworksEventsSecretsConfig = nil
-	}
-
-	// try to unmarshal data into CloudConfigurationFindingsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.CloudConfigurationFindingsSecretsConfig)
-	if err == nil {
-		jsonCloudConfigurationFindingsSecretsConfig, _ := json.Marshal(dst.CloudConfigurationFindingsSecretsConfig)
-		if string(jsonCloudConfigurationFindingsSecretsConfig) == "{}" { // empty struct
-			dst.CloudConfigurationFindingsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CloudConfigurationFindingsSecretsConfig); err != nil {
-				dst.CloudConfigurationFindingsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CloudConfigurationFindingsSecretsConfig = nil
-	}
-
-	// try to unmarshal data into CloudResourceInventorySecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.CloudResourceInventorySecretsConfig)
-	if err == nil {
-		jsonCloudResourceInventorySecretsConfig, _ := json.Marshal(dst.CloudResourceInventorySecretsConfig)
-		if string(jsonCloudResourceInventorySecretsConfig) == "{}" { // empty struct
-			dst.CloudResourceInventorySecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CloudResourceInventorySecretsConfig); err != nil {
-				dst.CloudResourceInventorySecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CloudResourceInventorySecretsConfig = nil
-	}
-
-	// try to unmarshal data into CortexXsoarManagementLogsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.CortexXsoarManagementLogsSecretsConfig)
-	if err == nil {
-		jsonCortexXsoarManagementLogsSecretsConfig, _ := json.Marshal(dst.CortexXsoarManagementLogsSecretsConfig)
-		if string(jsonCortexXsoarManagementLogsSecretsConfig) == "{}" { // empty struct
-			dst.CortexXsoarManagementLogsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.CortexXsoarManagementLogsSecretsConfig); err != nil {
-				dst.CortexXsoarManagementLogsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.CortexXsoarManagementLogsSecretsConfig = nil
-	}
-
-	// try to unmarshal data into FullScansSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.FullScansSecretsConfig)
-	if err == nil {
-		jsonFullScansSecretsConfig, _ := json.Marshal(dst.FullScansSecretsConfig)
-		if string(jsonFullScansSecretsConfig) == "{}" { // empty struct
-			dst.FullScansSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.FullScansSecretsConfig); err != nil {
-				dst.FullScansSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.FullScansSecretsConfig = nil
-	}
-
 	// try to unmarshal data into GoogleWorkspaceSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.GoogleWorkspaceSecretsConfig)
 	if err == nil {
@@ -364,40 +173,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		}
 	} else {
 		dst.LogAnalyticsQuerySecretsConfig = nil
-	}
-
-	// try to unmarshal data into PaloAltoDataSecurityAlertsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.PaloAltoDataSecurityAlertsSecretsConfig)
-	if err == nil {
-		jsonPaloAltoDataSecurityAlertsSecretsConfig, _ := json.Marshal(dst.PaloAltoDataSecurityAlertsSecretsConfig)
-		if string(jsonPaloAltoDataSecurityAlertsSecretsConfig) == "{}" { // empty struct
-			dst.PaloAltoDataSecurityAlertsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.PaloAltoDataSecurityAlertsSecretsConfig); err != nil {
-				dst.PaloAltoDataSecurityAlertsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.PaloAltoDataSecurityAlertsSecretsConfig = nil
-	}
-
-	// try to unmarshal data into TaniumGraphqlInputSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.TaniumGraphqlInputSecretsConfig)
-	if err == nil {
-		jsonTaniumGraphqlInputSecretsConfig, _ := json.Marshal(dst.TaniumGraphqlInputSecretsConfig)
-		if string(jsonTaniumGraphqlInputSecretsConfig) == "{}" { // empty struct
-			dst.TaniumGraphqlInputSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.TaniumGraphqlInputSecretsConfig); err != nil {
-				dst.TaniumGraphqlInputSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.TaniumGraphqlInputSecretsConfig = nil
 	}
 
 	// try to unmarshal data into TinesEventsLogsSecretsConfig
@@ -456,17 +231,8 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 		dst.AzureActivityLogsSecretsConfig = nil
 		dst.AzureBlobStorageSecretsConfig = nil
 		dst.AzureVnetFlowLogsSecretsConfig = nil
-		dst.BrinqaAuditLogsSecretsConfig = nil
-		dst.BuildkiteGraphqlInputSecretsConfig = nil
-		dst.CatoNetworksEventsSecretsConfig = nil
-		dst.CloudConfigurationFindingsSecretsConfig = nil
-		dst.CloudResourceInventorySecretsConfig = nil
-		dst.CortexXsoarManagementLogsSecretsConfig = nil
-		dst.FullScansSecretsConfig = nil
 		dst.GoogleWorkspaceSecretsConfig = nil
 		dst.LogAnalyticsQuerySecretsConfig = nil
-		dst.PaloAltoDataSecurityAlertsSecretsConfig = nil
-		dst.TaniumGraphqlInputSecretsConfig = nil
 		dst.TinesEventsLogsSecretsConfig = nil
 		dst.VulnerabilityFindingsSecretsConfig = nil
 		dst.MapmapOfStringAny = nil
@@ -493,48 +259,12 @@ func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.AzureVnetFlowLogsSecretsConfig)
 	}
 
-	if src.BrinqaAuditLogsSecretsConfig != nil {
-		return json.Marshal(&src.BrinqaAuditLogsSecretsConfig)
-	}
-
-	if src.BuildkiteGraphqlInputSecretsConfig != nil {
-		return json.Marshal(&src.BuildkiteGraphqlInputSecretsConfig)
-	}
-
-	if src.CatoNetworksEventsSecretsConfig != nil {
-		return json.Marshal(&src.CatoNetworksEventsSecretsConfig)
-	}
-
-	if src.CloudConfigurationFindingsSecretsConfig != nil {
-		return json.Marshal(&src.CloudConfigurationFindingsSecretsConfig)
-	}
-
-	if src.CloudResourceInventorySecretsConfig != nil {
-		return json.Marshal(&src.CloudResourceInventorySecretsConfig)
-	}
-
-	if src.CortexXsoarManagementLogsSecretsConfig != nil {
-		return json.Marshal(&src.CortexXsoarManagementLogsSecretsConfig)
-	}
-
-	if src.FullScansSecretsConfig != nil {
-		return json.Marshal(&src.FullScansSecretsConfig)
-	}
-
 	if src.GoogleWorkspaceSecretsConfig != nil {
 		return json.Marshal(&src.GoogleWorkspaceSecretsConfig)
 	}
 
 	if src.LogAnalyticsQuerySecretsConfig != nil {
 		return json.Marshal(&src.LogAnalyticsQuerySecretsConfig)
-	}
-
-	if src.PaloAltoDataSecurityAlertsSecretsConfig != nil {
-		return json.Marshal(&src.PaloAltoDataSecurityAlertsSecretsConfig)
-	}
-
-	if src.TaniumGraphqlInputSecretsConfig != nil {
-		return json.Marshal(&src.TaniumGraphqlInputSecretsConfig)
 	}
 
 	if src.TinesEventsLogsSecretsConfig != nil {
@@ -569,48 +299,12 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 		return obj.AzureVnetFlowLogsSecretsConfig
 	}
 
-	if obj.BrinqaAuditLogsSecretsConfig != nil {
-		return obj.BrinqaAuditLogsSecretsConfig
-	}
-
-	if obj.BuildkiteGraphqlInputSecretsConfig != nil {
-		return obj.BuildkiteGraphqlInputSecretsConfig
-	}
-
-	if obj.CatoNetworksEventsSecretsConfig != nil {
-		return obj.CatoNetworksEventsSecretsConfig
-	}
-
-	if obj.CloudConfigurationFindingsSecretsConfig != nil {
-		return obj.CloudConfigurationFindingsSecretsConfig
-	}
-
-	if obj.CloudResourceInventorySecretsConfig != nil {
-		return obj.CloudResourceInventorySecretsConfig
-	}
-
-	if obj.CortexXsoarManagementLogsSecretsConfig != nil {
-		return obj.CortexXsoarManagementLogsSecretsConfig
-	}
-
-	if obj.FullScansSecretsConfig != nil {
-		return obj.FullScansSecretsConfig
-	}
-
 	if obj.GoogleWorkspaceSecretsConfig != nil {
 		return obj.GoogleWorkspaceSecretsConfig
 	}
 
 	if obj.LogAnalyticsQuerySecretsConfig != nil {
 		return obj.LogAnalyticsQuerySecretsConfig
-	}
-
-	if obj.PaloAltoDataSecurityAlertsSecretsConfig != nil {
-		return obj.PaloAltoDataSecurityAlertsSecretsConfig
-	}
-
-	if obj.TaniumGraphqlInputSecretsConfig != nil {
-		return obj.TaniumGraphqlInputSecretsConfig
 	}
 
 	if obj.TinesEventsLogsSecretsConfig != nil {
@@ -643,48 +337,12 @@ func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interfa
 		return *obj.AzureVnetFlowLogsSecretsConfig
 	}
 
-	if obj.BrinqaAuditLogsSecretsConfig != nil {
-		return *obj.BrinqaAuditLogsSecretsConfig
-	}
-
-	if obj.BuildkiteGraphqlInputSecretsConfig != nil {
-		return *obj.BuildkiteGraphqlInputSecretsConfig
-	}
-
-	if obj.CatoNetworksEventsSecretsConfig != nil {
-		return *obj.CatoNetworksEventsSecretsConfig
-	}
-
-	if obj.CloudConfigurationFindingsSecretsConfig != nil {
-		return *obj.CloudConfigurationFindingsSecretsConfig
-	}
-
-	if obj.CloudResourceInventorySecretsConfig != nil {
-		return *obj.CloudResourceInventorySecretsConfig
-	}
-
-	if obj.CortexXsoarManagementLogsSecretsConfig != nil {
-		return *obj.CortexXsoarManagementLogsSecretsConfig
-	}
-
-	if obj.FullScansSecretsConfig != nil {
-		return *obj.FullScansSecretsConfig
-	}
-
 	if obj.GoogleWorkspaceSecretsConfig != nil {
 		return *obj.GoogleWorkspaceSecretsConfig
 	}
 
 	if obj.LogAnalyticsQuerySecretsConfig != nil {
 		return *obj.LogAnalyticsQuerySecretsConfig
-	}
-
-	if obj.PaloAltoDataSecurityAlertsSecretsConfig != nil {
-		return *obj.PaloAltoDataSecurityAlertsSecretsConfig
-	}
-
-	if obj.TaniumGraphqlInputSecretsConfig != nil {
-		return *obj.TaniumGraphqlInputSecretsConfig
 	}
 
 	if obj.TinesEventsLogsSecretsConfig != nil {

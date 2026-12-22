@@ -28,14 +28,7 @@ import org.openapitools.client.model.AksAuditLogsSourceConfig;
 import org.openapitools.client.model.AzureActivityLogsSettingsConfig;
 import org.openapitools.client.model.AzureBlobStorageSettingsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSettingsConfig;
-import org.openapitools.client.model.BrinqaAuditLogsSettingsConfig;
-import org.openapitools.client.model.BuildkiteGraphqlInputSettingsConfig;
-import org.openapitools.client.model.CatoNetworksEventsSettingsConfig;
 import org.openapitools.client.model.CisaUserSettingsConfig;
-import org.openapitools.client.model.CloudConfigurationFindingsSettingsConfig;
-import org.openapitools.client.model.CloudResourceInventorySettingsConfig;
-import org.openapitools.client.model.CortexXsoarManagementLogsSettingsConfig;
-import org.openapitools.client.model.FullScansSettingsConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookScopeConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookSettingsConfig;
 import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig;
@@ -43,20 +36,14 @@ import org.openapitools.client.model.GoogleWorkspaceSettingsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySettingsConfig;
 import org.openapitools.client.model.ModelsInputRateLimit;
 import org.openapitools.client.model.ModelsSecret;
-import org.openapitools.client.model.MonadGraphqlInputVariable;
 import org.openapitools.client.model.MonadLogSettingsConfig;
-import org.openapitools.client.model.PaloAltoDataSecurityAlertsSettingsConfig;
 import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
 import org.openapitools.client.model.SyntheticDataSettingsConfig;
-import org.openapitools.client.model.TaniumGraphqlInputSettingsConfig;
 import org.openapitools.client.model.TinesEventsLogsSettingsConfig;
 import org.openapitools.client.model.VulnerabilityFindingsSettingsConfig;
 import org.openapitools.client.model.WizAssetStatus;
 import org.openapitools.client.model.WizAssetType;
-import org.openapitools.client.model.WizCloudPlatform;
 import org.openapitools.client.model.WizDetectionMethod;
-import org.openapitools.client.model.WizEntityType;
-import org.openapitools.client.model.WizResult;
 import org.openapitools.client.model.WizStatus;
 import org.openapitools.client.model.WizVendorSeverity;
 import org.junit.jupiter.api.Disabled;
@@ -277,166 +264,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'hostname'
-     */
-    @Test
-    public void hostnameTest() {
-        // TODO: test hostname
-    }
-
-    /**
-     * Test the property 'enablePagination'
-     */
-    @Test
-    public void enablePaginationTest() {
-        // TODO: test enablePagination
-    }
-
-    /**
-     * Test the property 'graphqlQuery'
-     */
-    @Test
-    public void graphqlQueryTest() {
-        // TODO: test graphqlQuery
-    }
-
-    /**
-     * Test the property 'hasNextPagePath'
-     */
-    @Test
-    public void hasNextPagePathTest() {
-        // TODO: test hasNextPagePath
-    }
-
-    /**
-     * Test the property 'intervalSeconds'
-     */
-    @Test
-    public void intervalSecondsTest() {
-        // TODO: test intervalSeconds
-    }
-
-    /**
-     * Test the property 'paginationCursorPath'
-     */
-    @Test
-    public void paginationCursorPathTest() {
-        // TODO: test paginationCursorPath
-    }
-
-    /**
-     * Test the property 'variables'
-     */
-    @Test
-    public void variablesTest() {
-        // TODO: test variables
-    }
-
-    /**
-     * Test the property 'accountId'
-     */
-    @Test
-    public void accountIdTest() {
-        // TODO: test accountId
-    }
-
-    /**
-     * Test the property 'endpointUrl'
-     */
-    @Test
-    public void endpointUrlTest() {
-        // TODO: test endpointUrl
-    }
-
-    /**
-     * Test the property 'result'
-     */
-    @Test
-    public void resultTest() {
-        // TODO: test result
-    }
-
-    /**
-     * Test the property 'severity'
-     */
-    @Test
-    public void severityTest() {
-        // TODO: test severity
-    }
-
-    /**
-     * Test the property 'status'
-     */
-    @Test
-    public void statusTest() {
-        // TODO: test status
-    }
-
-    /**
-     * Test the property 'cloudPlatform'
-     */
-    @Test
-    public void cloudPlatformTest() {
-        // TODO: test cloudPlatform
-    }
-
-    /**
-     * Test the property 'entityType'
-     */
-    @Test
-    public void entityTypeTest() {
-        // TODO: test entityType
-    }
-
-    /**
-     * Test the property 'fullSnapshot'
-     */
-    @Test
-    public void fullSnapshotTest() {
-        // TODO: test fullSnapshot
-    }
-
-    /**
-     * Test the property 'interval'
-     */
-    @Test
-    public void intervalTest() {
-        // TODO: test interval
-    }
-
-    /**
-     * Test the property 'apiKeyId'
-     */
-    @Test
-    public void apiKeyIdTest() {
-        // TODO: test apiKeyId
-    }
-
-    /**
-     * Test the property 'domainName'
-     */
-    @Test
-    public void domainNameTest() {
-        // TODO: test domainName
-    }
-
-    /**
-     * Test the property 'orgSlug'
-     */
-    @Test
-    public void orgSlugTest() {
-        // TODO: test orgSlug
-    }
-
-    /**
-     * Test the property 'repo'
-     */
-    @Test
-    public void repoTest() {
-        // TODO: test repo
-    }
-
-    /**
      * Test the property 'authConfig'
      */
     @Test
@@ -509,14 +336,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'baseUrl'
-     */
-    @Test
-    public void baseUrlTest() {
-        // TODO: test baseUrl
-    }
-
-    /**
      * Test the property 'rate'
      */
     @Test
@@ -586,6 +405,22 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void detectionMethodTest() {
         // TODO: test detectionMethod
+    }
+
+    /**
+     * Test the property 'endpointUrl'
+     */
+    @Test
+    public void endpointUrlTest() {
+        // TODO: test endpointUrl
+    }
+
+    /**
+     * Test the property 'status'
+     */
+    @Test
+    public void statusTest() {
+        // TODO: test status
     }
 
     /**

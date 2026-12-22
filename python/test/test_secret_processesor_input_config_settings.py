@@ -95,40 +95,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 region = '',
                 storage_account_url = '',
                 virtual_network_name = '',
-                hostname = '',
-                enable_pagination = True,
-                graphql_query = '',
-                has_next_page_path = '',
-                interval_seconds = 56,
-                pagination_cursor_path = '',
-                variables = [
-                    monad.models.monad_graphql_input/variable.monad_graphql_input.Variable(
-                        name = '', 
-                        value = '', )
-                    ],
-                account_id = '',
-                endpoint_url = '',
-                result = [
-                    'PASS'
-                    ],
-                severity = [
-                    'NONE'
-                    ],
-                status = [
-                    'OPEN'
-                    ],
-                cloud_platform = [
-                    'Alibaba'
-                    ],
-                entity_type = [
-                    'ACCESS_ROLE'
-                    ],
-                full_snapshot = True,
-                interval = 56,
-                api_key_id = '',
-                domain_name = '',
-                org_slug = '',
-                repo = '',
                 auth_config = monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common/auth_config.github_com_monad-inc_inputs_pkg_inputs_github_common.AuthConfig(
                     github_app = monad.models.common/git_hub_app_variant.common.GitHubAppVariant(
                         client_id = '', 
@@ -182,7 +148,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 query = '',
                 workspace_id = '',
                 log_type = '',
-                base_url = '',
                 rate = 56,
                 record_type = '',
                 custom_template = '',
@@ -197,6 +162,10 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     ],
                 detection_method = [
                     'PACKAGE'
+                    ],
+                endpoint_url = '',
+                status = [
+                    'OPEN'
                     ],
                 vendor_severity = [
                     'NONE'
@@ -232,13 +201,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     value = '', ),
                 log_category = 'kube-audit-admin',
                 tenant_id = '',
-                endpoint_url = '',
-                entity_type = [
-                    'ACCESS_ROLE'
-                    ],
-                api_key_id = '',
-                domain_name = '',
-                org_slug = '',
                 webhook_secret = monad.models.models/secret.models.Secret(
                     created_at = '', 
                     description = '', 
@@ -254,11 +216,11 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     value = '', ),
                 query = '',
                 workspace_id = '',
-                base_url = '',
                 tenant_url = '',
                 asset_types = [
                     'SERVERLESS'
                     ],
+                endpoint_url = '',
         )
         """
 

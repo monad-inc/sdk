@@ -34,17 +34,7 @@ export * from '../models/BlastradiusBlastRadius';
 export * from '../models/BlastradiusFinding';
 export * from '../models/BlastradiusInstanceImpact';
 export * from '../models/BlastradiusSeverity';
-export * from '../models/BrinqaAuditLogsSecretsConfig';
-export * from '../models/BrinqaAuditLogsSettingsConfig';
-export * from '../models/BuildkiteGraphqlInputSecretsConfig';
-export * from '../models/BuildkiteGraphqlInputSettingsConfig';
-export * from '../models/CatoNetworksEventsSecretsConfig';
-export * from '../models/CatoNetworksEventsSettingsConfig';
 export * from '../models/CisaUserSettingsConfig';
-export * from '../models/CloudConfigurationFindingsSecretsConfig';
-export * from '../models/CloudConfigurationFindingsSettingsConfig';
-export * from '../models/CloudResourceInventorySecretsConfig';
-export * from '../models/CloudResourceInventorySettingsConfig';
 export * from '../models/CommonGitHubAppVariant';
 export * from '../models/CommonPersonalAccessTokenVariant';
 export * from '../models/CommunityEditionSecretsConfig';
@@ -61,8 +51,6 @@ export * from '../models/ConvertTimestampTimestampFormat';
 export * from '../models/CoralogixCommunicationConfig';
 export * from '../models/CoralogixRESTVariant';
 export * from '../models/CoralogixSettingsConfig';
-export * from '../models/CortexXsoarManagementLogsSecretsConfig';
-export * from '../models/CortexXsoarManagementLogsSettingsConfig';
 export * from '../models/CreateAPIKeyRequest';
 export * from '../models/CreateAlertRuleRequest';
 export * from '../models/CreateBillingAccountRequest';
@@ -126,8 +114,6 @@ export * from '../models/FlattenArgumentsConfig';
 export * from '../models/FlattenallArgumentsConfig';
 export * from '../models/FormatterFormatConfig';
 export * from '../models/FormatterType';
-export * from '../models/FullScansSecretsConfig';
-export * from '../models/FullScansSettingsConfig';
 export * from '../models/GenerateRecordRequest';
 export * from '../models/GeolocusSettingsConfig';
 export * from '../models/GetTokenRequest';
@@ -304,7 +290,6 @@ export * from '../models/ModelsUserAuthProvider';
 export * from '../models/ModelsUserOrganization';
 export * from '../models/ModelsUserOrganizationList';
 export * from '../models/ModelsUserRoleWithPermissions';
-export * from '../models/MonadGraphqlInputVariable';
 export * from '../models/MonadLogSettingsConfig';
 export * from '../models/MutateTypeArgumentsConfig';
 export * from '../models/MutateValueWhereKeyEqAndValueEqArgumentsConfig';
@@ -323,8 +308,6 @@ export * from '../models/PagerdutyEventType';
 export * from '../models/PagerdutySecretsConfig';
 export * from '../models/PagerdutySettingsConfig';
 export * from '../models/PagerdutySummaryConfig';
-export * from '../models/PaloAltoDataSecurityAlertsSecretsConfig';
-export * from '../models/PaloAltoDataSecurityAlertsSettingsConfig';
 export * from '../models/PantherSecretsConfig';
 export * from '../models/PantherSettingsConfig';
 export * from '../models/ParquetParquetFormatter';
@@ -514,8 +497,6 @@ export * from '../models/SumologicSourceMetadata';
 export * from '../models/SumologicSumoField';
 export * from '../models/SyntheticDataCustomSettingsConfig';
 export * from '../models/SyntheticDataSettingsConfig';
-export * from '../models/TaniumGraphqlInputSecretsConfig';
-export * from '../models/TaniumGraphqlInputSettingsConfig';
 export * from '../models/TestEnrichmentConnectionRequest';
 export * from '../models/TestInputConnectionRequest';
 export * from '../models/TestOutputConnectionRequest';
@@ -546,10 +527,7 @@ export * from '../models/WazuhSecretsConfig';
 export * from '../models/WazuhSettingsConfig';
 export * from '../models/WizAssetStatus';
 export * from '../models/WizAssetType';
-export * from '../models/WizCloudPlatform';
 export * from '../models/WizDetectionMethod';
-export * from '../models/WizEntityType';
-export * from '../models/WizResult';
 export * from '../models/WizStatus';
 export * from '../models/WizVendorSeverity';
 export * from '../models/XsiamSettingsConfig';
@@ -590,17 +568,7 @@ import { BlastradiusBlastRadius } from '../models/BlastradiusBlastRadius';
 import { BlastradiusFinding      } from '../models/BlastradiusFinding';
 import { BlastradiusInstanceImpact } from '../models/BlastradiusInstanceImpact';
 import { BlastradiusSeverity } from '../models/BlastradiusSeverity';
-import { BrinqaAuditLogsSecretsConfig } from '../models/BrinqaAuditLogsSecretsConfig';
-import { BrinqaAuditLogsSettingsConfig } from '../models/BrinqaAuditLogsSettingsConfig';
-import { BuildkiteGraphqlInputSecretsConfig } from '../models/BuildkiteGraphqlInputSecretsConfig';
-import { BuildkiteGraphqlInputSettingsConfig } from '../models/BuildkiteGraphqlInputSettingsConfig';
-import { CatoNetworksEventsSecretsConfig } from '../models/CatoNetworksEventsSecretsConfig';
-import { CatoNetworksEventsSettingsConfig } from '../models/CatoNetworksEventsSettingsConfig';
 import { CisaUserSettingsConfig } from '../models/CisaUserSettingsConfig';
-import { CloudConfigurationFindingsSecretsConfig } from '../models/CloudConfigurationFindingsSecretsConfig';
-import { CloudConfigurationFindingsSettingsConfig } from '../models/CloudConfigurationFindingsSettingsConfig';
-import { CloudResourceInventorySecretsConfig } from '../models/CloudResourceInventorySecretsConfig';
-import { CloudResourceInventorySettingsConfig } from '../models/CloudResourceInventorySettingsConfig';
 import { CommonGitHubAppVariant } from '../models/CommonGitHubAppVariant';
 import { CommonPersonalAccessTokenVariant } from '../models/CommonPersonalAccessTokenVariant';
 import { CommunityEditionSecretsConfig } from '../models/CommunityEditionSecretsConfig';
@@ -617,8 +585,6 @@ import { ConvertTimestampTimestampFormat } from '../models/ConvertTimestampTimes
 import { CoralogixCommunicationConfig , CoralogixCommunicationConfigTypeEnum   } from '../models/CoralogixCommunicationConfig';
 import { CoralogixRESTVariant } from '../models/CoralogixRESTVariant';
 import { CoralogixSettingsConfig   , CoralogixSettingsConfigRegionEnum     } from '../models/CoralogixSettingsConfig';
-import { CortexXsoarManagementLogsSecretsConfig } from '../models/CortexXsoarManagementLogsSecretsConfig';
-import { CortexXsoarManagementLogsSettingsConfig } from '../models/CortexXsoarManagementLogsSettingsConfig';
 import { CreateAPIKeyRequestClass } from '../models/CreateAPIKeyRequest';
 import { CreateAlertRuleRequestClass } from '../models/CreateAlertRuleRequest';
 import { CreateBillingAccountRequestClass } from '../models/CreateBillingAccountRequest';
@@ -682,8 +648,6 @@ import { FlattenArgumentsConfig } from '../models/FlattenArgumentsConfig';
 import { FlattenallArgumentsConfig } from '../models/FlattenallArgumentsConfig';
 import { FormatterFormatConfig     } from '../models/FormatterFormatConfig';
 import { FormatterType } from '../models/FormatterType';
-import { FullScansSecretsConfig } from '../models/FullScansSecretsConfig';
-import { FullScansSettingsConfig } from '../models/FullScansSettingsConfig';
 import { GenerateRecordRequestClass } from '../models/GenerateRecordRequest';
 import { GeolocusSettingsConfig } from '../models/GeolocusSettingsConfig';
 import { GetTokenRequestClass } from '../models/GetTokenRequest';
@@ -860,7 +824,6 @@ import { ModelsUserAuthProvider } from '../models/ModelsUserAuthProvider';
 import { ModelsUserOrganization } from '../models/ModelsUserOrganization';
 import { ModelsUserOrganizationList } from '../models/ModelsUserOrganizationList';
 import { ModelsUserRoleWithPermissions } from '../models/ModelsUserRoleWithPermissions';
-import { MonadGraphqlInputVariable } from '../models/MonadGraphqlInputVariable';
 import { MonadLogSettingsConfig } from '../models/MonadLogSettingsConfig';
 import { MutateTypeArgumentsConfig } from '../models/MutateTypeArgumentsConfig';
 import { MutateValueWhereKeyEqAndValueEqArgumentsConfig } from '../models/MutateValueWhereKeyEqAndValueEqArgumentsConfig';
@@ -879,8 +842,6 @@ import { PagerdutyEventType } from '../models/PagerdutyEventType';
 import { PagerdutySecretsConfig } from '../models/PagerdutySecretsConfig';
 import { PagerdutySettingsConfig    } from '../models/PagerdutySettingsConfig';
 import { PagerdutySummaryConfig } from '../models/PagerdutySummaryConfig';
-import { PaloAltoDataSecurityAlertsSecretsConfig } from '../models/PaloAltoDataSecurityAlertsSecretsConfig';
-import { PaloAltoDataSecurityAlertsSettingsConfig } from '../models/PaloAltoDataSecurityAlertsSettingsConfig';
 import { PantherSecretsConfig } from '../models/PantherSecretsConfig';
 import { PantherSettingsConfig } from '../models/PantherSettingsConfig';
 import { ParquetParquetFormatter } from '../models/ParquetParquetFormatter';
@@ -1070,8 +1031,6 @@ import { SumologicSourceMetadata } from '../models/SumologicSourceMetadata';
 import { SumologicSumoField } from '../models/SumologicSumoField';
 import { SyntheticDataCustomSettingsConfig } from '../models/SyntheticDataCustomSettingsConfig';
 import { SyntheticDataSettingsConfig } from '../models/SyntheticDataSettingsConfig';
-import { TaniumGraphqlInputSecretsConfig } from '../models/TaniumGraphqlInputSecretsConfig';
-import { TaniumGraphqlInputSettingsConfig } from '../models/TaniumGraphqlInputSettingsConfig';
 import { TestEnrichmentConnectionRequestClass } from '../models/TestEnrichmentConnectionRequest';
 import { TestInputConnectionRequestClass } from '../models/TestInputConnectionRequest';
 import { TestOutputConnectionRequestClass } from '../models/TestOutputConnectionRequest';
@@ -1102,10 +1061,7 @@ import { WazuhSecretsConfig } from '../models/WazuhSecretsConfig';
 import { WazuhSettingsConfig } from '../models/WazuhSettingsConfig';
 import { WizAssetStatus } from '../models/WizAssetStatus';
 import { WizAssetType } from '../models/WizAssetType';
-import { WizCloudPlatform } from '../models/WizCloudPlatform';
 import { WizDetectionMethod } from '../models/WizDetectionMethod';
-import { WizEntityType } from '../models/WizEntityType';
-import { WizResult } from '../models/WizResult';
 import { WizStatus } from '../models/WizStatus';
 import { WizVendorSeverity } from '../models/WizVendorSeverity';
 import { XsiamSettingsConfig } from '../models/XsiamSettingsConfig';
@@ -1184,10 +1140,7 @@ let enumsMap: Set<string> = new Set<string>([
     "UtcTimestampTimestampFormat",
     "WizAssetStatus",
     "WizAssetType",
-    "WizCloudPlatform",
     "WizDetectionMethod",
-    "WizEntityType",
-    "WizResult",
     "WizStatus",
     "WizVendorSeverity",
 ]);
@@ -1224,17 +1177,7 @@ let typeMap: {[index: string]: any} = {
     "BlastradiusBlastRadius": BlastradiusBlastRadius,
     "BlastradiusFinding": BlastradiusFinding,
     "BlastradiusInstanceImpact": BlastradiusInstanceImpact,
-    "BrinqaAuditLogsSecretsConfig": BrinqaAuditLogsSecretsConfig,
-    "BrinqaAuditLogsSettingsConfig": BrinqaAuditLogsSettingsConfig,
-    "BuildkiteGraphqlInputSecretsConfig": BuildkiteGraphqlInputSecretsConfig,
-    "BuildkiteGraphqlInputSettingsConfig": BuildkiteGraphqlInputSettingsConfig,
-    "CatoNetworksEventsSecretsConfig": CatoNetworksEventsSecretsConfig,
-    "CatoNetworksEventsSettingsConfig": CatoNetworksEventsSettingsConfig,
     "CisaUserSettingsConfig": CisaUserSettingsConfig,
-    "CloudConfigurationFindingsSecretsConfig": CloudConfigurationFindingsSecretsConfig,
-    "CloudConfigurationFindingsSettingsConfig": CloudConfigurationFindingsSettingsConfig,
-    "CloudResourceInventorySecretsConfig": CloudResourceInventorySecretsConfig,
-    "CloudResourceInventorySettingsConfig": CloudResourceInventorySettingsConfig,
     "CommonGitHubAppVariant": CommonGitHubAppVariant,
     "CommonPersonalAccessTokenVariant": CommonPersonalAccessTokenVariant,
     "CommunityEditionSecretsConfig": CommunityEditionSecretsConfig,
@@ -1249,8 +1192,6 @@ let typeMap: {[index: string]: any} = {
     "CoralogixCommunicationConfig": CoralogixCommunicationConfig,
     "CoralogixRESTVariant": CoralogixRESTVariant,
     "CoralogixSettingsConfig": CoralogixSettingsConfig,
-    "CortexXsoarManagementLogsSecretsConfig": CortexXsoarManagementLogsSecretsConfig,
-    "CortexXsoarManagementLogsSettingsConfig": CortexXsoarManagementLogsSettingsConfig,
     "CreateAPIKeyRequest": CreateAPIKeyRequestClass,
     "CreateAlertRuleRequest": CreateAlertRuleRequestClass,
     "CreateBillingAccountRequest": CreateBillingAccountRequestClass,
@@ -1312,8 +1253,6 @@ let typeMap: {[index: string]: any} = {
     "FlattenArgumentsConfig": FlattenArgumentsConfig,
     "FlattenallArgumentsConfig": FlattenallArgumentsConfig,
     "FormatterFormatConfig": FormatterFormatConfig,
-    "FullScansSecretsConfig": FullScansSecretsConfig,
-    "FullScansSettingsConfig": FullScansSettingsConfig,
     "GenerateRecordRequest": GenerateRecordRequestClass,
     "GeolocusSettingsConfig": GeolocusSettingsConfig,
     "GetTokenRequest": GetTokenRequestClass,
@@ -1466,7 +1405,6 @@ let typeMap: {[index: string]: any} = {
     "ModelsUserOrganization": ModelsUserOrganization,
     "ModelsUserOrganizationList": ModelsUserOrganizationList,
     "ModelsUserRoleWithPermissions": ModelsUserRoleWithPermissions,
-    "MonadGraphqlInputVariable": MonadGraphqlInputVariable,
     "MonadLogSettingsConfig": MonadLogSettingsConfig,
     "MutateTypeArgumentsConfig": MutateTypeArgumentsConfig,
     "MutateValueWhereKeyEqAndValueEqArgumentsConfig": MutateValueWhereKeyEqAndValueEqArgumentsConfig,
@@ -1483,8 +1421,6 @@ let typeMap: {[index: string]: any} = {
     "PagerdutySecretsConfig": PagerdutySecretsConfig,
     "PagerdutySettingsConfig": PagerdutySettingsConfig,
     "PagerdutySummaryConfig": PagerdutySummaryConfig,
-    "PaloAltoDataSecurityAlertsSecretsConfig": PaloAltoDataSecurityAlertsSecretsConfig,
-    "PaloAltoDataSecurityAlertsSettingsConfig": PaloAltoDataSecurityAlertsSettingsConfig,
     "PantherSecretsConfig": PantherSecretsConfig,
     "PantherSettingsConfig": PantherSettingsConfig,
     "ParquetParquetFormatter": ParquetParquetFormatter,
@@ -1674,8 +1610,6 @@ let typeMap: {[index: string]: any} = {
     "SumologicSumoField": SumologicSumoField,
     "SyntheticDataCustomSettingsConfig": SyntheticDataCustomSettingsConfig,
     "SyntheticDataSettingsConfig": SyntheticDataSettingsConfig,
-    "TaniumGraphqlInputSecretsConfig": TaniumGraphqlInputSecretsConfig,
-    "TaniumGraphqlInputSettingsConfig": TaniumGraphqlInputSettingsConfig,
     "TestEnrichmentConnectionRequest": TestEnrichmentConnectionRequestClass,
     "TestInputConnectionRequest": TestInputConnectionRequestClass,
     "TestOutputConnectionRequest": TestOutputConnectionRequestClass,
