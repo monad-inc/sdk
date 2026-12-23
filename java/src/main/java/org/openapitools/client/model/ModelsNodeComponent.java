@@ -99,6 +99,11 @@ public class ModelsNodeComponent {
   @javax.annotation.Nullable
   private String type;
 
+  public static final String SERIALIZED_NAME_TYPED_CONFIG = "typed_config";
+  @SerializedName(SERIALIZED_NAME_TYPED_CONFIG)
+  @javax.annotation.Nullable
+  private Object typedConfig;
+
   public ModelsNodeComponent() {
   }
 
@@ -297,6 +302,25 @@ public class ModelsNodeComponent {
   }
 
 
+  public ModelsNodeComponent typedConfig(@javax.annotation.Nullable Object typedConfig) {
+    this.typedConfig = typedConfig;
+    return this;
+  }
+
+  /**
+   * Get typedConfig
+   * @return typedConfig
+   */
+  @javax.annotation.Nullable
+  public Object getTypedConfig() {
+    return typedConfig;
+  }
+
+  public void setTypedConfig(@javax.annotation.Nullable Object typedConfig) {
+    this.typedConfig = typedConfig;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -315,12 +339,13 @@ public class ModelsNodeComponent {
         Objects.equals(this.overrides, modelsNodeComponent.overrides) &&
         Objects.equals(this.references, modelsNodeComponent.references) &&
         Objects.equals(this.shareDetails, modelsNodeComponent.shareDetails) &&
-        Objects.equals(this.type, modelsNodeComponent.type);
+        Objects.equals(this.type, modelsNodeComponent.type) &&
+        Objects.equals(this.typedConfig, modelsNodeComponent.typedConfig);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(baseConfig, config, description, id, name, overrides, references, shareDetails, type);
+    return Objects.hash(baseConfig, config, description, id, name, overrides, references, shareDetails, type, typedConfig);
   }
 
   @Override
@@ -336,6 +361,7 @@ public class ModelsNodeComponent {
     sb.append("    references: ").append(toIndentedString(references)).append("\n");
     sb.append("    shareDetails: ").append(toIndentedString(shareDetails)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    typedConfig: ").append(toIndentedString(typedConfig)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -354,7 +380,7 @@ public class ModelsNodeComponent {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("base_config", "config", "description", "id", "name", "overrides", "references", "share_details", "type"));
+    openapiFields = new HashSet<String>(Arrays.asList("base_config", "config", "description", "id", "name", "overrides", "references", "share_details", "type", "typed_config"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

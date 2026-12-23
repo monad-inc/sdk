@@ -32,6 +32,7 @@ type ModelsNodeComponent struct {
 	References *ModelsReferences `json:"references,omitempty"`
 	ShareDetails *ModelsShareDetails `json:"share_details,omitempty"`
 	Type *string `json:"type,omitempty"`
+	TypedConfig map[string]interface{} `json:"typed_config,omitempty"`
 }
 
 // NewModelsNodeComponent instantiates a new ModelsNodeComponent object
@@ -339,6 +340,38 @@ func (o *ModelsNodeComponent) SetType(v string) {
 	o.Type = &v
 }
 
+// GetTypedConfig returns the TypedConfig field value if set, zero value otherwise.
+func (o *ModelsNodeComponent) GetTypedConfig() map[string]interface{} {
+	if o == nil || IsNil(o.TypedConfig) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.TypedConfig
+}
+
+// GetTypedConfigOk returns a tuple with the TypedConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelsNodeComponent) GetTypedConfigOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.TypedConfig) {
+		return map[string]interface{}{}, false
+	}
+	return o.TypedConfig, true
+}
+
+// HasTypedConfig returns a boolean if a field has been set.
+func (o *ModelsNodeComponent) HasTypedConfig() bool {
+	if o != nil && !IsNil(o.TypedConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetTypedConfig gets a reference to the given map[string]interface{} and assigns it to the TypedConfig field.
+func (o *ModelsNodeComponent) SetTypedConfig(v map[string]interface{}) {
+	o.TypedConfig = v
+}
+
 func (o ModelsNodeComponent) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -375,6 +408,9 @@ func (o ModelsNodeComponent) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
+	}
+	if !IsNil(o.TypedConfig) {
+		toSerialize["typed_config"] = o.TypedConfig
 	}
 	return toSerialize, nil
 }

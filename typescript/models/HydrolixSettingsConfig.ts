@@ -24,6 +24,10 @@ export class HydrolixSettingsConfig {
     */
     'host': string;
     /**
+    * Skip verification of the cluster\'s TLS certificate, for example when it is self-signed. Not recommended for production, since credentials could be intercepted.
+    */
+    'insecureSkipVerify'?: boolean;
+    /**
     * The fully-qualified target table in the form `project.table`. Sent as the `X-Hdx-Table` header on `/ingest/event`.
     */
     'table': string;
@@ -48,6 +52,12 @@ export class HydrolixSettingsConfig {
             "name": "host",
             "baseName": "host",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "insecureSkipVerify",
+            "baseName": "insecure_skip_verify",
+            "type": "boolean",
             "format": ""
         },
         {

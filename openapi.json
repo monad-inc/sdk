@@ -2343,6 +2343,10 @@
                         "description": "The hostname of the Hydrolix cluster (no scheme). Example: mycluster.hydrolix.live.",
                         "type": "string"
                     },
+                    "insecure_skip_verify": {
+                        "description": "Skip verification of the cluster's TLS certificate, for example when it is\nself-signed. Not recommended for production, since credentials could be\nintercepted.",
+                        "type": "boolean"
+                    },
                     "table": {
                         "description": "The fully-qualified target table in the form `project.table`. Sent as\nthe `X-Hdx-Table` header on `/ingest/event`.",
                         "type": "string"
@@ -2743,9 +2747,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
+                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray",
-                    "defaultPayloadFormat"
+                    "payloadFormatJSONArray"
                 ]
             },
             "kafka.saslMechanism": {
@@ -4075,6 +4079,9 @@
                     },
                     "type": {
                         "type": "string"
+                    },
+                    "typed_config": {
+                        "type": "object"
                     }
                 },
                 "type": "object"

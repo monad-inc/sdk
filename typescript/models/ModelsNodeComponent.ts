@@ -33,6 +33,7 @@ export class ModelsNodeComponent {
     'references'?: ModelsReferences;
     'shareDetails'?: ModelsShareDetails;
     'type'?: string;
+    'typedConfig'?: any;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -91,6 +92,12 @@ export class ModelsNodeComponent {
             "name": "type",
             "baseName": "type",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "typedConfig",
+            "baseName": "typed_config",
+            "type": "any",
             "format": ""
         }    ];
 

@@ -25,6 +25,8 @@ type HydrolixSettingsConfig struct {
 	Auth HydrolixAuthConfig `json:"auth"`
 	// The hostname of the Hydrolix cluster (no scheme). Example: mycluster.hydrolix.live.
 	Host string `json:"host"`
+	// Skip verification of the cluster's TLS certificate, for example when it is self-signed. Not recommended for production, since credentials could be intercepted.
+	InsecureSkipVerify *bool `json:"insecure_skip_verify,omitempty"`
 	// The fully-qualified target table in the form `project.table`. Sent as the `X-Hdx-Table` header on `/ingest/event`.
 	Table string `json:"table"`
 	Token *ModelsSecret `json:"token,omitempty"`
@@ -100,6 +102,38 @@ func (o *HydrolixSettingsConfig) GetHostOk() (*string, bool) {
 // SetHost sets field value
 func (o *HydrolixSettingsConfig) SetHost(v string) {
 	o.Host = v
+}
+
+// GetInsecureSkipVerify returns the InsecureSkipVerify field value if set, zero value otherwise.
+func (o *HydrolixSettingsConfig) GetInsecureSkipVerify() bool {
+	if o == nil || IsNil(o.InsecureSkipVerify) {
+		var ret bool
+		return ret
+	}
+	return *o.InsecureSkipVerify
+}
+
+// GetInsecureSkipVerifyOk returns a tuple with the InsecureSkipVerify field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HydrolixSettingsConfig) GetInsecureSkipVerifyOk() (*bool, bool) {
+	if o == nil || IsNil(o.InsecureSkipVerify) {
+		return nil, false
+	}
+	return o.InsecureSkipVerify, true
+}
+
+// HasInsecureSkipVerify returns a boolean if a field has been set.
+func (o *HydrolixSettingsConfig) HasInsecureSkipVerify() bool {
+	if o != nil && !IsNil(o.InsecureSkipVerify) {
+		return true
+	}
+
+	return false
+}
+
+// SetInsecureSkipVerify gets a reference to the given bool and assigns it to the InsecureSkipVerify field.
+func (o *HydrolixSettingsConfig) SetInsecureSkipVerify(v bool) {
+	o.InsecureSkipVerify = &v
 }
 
 // GetTable returns the Table field value
@@ -202,6 +236,9 @@ func (o HydrolixSettingsConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["auth"] = o.Auth
 	toSerialize["host"] = o.Host
+	if !IsNil(o.InsecureSkipVerify) {
+		toSerialize["insecure_skip_verify"] = o.InsecureSkipVerify
+	}
 	toSerialize["table"] = o.Table
 	if !IsNil(o.Token) {
 		toSerialize["token"] = o.Token

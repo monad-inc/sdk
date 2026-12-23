@@ -39,7 +39,8 @@ class ModelsNodeComponent(BaseModel):
     references: Optional[ModelsReferences] = None
     share_details: Optional[ModelsShareDetails] = None
     type: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["base_config", "config", "description", "id", "name", "overrides", "references", "share_details", "type"]
+    typed_config: Optional[Dict[str, Any]] = None
+    __properties: ClassVar[List[str]] = ["base_config", "config", "description", "id", "name", "overrides", "references", "share_details", "type", "typed_config"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -106,7 +107,8 @@ class ModelsNodeComponent(BaseModel):
             "overrides": obj.get("overrides"),
             "references": ModelsReferences.from_dict(obj["references"]) if obj.get("references") is not None else None,
             "share_details": ModelsShareDetails.from_dict(obj["share_details"]) if obj.get("share_details") is not None else None,
-            "type": obj.get("type")
+            "type": obj.get("type"),
+            "typed_config": obj.get("typed_config")
         })
         return _obj
 

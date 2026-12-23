@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Auth** | [**HydrolixAuthConfig**](HydrolixAuthConfig.md) |  | 
 **Host** | **string** | The hostname of the Hydrolix cluster (no scheme). Example: mycluster.hydrolix.live. | 
+**InsecureSkipVerify** | Pointer to **bool** | Skip verification of the cluster&#39;s TLS certificate, for example when it is self-signed. Not recommended for production, since credentials could be intercepted. | [optional] 
 **Table** | **string** | The fully-qualified target table in the form &#x60;project.table&#x60;. Sent as the &#x60;X-Hdx-Table&#x60; header on &#x60;/ingest/event&#x60;. | 
 **Token** | Pointer to [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
 **Transform** | Pointer to **string** | Optional transform schema Hydrolix should apply when handling payloads. Sent as the &#x60;X-Hdx-Transform&#x60; header. | [optional] 
@@ -68,6 +69,31 @@ and a boolean to check if the value has been set.
 
 SetHost sets Host field to given value.
 
+
+### GetInsecureSkipVerify
+
+`func (o *HydrolixSettingsConfig) GetInsecureSkipVerify() bool`
+
+GetInsecureSkipVerify returns the InsecureSkipVerify field if non-nil, zero value otherwise.
+
+### GetInsecureSkipVerifyOk
+
+`func (o *HydrolixSettingsConfig) GetInsecureSkipVerifyOk() (*bool, bool)`
+
+GetInsecureSkipVerifyOk returns a tuple with the InsecureSkipVerify field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInsecureSkipVerify
+
+`func (o *HydrolixSettingsConfig) SetInsecureSkipVerify(v bool)`
+
+SetInsecureSkipVerify sets InsecureSkipVerify field to given value.
+
+### HasInsecureSkipVerify
+
+`func (o *HydrolixSettingsConfig) HasInsecureSkipVerify() bool`
+
+HasInsecureSkipVerify returns a boolean if a field has been set.
 
 ### GetTable
 

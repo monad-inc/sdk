@@ -113,4 +113,12 @@ public class ModelsNodeComponentTest {
         // TODO: test type
     }
 
+    /**
+     * Test the property 'typedConfig'
+     */
+    @Test
+    public void typedConfigTest() {
+        // TODO: test typedConfig
+    }
+
 }

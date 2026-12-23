@@ -61,7 +61,8 @@ class TestModelsNodeComponent(unittest.TestCase):
                     owner_organization_name = '', 
                     shared_with_children = True, 
                     shared_with_me = True, ),
-                type = ''
+                type = '',
+                typed_config = monad.models.typed_config.typed_config()
             )
         else:
             return ModelsNodeComponent(

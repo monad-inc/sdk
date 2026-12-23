@@ -56,6 +56,14 @@ public class HydrolixSettingsConfigTest {
     }
 
     /**
+     * Test the property 'insecureSkipVerify'
+     */
+    @Test
+    public void insecureSkipVerifyTest() {
+        // TODO: test insecureSkipVerify
+    }
+
+    /**
      * Test the property 'table'
      */
     @Test

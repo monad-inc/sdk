@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **References** | Pointer to [**ModelsReferences**](ModelsReferences.md) |  | [optional] 
 **ShareDetails** | Pointer to [**ModelsShareDetails**](ModelsShareDetails.md) |  | [optional] 
 **Type** | Pointer to **string** |  | [optional] 
+**TypedConfig** | Pointer to **map[string]interface{}** |  | [optional] 
 
 ## Methods
 
@@ -257,6 +258,31 @@ SetType sets Type field to given value.
 `func (o *ModelsNodeComponent) HasType() bool`
 
 HasType returns a boolean if a field has been set.
+
+### GetTypedConfig
+
+`func (o *ModelsNodeComponent) GetTypedConfig() map[string]interface{}`
+
+GetTypedConfig returns the TypedConfig field if non-nil, zero value otherwise.
+
+### GetTypedConfigOk
+
+`func (o *ModelsNodeComponent) GetTypedConfigOk() (*map[string]interface{}, bool)`
+
+GetTypedConfigOk returns a tuple with the TypedConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTypedConfig
+
+`func (o *ModelsNodeComponent) SetTypedConfig(v map[string]interface{})`
+
+SetTypedConfig sets TypedConfig field to given value.
+
+### HasTypedConfig
+
+`func (o *ModelsNodeComponent) HasTypedConfig() bool`
+
+HasTypedConfig returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

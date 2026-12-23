@@ -63,6 +63,7 @@ class TestHydrolixSettingsConfig(unittest.TestCase):
                             value = '', ), ), 
                     type = 'service_account', ),
                 host = '',
+                insecure_skip_verify = True,
                 table = '',
                 token = monad.models.models/secret.models.Secret(
                     created_at = '', 

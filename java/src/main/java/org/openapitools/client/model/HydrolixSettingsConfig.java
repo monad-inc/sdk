@@ -62,6 +62,11 @@ public class HydrolixSettingsConfig {
   @javax.annotation.Nonnull
   private String host;
 
+  public static final String SERIALIZED_NAME_INSECURE_SKIP_VERIFY = "insecure_skip_verify";
+  @SerializedName(SERIALIZED_NAME_INSECURE_SKIP_VERIFY)
+  @javax.annotation.Nullable
+  private Boolean insecureSkipVerify;
+
   public static final String SERIALIZED_NAME_TABLE = "table";
   @SerializedName(SERIALIZED_NAME_TABLE)
   @javax.annotation.Nonnull
@@ -115,6 +120,25 @@ public class HydrolixSettingsConfig {
 
   public void setHost(@javax.annotation.Nonnull String host) {
     this.host = host;
+  }
+
+
+  public HydrolixSettingsConfig insecureSkipVerify(@javax.annotation.Nullable Boolean insecureSkipVerify) {
+    this.insecureSkipVerify = insecureSkipVerify;
+    return this;
+  }
+
+  /**
+   * Skip verification of the cluster&#39;s TLS certificate, for example when it is self-signed. Not recommended for production, since credentials could be intercepted.
+   * @return insecureSkipVerify
+   */
+  @javax.annotation.Nullable
+  public Boolean getInsecureSkipVerify() {
+    return insecureSkipVerify;
+  }
+
+  public void setInsecureSkipVerify(@javax.annotation.Nullable Boolean insecureSkipVerify) {
+    this.insecureSkipVerify = insecureSkipVerify;
   }
 
 
@@ -187,6 +211,7 @@ public class HydrolixSettingsConfig {
     HydrolixSettingsConfig hydrolixSettingsConfig = (HydrolixSettingsConfig) o;
     return Objects.equals(this.auth, hydrolixSettingsConfig.auth) &&
         Objects.equals(this.host, hydrolixSettingsConfig.host) &&
+        Objects.equals(this.insecureSkipVerify, hydrolixSettingsConfig.insecureSkipVerify) &&
         Objects.equals(this.table, hydrolixSettingsConfig.table) &&
         Objects.equals(this.token, hydrolixSettingsConfig.token) &&
         Objects.equals(this.transform, hydrolixSettingsConfig.transform);
@@ -194,7 +219,7 @@ public class HydrolixSettingsConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(auth, host, table, token, transform);
+    return Objects.hash(auth, host, insecureSkipVerify, table, token, transform);
   }
 
   @Override
@@ -203,6 +228,7 @@ public class HydrolixSettingsConfig {
     sb.append("class HydrolixSettingsConfig {\n");
     sb.append("    auth: ").append(toIndentedString(auth)).append("\n");
     sb.append("    host: ").append(toIndentedString(host)).append("\n");
+    sb.append("    insecureSkipVerify: ").append(toIndentedString(insecureSkipVerify)).append("\n");
     sb.append("    table: ").append(toIndentedString(table)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    transform: ").append(toIndentedString(transform)).append("\n");
@@ -224,7 +250,7 @@ public class HydrolixSettingsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("auth", "host", "table", "token", "transform"));
+    openapiFields = new HashSet<String>(Arrays.asList("auth", "host", "insecure_skip_verify", "table", "token", "transform"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("auth", "host", "table"));

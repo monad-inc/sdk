@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from monad.models.hydrolix_auth_config import HydrolixAuthConfig
 from monad.models.models_secret import ModelsSecret
@@ -32,10 +32,11 @@ class HydrolixSettingsConfig(BaseModel):
     """ # noqa: E501
     auth: HydrolixAuthConfig
     host: StrictStr = Field(description="The hostname of the Hydrolix cluster (no scheme). Example: mycluster.hydrolix.live.")
+    insecure_skip_verify: Optional[StrictBool] = Field(default=None, description="Skip verification of the cluster's TLS certificate, for example when it is self-signed. Not recommended for production, since credentials could be intercepted.")
     table: StrictStr = Field(description="The fully-qualified target table in the form `project.table`. Sent as the `X-Hdx-Table` header on `/ingest/event`.")
     token: Optional[ModelsSecret] = None
     transform: Optional[StrictStr] = Field(default=None, description="Optional transform schema Hydrolix should apply when handling payloads. Sent as the `X-Hdx-Transform` header.")
-    __properties: ClassVar[List[str]] = ["auth", "host", "table", "token", "transform"]
+    __properties: ClassVar[List[str]] = ["auth", "host", "insecure_skip_verify", "table", "token", "transform"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -96,6 +97,7 @@ class HydrolixSettingsConfig(BaseModel):
         _obj = cls.model_validate({
             "auth": HydrolixAuthConfig.from_dict(obj["auth"]) if obj.get("auth") is not None else None,
             "host": obj.get("host"),
+            "insecure_skip_verify": obj.get("insecure_skip_verify"),
             "table": obj.get("table"),
             "token": ModelsSecret.from_dict(obj["token"]) if obj.get("token") is not None else None,
             "transform": obj.get("transform")
