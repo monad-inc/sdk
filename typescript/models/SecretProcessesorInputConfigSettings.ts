@@ -11,7 +11,6 @@
  */
 
 import { AksAuditLogsSettingsConfig } from '../models/AksAuditLogsSettingsConfig';
-import { AzureActivityLogsSettingsConfig } from '../models/AzureActivityLogsSettingsConfig';
 import { AzureBlobStorageSettingsConfig } from '../models/AzureBlobStorageSettingsConfig';
 import { AzureVnetFlowLogsSettingsConfig } from '../models/AzureVnetFlowLogsSettingsConfig';
 import { CisaUserSettingsConfig } from '../models/CisaUserSettingsConfig';
@@ -29,7 +28,7 @@ import { HttpFile } from '../http/http';
  * Type
  * @export
  */
-export type SecretProcessesorInputConfigSettings = AksAuditLogsSettingsConfig | AzureActivityLogsSettingsConfig | AzureBlobStorageSettingsConfig | AzureVnetFlowLogsSettingsConfig | CisaUserSettingsConfig | GithubActionsWorkflowLogsWebhookSettingsConfig | GoogleWorkspaceSettingsConfig | LogAnalyticsQuerySettingsConfig | MonadLogSettingsConfig | SyntheticDataCustomSettingsConfig | SyntheticDataSettingsConfig | TinesEventsLogsSettingsConfig | { [key: string]: any; };
+export type SecretProcessesorInputConfigSettings = AksAuditLogsSettingsConfig | AzureBlobStorageSettingsConfig | AzureVnetFlowLogsSettingsConfig | CisaUserSettingsConfig | GithubActionsWorkflowLogsWebhookSettingsConfig | GoogleWorkspaceSettingsConfig | LogAnalyticsQuerySettingsConfig | MonadLogSettingsConfig | SyntheticDataCustomSettingsConfig | SyntheticDataSettingsConfig | TinesEventsLogsSettingsConfig | { [key: string]: any; };
 
 /**
 * @type SecretProcessesorInputConfigSettingsClass
@@ -40,7 +39,6 @@ export class SecretProcessesorInputConfigSettingsClass {
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 }
-
 
 
 

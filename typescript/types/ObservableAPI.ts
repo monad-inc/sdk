@@ -24,8 +24,6 @@ import { AwssqsoutputQueueType } from '../models/AwssqsoutputQueueType';
 import { AwssqsoutputSettingsConfig } from '../models/AwssqsoutputSettingsConfig';
 import { AxiomSecretsConfig } from '../models/AxiomSecretsConfig';
 import { AxiomSettingsConfig } from '../models/AxiomSettingsConfig';
-import { AzureActivityLogsSecretsConfig } from '../models/AzureActivityLogsSecretsConfig';
-import { AzureActivityLogsSettingsConfig } from '../models/AzureActivityLogsSettingsConfig';
 import { AzureBlobStorageSecretsConfig } from '../models/AzureBlobStorageSecretsConfig';
 import { AzureBlobStorageSettingsConfig } from '../models/AzureBlobStorageSettingsConfig';
 import { AzureVnetFlowLogsSecretsConfig } from '../models/AzureVnetFlowLogsSecretsConfig';

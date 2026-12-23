@@ -19,20 +19,12 @@ import (
 
 // SecretProcessesorInputConfigSecrets - struct for SecretProcessesorInputConfigSecrets
 type SecretProcessesorInputConfigSecrets struct {
-	AzureActivityLogsSecretsConfig *AzureActivityLogsSecretsConfig
 	AzureBlobStorageSecretsConfig *AzureBlobStorageSecretsConfig
 	AzureVnetFlowLogsSecretsConfig *AzureVnetFlowLogsSecretsConfig
 	GoogleWorkspaceSecretsConfig *GoogleWorkspaceSecretsConfig
 	LogAnalyticsQuerySecretsConfig *LogAnalyticsQuerySecretsConfig
 	TinesEventsLogsSecretsConfig *TinesEventsLogsSecretsConfig
 	MapmapOfStringAny *map[string]interface{}
-}
-
-// AzureActivityLogsSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns AzureActivityLogsSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
-func AzureActivityLogsSecretsConfigAsSecretProcessesorInputConfigSecrets(v *AzureActivityLogsSecretsConfig) SecretProcessesorInputConfigSecrets {
-	return SecretProcessesorInputConfigSecrets{
-		AzureActivityLogsSecretsConfig: v,
-	}
 }
 
 // AzureBlobStorageSecretsConfigAsSecretProcessesorInputConfigSecrets is a convenience function that returns AzureBlobStorageSecretsConfig wrapped in SecretProcessesorInputConfigSecrets
@@ -82,23 +74,6 @@ func MapmapOfStringAnyAsSecretProcessesorInputConfigSecrets(v *map[string]interf
 func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into AzureActivityLogsSecretsConfig
-	err = newStrictDecoder(data).Decode(&dst.AzureActivityLogsSecretsConfig)
-	if err == nil {
-		jsonAzureActivityLogsSecretsConfig, _ := json.Marshal(dst.AzureActivityLogsSecretsConfig)
-		if string(jsonAzureActivityLogsSecretsConfig) == "{}" { // empty struct
-			dst.AzureActivityLogsSecretsConfig = nil
-		} else {
-			if err = validator.Validate(dst.AzureActivityLogsSecretsConfig); err != nil {
-				dst.AzureActivityLogsSecretsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.AzureActivityLogsSecretsConfig = nil
-	}
-
 	// try to unmarshal data into AzureBlobStorageSecretsConfig
 	err = newStrictDecoder(data).Decode(&dst.AzureBlobStorageSecretsConfig)
 	if err == nil {
@@ -203,7 +178,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.AzureActivityLogsSecretsConfig = nil
 		dst.AzureBlobStorageSecretsConfig = nil
 		dst.AzureVnetFlowLogsSecretsConfig = nil
 		dst.GoogleWorkspaceSecretsConfig = nil
@@ -221,10 +195,6 @@ func (dst *SecretProcessesorInputConfigSecrets) UnmarshalJSON(data []byte) error
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src SecretProcessesorInputConfigSecrets) MarshalJSON() ([]byte, error) {
-	if src.AzureActivityLogsSecretsConfig != nil {
-		return json.Marshal(&src.AzureActivityLogsSecretsConfig)
-	}
-
 	if src.AzureBlobStorageSecretsConfig != nil {
 		return json.Marshal(&src.AzureBlobStorageSecretsConfig)
 	}
@@ -257,10 +227,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 	if obj == nil {
 		return nil
 	}
-	if obj.AzureActivityLogsSecretsConfig != nil {
-		return obj.AzureActivityLogsSecretsConfig
-	}
-
 	if obj.AzureBlobStorageSecretsConfig != nil {
 		return obj.AzureBlobStorageSecretsConfig
 	}
@@ -291,10 +257,6 @@ func (obj *SecretProcessesorInputConfigSecrets) GetActualInstance() (interface{}
 
 // Get the actual instance value
 func (obj SecretProcessesorInputConfigSecrets) GetActualInstanceValue() (interface{}) {
-	if obj.AzureActivityLogsSecretsConfig != nil {
-		return *obj.AzureActivityLogsSecretsConfig
-	}
-
 	if obj.AzureBlobStorageSecretsConfig != nil {
 		return *obj.AzureBlobStorageSecretsConfig
 	}

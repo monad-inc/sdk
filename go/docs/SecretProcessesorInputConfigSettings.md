@@ -12,12 +12,6 @@ Name | Type | Description | Notes
 **Source** | Pointer to [**AksAuditLogsSourceConfig**](AksAuditLogsSourceConfig.md) |  | [optional] 
 **TenantId** | **string** | The tenant ID of the Azure AD application | 
 **UseSyntheticData** | Pointer to **bool** | Generate synthetic demo data instead of connecting to the real data source. | [optional] 
-**CorrelationId** | Pointer to **string** | The correlation ID of the log | [optional] 
-**RateLimit** | Pointer to [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  | [optional] 
-**ResourceGroupName** | Pointer to **string** | The name of the resource group containing the virtual network | [optional] 
-**ResourceProvider** | Pointer to **string** | The provider of the resource | [optional] 
-**ResourceUri** | Pointer to **string** | The URI of the resource | [optional] 
-**SubscriptionId** | Pointer to **string** | The Azure subscription ID where the virtual network and storage account are located | [optional] 
 **AccountUrl** | Pointer to **string** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. | [optional] 
 **Compression** | Pointer to **string** | The compression format of objects in the Azure container | [optional] 
 **Container** | Pointer to **string** | A container organizes a set of blobs, similar to a directory in a file system. | [optional] 
@@ -27,7 +21,9 @@ Name | Type | Description | Notes
 **Prefix** | Pointer to **string** | An optional prefix for Azure object keys to organize data within the container | [optional] 
 **RecordLocation** | Pointer to **string** | Location of the record in the object. Applies only for JSON objects. Leave empty for the entire record. | [optional] 
 **Region** | Pointer to **string** | The Azure region where the virtual network is located | [optional] 
+**ResourceGroupName** | Pointer to **string** | The name of the resource group containing the virtual network | [optional] 
 **StorageAccountUrl** | Pointer to **string** | The Azure storage account URL where flow logs are stored | [optional] 
+**SubscriptionId** | Pointer to **string** | The Azure subscription ID where the virtual network and storage account are located | [optional] 
 **VirtualNetworkName** | Pointer to **string** | The name of the virtual network for which flow logs are being collected | [optional] 
 **AuthConfig** | Pointer to [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
 **Scope** | Pointer to [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  | [optional] 
@@ -36,6 +32,7 @@ Name | Type | Description | Notes
 **Email** | Pointer to **string** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
 **IngestionDelay** | Pointer to **int32** | The ingestion delay in seconds for the data source | [optional] 
 **Query** | **string** | The query to run against the Log Analytics workspace | 
+**RateLimit** | Pointer to [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  | [optional] 
 **WorkspaceId** | **string** | The workspace ID of the Log Analytics workspace | 
 **LogType** | Pointer to **string** |  | [optional] 
 **Rate** | Pointer to **int32** | The rate at which to generate records (between 1 and 1000) per second | [optional] 
@@ -243,156 +240,6 @@ SetUseSyntheticData sets UseSyntheticData field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasUseSyntheticData() bool`
 
 HasUseSyntheticData returns a boolean if a field has been set.
-
-### GetCorrelationId
-
-`func (o *SecretProcessesorInputConfigSettings) GetCorrelationId() string`
-
-GetCorrelationId returns the CorrelationId field if non-nil, zero value otherwise.
-
-### GetCorrelationIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetCorrelationIdOk() (*string, bool)`
-
-GetCorrelationIdOk returns a tuple with the CorrelationId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCorrelationId
-
-`func (o *SecretProcessesorInputConfigSettings) SetCorrelationId(v string)`
-
-SetCorrelationId sets CorrelationId field to given value.
-
-### HasCorrelationId
-
-`func (o *SecretProcessesorInputConfigSettings) HasCorrelationId() bool`
-
-HasCorrelationId returns a boolean if a field has been set.
-
-### GetRateLimit
-
-`func (o *SecretProcessesorInputConfigSettings) GetRateLimit() ModelsInputRateLimit`
-
-GetRateLimit returns the RateLimit field if non-nil, zero value otherwise.
-
-### GetRateLimitOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetRateLimitOk() (*ModelsInputRateLimit, bool)`
-
-GetRateLimitOk returns a tuple with the RateLimit field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRateLimit
-
-`func (o *SecretProcessesorInputConfigSettings) SetRateLimit(v ModelsInputRateLimit)`
-
-SetRateLimit sets RateLimit field to given value.
-
-### HasRateLimit
-
-`func (o *SecretProcessesorInputConfigSettings) HasRateLimit() bool`
-
-HasRateLimit returns a boolean if a field has been set.
-
-### GetResourceGroupName
-
-`func (o *SecretProcessesorInputConfigSettings) GetResourceGroupName() string`
-
-GetResourceGroupName returns the ResourceGroupName field if non-nil, zero value otherwise.
-
-### GetResourceGroupNameOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetResourceGroupNameOk() (*string, bool)`
-
-GetResourceGroupNameOk returns a tuple with the ResourceGroupName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetResourceGroupName
-
-`func (o *SecretProcessesorInputConfigSettings) SetResourceGroupName(v string)`
-
-SetResourceGroupName sets ResourceGroupName field to given value.
-
-### HasResourceGroupName
-
-`func (o *SecretProcessesorInputConfigSettings) HasResourceGroupName() bool`
-
-HasResourceGroupName returns a boolean if a field has been set.
-
-### GetResourceProvider
-
-`func (o *SecretProcessesorInputConfigSettings) GetResourceProvider() string`
-
-GetResourceProvider returns the ResourceProvider field if non-nil, zero value otherwise.
-
-### GetResourceProviderOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetResourceProviderOk() (*string, bool)`
-
-GetResourceProviderOk returns a tuple with the ResourceProvider field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetResourceProvider
-
-`func (o *SecretProcessesorInputConfigSettings) SetResourceProvider(v string)`
-
-SetResourceProvider sets ResourceProvider field to given value.
-
-### HasResourceProvider
-
-`func (o *SecretProcessesorInputConfigSettings) HasResourceProvider() bool`
-
-HasResourceProvider returns a boolean if a field has been set.
-
-### GetResourceUri
-
-`func (o *SecretProcessesorInputConfigSettings) GetResourceUri() string`
-
-GetResourceUri returns the ResourceUri field if non-nil, zero value otherwise.
-
-### GetResourceUriOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetResourceUriOk() (*string, bool)`
-
-GetResourceUriOk returns a tuple with the ResourceUri field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetResourceUri
-
-`func (o *SecretProcessesorInputConfigSettings) SetResourceUri(v string)`
-
-SetResourceUri sets ResourceUri field to given value.
-
-### HasResourceUri
-
-`func (o *SecretProcessesorInputConfigSettings) HasResourceUri() bool`
-
-HasResourceUri returns a boolean if a field has been set.
-
-### GetSubscriptionId
-
-`func (o *SecretProcessesorInputConfigSettings) GetSubscriptionId() string`
-
-GetSubscriptionId returns the SubscriptionId field if non-nil, zero value otherwise.
-
-### GetSubscriptionIdOk
-
-`func (o *SecretProcessesorInputConfigSettings) GetSubscriptionIdOk() (*string, bool)`
-
-GetSubscriptionIdOk returns a tuple with the SubscriptionId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSubscriptionId
-
-`func (o *SecretProcessesorInputConfigSettings) SetSubscriptionId(v string)`
-
-SetSubscriptionId sets SubscriptionId field to given value.
-
-### HasSubscriptionId
-
-`func (o *SecretProcessesorInputConfigSettings) HasSubscriptionId() bool`
-
-HasSubscriptionId returns a boolean if a field has been set.
 
 ### GetAccountUrl
 
@@ -619,6 +466,31 @@ SetRegion sets Region field to given value.
 
 HasRegion returns a boolean if a field has been set.
 
+### GetResourceGroupName
+
+`func (o *SecretProcessesorInputConfigSettings) GetResourceGroupName() string`
+
+GetResourceGroupName returns the ResourceGroupName field if non-nil, zero value otherwise.
+
+### GetResourceGroupNameOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetResourceGroupNameOk() (*string, bool)`
+
+GetResourceGroupNameOk returns a tuple with the ResourceGroupName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResourceGroupName
+
+`func (o *SecretProcessesorInputConfigSettings) SetResourceGroupName(v string)`
+
+SetResourceGroupName sets ResourceGroupName field to given value.
+
+### HasResourceGroupName
+
+`func (o *SecretProcessesorInputConfigSettings) HasResourceGroupName() bool`
+
+HasResourceGroupName returns a boolean if a field has been set.
+
 ### GetStorageAccountUrl
 
 `func (o *SecretProcessesorInputConfigSettings) GetStorageAccountUrl() string`
@@ -643,6 +515,31 @@ SetStorageAccountUrl sets StorageAccountUrl field to given value.
 `func (o *SecretProcessesorInputConfigSettings) HasStorageAccountUrl() bool`
 
 HasStorageAccountUrl returns a boolean if a field has been set.
+
+### GetSubscriptionId
+
+`func (o *SecretProcessesorInputConfigSettings) GetSubscriptionId() string`
+
+GetSubscriptionId returns the SubscriptionId field if non-nil, zero value otherwise.
+
+### GetSubscriptionIdOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetSubscriptionIdOk() (*string, bool)`
+
+GetSubscriptionIdOk returns a tuple with the SubscriptionId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubscriptionId
+
+`func (o *SecretProcessesorInputConfigSettings) SetSubscriptionId(v string)`
+
+SetSubscriptionId sets SubscriptionId field to given value.
+
+### HasSubscriptionId
+
+`func (o *SecretProcessesorInputConfigSettings) HasSubscriptionId() bool`
+
+HasSubscriptionId returns a boolean if a field has been set.
 
 ### GetVirtualNetworkName
 
@@ -833,6 +730,31 @@ and a boolean to check if the value has been set.
 
 SetQuery sets Query field to given value.
 
+
+### GetRateLimit
+
+`func (o *SecretProcessesorInputConfigSettings) GetRateLimit() ModelsInputRateLimit`
+
+GetRateLimit returns the RateLimit field if non-nil, zero value otherwise.
+
+### GetRateLimitOk
+
+`func (o *SecretProcessesorInputConfigSettings) GetRateLimitOk() (*ModelsInputRateLimit, bool)`
+
+GetRateLimitOk returns a tuple with the RateLimit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRateLimit
+
+`func (o *SecretProcessesorInputConfigSettings) SetRateLimit(v ModelsInputRateLimit)`
+
+SetRateLimit sets RateLimit field to given value.
+
+### HasRateLimit
+
+`func (o *SecretProcessesorInputConfigSettings) HasRateLimit() bool`
+
+HasRateLimit returns a boolean if a field has been set.
 
 ### GetWorkspaceId
 

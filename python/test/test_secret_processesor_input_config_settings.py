@@ -76,14 +76,6 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     type = 'log_analytics', ),
                 tenant_id = '',
                 use_synthetic_data = True,
-                correlation_id = '',
-                rate_limit = monad.models.models/input_rate_limit.models.InputRateLimit(
-                    rate = 1.337, 
-                    unit = 'per_second', ),
-                resource_group_name = '',
-                resource_provider = '',
-                resource_uri = '',
-                subscription_id = '',
                 account_url = '',
                 compression = '',
                 container = '',
@@ -93,7 +85,9 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 prefix = '',
                 record_location = '',
                 region = '',
+                resource_group_name = '',
                 storage_account_url = '',
+                subscription_id = '',
                 virtual_network_name = '',
                 auth_config = monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common/auth_config.github_com_monad-inc_inputs_pkg_inputs_github_common.AuthConfig(
                     github_app = monad.models.common/git_hub_app_variant.common.GitHubAppVariant(
@@ -146,6 +140,9 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                 email = '',
                 ingestion_delay = 56,
                 query = '',
+                rate_limit = monad.models.models/input_rate_limit.models.InputRateLimit(
+                    rate = 1.337, 
+                    unit = 'per_second', ),
                 workspace_id = '',
                 log_type = '',
                 rate = 56,

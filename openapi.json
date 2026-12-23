@@ -378,55 +378,6 @@
                 },
                 "type": "object"
             },
-            "azure_activity_logs.SecretsConfig": {
-                "description": "Microsoft Azure Activity Logs secrets",
-                "properties": {
-                    "client_id": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    },
-                    "client_secret": {
-                        "$ref": "#/components/schemas/models.Secret"
-                    }
-                },
-                "type": "object"
-            },
-            "azure_activity_logs.SettingsConfig": {
-                "description": "Microsoft Azure Activity Logs settings",
-                "properties": {
-                    "correlation_id": {
-                        "description": "The correlation ID of the log",
-                        "type": "string"
-                    },
-                    "rate_limit": {
-                        "$ref": "#/components/schemas/models.InputRateLimit"
-                    },
-                    "resource_group_name": {
-                        "description": "The name of the resource group",
-                        "type": "string"
-                    },
-                    "resource_provider": {
-                        "description": "The provider of the resource",
-                        "type": "string"
-                    },
-                    "resource_uri": {
-                        "description": "The URI of the resource",
-                        "type": "string"
-                    },
-                    "subscription_id": {
-                        "description": "The subscription ID of the Azure subscription",
-                        "type": "string"
-                    },
-                    "tenant_id": {
-                        "description": "The tenant ID of the Azure AD application",
-                        "type": "string"
-                    },
-                    "use_synthetic_data": {
-                        "description": "Generate synthetic demo data instead of connecting to the real data source.",
-                        "type": "boolean"
-                    }
-                },
-                "type": "object"
-            },
             "azure_blob_storage.SecretsConfig": {
                 "description": "Sentinel Output Secrets",
                 "properties": {
@@ -9434,9 +9385,6 @@
                         "additionalProperties": {},
                         "oneOf": [
                             {
-                                "$ref": "#/components/schemas/azure_activity_logs.SecretsConfig"
-                            },
-                            {
                                 "$ref": "#/components/schemas/azure_blob_storage.SecretsConfig"
                             },
                             {
@@ -9474,9 +9422,6 @@
                         "oneOf": [
                             {
                                 "$ref": "#/components/schemas/aks_audit_logs.SettingsConfig"
-                            },
-                            {
-                                "$ref": "#/components/schemas/azure_activity_logs.SettingsConfig"
                             },
                             {
                                 "$ref": "#/components/schemas/azure_blob_storage.SettingsConfig"

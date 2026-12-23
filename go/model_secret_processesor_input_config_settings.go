@@ -20,7 +20,6 @@ import (
 // SecretProcessesorInputConfigSettings - struct for SecretProcessesorInputConfigSettings
 type SecretProcessesorInputConfigSettings struct {
 	AksAuditLogsSettingsConfig *AksAuditLogsSettingsConfig
-	AzureActivityLogsSettingsConfig *AzureActivityLogsSettingsConfig
 	AzureBlobStorageSettingsConfig *AzureBlobStorageSettingsConfig
 	AzureVnetFlowLogsSettingsConfig *AzureVnetFlowLogsSettingsConfig
 	CisaUserSettingsConfig *CisaUserSettingsConfig
@@ -38,13 +37,6 @@ type SecretProcessesorInputConfigSettings struct {
 func AksAuditLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *AksAuditLogsSettingsConfig) SecretProcessesorInputConfigSettings {
 	return SecretProcessesorInputConfigSettings{
 		AksAuditLogsSettingsConfig: v,
-	}
-}
-
-// AzureActivityLogsSettingsConfigAsSecretProcessesorInputConfigSettings is a convenience function that returns AzureActivityLogsSettingsConfig wrapped in SecretProcessesorInputConfigSettings
-func AzureActivityLogsSettingsConfigAsSecretProcessesorInputConfigSettings(v *AzureActivityLogsSettingsConfig) SecretProcessesorInputConfigSettings {
-	return SecretProcessesorInputConfigSettings{
-		AzureActivityLogsSettingsConfig: v,
 	}
 }
 
@@ -145,23 +137,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 		}
 	} else {
 		dst.AksAuditLogsSettingsConfig = nil
-	}
-
-	// try to unmarshal data into AzureActivityLogsSettingsConfig
-	err = newStrictDecoder(data).Decode(&dst.AzureActivityLogsSettingsConfig)
-	if err == nil {
-		jsonAzureActivityLogsSettingsConfig, _ := json.Marshal(dst.AzureActivityLogsSettingsConfig)
-		if string(jsonAzureActivityLogsSettingsConfig) == "{}" { // empty struct
-			dst.AzureActivityLogsSettingsConfig = nil
-		} else {
-			if err = validator.Validate(dst.AzureActivityLogsSettingsConfig); err != nil {
-				dst.AzureActivityLogsSettingsConfig = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.AzureActivityLogsSettingsConfig = nil
 	}
 
 	// try to unmarshal data into AzureBlobStorageSettingsConfig
@@ -354,7 +329,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 	if match > 1 { // more than 1 match
 		// reset to nil
 		dst.AksAuditLogsSettingsConfig = nil
-		dst.AzureActivityLogsSettingsConfig = nil
 		dst.AzureBlobStorageSettingsConfig = nil
 		dst.AzureVnetFlowLogsSettingsConfig = nil
 		dst.CisaUserSettingsConfig = nil
@@ -379,10 +353,6 @@ func (dst *SecretProcessesorInputConfigSettings) UnmarshalJSON(data []byte) erro
 func (src SecretProcessesorInputConfigSettings) MarshalJSON() ([]byte, error) {
 	if src.AksAuditLogsSettingsConfig != nil {
 		return json.Marshal(&src.AksAuditLogsSettingsConfig)
-	}
-
-	if src.AzureActivityLogsSettingsConfig != nil {
-		return json.Marshal(&src.AzureActivityLogsSettingsConfig)
 	}
 
 	if src.AzureBlobStorageSettingsConfig != nil {
@@ -441,10 +411,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 		return obj.AksAuditLogsSettingsConfig
 	}
 
-	if obj.AzureActivityLogsSettingsConfig != nil {
-		return obj.AzureActivityLogsSettingsConfig
-	}
-
 	if obj.AzureBlobStorageSettingsConfig != nil {
 		return obj.AzureBlobStorageSettingsConfig
 	}
@@ -497,10 +463,6 @@ func (obj *SecretProcessesorInputConfigSettings) GetActualInstance() (interface{
 func (obj SecretProcessesorInputConfigSettings) GetActualInstanceValue() (interface{}) {
 	if obj.AksAuditLogsSettingsConfig != nil {
 		return *obj.AksAuditLogsSettingsConfig
-	}
-
-	if obj.AzureActivityLogsSettingsConfig != nil {
-		return *obj.AzureActivityLogsSettingsConfig
 	}
 
 	if obj.AzureBlobStorageSettingsConfig != nil {

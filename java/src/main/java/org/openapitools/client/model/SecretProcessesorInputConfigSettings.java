@@ -24,7 +24,6 @@ import java.util.Arrays;
 import java.util.Map;
 import org.openapitools.client.model.AksAuditLogsSettingsConfig;
 import org.openapitools.client.model.AksAuditLogsSourceConfig;
-import org.openapitools.client.model.AzureActivityLogsSettingsConfig;
 import org.openapitools.client.model.AzureBlobStorageSettingsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSettingsConfig;
 import org.openapitools.client.model.CisaUserSettingsConfig;
@@ -88,7 +87,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
             final TypeAdapter<AksAuditLogsSettingsConfig> adapterAksAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AksAuditLogsSettingsConfig.class));
-            final TypeAdapter<AzureActivityLogsSettingsConfig> adapterAzureActivityLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureActivityLogsSettingsConfig.class));
             final TypeAdapter<AzureBlobStorageSettingsConfig> adapterAzureBlobStorageSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureBlobStorageSettingsConfig.class));
             final TypeAdapter<AzureVnetFlowLogsSettingsConfig> adapterAzureVnetFlowLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureVnetFlowLogsSettingsConfig.class));
             final TypeAdapter<CisaUserSettingsConfig> adapterCisaUserSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CisaUserSettingsConfig.class));
@@ -113,12 +111,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                     // check if the actual instance is of the type `AksAuditLogsSettingsConfig`
                     if (value.getActualInstance() instanceof AksAuditLogsSettingsConfig) {
                         JsonElement element = adapterAksAuditLogsSettingsConfig.toJsonTree((AksAuditLogsSettingsConfig)value.getActualInstance());
-                        elementAdapter.write(out, element);
-                        return;
-                    }
-                    // check if the actual instance is of the type `AzureActivityLogsSettingsConfig`
-                    if (value.getActualInstance() instanceof AzureActivityLogsSettingsConfig) {
-                        JsonElement element = adapterAzureActivityLogsSettingsConfig.toJsonTree((AzureActivityLogsSettingsConfig)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -188,7 +180,7 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig");
                 }
 
                 @Override
@@ -211,18 +203,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AksAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'AksAuditLogsSettingsConfig'", e);
-                    }
-                    // deserialize AzureActivityLogsSettingsConfig
-                    try {
-                        // validate the JSON object to see if any exception is thrown
-                        AzureActivityLogsSettingsConfig.validateJsonElement(jsonElement);
-                        actualAdapter = adapterAzureActivityLogsSettingsConfig;
-                        match++;
-                        log.log(Level.FINER, "Input data matches schema 'AzureActivityLogsSettingsConfig'");
-                    } catch (Exception e) {
-                        // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureActivityLogsSettingsConfig failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'AzureActivityLogsSettingsConfig'", e);
                     }
                     // deserialize AzureBlobStorageSettingsConfig
                     try {
@@ -386,7 +366,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
 
     static {
         schemas.put("AksAuditLogsSettingsConfig", AksAuditLogsSettingsConfig.class);
-        schemas.put("AzureActivityLogsSettingsConfig", AzureActivityLogsSettingsConfig.class);
         schemas.put("AzureBlobStorageSettingsConfig", AzureBlobStorageSettingsConfig.class);
         schemas.put("AzureVnetFlowLogsSettingsConfig", AzureVnetFlowLogsSettingsConfig.class);
         schemas.put("CisaUserSettingsConfig", CisaUserSettingsConfig.class);
@@ -408,18 +387,13 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig
+     * AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
         if (instance instanceof AksAuditLogsSettingsConfig) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (instance instanceof AzureActivityLogsSettingsConfig) {
             super.setActualInstance(instance);
             return;
         }
@@ -479,14 +453,14 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig");
+        throw new RuntimeException("Invalid instance type. Must be AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig
+     * AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig
      *
-     * @return The actual instance (AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig)
+     * @return The actual instance (AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -504,18 +478,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     @SuppressWarnings("unchecked")
     public AksAuditLogsSettingsConfig getAksAuditLogsSettingsConfig() throws ClassCastException {
         return (AksAuditLogsSettingsConfig)super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `AzureActivityLogsSettingsConfig`. If the actual instance is not `AzureActivityLogsSettingsConfig`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `AzureActivityLogsSettingsConfig`
-     * @throws ClassCastException if the instance is not `AzureActivityLogsSettingsConfig`
-     */
-    @SuppressWarnings("unchecked")
-    public AzureActivityLogsSettingsConfig getAzureActivityLogsSettingsConfig() throws ClassCastException {
-        return (AzureActivityLogsSettingsConfig)super.getActualInstance();
     }
 
     /**
@@ -668,14 +630,6 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AksAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with AzureActivityLogsSettingsConfig
-        try {
-            AzureActivityLogsSettingsConfig.validateJsonElement(jsonElement);
-            validCount++;
-        } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureActivityLogsSettingsConfig failed with `%s`.", e.getMessage()));
-            // continue to the next one
-        }
         // validate the json string with AzureBlobStorageSettingsConfig
         try {
             AzureBlobStorageSettingsConfig.validateJsonElement(jsonElement);
@@ -768,7 +722,7 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

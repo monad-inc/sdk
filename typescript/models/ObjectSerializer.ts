@@ -19,8 +19,6 @@ export * from '../models/AwssqsoutputQueueType';
 export * from '../models/AwssqsoutputSettingsConfig';
 export * from '../models/AxiomSecretsConfig';
 export * from '../models/AxiomSettingsConfig';
-export * from '../models/AzureActivityLogsSecretsConfig';
-export * from '../models/AzureActivityLogsSettingsConfig';
 export * from '../models/AzureBlobStorageSecretsConfig';
 export * from '../models/AzureBlobStorageSettingsConfig';
 export * from '../models/AzureVnetFlowLogsSecretsConfig';
@@ -546,8 +544,6 @@ import { AwssqsoutputQueueType } from '../models/AwssqsoutputQueueType';
 import { AwssqsoutputSettingsConfig      } from '../models/AwssqsoutputSettingsConfig';
 import { AxiomSecretsConfig } from '../models/AxiomSecretsConfig';
 import { AxiomSettingsConfig } from '../models/AxiomSettingsConfig';
-import { AzureActivityLogsSecretsConfig } from '../models/AzureActivityLogsSecretsConfig';
-import { AzureActivityLogsSettingsConfig } from '../models/AzureActivityLogsSettingsConfig';
 import { AzureBlobStorageSecretsConfig } from '../models/AzureBlobStorageSecretsConfig';
 import { AzureBlobStorageSettingsConfig } from '../models/AzureBlobStorageSettingsConfig';
 import { AzureVnetFlowLogsSecretsConfig } from '../models/AzureVnetFlowLogsSecretsConfig';
@@ -1144,8 +1140,6 @@ let typeMap: {[index: string]: any} = {
     "AwssqsoutputSettingsConfig": AwssqsoutputSettingsConfig,
     "AxiomSecretsConfig": AxiomSecretsConfig,
     "AxiomSettingsConfig": AxiomSettingsConfig,
-    "AzureActivityLogsSecretsConfig": AzureActivityLogsSecretsConfig,
-    "AzureActivityLogsSettingsConfig": AzureActivityLogsSettingsConfig,
     "AzureBlobStorageSecretsConfig": AzureBlobStorageSecretsConfig,
     "AzureBlobStorageSettingsConfig": AzureBlobStorageSettingsConfig,
     "AzureVnetFlowLogsSecretsConfig": AzureVnetFlowLogsSecretsConfig,

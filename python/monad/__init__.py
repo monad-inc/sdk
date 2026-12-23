@@ -93,8 +93,6 @@ __all__ = [
     "AwssqsoutputSettingsConfig",
     "AxiomSecretsConfig",
     "AxiomSettingsConfig",
-    "AzureActivityLogsSecretsConfig",
-    "AzureActivityLogsSettingsConfig",
     "AzureBlobStorageSecretsConfig",
     "AzureBlobStorageSettingsConfig",
     "AzureVnetFlowLogsSecretsConfig",
@@ -679,8 +677,6 @@ from monad.models.awssqsoutput_queue_type import AwssqsoutputQueueType as Awssqs
 from monad.models.awssqsoutput_settings_config import AwssqsoutputSettingsConfig as AwssqsoutputSettingsConfig
 from monad.models.axiom_secrets_config import AxiomSecretsConfig as AxiomSecretsConfig
 from monad.models.axiom_settings_config import AxiomSettingsConfig as AxiomSettingsConfig
-from monad.models.azure_activity_logs_secrets_config import AzureActivityLogsSecretsConfig as AzureActivityLogsSecretsConfig
-from monad.models.azure_activity_logs_settings_config import AzureActivityLogsSettingsConfig as AzureActivityLogsSettingsConfig
 from monad.models.azure_blob_storage_secrets_config import AzureBlobStorageSecretsConfig as AzureBlobStorageSecretsConfig
 from monad.models.azure_blob_storage_settings_config import AzureBlobStorageSettingsConfig as AzureBlobStorageSettingsConfig
 from monad.models.azure_vnet_flow_logs_secrets_config import AzureVnetFlowLogsSecretsConfig as AzureVnetFlowLogsSecretsConfig

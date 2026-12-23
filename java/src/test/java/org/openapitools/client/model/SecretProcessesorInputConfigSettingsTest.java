@@ -23,7 +23,6 @@ import java.util.Arrays;
 import java.util.Map;
 import org.openapitools.client.model.AksAuditLogsSettingsConfig;
 import org.openapitools.client.model.AksAuditLogsSourceConfig;
-import org.openapitools.client.model.AzureActivityLogsSettingsConfig;
 import org.openapitools.client.model.AzureBlobStorageSettingsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSettingsConfig;
 import org.openapitools.client.model.CisaUserSettingsConfig;
@@ -120,54 +119,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'correlationId'
-     */
-    @Test
-    public void correlationIdTest() {
-        // TODO: test correlationId
-    }
-
-    /**
-     * Test the property 'rateLimit'
-     */
-    @Test
-    public void rateLimitTest() {
-        // TODO: test rateLimit
-    }
-
-    /**
-     * Test the property 'resourceGroupName'
-     */
-    @Test
-    public void resourceGroupNameTest() {
-        // TODO: test resourceGroupName
-    }
-
-    /**
-     * Test the property 'resourceProvider'
-     */
-    @Test
-    public void resourceProviderTest() {
-        // TODO: test resourceProvider
-    }
-
-    /**
-     * Test the property 'resourceUri'
-     */
-    @Test
-    public void resourceUriTest() {
-        // TODO: test resourceUri
-    }
-
-    /**
-     * Test the property 'subscriptionId'
-     */
-    @Test
-    public void subscriptionIdTest() {
-        // TODO: test subscriptionId
-    }
-
-    /**
      * Test the property 'accountUrl'
      */
     @Test
@@ -240,11 +191,27 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'resourceGroupName'
+     */
+    @Test
+    public void resourceGroupNameTest() {
+        // TODO: test resourceGroupName
+    }
+
+    /**
      * Test the property 'storageAccountUrl'
      */
     @Test
     public void storageAccountUrlTest() {
         // TODO: test storageAccountUrl
+    }
+
+    /**
+     * Test the property 'subscriptionId'
+     */
+    @Test
+    public void subscriptionIdTest() {
+        // TODO: test subscriptionId
     }
 
     /**
@@ -309,6 +276,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     @Test
     public void queryTest() {
         // TODO: test query
+    }
+
+    /**
+     * Test the property 'rateLimit'
+     */
+    @Test
+    public void rateLimitTest() {
+        // TODO: test rateLimit
     }
 
     /**

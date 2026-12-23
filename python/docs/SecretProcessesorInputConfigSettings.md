@@ -13,12 +13,6 @@ Name | Type | Description | Notes
 **source** | [**AksAuditLogsSourceConfig**](AksAuditLogsSourceConfig.md) |  | [optional] 
 **tenant_id** | **str** | The tenant ID of the Azure AD application | 
 **use_synthetic_data** | **bool** | Generate synthetic demo data instead of connecting to the real data source. | [optional] 
-**correlation_id** | **str** | The correlation ID of the log | [optional] 
-**rate_limit** | [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  | [optional] 
-**resource_group_name** | **str** | The name of the resource group containing the virtual network | [optional] 
-**resource_provider** | **str** | The provider of the resource | [optional] 
-**resource_uri** | **str** | The URI of the resource | [optional] 
-**subscription_id** | **str** | The Azure subscription ID where the virtual network and storage account are located | [optional] 
 **account_url** | **str** | Represents your storage account in Azure. Typically of the format https://{account}.blob.core.windows.net. | [optional] 
 **compression** | **str** | The compression format of objects in the Azure container | [optional] 
 **container** | **str** | A container organizes a set of blobs, similar to a directory in a file system. | [optional] 
@@ -28,7 +22,9 @@ Name | Type | Description | Notes
 **prefix** | **str** | An optional prefix for Azure object keys to organize data within the container | [optional] 
 **record_location** | **str** | Location of the record in the object. Applies only for JSON objects. Leave empty for the entire record. | [optional] 
 **region** | **str** | The Azure region where the virtual network is located | [optional] 
+**resource_group_name** | **str** | The name of the resource group containing the virtual network | [optional] 
 **storage_account_url** | **str** | The Azure storage account URL where flow logs are stored | [optional] 
+**subscription_id** | **str** | The Azure subscription ID where the virtual network and storage account are located | [optional] 
 **virtual_network_name** | **str** | The name of the virtual network for which flow logs are being collected | [optional] 
 **auth_config** | [**GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig**](GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig.md) |  | [optional] 
 **scope** | [**GithubActionsWorkflowLogsWebhookScopeConfig**](GithubActionsWorkflowLogsWebhookScopeConfig.md) |  | [optional] 
@@ -37,6 +33,7 @@ Name | Type | Description | Notes
 **email** | **str** | Email address to use for authenticating with Google Cloud (required for service_account auth). | [optional] 
 **ingestion_delay** | **int** | The ingestion delay in seconds for the data source | [optional] 
 **query** | **str** | The query to run against the Log Analytics workspace | 
+**rate_limit** | [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  | [optional] 
 **workspace_id** | **str** | The workspace ID of the Log Analytics workspace | 
 **log_type** | **str** |  | [optional] 
 **rate** | **int** | The rate at which to generate records (between 1 and 1000) per second | [optional] 

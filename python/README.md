@@ -386,8 +386,6 @@ Class | Method | HTTP request | Description
  - [AwssqsoutputSettingsConfig](docs/AwssqsoutputSettingsConfig.md)
  - [AxiomSecretsConfig](docs/AxiomSecretsConfig.md)
  - [AxiomSettingsConfig](docs/AxiomSettingsConfig.md)
- - [AzureActivityLogsSecretsConfig](docs/AzureActivityLogsSecretsConfig.md)
- - [AzureActivityLogsSettingsConfig](docs/AzureActivityLogsSettingsConfig.md)
  - [AzureBlobStorageSecretsConfig](docs/AzureBlobStorageSecretsConfig.md)
  - [AzureBlobStorageSettingsConfig](docs/AzureBlobStorageSettingsConfig.md)
  - [AzureVnetFlowLogsSecretsConfig](docs/AzureVnetFlowLogsSecretsConfig.md)
