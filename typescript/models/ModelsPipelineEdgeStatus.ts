@@ -15,6 +15,10 @@ import { HttpFile } from '../http/http';
 export class ModelsPipelineEdgeStatus {
     'bytesFiltered'?: number;
     'bytesPassed'?: number;
+    /**
+    * DeadLetterRecordsHeld counts the dead letters held as of now, whatever the requested time range. Nil means unknown. A record can be counted twice if it was dead-lettered again after a failed publish. With a dead-letter sink, a small count can be records on their way to it. Records on shards draining after a scale-down are not counted.
+    */
+    'deadLetterRecordsHeld'?: number;
     'edgeId'?: string;
     'recordsDeadLettered'?: number;
     'recordsFiltered'?: number;
@@ -34,6 +38,12 @@ export class ModelsPipelineEdgeStatus {
         {
             "name": "bytesPassed",
             "baseName": "bytes_passed",
+            "type": "number",
+            "format": ""
+        },
+        {
+            "name": "deadLetterRecordsHeld",
+            "baseName": "dead_letter_records_held",
             "type": "number",
             "format": ""
         },

@@ -60,6 +60,11 @@ public class ModelsPipelineEdgeStatus {
   @javax.annotation.Nullable
   private Integer bytesPassed;
 
+  public static final String SERIALIZED_NAME_DEAD_LETTER_RECORDS_HELD = "dead_letter_records_held";
+  @SerializedName(SERIALIZED_NAME_DEAD_LETTER_RECORDS_HELD)
+  @javax.annotation.Nullable
+  private Integer deadLetterRecordsHeld;
+
   public static final String SERIALIZED_NAME_EDGE_ID = "edge_id";
   @SerializedName(SERIALIZED_NAME_EDGE_ID)
   @javax.annotation.Nullable
@@ -118,6 +123,25 @@ public class ModelsPipelineEdgeStatus {
 
   public void setBytesPassed(@javax.annotation.Nullable Integer bytesPassed) {
     this.bytesPassed = bytesPassed;
+  }
+
+
+  public ModelsPipelineEdgeStatus deadLetterRecordsHeld(@javax.annotation.Nullable Integer deadLetterRecordsHeld) {
+    this.deadLetterRecordsHeld = deadLetterRecordsHeld;
+    return this;
+  }
+
+  /**
+   * DeadLetterRecordsHeld counts the dead letters held as of now, whatever the requested time range. Nil means unknown. A record can be counted twice if it was dead-lettered again after a failed publish. With a dead-letter sink, a small count can be records on their way to it. Records on shards draining after a scale-down are not counted.
+   * @return deadLetterRecordsHeld
+   */
+  @javax.annotation.Nullable
+  public Integer getDeadLetterRecordsHeld() {
+    return deadLetterRecordsHeld;
+  }
+
+  public void setDeadLetterRecordsHeld(@javax.annotation.Nullable Integer deadLetterRecordsHeld) {
+    this.deadLetterRecordsHeld = deadLetterRecordsHeld;
   }
 
 
@@ -209,6 +233,7 @@ public class ModelsPipelineEdgeStatus {
     ModelsPipelineEdgeStatus modelsPipelineEdgeStatus = (ModelsPipelineEdgeStatus) o;
     return Objects.equals(this.bytesFiltered, modelsPipelineEdgeStatus.bytesFiltered) &&
         Objects.equals(this.bytesPassed, modelsPipelineEdgeStatus.bytesPassed) &&
+        Objects.equals(this.deadLetterRecordsHeld, modelsPipelineEdgeStatus.deadLetterRecordsHeld) &&
         Objects.equals(this.edgeId, modelsPipelineEdgeStatus.edgeId) &&
         Objects.equals(this.recordsDeadLettered, modelsPipelineEdgeStatus.recordsDeadLettered) &&
         Objects.equals(this.recordsFiltered, modelsPipelineEdgeStatus.recordsFiltered) &&
@@ -217,7 +242,7 @@ public class ModelsPipelineEdgeStatus {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bytesFiltered, bytesPassed, edgeId, recordsDeadLettered, recordsFiltered, recordsPassed);
+    return Objects.hash(bytesFiltered, bytesPassed, deadLetterRecordsHeld, edgeId, recordsDeadLettered, recordsFiltered, recordsPassed);
   }
 
   @Override
@@ -226,6 +251,7 @@ public class ModelsPipelineEdgeStatus {
     sb.append("class ModelsPipelineEdgeStatus {\n");
     sb.append("    bytesFiltered: ").append(toIndentedString(bytesFiltered)).append("\n");
     sb.append("    bytesPassed: ").append(toIndentedString(bytesPassed)).append("\n");
+    sb.append("    deadLetterRecordsHeld: ").append(toIndentedString(deadLetterRecordsHeld)).append("\n");
     sb.append("    edgeId: ").append(toIndentedString(edgeId)).append("\n");
     sb.append("    recordsDeadLettered: ").append(toIndentedString(recordsDeadLettered)).append("\n");
     sb.append("    recordsFiltered: ").append(toIndentedString(recordsFiltered)).append("\n");
@@ -248,7 +274,7 @@ public class ModelsPipelineEdgeStatus {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("bytes_filtered", "bytes_passed", "edge_id", "records_dead_lettered", "records_filtered", "records_passed"));
+    openapiFields = new HashSet<String>(Arrays.asList("bytes_filtered", "bytes_passed", "dead_letter_records_held", "edge_id", "records_dead_lettered", "records_filtered", "records_passed"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

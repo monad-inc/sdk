@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,11 +30,12 @@ class ModelsPipelineEdgeStatus(BaseModel):
     """ # noqa: E501
     bytes_filtered: Optional[StrictInt] = None
     bytes_passed: Optional[StrictInt] = None
+    dead_letter_records_held: Optional[StrictInt] = Field(default=None, description="DeadLetterRecordsHeld counts the dead letters held as of now, whatever the requested time range. Nil means unknown. A record can be counted twice if it was dead-lettered again after a failed publish. With a dead-letter sink, a small count can be records on their way to it. Records on shards draining after a scale-down are not counted.")
     edge_id: Optional[StrictStr] = None
     records_dead_lettered: Optional[StrictInt] = None
     records_filtered: Optional[StrictInt] = None
     records_passed: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["bytes_filtered", "bytes_passed", "edge_id", "records_dead_lettered", "records_filtered", "records_passed"]
+    __properties: ClassVar[List[str]] = ["bytes_filtered", "bytes_passed", "dead_letter_records_held", "edge_id", "records_dead_lettered", "records_filtered", "records_passed"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +90,7 @@ class ModelsPipelineEdgeStatus(BaseModel):
         _obj = cls.model_validate({
             "bytes_filtered": obj.get("bytes_filtered"),
             "bytes_passed": obj.get("bytes_passed"),
+            "dead_letter_records_held": obj.get("dead_letter_records_held"),
             "edge_id": obj.get("edge_id"),
             "records_dead_lettered": obj.get("records_dead_lettered"),
             "records_filtered": obj.get("records_filtered"),

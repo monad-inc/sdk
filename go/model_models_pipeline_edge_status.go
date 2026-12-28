@@ -22,6 +22,8 @@ var _ MappedNullable = &ModelsPipelineEdgeStatus{}
 type ModelsPipelineEdgeStatus struct {
 	BytesFiltered *int32 `json:"bytes_filtered,omitempty"`
 	BytesPassed *int32 `json:"bytes_passed,omitempty"`
+	// DeadLetterRecordsHeld counts the dead letters held as of now, whatever the requested time range. Nil means unknown. A record can be counted twice if it was dead-lettered again after a failed publish. With a dead-letter sink, a small count can be records on their way to it. Records on shards draining after a scale-down are not counted.
+	DeadLetterRecordsHeld *int32 `json:"dead_letter_records_held,omitempty"`
 	EdgeId *string `json:"edge_id,omitempty"`
 	RecordsDeadLettered *int32 `json:"records_dead_lettered,omitempty"`
 	RecordsFiltered *int32 `json:"records_filtered,omitempty"`
@@ -107,6 +109,38 @@ func (o *ModelsPipelineEdgeStatus) HasBytesPassed() bool {
 // SetBytesPassed gets a reference to the given int32 and assigns it to the BytesPassed field.
 func (o *ModelsPipelineEdgeStatus) SetBytesPassed(v int32) {
 	o.BytesPassed = &v
+}
+
+// GetDeadLetterRecordsHeld returns the DeadLetterRecordsHeld field value if set, zero value otherwise.
+func (o *ModelsPipelineEdgeStatus) GetDeadLetterRecordsHeld() int32 {
+	if o == nil || IsNil(o.DeadLetterRecordsHeld) {
+		var ret int32
+		return ret
+	}
+	return *o.DeadLetterRecordsHeld
+}
+
+// GetDeadLetterRecordsHeldOk returns a tuple with the DeadLetterRecordsHeld field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelsPipelineEdgeStatus) GetDeadLetterRecordsHeldOk() (*int32, bool) {
+	if o == nil || IsNil(o.DeadLetterRecordsHeld) {
+		return nil, false
+	}
+	return o.DeadLetterRecordsHeld, true
+}
+
+// HasDeadLetterRecordsHeld returns a boolean if a field has been set.
+func (o *ModelsPipelineEdgeStatus) HasDeadLetterRecordsHeld() bool {
+	if o != nil && !IsNil(o.DeadLetterRecordsHeld) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeadLetterRecordsHeld gets a reference to the given int32 and assigns it to the DeadLetterRecordsHeld field.
+func (o *ModelsPipelineEdgeStatus) SetDeadLetterRecordsHeld(v int32) {
+	o.DeadLetterRecordsHeld = &v
 }
 
 // GetEdgeId returns the EdgeId field value if set, zero value otherwise.
@@ -252,6 +286,9 @@ func (o ModelsPipelineEdgeStatus) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.BytesPassed) {
 		toSerialize["bytes_passed"] = o.BytesPassed
+	}
+	if !IsNil(o.DeadLetterRecordsHeld) {
+		toSerialize["dead_letter_records_held"] = o.DeadLetterRecordsHeld
 	}
 	if !IsNil(o.EdgeId) {
 		toSerialize["edge_id"] = o.EdgeId

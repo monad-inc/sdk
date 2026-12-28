@@ -2698,9 +2698,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
-                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray"
+                    "payloadFormatJSONArray",
+                    "defaultPayloadFormat"
                 ]
             },
             "kafka.saslMechanism": {
@@ -4509,6 +4509,10 @@
                         "type": "integer"
                     },
                     "bytes_passed": {
+                        "type": "integer"
+                    },
+                    "dead_letter_records_held": {
+                        "description": "DeadLetterRecordsHeld counts the dead letters held as of now, whatever the\nrequested time range. Nil means unknown. A record can be counted twice if it\nwas dead-lettered again after a failed publish. With a dead-letter sink, a\nsmall count can be records on their way to it. Records on shards draining\nafter a scale-down are not counted.",
                         "type": "integer"
                     },
                     "edge_id": {

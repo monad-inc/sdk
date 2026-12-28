@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **bytes_filtered** | **int** |  | [optional] 
 **bytes_passed** | **int** |  | [optional] 
+**dead_letter_records_held** | **int** | DeadLetterRecordsHeld counts the dead letters held as of now, whatever the requested time range. Nil means unknown. A record can be counted twice if it was dead-lettered again after a failed publish. With a dead-letter sink, a small count can be records on their way to it. Records on shards draining after a scale-down are not counted. | [optional] 
 **edge_id** | **str** |  | [optional] 
 **records_dead_lettered** | **int** |  | [optional] 
 **records_filtered** | **int** |  | [optional] 

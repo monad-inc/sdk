@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BytesFiltered** | Pointer to **int32** |  | [optional] 
 **BytesPassed** | Pointer to **int32** |  | [optional] 
+**DeadLetterRecordsHeld** | Pointer to **int32** | DeadLetterRecordsHeld counts the dead letters held as of now, whatever the requested time range. Nil means unknown. A record can be counted twice if it was dead-lettered again after a failed publish. With a dead-letter sink, a small count can be records on their way to it. Records on shards draining after a scale-down are not counted. | [optional] 
 **EdgeId** | Pointer to **string** |  | [optional] 
 **RecordsDeadLettered** | Pointer to **int32** |  | [optional] 
 **RecordsFiltered** | Pointer to **int32** |  | [optional] 
@@ -79,6 +80,31 @@ SetBytesPassed sets BytesPassed field to given value.
 `func (o *ModelsPipelineEdgeStatus) HasBytesPassed() bool`
 
 HasBytesPassed returns a boolean if a field has been set.
+
+### GetDeadLetterRecordsHeld
+
+`func (o *ModelsPipelineEdgeStatus) GetDeadLetterRecordsHeld() int32`
+
+GetDeadLetterRecordsHeld returns the DeadLetterRecordsHeld field if non-nil, zero value otherwise.
+
+### GetDeadLetterRecordsHeldOk
+
+`func (o *ModelsPipelineEdgeStatus) GetDeadLetterRecordsHeldOk() (*int32, bool)`
+
+GetDeadLetterRecordsHeldOk returns a tuple with the DeadLetterRecordsHeld field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeadLetterRecordsHeld
+
+`func (o *ModelsPipelineEdgeStatus) SetDeadLetterRecordsHeld(v int32)`
+
+SetDeadLetterRecordsHeld sets DeadLetterRecordsHeld field to given value.
+
+### HasDeadLetterRecordsHeld
+
+`func (o *ModelsPipelineEdgeStatus) HasDeadLetterRecordsHeld() bool`
+
+HasDeadLetterRecordsHeld returns a boolean if a field has been set.
 
 ### GetEdgeId
 

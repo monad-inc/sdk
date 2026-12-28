@@ -46,6 +46,7 @@ class TestPipelinesStatus(unittest.TestCase):
                     monad.models.models/pipeline_edge_status.models.PipelineEdgeStatus(
                         bytes_filtered = 56, 
                         bytes_passed = 56, 
+                        dead_letter_records_held = 56, 
                         edge_id = '', 
                         records_dead_lettered = 56, 
                         records_filtered = 56, 
