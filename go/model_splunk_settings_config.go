@@ -28,6 +28,8 @@ type SplunkSettingsConfig struct {
 	Host *string `json:"host,omitempty"`
 	// The index you want to send data to. If left empty, data is sent to the default index associated with the token. If specified, please read our docs for more context on Splunk token & Index scoping.
 	Index *string `json:"index,omitempty"`
+	// The largest record sent, in MB (1 to 8). A larger record fails and isn't sent. If left empty, 4.
+	MaxRecordSizeMb *int32 `json:"max_record_size_mb,omitempty"`
 	// The port of the Splunk instance.
 	Port string `json:"port"`
 	// The source set on every event, used as-is. If left empty, the token's default source applies.
@@ -159,6 +161,38 @@ func (o *SplunkSettingsConfig) HasIndex() bool {
 // SetIndex gets a reference to the given string and assigns it to the Index field.
 func (o *SplunkSettingsConfig) SetIndex(v string) {
 	o.Index = &v
+}
+
+// GetMaxRecordSizeMb returns the MaxRecordSizeMb field value if set, zero value otherwise.
+func (o *SplunkSettingsConfig) GetMaxRecordSizeMb() int32 {
+	if o == nil || IsNil(o.MaxRecordSizeMb) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxRecordSizeMb
+}
+
+// GetMaxRecordSizeMbOk returns a tuple with the MaxRecordSizeMb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SplunkSettingsConfig) GetMaxRecordSizeMbOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxRecordSizeMb) {
+		return nil, false
+	}
+	return o.MaxRecordSizeMb, true
+}
+
+// HasMaxRecordSizeMb returns a boolean if a field has been set.
+func (o *SplunkSettingsConfig) HasMaxRecordSizeMb() bool {
+	if o != nil && !IsNil(o.MaxRecordSizeMb) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxRecordSizeMb gets a reference to the given int32 and assigns it to the MaxRecordSizeMb field.
+func (o *SplunkSettingsConfig) SetMaxRecordSizeMb(v int32) {
+	o.MaxRecordSizeMb = &v
 }
 
 // GetPort returns the Port field value
@@ -387,6 +421,9 @@ func (o SplunkSettingsConfig) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Index) {
 		toSerialize["index"] = o.Index
+	}
+	if !IsNil(o.MaxRecordSizeMb) {
+		toSerialize["max_record_size_mb"] = o.MaxRecordSizeMb
 	}
 	toSerialize["port"] = o.Port
 	if !IsNil(o.Source) {

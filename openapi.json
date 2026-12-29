@@ -10018,6 +10018,12 @@
                         "description": "The index you want to send data to. If left empty, data is sent to the default index associated with the token. If specified, please read our docs for more context on Splunk token \u0026 Index scoping.",
                         "type": "string"
                     },
+                    "max_record_size_mb": {
+                        "description": "The largest record sent, in MB (1 to 8). A larger record fails and isn't sent. If left empty, 4.",
+                        "maximum": 8,
+                        "minimum": 1,
+                        "type": "integer"
+                    },
                     "port": {
                         "description": "The port of the Splunk instance.",
                         "type": "string"

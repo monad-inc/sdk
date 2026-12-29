@@ -118,6 +118,7 @@ Name | Type | Description | Notes
 **pipe** | **str** | The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE &#x3D;&gt; &#39;STREAMING&#39;)), or the table&#39;s default pipe \&quot;&lt;TABLE&gt;-STREAMING\&quot;. | 
 **private_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **allow_insecure** | **bool** | Skip TLS verification. Not recommended outside local testing. | [optional] 
+**max_record_size_mb** | **int** | The largest record sent, in MB (1 to 8). A larger record fails and isn&#39;t sent. If left empty, 4. | [optional] 
 **source** | **str** | The source set on every event, used as-is. If left empty, the token&#39;s default source applies. | [optional] 
 **sourcetype** | **str** | The sourcetype set on every event, used as-is. If left empty, the token&#39;s default sourcetype applies. | [optional] 
 **to_create** | **bool** | Ensure this is selected if you want the connector to create the index for you. If you are using a pre-existing index, please leave this deselected. Read our docs for more context on Splunk token &amp; Index scoping. | [optional] 

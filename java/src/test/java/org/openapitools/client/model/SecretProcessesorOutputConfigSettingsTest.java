@@ -1011,6 +1011,14 @@ public class SecretProcessesorOutputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'maxRecordSizeMb'
+     */
+    @Test
+    public void maxRecordSizeMbTest() {
+        // TODO: test maxRecordSizeMb
+    }
+
+    /**
      * Test the property 'source'
      */
     @Test

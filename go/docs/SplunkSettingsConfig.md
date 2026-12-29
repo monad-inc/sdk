@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **AllowInsecure** | Pointer to **bool** | Whether to allow insecure connections (not recommended for production). | [optional] 
 **Host** | Pointer to **string** | The host set on every event, used as-is. If left empty, the token&#39;s default host applies. | [optional] 
 **Index** | Pointer to **string** | The index you want to send data to. If left empty, data is sent to the default index associated with the token. If specified, please read our docs for more context on Splunk token &amp; Index scoping. | [optional] 
+**MaxRecordSizeMb** | Pointer to **int32** | The largest record sent, in MB (1 to 8). A larger record fails and isn&#39;t sent. If left empty, 4. | [optional] 
 **Port** | **string** | The port of the Splunk instance. | 
 **Source** | Pointer to **string** | The source set on every event, used as-is. If left empty, the token&#39;s default source applies. | [optional] 
 **Sourcetype** | Pointer to **string** | The sourcetype set on every event, used as-is. If left empty, the token&#39;s default sourcetype applies. | [optional] 
@@ -108,6 +109,31 @@ SetIndex sets Index field to given value.
 `func (o *SplunkSettingsConfig) HasIndex() bool`
 
 HasIndex returns a boolean if a field has been set.
+
+### GetMaxRecordSizeMb
+
+`func (o *SplunkSettingsConfig) GetMaxRecordSizeMb() int32`
+
+GetMaxRecordSizeMb returns the MaxRecordSizeMb field if non-nil, zero value otherwise.
+
+### GetMaxRecordSizeMbOk
+
+`func (o *SplunkSettingsConfig) GetMaxRecordSizeMbOk() (*int32, bool)`
+
+GetMaxRecordSizeMbOk returns a tuple with the MaxRecordSizeMb field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxRecordSizeMb
+
+`func (o *SplunkSettingsConfig) SetMaxRecordSizeMb(v int32)`
+
+SetMaxRecordSizeMb sets MaxRecordSizeMb field to given value.
+
+### HasMaxRecordSizeMb
+
+`func (o *SplunkSettingsConfig) HasMaxRecordSizeMb() bool`
+
+HasMaxRecordSizeMb returns a boolean if a field has been set.
 
 ### GetPort
 

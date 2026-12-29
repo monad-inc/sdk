@@ -370,6 +370,7 @@ class TestSecretProcessesorOutputConfigSettings(unittest.TestCase):
                     updated_at = '', 
                     value = '', ),
                 allow_insecure = True,
+                max_record_size_mb = 1,
                 source = '',
                 sourcetype = '',
                 to_create = True,

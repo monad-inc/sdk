@@ -39,6 +39,7 @@ class TestSplunkSettingsConfig(unittest.TestCase):
                 allow_insecure = True,
                 host = '',
                 index = '',
+                max_record_size_mb = 1,
                 port = '',
                 source = '',
                 sourcetype = '',

@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,6 +32,7 @@ class SplunkSettingsConfig(BaseModel):
     allow_insecure: Optional[StrictBool] = Field(default=None, description="Whether to allow insecure connections (not recommended for production).")
     host: Optional[StrictStr] = Field(default=None, description="The host set on every event, used as-is. If left empty, the token's default host applies.")
     index: Optional[StrictStr] = Field(default=None, description="The index you want to send data to. If left empty, data is sent to the default index associated with the token. If specified, please read our docs for more context on Splunk token & Index scoping.")
+    max_record_size_mb: Optional[Annotated[int, Field(le=8, strict=True, ge=1)]] = Field(default=None, description="The largest record sent, in MB (1 to 8). A larger record fails and isn't sent. If left empty, 4.")
     port: StrictStr = Field(description="The port of the Splunk instance.")
     source: Optional[StrictStr] = Field(default=None, description="The source set on every event, used as-is. If left empty, the token's default source applies.")
     sourcetype: Optional[StrictStr] = Field(default=None, description="The sourcetype set on every event, used as-is. If left empty, the token's default sourcetype applies.")
@@ -38,7 +40,7 @@ class SplunkSettingsConfig(BaseModel):
     to_create: Optional[StrictBool] = Field(default=None, description="Ensure this is selected if you want the connector to create the index for you. If you are using a pre-existing index, please leave this deselected. Read our docs for more context on Splunk token & Index scoping.")
     url: StrictStr = Field(description="The URL of the Splunk instance (must start with http or https).")
     username: Optional[StrictStr] = Field(default=None, description="Represents an administrative account to manage indices. Used to create an index, hence can be left empty if default index is to be used.")
-    __properties: ClassVar[List[str]] = ["allow_insecure", "host", "index", "port", "source", "sourcetype", "timestamp_field", "to_create", "url", "username"]
+    __properties: ClassVar[List[str]] = ["allow_insecure", "host", "index", "max_record_size_mb", "port", "source", "sourcetype", "timestamp_field", "to_create", "url", "username"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,6 +96,7 @@ class SplunkSettingsConfig(BaseModel):
             "allow_insecure": obj.get("allow_insecure"),
             "host": obj.get("host"),
             "index": obj.get("index"),
+            "max_record_size_mb": obj.get("max_record_size_mb"),
             "port": obj.get("port"),
             "source": obj.get("source"),
             "sourcetype": obj.get("sourcetype"),

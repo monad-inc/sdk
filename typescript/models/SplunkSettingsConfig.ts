@@ -29,6 +29,10 @@ export class SplunkSettingsConfig {
     */
     'index'?: string;
     /**
+    * The largest record sent, in MB (1 to 8). A larger record fails and isn\'t sent. If left empty, 4.
+    */
+    'maxRecordSizeMb'?: number;
+    /**
     * The port of the Splunk instance.
     */
     'port': string;
@@ -78,6 +82,12 @@ export class SplunkSettingsConfig {
             "name": "index",
             "baseName": "index",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "maxRecordSizeMb",
+            "baseName": "max_record_size_mb",
+            "type": "number",
             "format": ""
         },
         {

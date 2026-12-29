@@ -117,6 +117,7 @@ Name | Type | Description | Notes
 **Pipe** | **string** | The name of the pre-existing STREAMING pipe (created with DATA_SOURCE(TYPE &#x3D;&gt; &#39;STREAMING&#39;)), or the table&#39;s default pipe \&quot;&lt;TABLE&gt;-STREAMING\&quot;. | 
 **PrivateKey** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **AllowInsecure** | Pointer to **bool** | Skip TLS verification. Not recommended outside local testing. | [optional] 
+**MaxRecordSizeMb** | Pointer to **int32** | The largest record sent, in MB (1 to 8). A larger record fails and isn&#39;t sent. If left empty, 4. | [optional] 
 **Source** | Pointer to **string** | The source set on every event, used as-is. If left empty, the token&#39;s default source applies. | [optional] 
 **Sourcetype** | Pointer to **string** | The sourcetype set on every event, used as-is. If left empty, the token&#39;s default sourcetype applies. | [optional] 
 **ToCreate** | Pointer to **bool** | Ensure this is selected if you want the connector to create the index for you. If you are using a pre-existing index, please leave this deselected. Read our docs for more context on Splunk token &amp; Index scoping. | [optional] 
@@ -2783,6 +2784,31 @@ SetAllowInsecure sets AllowInsecure field to given value.
 `func (o *SecretProcessesorOutputConfigSettings) HasAllowInsecure() bool`
 
 HasAllowInsecure returns a boolean if a field has been set.
+
+### GetMaxRecordSizeMb
+
+`func (o *SecretProcessesorOutputConfigSettings) GetMaxRecordSizeMb() int32`
+
+GetMaxRecordSizeMb returns the MaxRecordSizeMb field if non-nil, zero value otherwise.
+
+### GetMaxRecordSizeMbOk
+
+`func (o *SecretProcessesorOutputConfigSettings) GetMaxRecordSizeMbOk() (*int32, bool)`
+
+GetMaxRecordSizeMbOk returns a tuple with the MaxRecordSizeMb field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxRecordSizeMb
+
+`func (o *SecretProcessesorOutputConfigSettings) SetMaxRecordSizeMb(v int32)`
+
+SetMaxRecordSizeMb sets MaxRecordSizeMb field to given value.
+
+### HasMaxRecordSizeMb
+
+`func (o *SecretProcessesorOutputConfigSettings) HasMaxRecordSizeMb() bool`
+
+HasMaxRecordSizeMb returns a boolean if a field has been set.
 
 ### GetSource
 

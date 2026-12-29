@@ -62,6 +62,14 @@ public class SplunkSettingsConfigTest {
     }
 
     /**
+     * Test the property 'maxRecordSizeMb'
+     */
+    @Test
+    public void maxRecordSizeMbTest() {
+        // TODO: test maxRecordSizeMb
+    }
+
+    /**
      * Test the property 'port'
      */
     @Test

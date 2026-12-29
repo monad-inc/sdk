@@ -65,6 +65,11 @@ public class SplunkSettingsConfig {
   @javax.annotation.Nullable
   private String index;
 
+  public static final String SERIALIZED_NAME_MAX_RECORD_SIZE_MB = "max_record_size_mb";
+  @SerializedName(SERIALIZED_NAME_MAX_RECORD_SIZE_MB)
+  @javax.annotation.Nullable
+  private Integer maxRecordSizeMb;
+
   public static final String SERIALIZED_NAME_PORT = "port";
   @SerializedName(SERIALIZED_NAME_PORT)
   @javax.annotation.Nonnull
@@ -157,6 +162,27 @@ public class SplunkSettingsConfig {
 
   public void setIndex(@javax.annotation.Nullable String index) {
     this.index = index;
+  }
+
+
+  public SplunkSettingsConfig maxRecordSizeMb(@javax.annotation.Nullable Integer maxRecordSizeMb) {
+    this.maxRecordSizeMb = maxRecordSizeMb;
+    return this;
+  }
+
+  /**
+   * The largest record sent, in MB (1 to 8). A larger record fails and isn&#39;t sent. If left empty, 4.
+   * minimum: 1
+   * maximum: 8
+   * @return maxRecordSizeMb
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxRecordSizeMb() {
+    return maxRecordSizeMb;
+  }
+
+  public void setMaxRecordSizeMb(@javax.annotation.Nullable Integer maxRecordSizeMb) {
+    this.maxRecordSizeMb = maxRecordSizeMb;
   }
 
 
@@ -306,6 +332,7 @@ public class SplunkSettingsConfig {
     return Objects.equals(this.allowInsecure, splunkSettingsConfig.allowInsecure) &&
         Objects.equals(this.host, splunkSettingsConfig.host) &&
         Objects.equals(this.index, splunkSettingsConfig.index) &&
+        Objects.equals(this.maxRecordSizeMb, splunkSettingsConfig.maxRecordSizeMb) &&
         Objects.equals(this.port, splunkSettingsConfig.port) &&
         Objects.equals(this.source, splunkSettingsConfig.source) &&
         Objects.equals(this.sourcetype, splunkSettingsConfig.sourcetype) &&
@@ -317,7 +344,7 @@ public class SplunkSettingsConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(allowInsecure, host, index, port, source, sourcetype, timestampField, toCreate, url, username);
+    return Objects.hash(allowInsecure, host, index, maxRecordSizeMb, port, source, sourcetype, timestampField, toCreate, url, username);
   }
 
   @Override
@@ -327,6 +354,7 @@ public class SplunkSettingsConfig {
     sb.append("    allowInsecure: ").append(toIndentedString(allowInsecure)).append("\n");
     sb.append("    host: ").append(toIndentedString(host)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
+    sb.append("    maxRecordSizeMb: ").append(toIndentedString(maxRecordSizeMb)).append("\n");
     sb.append("    port: ").append(toIndentedString(port)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    sourcetype: ").append(toIndentedString(sourcetype)).append("\n");
@@ -352,7 +380,7 @@ public class SplunkSettingsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("allow_insecure", "host", "index", "port", "source", "sourcetype", "timestamp_field", "to_create", "url", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("allow_insecure", "host", "index", "max_record_size_mb", "port", "source", "sourcetype", "timestamp_field", "to_create", "url", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("port", "url"));
