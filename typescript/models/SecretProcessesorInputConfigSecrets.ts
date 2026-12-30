@@ -10,11 +10,191 @@
  * Do not edit the class manually.
  */
 
+import { AikidoActivityLogSecretsConfig } from '../models/AikidoActivityLogSecretsConfig';
+import { AikidoIssuesSecretsConfig } from '../models/AikidoIssuesSecretsConfig';
+import { AikidoOauthActivityLogSecretsConfig } from '../models/AikidoOauthActivityLogSecretsConfig';
+import { AikidoOauthIssuesSecretsConfig } from '../models/AikidoOauthIssuesSecretsConfig';
+import { AivenServiceLogsSecretsConfig } from '../models/AivenServiceLogsSecretsConfig';
+import { AlienvaultOtxCredentials } from '../models/AlienvaultOtxCredentials';
+import { AlienvaultOtxIndicatorsSecretsConfig } from '../models/AlienvaultOtxIndicatorsSecretsConfig';
+import { AnthropicChatMessagesSecretsConfig } from '../models/AnthropicChatMessagesSecretsConfig';
+import { AnthropicComplianceActivitiesSecretsConfig } from '../models/AnthropicComplianceActivitiesSecretsConfig';
+import { AnthropicGroupsSecretsConfig } from '../models/AnthropicGroupsSecretsConfig';
+import { AnthropicOrganizationsSecretsConfig } from '../models/AnthropicOrganizationsSecretsConfig';
+import { AnthropicProjectsSecretsConfig } from '../models/AnthropicProjectsSecretsConfig';
+import { AnthropicRolesSecretsConfig } from '../models/AnthropicRolesSecretsConfig';
+import { AnthropicUsersSecretsConfig } from '../models/AnthropicUsersSecretsConfig';
+import { AppleBusinessAuditEventsSecretsConfig } from '../models/AppleBusinessAuditEventsSecretsConfig';
+import { ArizeAuditLogsSecretsConfig } from '../models/ArizeAuditLogsSecretsConfig';
+import { AtlassianSecretsConfig } from '../models/AtlassianSecretsConfig';
+import { Auth0ConfigSecrets } from '../models/Auth0ConfigSecrets';
+import { AuthLogsSecretsConfig } from '../models/AuthLogsSecretsConfig';
+import { AwsGuarddutySecretsConfig } from '../models/AwsGuarddutySecretsConfig';
+import { AwssecurityhubSecretsConfig } from '../models/AwssecurityhubSecretsConfig';
+import { AzureActivityLogsSecretsConfig } from '../models/AzureActivityLogsSecretsConfig';
 import { AzureBlobStorageSecretsConfig } from '../models/AzureBlobStorageSecretsConfig';
+import { AzureEventHubsSecretsConfig } from '../models/AzureEventHubsSecretsConfig';
+import { AzureVirtualMachineSettingsSecret } from '../models/AzureVirtualMachineSettingsSecret';
 import { AzureVnetFlowLogsSecretsConfig } from '../models/AzureVnetFlowLogsSecretsConfig';
+import { BackblazeB2SecretsConfig } from '../models/BackblazeB2SecretsConfig';
+import { BedrockInvocationLogsSecretsConfig } from '../models/BedrockInvocationLogsSecretsConfig';
+import { BigqueryCronSecretsConfig } from '../models/BigqueryCronSecretsConfig';
+import { BigqueryInputSecretsConfig } from '../models/BigqueryInputSecretsConfig';
+import { BitwardenSecretsConfig } from '../models/BitwardenSecretsConfig';
+import { BoxEventsSecretsConfig } from '../models/BoxEventsSecretsConfig';
+import { BoxUsersSecretsConfig } from '../models/BoxUsersSecretsConfig';
+import { BrinqaAuditLogsSecretsConfig } from '../models/BrinqaAuditLogsSecretsConfig';
+import { BugsnagOrgEventsSecretsConfig } from '../models/BugsnagOrgEventsSecretsConfig';
+import { BuildkiteAuditLogsSecretsConfig } from '../models/BuildkiteAuditLogsSecretsConfig';
+import { BuildkiteGraphqlInputSecretsConfig } from '../models/BuildkiteGraphqlInputSecretsConfig';
+import { CaptivateIqAuditLogsSecretsConfig } from '../models/CaptivateIqAuditLogsSecretsConfig';
+import { CatoNetworksEventsSecretsConfig } from '../models/CatoNetworksEventsSecretsConfig';
+import { CloudAssetInventorySecretsConfig } from '../models/CloudAssetInventorySecretsConfig';
+import { CloudConfigurationFindingsSecretsConfig } from '../models/CloudConfigurationFindingsSecretsConfig';
+import { CloudLogsSecretsConfig } from '../models/CloudLogsSecretsConfig';
+import { CloudResourceInventorySecretsConfig } from '../models/CloudResourceInventorySecretsConfig';
+import { CloudflareAccessLoginEventsSecretsConfig } from '../models/CloudflareAccessLoginEventsSecretsConfig';
+import { CloudflareAuditLogsSecretsConfig } from '../models/CloudflareAuditLogsSecretsConfig';
+import { CloudflareDdosAttackAnalyticsSecretsConfig } from '../models/CloudflareDdosAttackAnalyticsSecretsConfig';
+import { CloudflareDnsRecordsSecretsConfig } from '../models/CloudflareDnsRecordsSecretsConfig';
+import { CloudflareFirewallEventsSecretsConfig } from '../models/CloudflareFirewallEventsSecretsConfig';
+import { CloudflareHttpRequestsSecretsConfig } from '../models/CloudflareHttpRequestsSecretsConfig';
+import { CloudflarePageShieldConnectionsSecretsConfig } from '../models/CloudflarePageShieldConnectionsSecretsConfig';
+import { CloudflareRulesetsSecretsConfig } from '../models/CloudflareRulesetsSecretsConfig';
+import { CloudflareSecurityInsightsSecretsConfig } from '../models/CloudflareSecurityInsightsSecretsConfig';
+import { CloudflareUrlScannerSecretsConfig } from '../models/CloudflareUrlScannerSecretsConfig';
+import { CloudflareUsersSecretsConfig } from '../models/CloudflareUsersSecretsConfig';
+import { CloudflareZeroTrustAccessRequestsSecretsConfig } from '../models/CloudflareZeroTrustAccessRequestsSecretsConfig';
+import { CloudflareZonesSecretsConfig } from '../models/CloudflareZonesSecretsConfig';
+import { CloudsmithAuditLogsSecretsConfig } from '../models/CloudsmithAuditLogsSecretsConfig';
+import { CloudwatchSecretsConfig } from '../models/CloudwatchSecretsConfig';
+import { ClumioAuditLogsSecretsConfig } from '../models/ClumioAuditLogsSecretsConfig';
+import { ClumioConsolidatedAlertsSecretsConfig } from '../models/ClumioConsolidatedAlertsSecretsConfig';
+import { CodaAuditEventsSecretsConfig } from '../models/CodaAuditEventsSecretsConfig';
+import { CortexXsoarManagementLogsSecretsConfig } from '../models/CortexXsoarManagementLogsSecretsConfig';
+import { CrowdstrikeEdrActorsInfoSecretsConfig } from '../models/CrowdstrikeEdrActorsInfoSecretsConfig';
+import { CrowdstrikeEdrDeviceDetailsSecretsConfig } from '../models/CrowdstrikeEdrDeviceDetailsSecretsConfig';
+import { CrowdstrikeEdrLoginSessionsSecretsConfig } from '../models/CrowdstrikeEdrLoginSessionsSecretsConfig';
+import { CrowdstrikeEdrRolesInfoSecretsConfig } from '../models/CrowdstrikeEdrRolesInfoSecretsConfig';
+import { CrowdstrikeEdrUsersInfoSecretsConfig } from '../models/CrowdstrikeEdrUsersInfoSecretsConfig';
+import { CrowdstrikeFdrSecretsConfig } from '../models/CrowdstrikeFdrSecretsConfig';
+import { CustomerEventDataSecretsConfig } from '../models/CustomerEventDataSecretsConfig';
+import { DefenderForEndpointAlertsSecretsConfig } from '../models/DefenderForEndpointAlertsSecretsConfig';
+import { DefenderXdrSecretsConfig } from '../models/DefenderXdrSecretsConfig';
+import { DefenderforcloudSecretsConfig } from '../models/DefenderforcloudSecretsConfig';
+import { DevicesSecretsConfig } from '../models/DevicesSecretsConfig';
+import { DuoSecurityActivityLogsSecretsConfig } from '../models/DuoSecurityActivityLogsSecretsConfig';
+import { EksAuditLogsSecretsConfig } from '../models/EksAuditLogsSecretsConfig';
+import { EndorLabsAuditLogsSecretsConfig } from '../models/EndorLabsAuditLogsSecretsConfig';
+import { EntraIdSecretsConfig } from '../models/EntraIdSecretsConfig';
+import { EventSecretsConfig } from '../models/EventSecretsConfig';
+import { FleetdmActivityLogsSecretsConfig } from '../models/FleetdmActivityLogsSecretsConfig';
+import { FloqastAuditLogsSecretsConfig } from '../models/FloqastAuditLogsSecretsConfig';
+import { FullScansSecretsConfig } from '../models/FullScansSecretsConfig';
+import { GenesysCloudSecretsConfig } from '../models/GenesysCloudSecretsConfig';
+import { GithubAuditLogsSecretsConfig } from '../models/GithubAuditLogsSecretsConfig';
+import { GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig } from '../models/GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig';
+import { GitlabIssuesSecretsConfig } from '../models/GitlabIssuesSecretsConfig';
+import { GkeAuditLogsSecretsConfig } from '../models/GkeAuditLogsSecretsConfig';
+import { GleanSecretsConfig } from '../models/GleanSecretsConfig';
+import { GoogleCloudStorageSecretsConfig } from '../models/GoogleCloudStorageSecretsConfig';
+import { GooglePubsubSecretsConfig } from '../models/GooglePubsubSecretsConfig';
 import { GoogleWorkspaceSecretsConfig } from '../models/GoogleWorkspaceSecretsConfig';
+import { GreenhouseAuditLogsSecretsConfig } from '../models/GreenhouseAuditLogsSecretsConfig';
+import { IndividualAlertsSecretsConfig } from '../models/IndividualAlertsSecretsConfig';
+import { InspectorSecretsConfig } from '../models/InspectorSecretsConfig';
+import { IssuesSecretsConfig } from '../models/IssuesSecretsConfig';
+import { JiraSecretsConfig } from '../models/JiraSecretsConfig';
+import { JumpcloudEventsSecretsConfig } from '../models/JumpcloudEventsSecretsConfig';
+import { KoiAuditLogsSecretsConfig } from '../models/KoiAuditLogsSecretsConfig';
+import { KolideAuditLogsSecretsConfig } from '../models/KolideAuditLogsSecretsConfig';
 import { LogAnalyticsQuerySecretsConfig } from '../models/LogAnalyticsQuerySecretsConfig';
+import { LogEventsStreamConfigSecrets } from '../models/LogEventsStreamConfigSecrets';
+import { LookerAuditLogsSecretsConfig } from '../models/LookerAuditLogsSecretsConfig';
+import { MerakiConfigLogsSecretsConfig } from '../models/MerakiConfigLogsSecretsConfig';
+import { Microsoft365GenericSecretsConfig } from '../models/Microsoft365GenericSecretsConfig';
+import { MicrosoftAzureQueueStorageSecretsConfig } from '../models/MicrosoftAzureQueueStorageSecretsConfig';
+import { MongodbSecretsConfig } from '../models/MongodbSecretsConfig';
+import { MulesoftAuditLogsSecretsConfig } from '../models/MulesoftAuditLogsSecretsConfig';
+import { NetsuiteSuitebillingAuditLogsSecretsConfig } from '../models/NetsuiteSuitebillingAuditLogsSecretsConfig';
+import { NightfallConfigSecrets } from '../models/NightfallConfigSecrets';
+import { ObjectStorageInputSecretsConfig } from '../models/ObjectStorageInputSecretsConfig';
+import { OktaSecretsConfig } from '../models/OktaSecretsConfig';
+import { OneloginEventsSecretsConfig } from '../models/OneloginEventsSecretsConfig';
+import { OpalEventsSecretsConfig } from '../models/OpalEventsSecretsConfig';
+import { OpenaiAuditLogsSecretConfig } from '../models/OpenaiAuditLogsSecretConfig';
+import { OpenctiIndicatorsSecretsConfig } from '../models/OpenctiIndicatorsSecretsConfig';
+import { OperationLogsSecretsConfig } from '../models/OperationLogsSecretsConfig';
+import { OracleLoginEventsSecretConfig } from '../models/OracleLoginEventsSecretConfig';
+import { OrgAuditLogsSecretsConfig } from '../models/OrgAuditLogsSecretsConfig';
+import { OwnbackupAccountEventsSecretsConfig } from '../models/OwnbackupAccountEventsSecretsConfig';
+import { PagerdutyAuditRecordsSecretsConfig } from '../models/PagerdutyAuditRecordsSecretsConfig';
+import { PaloAltoCloudsecuritySecretsConfig } from '../models/PaloAltoCloudsecuritySecretsConfig';
+import { PaloAltoDataSecurityAlertsSecretsConfig } from '../models/PaloAltoDataSecurityAlertsSecretsConfig';
+import { PasswordSecretsConfig } from '../models/PasswordSecretsConfig';
+import { PersonaSecretConfig } from '../models/PersonaSecretConfig';
+import { PolymerSecretsConfig } from '../models/PolymerSecretsConfig';
+import { PostmanAuditLogsSecretsConfig } from '../models/PostmanAuditLogsSecretsConfig';
+import { ProwlerComplianceOverviewSecretsConfig } from '../models/ProwlerComplianceOverviewSecretsConfig';
+import { ProwlerFindingsSecretsConfig } from '../models/ProwlerFindingsSecretsConfig';
+import { PubsubSecretsConfig } from '../models/PubsubSecretsConfig';
+import { Rapid7SecretsConfig } from '../models/Rapid7SecretsConfig';
+import { RdsAuditLogsSecretsConfig } from '../models/RdsAuditLogsSecretsConfig';
+import { RootlyAuditLogsSecretsConfig } from '../models/RootlyAuditLogsSecretsConfig';
+import { SalesforceSearchEventsSecretsConfig } from '../models/SalesforceSearchEventsSecretsConfig';
+import { SalesforceUsersSecretsConfig } from '../models/SalesforceUsersSecretsConfig';
+import { SemgrepCodeFindingsSecretsConfig } from '../models/SemgrepCodeFindingsSecretsConfig';
+import { SemgrepDeploymentsSecretsConfig } from '../models/SemgrepDeploymentsSecretsConfig';
+import { SemgrepProjectDetailsSecretsConfig } from '../models/SemgrepProjectDetailsSecretsConfig';
+import { SemgrepProjectsSecretsConfig } from '../models/SemgrepProjectsSecretsConfig';
+import { SemgrepSupplyChainFindingsSecretsConfig } from '../models/SemgrepSupplyChainFindingsSecretsConfig';
+import { SentryOrgAuditLogsSecretsConfig } from '../models/SentryOrgAuditLogsSecretsConfig';
+import { ServicenowSecretsConfig } from '../models/ServicenowSecretsConfig';
+import { SlackEnterpriseAuditLogsSecretsConfig } from '../models/SlackEnterpriseAuditLogsSecretsConfig';
+import { SlackUsersSecretsConfig } from '../models/SlackUsersSecretsConfig';
+import { SlackgroupsSecretsConfig } from '../models/SlackgroupsSecretsConfig';
+import { SnowflakeAuthenticationLogsSecretsConfig } from '../models/SnowflakeAuthenticationLogsSecretsConfig';
+import { SnowflakeInputSecretsConfig } from '../models/SnowflakeInputSecretsConfig';
+import { SnowflakeSecretsConfig } from '../models/SnowflakeSecretsConfig';
+import { SnykIssuesSecretsConfig } from '../models/SnykIssuesSecretsConfig';
+import { SnykOrganizationsSecretsConfig } from '../models/SnykOrganizationsSecretsConfig';
+import { SnykProjectsSecretsConfig } from '../models/SnykProjectsSecretsConfig';
+import { SnykTargetsSecretsConfig } from '../models/SnykTargetsSecretsConfig';
+import { SplunkEnterpriseNotableEventsSecretsConfig } from '../models/SplunkEnterpriseNotableEventsSecretsConfig';
+import { SplunkEnterpriseSearchResultsSecretsConfig } from '../models/SplunkEnterpriseSearchResultsSecretsConfig';
+import { SplunkObservabilityIncidentsSecretsConfig } from '../models/SplunkObservabilityIncidentsSecretsConfig';
+import { SplunkSoarSecretsConfig } from '../models/SplunkSoarSecretsConfig';
+import { TailscaleAuditLogsSecretsConfig } from '../models/TailscaleAuditLogsSecretsConfig';
+import { TailscaleNetworkFlowLogsSecretsConfig } from '../models/TailscaleNetworkFlowLogsSecretsConfig';
+import { TailscaleUsersSecretsConfig } from '../models/TailscaleUsersSecretsConfig';
+import { TaniumGraphqlInputSecretsConfig } from '../models/TaniumGraphqlInputSecretsConfig';
+import { TaniumSecretsConfig } from '../models/TaniumSecretsConfig';
+import { TeamAccessLogsSecretsConfig } from '../models/TeamAccessLogsSecretsConfig';
+import { TeamIntegrationLogsSecretsConfig } from '../models/TeamIntegrationLogsSecretsConfig';
+import { TelephonyLogsSecretsConfig } from '../models/TelephonyLogsSecretsConfig';
+import { TeleportSecretConfig } from '../models/TeleportSecretConfig';
+import { TenableAssetsCronSecretsConfig } from '../models/TenableAssetsCronSecretsConfig';
+import { TenableAssetsSecretsConfig } from '../models/TenableAssetsSecretsConfig';
+import { TenableVulnerabilitiesCronSecretsConfig } from '../models/TenableVulnerabilitiesCronSecretsConfig';
+import { TenableVulnerabilitiesSecretsConfig } from '../models/TenableVulnerabilitiesSecretsConfig';
+import { TinesAuditLogsSecretsConfig } from '../models/TinesAuditLogsSecretsConfig';
 import { TinesEventsLogsSecretsConfig } from '../models/TinesEventsLogsSecretsConfig';
+import { TwilioEventsSecretsConfig } from '../models/TwilioEventsSecretsConfig';
+import { TwilioSendgridEmailActivitySecretsConfig } from '../models/TwilioSendgridEmailActivitySecretsConfig';
+import { TwilioSendgridEventWebhookSecretsConfig } from '../models/TwilioSendgridEventWebhookSecretsConfig';
+import { UniversalSecretsConfig } from '../models/UniversalSecretsConfig';
+import { UsersSecretsConfig } from '../models/UsersSecretsConfig';
+import { VeracodeApplicationsSecretsConfig } from '../models/VeracodeApplicationsSecretsConfig';
+import { VercelUserEventsSecretsConfig } from '../models/VercelUserEventsSecretsConfig';
+import { VoltioAuditLogsSecretsConfig } from '../models/VoltioAuditLogsSecretsConfig';
+import { VulnerabilitiesCronSecretsConfig } from '../models/VulnerabilitiesCronSecretsConfig';
+import { VulnerabilitiesSecretsConfig } from '../models/VulnerabilitiesSecretsConfig';
+import { VulnerabilityFindingsSecretsConfig } from '../models/VulnerabilityFindingsSecretsConfig';
+import { WellsfargoSecretsConfig } from '../models/WellsfargoSecretsConfig';
+import { WizAuditLogsSecretsConfig } from '../models/WizAuditLogsSecretsConfig';
+import { WorkatoSecretsConfig } from '../models/WorkatoSecretsConfig';
+import { WorkivaActivityLogsSecretsConfig } from '../models/WorkivaActivityLogsSecretsConfig';
+import { ZoomSecretsConfig } from '../models/ZoomSecretsConfig';
 import { HttpFile } from '../http/http';
 
 /**
@@ -22,7 +202,7 @@ import { HttpFile } from '../http/http';
  * Type
  * @export
  */
-export type SecretProcessesorInputConfigSecrets = AzureBlobStorageSecretsConfig | AzureVnetFlowLogsSecretsConfig | GoogleWorkspaceSecretsConfig | LogAnalyticsQuerySecretsConfig | TinesEventsLogsSecretsConfig | any | { [key: string]: any; };
+export type SecretProcessesorInputConfigSecrets = AikidoActivityLogSecretsConfig | AikidoIssuesSecretsConfig | AikidoOauthActivityLogSecretsConfig | AikidoOauthIssuesSecretsConfig | AivenServiceLogsSecretsConfig | AlienvaultOtxCredentials | AlienvaultOtxIndicatorsSecretsConfig | AnthropicChatMessagesSecretsConfig | AnthropicComplianceActivitiesSecretsConfig | AnthropicGroupsSecretsConfig | AnthropicOrganizationsSecretsConfig | AnthropicProjectsSecretsConfig | AnthropicRolesSecretsConfig | AnthropicUsersSecretsConfig | AppleBusinessAuditEventsSecretsConfig | ArizeAuditLogsSecretsConfig | AtlassianSecretsConfig | Auth0ConfigSecrets | AuthLogsSecretsConfig | AwsGuarddutySecretsConfig | AwssecurityhubSecretsConfig | AzureActivityLogsSecretsConfig | AzureBlobStorageSecretsConfig | AzureEventHubsSecretsConfig | AzureVirtualMachineSettingsSecret | AzureVnetFlowLogsSecretsConfig | BackblazeB2SecretsConfig | BedrockInvocationLogsSecretsConfig | BigqueryCronSecretsConfig | BigqueryInputSecretsConfig | BitwardenSecretsConfig | BoxEventsSecretsConfig | BoxUsersSecretsConfig | BrinqaAuditLogsSecretsConfig | BugsnagOrgEventsSecretsConfig | BuildkiteAuditLogsSecretsConfig | BuildkiteGraphqlInputSecretsConfig | CaptivateIqAuditLogsSecretsConfig | CatoNetworksEventsSecretsConfig | CloudAssetInventorySecretsConfig | CloudConfigurationFindingsSecretsConfig | CloudLogsSecretsConfig | CloudResourceInventorySecretsConfig | CloudflareAccessLoginEventsSecretsConfig | CloudflareAuditLogsSecretsConfig | CloudflareDdosAttackAnalyticsSecretsConfig | CloudflareDnsRecordsSecretsConfig | CloudflareFirewallEventsSecretsConfig | CloudflareHttpRequestsSecretsConfig | CloudflarePageShieldConnectionsSecretsConfig | CloudflareRulesetsSecretsConfig | CloudflareSecurityInsightsSecretsConfig | CloudflareUrlScannerSecretsConfig | CloudflareUsersSecretsConfig | CloudflareZeroTrustAccessRequestsSecretsConfig | CloudflareZonesSecretsConfig | CloudsmithAuditLogsSecretsConfig | CloudwatchSecretsConfig | ClumioAuditLogsSecretsConfig | ClumioConsolidatedAlertsSecretsConfig | CodaAuditEventsSecretsConfig | CortexXsoarManagementLogsSecretsConfig | CrowdstrikeEdrActorsInfoSecretsConfig | CrowdstrikeEdrDeviceDetailsSecretsConfig | CrowdstrikeEdrLoginSessionsSecretsConfig | CrowdstrikeEdrRolesInfoSecretsConfig | CrowdstrikeEdrUsersInfoSecretsConfig | CrowdstrikeFdrSecretsConfig | CustomerEventDataSecretsConfig | DefenderForEndpointAlertsSecretsConfig | DefenderXdrSecretsConfig | DefenderforcloudSecretsConfig | DevicesSecretsConfig | DuoSecurityActivityLogsSecretsConfig | EksAuditLogsSecretsConfig | EndorLabsAuditLogsSecretsConfig | EntraIdSecretsConfig | EventSecretsConfig | FleetdmActivityLogsSecretsConfig | FloqastAuditLogsSecretsConfig | FullScansSecretsConfig | GenesysCloudSecretsConfig | GithubAuditLogsSecretsConfig | GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig | GitlabIssuesSecretsConfig | GkeAuditLogsSecretsConfig | GleanSecretsConfig | GoogleCloudStorageSecretsConfig | GooglePubsubSecretsConfig | GoogleWorkspaceSecretsConfig | GreenhouseAuditLogsSecretsConfig | IndividualAlertsSecretsConfig | InspectorSecretsConfig | IssuesSecretsConfig | JiraSecretsConfig | JumpcloudEventsSecretsConfig | KoiAuditLogsSecretsConfig | KolideAuditLogsSecretsConfig | LogAnalyticsQuerySecretsConfig | LogEventsStreamConfigSecrets | LookerAuditLogsSecretsConfig | MerakiConfigLogsSecretsConfig | Microsoft365GenericSecretsConfig | MicrosoftAzureQueueStorageSecretsConfig | MongodbSecretsConfig | MulesoftAuditLogsSecretsConfig | NetsuiteSuitebillingAuditLogsSecretsConfig | NightfallConfigSecrets | ObjectStorageInputSecretsConfig | OktaSecretsConfig | OneloginEventsSecretsConfig | OpalEventsSecretsConfig | OpenaiAuditLogsSecretConfig | OpenctiIndicatorsSecretsConfig | OperationLogsSecretsConfig | OracleLoginEventsSecretConfig | OrgAuditLogsSecretsConfig | OwnbackupAccountEventsSecretsConfig | PagerdutyAuditRecordsSecretsConfig | PaloAltoCloudsecuritySecretsConfig | PaloAltoDataSecurityAlertsSecretsConfig | PasswordSecretsConfig | PersonaSecretConfig | PolymerSecretsConfig | PostmanAuditLogsSecretsConfig | ProwlerComplianceOverviewSecretsConfig | ProwlerFindingsSecretsConfig | PubsubSecretsConfig | Rapid7SecretsConfig | RdsAuditLogsSecretsConfig | RootlyAuditLogsSecretsConfig | SalesforceSearchEventsSecretsConfig | SalesforceUsersSecretsConfig | SemgrepCodeFindingsSecretsConfig | SemgrepDeploymentsSecretsConfig | SemgrepProjectDetailsSecretsConfig | SemgrepProjectsSecretsConfig | SemgrepSupplyChainFindingsSecretsConfig | SentryOrgAuditLogsSecretsConfig | ServicenowSecretsConfig | SlackEnterpriseAuditLogsSecretsConfig | SlackUsersSecretsConfig | SlackgroupsSecretsConfig | SnowflakeAuthenticationLogsSecretsConfig | SnowflakeInputSecretsConfig | SnowflakeSecretsConfig | SnykIssuesSecretsConfig | SnykOrganizationsSecretsConfig | SnykProjectsSecretsConfig | SnykTargetsSecretsConfig | SplunkEnterpriseNotableEventsSecretsConfig | SplunkEnterpriseSearchResultsSecretsConfig | SplunkObservabilityIncidentsSecretsConfig | SplunkSoarSecretsConfig | TailscaleAuditLogsSecretsConfig | TailscaleNetworkFlowLogsSecretsConfig | TailscaleUsersSecretsConfig | TaniumGraphqlInputSecretsConfig | TaniumSecretsConfig | TeamAccessLogsSecretsConfig | TeamIntegrationLogsSecretsConfig | TelephonyLogsSecretsConfig | TeleportSecretConfig | TenableAssetsCronSecretsConfig | TenableAssetsSecretsConfig | TenableVulnerabilitiesCronSecretsConfig | TenableVulnerabilitiesSecretsConfig | TinesAuditLogsSecretsConfig | TinesEventsLogsSecretsConfig | TwilioEventsSecretsConfig | TwilioSendgridEmailActivitySecretsConfig | TwilioSendgridEventWebhookSecretsConfig | UniversalSecretsConfig | UsersSecretsConfig | VeracodeApplicationsSecretsConfig | VercelUserEventsSecretsConfig | VoltioAuditLogsSecretsConfig | VulnerabilitiesCronSecretsConfig | VulnerabilitiesSecretsConfig | VulnerabilityFindingsSecretsConfig | WellsfargoSecretsConfig | WizAuditLogsSecretsConfig | WorkatoSecretsConfig | WorkivaActivityLogsSecretsConfig | ZoomSecretsConfig | any | { [key: string]: any; };
 
 /**
 * @type SecretProcessesorInputConfigSecretsClass
@@ -33,6 +213,186 @@ export class SecretProcessesorInputConfigSecretsClass {
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

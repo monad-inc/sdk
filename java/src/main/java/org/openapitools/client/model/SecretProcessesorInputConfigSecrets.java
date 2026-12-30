@@ -22,12 +22,192 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Map;
+import org.openapitools.client.model.AikidoActivityLogSecretsConfig;
+import org.openapitools.client.model.AikidoIssuesSecretsConfig;
+import org.openapitools.client.model.AikidoOauthActivityLogSecretsConfig;
+import org.openapitools.client.model.AikidoOauthIssuesSecretsConfig;
+import org.openapitools.client.model.AivenServiceLogsSecretsConfig;
+import org.openapitools.client.model.AlienvaultOtxCredentials;
+import org.openapitools.client.model.AlienvaultOtxIndicatorsSecretsConfig;
+import org.openapitools.client.model.AnthropicChatMessagesSecretsConfig;
+import org.openapitools.client.model.AnthropicComplianceActivitiesSecretsConfig;
+import org.openapitools.client.model.AnthropicGroupsSecretsConfig;
+import org.openapitools.client.model.AnthropicOrganizationsSecretsConfig;
+import org.openapitools.client.model.AnthropicProjectsSecretsConfig;
+import org.openapitools.client.model.AnthropicRolesSecretsConfig;
+import org.openapitools.client.model.AnthropicUsersSecretsConfig;
+import org.openapitools.client.model.AppleBusinessAuditEventsSecretsConfig;
+import org.openapitools.client.model.ArizeAuditLogsSecretsConfig;
+import org.openapitools.client.model.AtlassianSecretsConfig;
+import org.openapitools.client.model.Auth0ConfigSecrets;
+import org.openapitools.client.model.AuthLogsSecretsConfig;
+import org.openapitools.client.model.AwsGuarddutySecretsConfig;
+import org.openapitools.client.model.AwssecurityhubSecretsConfig;
+import org.openapitools.client.model.AzureActivityLogsSecretsConfig;
 import org.openapitools.client.model.AzureBlobStorageSecretsConfig;
+import org.openapitools.client.model.AzureEventHubsSecretsConfig;
+import org.openapitools.client.model.AzureVirtualMachineSettingsSecret;
 import org.openapitools.client.model.AzureVnetFlowLogsSecretsConfig;
+import org.openapitools.client.model.BackblazeB2SecretsConfig;
+import org.openapitools.client.model.BedrockInvocationLogsSecretsConfig;
+import org.openapitools.client.model.BigqueryCronSecretsConfig;
+import org.openapitools.client.model.BigqueryInputSecretsConfig;
+import org.openapitools.client.model.BitwardenSecretsConfig;
+import org.openapitools.client.model.BoxEventsSecretsConfig;
+import org.openapitools.client.model.BoxUsersSecretsConfig;
+import org.openapitools.client.model.BrinqaAuditLogsSecretsConfig;
+import org.openapitools.client.model.BugsnagOrgEventsSecretsConfig;
+import org.openapitools.client.model.BuildkiteAuditLogsSecretsConfig;
+import org.openapitools.client.model.BuildkiteGraphqlInputSecretsConfig;
+import org.openapitools.client.model.CaptivateIqAuditLogsSecretsConfig;
+import org.openapitools.client.model.CatoNetworksEventsSecretsConfig;
+import org.openapitools.client.model.CloudAssetInventorySecretsConfig;
+import org.openapitools.client.model.CloudConfigurationFindingsSecretsConfig;
+import org.openapitools.client.model.CloudLogsSecretsConfig;
+import org.openapitools.client.model.CloudResourceInventorySecretsConfig;
+import org.openapitools.client.model.CloudflareAccessLoginEventsSecretsConfig;
+import org.openapitools.client.model.CloudflareAuditLogsSecretsConfig;
+import org.openapitools.client.model.CloudflareDdosAttackAnalyticsSecretsConfig;
+import org.openapitools.client.model.CloudflareDnsRecordsSecretsConfig;
+import org.openapitools.client.model.CloudflareFirewallEventsSecretsConfig;
+import org.openapitools.client.model.CloudflareHttpRequestsSecretsConfig;
+import org.openapitools.client.model.CloudflarePageShieldConnectionsSecretsConfig;
+import org.openapitools.client.model.CloudflareRulesetsSecretsConfig;
+import org.openapitools.client.model.CloudflareSecurityInsightsSecretsConfig;
+import org.openapitools.client.model.CloudflareUrlScannerSecretsConfig;
+import org.openapitools.client.model.CloudflareUsersSecretsConfig;
+import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSecretsConfig;
+import org.openapitools.client.model.CloudflareZonesSecretsConfig;
+import org.openapitools.client.model.CloudsmithAuditLogsSecretsConfig;
+import org.openapitools.client.model.CloudwatchSecretsConfig;
+import org.openapitools.client.model.ClumioAuditLogsSecretsConfig;
+import org.openapitools.client.model.ClumioConsolidatedAlertsSecretsConfig;
+import org.openapitools.client.model.CodaAuditEventsSecretsConfig;
+import org.openapitools.client.model.CortexXsoarManagementLogsSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrActorsInfoSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrDeviceDetailsSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrLoginSessionsSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrRolesInfoSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrUsersInfoSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeFdrSecretsConfig;
+import org.openapitools.client.model.CustomerEventDataSecretsConfig;
+import org.openapitools.client.model.DefenderForEndpointAlertsSecretsConfig;
+import org.openapitools.client.model.DefenderXdrSecretsConfig;
+import org.openapitools.client.model.DefenderforcloudSecretsConfig;
+import org.openapitools.client.model.DevicesSecretsConfig;
+import org.openapitools.client.model.DuoSecurityActivityLogsSecretsConfig;
+import org.openapitools.client.model.EksAuditLogsSecretsConfig;
+import org.openapitools.client.model.EndorLabsAuditLogsSecretsConfig;
+import org.openapitools.client.model.EntraIdSecretsConfig;
+import org.openapitools.client.model.EventSecretsConfig;
+import org.openapitools.client.model.FleetdmActivityLogsSecretsConfig;
+import org.openapitools.client.model.FloqastAuditLogsSecretsConfig;
+import org.openapitools.client.model.FullScansSecretsConfig;
+import org.openapitools.client.model.GenesysCloudSecretsConfig;
+import org.openapitools.client.model.GithubAuditLogsSecretsConfig;
+import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig;
+import org.openapitools.client.model.GitlabIssuesSecretsConfig;
+import org.openapitools.client.model.GkeAuditLogsSecretsConfig;
+import org.openapitools.client.model.GleanSecretsConfig;
+import org.openapitools.client.model.GoogleCloudStorageSecretsConfig;
+import org.openapitools.client.model.GooglePubsubSecretsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSecretsConfig;
+import org.openapitools.client.model.GreenhouseAuditLogsSecretsConfig;
+import org.openapitools.client.model.IndividualAlertsSecretsConfig;
+import org.openapitools.client.model.InspectorSecretsConfig;
+import org.openapitools.client.model.IssuesSecretsConfig;
+import org.openapitools.client.model.JiraSecretsConfig;
+import org.openapitools.client.model.JumpcloudEventsSecretsConfig;
+import org.openapitools.client.model.KoiAuditLogsSecretsConfig;
+import org.openapitools.client.model.KolideAuditLogsSecretsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySecretsConfig;
+import org.openapitools.client.model.LogEventsStreamConfigSecrets;
+import org.openapitools.client.model.LookerAuditLogsSecretsConfig;
+import org.openapitools.client.model.MerakiConfigLogsSecretsConfig;
+import org.openapitools.client.model.Microsoft365GenericSecretsConfig;
+import org.openapitools.client.model.MicrosoftAzureQueueStorageSecretsConfig;
 import org.openapitools.client.model.ModelsSecret;
+import org.openapitools.client.model.MongodbSecretsConfig;
+import org.openapitools.client.model.MulesoftAuditLogsSecretsConfig;
+import org.openapitools.client.model.NetsuiteSuitebillingAuditLogsSecretsConfig;
+import org.openapitools.client.model.NightfallConfigSecrets;
+import org.openapitools.client.model.ObjectStorageInputSecretsConfig;
+import org.openapitools.client.model.OktaSecretsConfig;
+import org.openapitools.client.model.OneloginEventsSecretsConfig;
+import org.openapitools.client.model.OpalEventsSecretsConfig;
+import org.openapitools.client.model.OpenaiAuditLogsSecretConfig;
+import org.openapitools.client.model.OpenctiIndicatorsSecretsConfig;
+import org.openapitools.client.model.OperationLogsSecretsConfig;
+import org.openapitools.client.model.OracleLoginEventsSecretConfig;
+import org.openapitools.client.model.OrgAuditLogsSecretsConfig;
+import org.openapitools.client.model.OwnbackupAccountEventsSecretsConfig;
+import org.openapitools.client.model.PagerdutyAuditRecordsSecretsConfig;
+import org.openapitools.client.model.PaloAltoCloudsecuritySecretsConfig;
+import org.openapitools.client.model.PaloAltoDataSecurityAlertsSecretsConfig;
+import org.openapitools.client.model.PasswordSecretsConfig;
+import org.openapitools.client.model.PersonaSecretConfig;
+import org.openapitools.client.model.PolymerSecretsConfig;
+import org.openapitools.client.model.PostmanAuditLogsSecretsConfig;
+import org.openapitools.client.model.ProwlerComplianceOverviewSecretsConfig;
+import org.openapitools.client.model.ProwlerFindingsSecretsConfig;
+import org.openapitools.client.model.PubsubSecretsConfig;
+import org.openapitools.client.model.Rapid7SecretsConfig;
+import org.openapitools.client.model.RdsAuditLogsSecretsConfig;
+import org.openapitools.client.model.RootlyAuditLogsSecretsConfig;
+import org.openapitools.client.model.SalesforceSearchEventsSecretsConfig;
+import org.openapitools.client.model.SalesforceUsersSecretsConfig;
+import org.openapitools.client.model.SemgrepCodeFindingsSecretsConfig;
+import org.openapitools.client.model.SemgrepDeploymentsSecretsConfig;
+import org.openapitools.client.model.SemgrepProjectDetailsSecretsConfig;
+import org.openapitools.client.model.SemgrepProjectsSecretsConfig;
+import org.openapitools.client.model.SemgrepSupplyChainFindingsSecretsConfig;
+import org.openapitools.client.model.SentryOrgAuditLogsSecretsConfig;
+import org.openapitools.client.model.ServicenowSecretsConfig;
+import org.openapitools.client.model.SlackEnterpriseAuditLogsSecretsConfig;
+import org.openapitools.client.model.SlackUsersSecretsConfig;
+import org.openapitools.client.model.SlackgroupsSecretsConfig;
+import org.openapitools.client.model.SnowflakeAuthenticationLogsSecretsConfig;
+import org.openapitools.client.model.SnowflakeInputSecretsConfig;
+import org.openapitools.client.model.SnowflakeSecretsConfig;
+import org.openapitools.client.model.SnykIssuesSecretsConfig;
+import org.openapitools.client.model.SnykOrganizationsSecretsConfig;
+import org.openapitools.client.model.SnykProjectsSecretsConfig;
+import org.openapitools.client.model.SnykTargetsSecretsConfig;
+import org.openapitools.client.model.SplunkEnterpriseNotableEventsSecretsConfig;
+import org.openapitools.client.model.SplunkEnterpriseSearchResultsSecretsConfig;
+import org.openapitools.client.model.SplunkObservabilityIncidentsSecretsConfig;
+import org.openapitools.client.model.SplunkSoarSecretsConfig;
+import org.openapitools.client.model.TailscaleAuditLogsSecretsConfig;
+import org.openapitools.client.model.TailscaleNetworkFlowLogsSecretsConfig;
+import org.openapitools.client.model.TailscaleUsersSecretsConfig;
+import org.openapitools.client.model.TaniumGraphqlInputSecretsConfig;
+import org.openapitools.client.model.TaniumSecretsConfig;
+import org.openapitools.client.model.TeamAccessLogsSecretsConfig;
+import org.openapitools.client.model.TeamIntegrationLogsSecretsConfig;
+import org.openapitools.client.model.TelephonyLogsSecretsConfig;
+import org.openapitools.client.model.TeleportSecretConfig;
+import org.openapitools.client.model.TenableAssetsCronSecretsConfig;
+import org.openapitools.client.model.TenableAssetsSecretsConfig;
+import org.openapitools.client.model.TenableVulnerabilitiesCronSecretsConfig;
+import org.openapitools.client.model.TenableVulnerabilitiesSecretsConfig;
+import org.openapitools.client.model.TinesAuditLogsSecretsConfig;
 import org.openapitools.client.model.TinesEventsLogsSecretsConfig;
+import org.openapitools.client.model.TwilioEventsSecretsConfig;
+import org.openapitools.client.model.TwilioSendgridEmailActivitySecretsConfig;
+import org.openapitools.client.model.TwilioSendgridEventWebhookSecretsConfig;
+import org.openapitools.client.model.UniversalSecretsConfig;
+import org.openapitools.client.model.UsersSecretsConfig;
+import org.openapitools.client.model.VeracodeApplicationsSecretsConfig;
+import org.openapitools.client.model.VercelUserEventsSecretsConfig;
+import org.openapitools.client.model.VoltioAuditLogsSecretsConfig;
+import org.openapitools.client.model.VulnerabilitiesCronSecretsConfig;
+import org.openapitools.client.model.VulnerabilitiesSecretsConfig;
+import org.openapitools.client.model.VulnerabilityFindingsSecretsConfig;
+import org.openapitools.client.model.WellsfargoSecretsConfig;
+import org.openapitools.client.model.WizAuditLogsSecretsConfig;
+import org.openapitools.client.model.WorkatoSecretsConfig;
+import org.openapitools.client.model.WorkivaActivityLogsSecretsConfig;
+import org.openapitools.client.model.ZoomSecretsConfig;
 
 
 
@@ -76,14 +256,194 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                 return null; // this class only serializes 'SecretProcessesorInputConfigSecrets' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
+            final TypeAdapter<AikidoActivityLogSecretsConfig> adapterAikidoActivityLogSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AikidoActivityLogSecretsConfig.class));
+            final TypeAdapter<AikidoIssuesSecretsConfig> adapterAikidoIssuesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AikidoIssuesSecretsConfig.class));
+            final TypeAdapter<AikidoOauthActivityLogSecretsConfig> adapterAikidoOauthActivityLogSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AikidoOauthActivityLogSecretsConfig.class));
+            final TypeAdapter<AikidoOauthIssuesSecretsConfig> adapterAikidoOauthIssuesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AikidoOauthIssuesSecretsConfig.class));
+            final TypeAdapter<AivenServiceLogsSecretsConfig> adapterAivenServiceLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AivenServiceLogsSecretsConfig.class));
+            final TypeAdapter<AlienvaultOtxCredentials> adapterAlienvaultOtxCredentials = gson.getDelegateAdapter(this, TypeToken.get(AlienvaultOtxCredentials.class));
+            final TypeAdapter<AlienvaultOtxIndicatorsSecretsConfig> adapterAlienvaultOtxIndicatorsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AlienvaultOtxIndicatorsSecretsConfig.class));
+            final TypeAdapter<AnthropicChatMessagesSecretsConfig> adapterAnthropicChatMessagesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicChatMessagesSecretsConfig.class));
+            final TypeAdapter<AnthropicComplianceActivitiesSecretsConfig> adapterAnthropicComplianceActivitiesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicComplianceActivitiesSecretsConfig.class));
+            final TypeAdapter<AnthropicGroupsSecretsConfig> adapterAnthropicGroupsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicGroupsSecretsConfig.class));
+            final TypeAdapter<AnthropicOrganizationsSecretsConfig> adapterAnthropicOrganizationsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicOrganizationsSecretsConfig.class));
+            final TypeAdapter<AnthropicProjectsSecretsConfig> adapterAnthropicProjectsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicProjectsSecretsConfig.class));
+            final TypeAdapter<AnthropicRolesSecretsConfig> adapterAnthropicRolesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicRolesSecretsConfig.class));
+            final TypeAdapter<AnthropicUsersSecretsConfig> adapterAnthropicUsersSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicUsersSecretsConfig.class));
+            final TypeAdapter<AppleBusinessAuditEventsSecretsConfig> adapterAppleBusinessAuditEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AppleBusinessAuditEventsSecretsConfig.class));
+            final TypeAdapter<ArizeAuditLogsSecretsConfig> adapterArizeAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(ArizeAuditLogsSecretsConfig.class));
+            final TypeAdapter<AtlassianSecretsConfig> adapterAtlassianSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AtlassianSecretsConfig.class));
+            final TypeAdapter<Auth0ConfigSecrets> adapterAuth0ConfigSecrets = gson.getDelegateAdapter(this, TypeToken.get(Auth0ConfigSecrets.class));
+            final TypeAdapter<AuthLogsSecretsConfig> adapterAuthLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AuthLogsSecretsConfig.class));
+            final TypeAdapter<AwsGuarddutySecretsConfig> adapterAwsGuarddutySecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwsGuarddutySecretsConfig.class));
+            final TypeAdapter<AwssecurityhubSecretsConfig> adapterAwssecurityhubSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwssecurityhubSecretsConfig.class));
+            final TypeAdapter<AzureActivityLogsSecretsConfig> adapterAzureActivityLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureActivityLogsSecretsConfig.class));
             final TypeAdapter<AzureBlobStorageSecretsConfig> adapterAzureBlobStorageSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureBlobStorageSecretsConfig.class));
+            final TypeAdapter<AzureEventHubsSecretsConfig> adapterAzureEventHubsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureEventHubsSecretsConfig.class));
+            final TypeAdapter<AzureVirtualMachineSettingsSecret> adapterAzureVirtualMachineSettingsSecret = gson.getDelegateAdapter(this, TypeToken.get(AzureVirtualMachineSettingsSecret.class));
             final TypeAdapter<AzureVnetFlowLogsSecretsConfig> adapterAzureVnetFlowLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureVnetFlowLogsSecretsConfig.class));
+            final TypeAdapter<BackblazeB2SecretsConfig> adapterBackblazeB2SecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BackblazeB2SecretsConfig.class));
+            final TypeAdapter<BedrockInvocationLogsSecretsConfig> adapterBedrockInvocationLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BedrockInvocationLogsSecretsConfig.class));
+            final TypeAdapter<BigqueryCronSecretsConfig> adapterBigqueryCronSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BigqueryCronSecretsConfig.class));
+            final TypeAdapter<BigqueryInputSecretsConfig> adapterBigqueryInputSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BigqueryInputSecretsConfig.class));
+            final TypeAdapter<BitwardenSecretsConfig> adapterBitwardenSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BitwardenSecretsConfig.class));
+            final TypeAdapter<BoxEventsSecretsConfig> adapterBoxEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BoxEventsSecretsConfig.class));
+            final TypeAdapter<BoxUsersSecretsConfig> adapterBoxUsersSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BoxUsersSecretsConfig.class));
+            final TypeAdapter<BrinqaAuditLogsSecretsConfig> adapterBrinqaAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BrinqaAuditLogsSecretsConfig.class));
+            final TypeAdapter<BugsnagOrgEventsSecretsConfig> adapterBugsnagOrgEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BugsnagOrgEventsSecretsConfig.class));
+            final TypeAdapter<BuildkiteAuditLogsSecretsConfig> adapterBuildkiteAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BuildkiteAuditLogsSecretsConfig.class));
+            final TypeAdapter<BuildkiteGraphqlInputSecretsConfig> adapterBuildkiteGraphqlInputSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(BuildkiteGraphqlInputSecretsConfig.class));
+            final TypeAdapter<CaptivateIqAuditLogsSecretsConfig> adapterCaptivateIqAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CaptivateIqAuditLogsSecretsConfig.class));
+            final TypeAdapter<CatoNetworksEventsSecretsConfig> adapterCatoNetworksEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CatoNetworksEventsSecretsConfig.class));
             final TypeAdapter<Object> adapterObject = gson.getDelegateAdapter(this, TypeToken.get(Object.class));
+            final TypeAdapter<CloudAssetInventorySecretsConfig> adapterCloudAssetInventorySecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudAssetInventorySecretsConfig.class));
+            final TypeAdapter<CloudConfigurationFindingsSecretsConfig> adapterCloudConfigurationFindingsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudConfigurationFindingsSecretsConfig.class));
+            final TypeAdapter<CloudLogsSecretsConfig> adapterCloudLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudLogsSecretsConfig.class));
+            final TypeAdapter<CloudResourceInventorySecretsConfig> adapterCloudResourceInventorySecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudResourceInventorySecretsConfig.class));
+            final TypeAdapter<CloudflareAccessLoginEventsSecretsConfig> adapterCloudflareAccessLoginEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareAccessLoginEventsSecretsConfig.class));
+            final TypeAdapter<CloudflareAuditLogsSecretsConfig> adapterCloudflareAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareAuditLogsSecretsConfig.class));
+            final TypeAdapter<CloudflareDdosAttackAnalyticsSecretsConfig> adapterCloudflareDdosAttackAnalyticsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareDdosAttackAnalyticsSecretsConfig.class));
+            final TypeAdapter<CloudflareDnsRecordsSecretsConfig> adapterCloudflareDnsRecordsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareDnsRecordsSecretsConfig.class));
+            final TypeAdapter<CloudflareFirewallEventsSecretsConfig> adapterCloudflareFirewallEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareFirewallEventsSecretsConfig.class));
+            final TypeAdapter<CloudflareHttpRequestsSecretsConfig> adapterCloudflareHttpRequestsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareHttpRequestsSecretsConfig.class));
+            final TypeAdapter<CloudflarePageShieldConnectionsSecretsConfig> adapterCloudflarePageShieldConnectionsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflarePageShieldConnectionsSecretsConfig.class));
+            final TypeAdapter<CloudflareRulesetsSecretsConfig> adapterCloudflareRulesetsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareRulesetsSecretsConfig.class));
+            final TypeAdapter<CloudflareSecurityInsightsSecretsConfig> adapterCloudflareSecurityInsightsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareSecurityInsightsSecretsConfig.class));
+            final TypeAdapter<CloudflareUrlScannerSecretsConfig> adapterCloudflareUrlScannerSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareUrlScannerSecretsConfig.class));
+            final TypeAdapter<CloudflareUsersSecretsConfig> adapterCloudflareUsersSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareUsersSecretsConfig.class));
+            final TypeAdapter<CloudflareZeroTrustAccessRequestsSecretsConfig> adapterCloudflareZeroTrustAccessRequestsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareZeroTrustAccessRequestsSecretsConfig.class));
+            final TypeAdapter<CloudflareZonesSecretsConfig> adapterCloudflareZonesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareZonesSecretsConfig.class));
+            final TypeAdapter<CloudsmithAuditLogsSecretsConfig> adapterCloudsmithAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudsmithAuditLogsSecretsConfig.class));
+            final TypeAdapter<CloudwatchSecretsConfig> adapterCloudwatchSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudwatchSecretsConfig.class));
+            final TypeAdapter<ClumioAuditLogsSecretsConfig> adapterClumioAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(ClumioAuditLogsSecretsConfig.class));
+            final TypeAdapter<ClumioConsolidatedAlertsSecretsConfig> adapterClumioConsolidatedAlertsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(ClumioConsolidatedAlertsSecretsConfig.class));
+            final TypeAdapter<CodaAuditEventsSecretsConfig> adapterCodaAuditEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CodaAuditEventsSecretsConfig.class));
+            final TypeAdapter<CortexXsoarManagementLogsSecretsConfig> adapterCortexXsoarManagementLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CortexXsoarManagementLogsSecretsConfig.class));
+            final TypeAdapter<CrowdstrikeEdrActorsInfoSecretsConfig> adapterCrowdstrikeEdrActorsInfoSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeEdrActorsInfoSecretsConfig.class));
+            final TypeAdapter<CrowdstrikeEdrDeviceDetailsSecretsConfig> adapterCrowdstrikeEdrDeviceDetailsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeEdrDeviceDetailsSecretsConfig.class));
+            final TypeAdapter<CrowdstrikeEdrLoginSessionsSecretsConfig> adapterCrowdstrikeEdrLoginSessionsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeEdrLoginSessionsSecretsConfig.class));
+            final TypeAdapter<CrowdstrikeEdrRolesInfoSecretsConfig> adapterCrowdstrikeEdrRolesInfoSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeEdrRolesInfoSecretsConfig.class));
+            final TypeAdapter<CrowdstrikeEdrUsersInfoSecretsConfig> adapterCrowdstrikeEdrUsersInfoSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeEdrUsersInfoSecretsConfig.class));
+            final TypeAdapter<CrowdstrikeFdrSecretsConfig> adapterCrowdstrikeFdrSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeFdrSecretsConfig.class));
+            final TypeAdapter<CustomerEventDataSecretsConfig> adapterCustomerEventDataSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(CustomerEventDataSecretsConfig.class));
+            final TypeAdapter<DefenderForEndpointAlertsSecretsConfig> adapterDefenderForEndpointAlertsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(DefenderForEndpointAlertsSecretsConfig.class));
+            final TypeAdapter<DefenderXdrSecretsConfig> adapterDefenderXdrSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(DefenderXdrSecretsConfig.class));
+            final TypeAdapter<DefenderforcloudSecretsConfig> adapterDefenderforcloudSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(DefenderforcloudSecretsConfig.class));
+            final TypeAdapter<DevicesSecretsConfig> adapterDevicesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(DevicesSecretsConfig.class));
+            final TypeAdapter<DuoSecurityActivityLogsSecretsConfig> adapterDuoSecurityActivityLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(DuoSecurityActivityLogsSecretsConfig.class));
+            final TypeAdapter<EksAuditLogsSecretsConfig> adapterEksAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(EksAuditLogsSecretsConfig.class));
+            final TypeAdapter<EndorLabsAuditLogsSecretsConfig> adapterEndorLabsAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(EndorLabsAuditLogsSecretsConfig.class));
+            final TypeAdapter<EntraIdSecretsConfig> adapterEntraIdSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(EntraIdSecretsConfig.class));
+            final TypeAdapter<EventSecretsConfig> adapterEventSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(EventSecretsConfig.class));
+            final TypeAdapter<FleetdmActivityLogsSecretsConfig> adapterFleetdmActivityLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(FleetdmActivityLogsSecretsConfig.class));
+            final TypeAdapter<FloqastAuditLogsSecretsConfig> adapterFloqastAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(FloqastAuditLogsSecretsConfig.class));
+            final TypeAdapter<FullScansSecretsConfig> adapterFullScansSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(FullScansSecretsConfig.class));
+            final TypeAdapter<GenesysCloudSecretsConfig> adapterGenesysCloudSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GenesysCloudSecretsConfig.class));
+            final TypeAdapter<GithubAuditLogsSecretsConfig> adapterGithubAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GithubAuditLogsSecretsConfig.class));
+            final TypeAdapter<GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig> adapterGithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig.class));
+            final TypeAdapter<GitlabIssuesSecretsConfig> adapterGitlabIssuesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GitlabIssuesSecretsConfig.class));
+            final TypeAdapter<GkeAuditLogsSecretsConfig> adapterGkeAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GkeAuditLogsSecretsConfig.class));
+            final TypeAdapter<GleanSecretsConfig> adapterGleanSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GleanSecretsConfig.class));
+            final TypeAdapter<GoogleCloudStorageSecretsConfig> adapterGoogleCloudStorageSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GoogleCloudStorageSecretsConfig.class));
+            final TypeAdapter<GooglePubsubSecretsConfig> adapterGooglePubsubSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GooglePubsubSecretsConfig.class));
             final TypeAdapter<GoogleWorkspaceSecretsConfig> adapterGoogleWorkspaceSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GoogleWorkspaceSecretsConfig.class));
+            final TypeAdapter<GreenhouseAuditLogsSecretsConfig> adapterGreenhouseAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(GreenhouseAuditLogsSecretsConfig.class));
+            final TypeAdapter<IndividualAlertsSecretsConfig> adapterIndividualAlertsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(IndividualAlertsSecretsConfig.class));
+            final TypeAdapter<InspectorSecretsConfig> adapterInspectorSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(InspectorSecretsConfig.class));
+            final TypeAdapter<IssuesSecretsConfig> adapterIssuesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(IssuesSecretsConfig.class));
+            final TypeAdapter<JiraSecretsConfig> adapterJiraSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(JiraSecretsConfig.class));
+            final TypeAdapter<JumpcloudEventsSecretsConfig> adapterJumpcloudEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(JumpcloudEventsSecretsConfig.class));
+            final TypeAdapter<KoiAuditLogsSecretsConfig> adapterKoiAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(KoiAuditLogsSecretsConfig.class));
+            final TypeAdapter<KolideAuditLogsSecretsConfig> adapterKolideAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(KolideAuditLogsSecretsConfig.class));
             final TypeAdapter<LogAnalyticsQuerySecretsConfig> adapterLogAnalyticsQuerySecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(LogAnalyticsQuerySecretsConfig.class));
+            final TypeAdapter<LogEventsStreamConfigSecrets> adapterLogEventsStreamConfigSecrets = gson.getDelegateAdapter(this, TypeToken.get(LogEventsStreamConfigSecrets.class));
+            final TypeAdapter<LookerAuditLogsSecretsConfig> adapterLookerAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(LookerAuditLogsSecretsConfig.class));
+            final TypeAdapter<MerakiConfigLogsSecretsConfig> adapterMerakiConfigLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(MerakiConfigLogsSecretsConfig.class));
+            final TypeAdapter<Microsoft365GenericSecretsConfig> adapterMicrosoft365GenericSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(Microsoft365GenericSecretsConfig.class));
+            final TypeAdapter<MicrosoftAzureQueueStorageSecretsConfig> adapterMicrosoftAzureQueueStorageSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(MicrosoftAzureQueueStorageSecretsConfig.class));
             final Type typeInstanceMapStringObject = new TypeToken<Map<String, Object>>(){}.getType();
             final TypeAdapter<Map<String, Object>> adapterMapStringObject = (TypeAdapter<Map<String, Object>>) gson.getDelegateAdapter(this, TypeToken.get(typeInstanceMapStringObject));
+            final TypeAdapter<MongodbSecretsConfig> adapterMongodbSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(MongodbSecretsConfig.class));
+            final TypeAdapter<MulesoftAuditLogsSecretsConfig> adapterMulesoftAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(MulesoftAuditLogsSecretsConfig.class));
+            final TypeAdapter<NetsuiteSuitebillingAuditLogsSecretsConfig> adapterNetsuiteSuitebillingAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(NetsuiteSuitebillingAuditLogsSecretsConfig.class));
+            final TypeAdapter<NightfallConfigSecrets> adapterNightfallConfigSecrets = gson.getDelegateAdapter(this, TypeToken.get(NightfallConfigSecrets.class));
+            final TypeAdapter<ObjectStorageInputSecretsConfig> adapterObjectStorageInputSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(ObjectStorageInputSecretsConfig.class));
+            final TypeAdapter<OktaSecretsConfig> adapterOktaSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(OktaSecretsConfig.class));
+            final TypeAdapter<OneloginEventsSecretsConfig> adapterOneloginEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(OneloginEventsSecretsConfig.class));
+            final TypeAdapter<OpalEventsSecretsConfig> adapterOpalEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(OpalEventsSecretsConfig.class));
+            final TypeAdapter<OpenaiAuditLogsSecretConfig> adapterOpenaiAuditLogsSecretConfig = gson.getDelegateAdapter(this, TypeToken.get(OpenaiAuditLogsSecretConfig.class));
+            final TypeAdapter<OpenctiIndicatorsSecretsConfig> adapterOpenctiIndicatorsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(OpenctiIndicatorsSecretsConfig.class));
+            final TypeAdapter<OperationLogsSecretsConfig> adapterOperationLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(OperationLogsSecretsConfig.class));
+            final TypeAdapter<OracleLoginEventsSecretConfig> adapterOracleLoginEventsSecretConfig = gson.getDelegateAdapter(this, TypeToken.get(OracleLoginEventsSecretConfig.class));
+            final TypeAdapter<OrgAuditLogsSecretsConfig> adapterOrgAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(OrgAuditLogsSecretsConfig.class));
+            final TypeAdapter<OwnbackupAccountEventsSecretsConfig> adapterOwnbackupAccountEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(OwnbackupAccountEventsSecretsConfig.class));
+            final TypeAdapter<PagerdutyAuditRecordsSecretsConfig> adapterPagerdutyAuditRecordsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(PagerdutyAuditRecordsSecretsConfig.class));
+            final TypeAdapter<PaloAltoCloudsecuritySecretsConfig> adapterPaloAltoCloudsecuritySecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(PaloAltoCloudsecuritySecretsConfig.class));
+            final TypeAdapter<PaloAltoDataSecurityAlertsSecretsConfig> adapterPaloAltoDataSecurityAlertsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(PaloAltoDataSecurityAlertsSecretsConfig.class));
+            final TypeAdapter<PasswordSecretsConfig> adapterPasswordSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(PasswordSecretsConfig.class));
+            final TypeAdapter<PersonaSecretConfig> adapterPersonaSecretConfig = gson.getDelegateAdapter(this, TypeToken.get(PersonaSecretConfig.class));
+            final TypeAdapter<PolymerSecretsConfig> adapterPolymerSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(PolymerSecretsConfig.class));
+            final TypeAdapter<PostmanAuditLogsSecretsConfig> adapterPostmanAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(PostmanAuditLogsSecretsConfig.class));
+            final TypeAdapter<ProwlerComplianceOverviewSecretsConfig> adapterProwlerComplianceOverviewSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(ProwlerComplianceOverviewSecretsConfig.class));
+            final TypeAdapter<ProwlerFindingsSecretsConfig> adapterProwlerFindingsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(ProwlerFindingsSecretsConfig.class));
+            final TypeAdapter<PubsubSecretsConfig> adapterPubsubSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(PubsubSecretsConfig.class));
+            final TypeAdapter<Rapid7SecretsConfig> adapterRapid7SecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(Rapid7SecretsConfig.class));
+            final TypeAdapter<RdsAuditLogsSecretsConfig> adapterRdsAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(RdsAuditLogsSecretsConfig.class));
+            final TypeAdapter<RootlyAuditLogsSecretsConfig> adapterRootlyAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(RootlyAuditLogsSecretsConfig.class));
+            final TypeAdapter<SalesforceSearchEventsSecretsConfig> adapterSalesforceSearchEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SalesforceSearchEventsSecretsConfig.class));
+            final TypeAdapter<SalesforceUsersSecretsConfig> adapterSalesforceUsersSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SalesforceUsersSecretsConfig.class));
+            final TypeAdapter<SemgrepCodeFindingsSecretsConfig> adapterSemgrepCodeFindingsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SemgrepCodeFindingsSecretsConfig.class));
+            final TypeAdapter<SemgrepDeploymentsSecretsConfig> adapterSemgrepDeploymentsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SemgrepDeploymentsSecretsConfig.class));
+            final TypeAdapter<SemgrepProjectDetailsSecretsConfig> adapterSemgrepProjectDetailsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SemgrepProjectDetailsSecretsConfig.class));
+            final TypeAdapter<SemgrepProjectsSecretsConfig> adapterSemgrepProjectsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SemgrepProjectsSecretsConfig.class));
+            final TypeAdapter<SemgrepSupplyChainFindingsSecretsConfig> adapterSemgrepSupplyChainFindingsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SemgrepSupplyChainFindingsSecretsConfig.class));
+            final TypeAdapter<SentryOrgAuditLogsSecretsConfig> adapterSentryOrgAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SentryOrgAuditLogsSecretsConfig.class));
+            final TypeAdapter<ServicenowSecretsConfig> adapterServicenowSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(ServicenowSecretsConfig.class));
+            final TypeAdapter<SlackEnterpriseAuditLogsSecretsConfig> adapterSlackEnterpriseAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SlackEnterpriseAuditLogsSecretsConfig.class));
+            final TypeAdapter<SlackUsersSecretsConfig> adapterSlackUsersSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SlackUsersSecretsConfig.class));
+            final TypeAdapter<SlackgroupsSecretsConfig> adapterSlackgroupsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SlackgroupsSecretsConfig.class));
+            final TypeAdapter<SnowflakeSecretsConfig> adapterSnowflakeSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnowflakeSecretsConfig.class));
+            final TypeAdapter<SnowflakeAuthenticationLogsSecretsConfig> adapterSnowflakeAuthenticationLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnowflakeAuthenticationLogsSecretsConfig.class));
+            final TypeAdapter<SnowflakeInputSecretsConfig> adapterSnowflakeInputSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnowflakeInputSecretsConfig.class));
+            final TypeAdapter<SnykIssuesSecretsConfig> adapterSnykIssuesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnykIssuesSecretsConfig.class));
+            final TypeAdapter<SnykOrganizationsSecretsConfig> adapterSnykOrganizationsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnykOrganizationsSecretsConfig.class));
+            final TypeAdapter<SnykProjectsSecretsConfig> adapterSnykProjectsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnykProjectsSecretsConfig.class));
+            final TypeAdapter<SnykTargetsSecretsConfig> adapterSnykTargetsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnykTargetsSecretsConfig.class));
+            final TypeAdapter<SplunkEnterpriseNotableEventsSecretsConfig> adapterSplunkEnterpriseNotableEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SplunkEnterpriseNotableEventsSecretsConfig.class));
+            final TypeAdapter<SplunkEnterpriseSearchResultsSecretsConfig> adapterSplunkEnterpriseSearchResultsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SplunkEnterpriseSearchResultsSecretsConfig.class));
+            final TypeAdapter<SplunkObservabilityIncidentsSecretsConfig> adapterSplunkObservabilityIncidentsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SplunkObservabilityIncidentsSecretsConfig.class));
+            final TypeAdapter<SplunkSoarSecretsConfig> adapterSplunkSoarSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(SplunkSoarSecretsConfig.class));
+            final TypeAdapter<TailscaleAuditLogsSecretsConfig> adapterTailscaleAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TailscaleAuditLogsSecretsConfig.class));
+            final TypeAdapter<TailscaleNetworkFlowLogsSecretsConfig> adapterTailscaleNetworkFlowLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TailscaleNetworkFlowLogsSecretsConfig.class));
+            final TypeAdapter<TailscaleUsersSecretsConfig> adapterTailscaleUsersSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TailscaleUsersSecretsConfig.class));
+            final TypeAdapter<TaniumSecretsConfig> adapterTaniumSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TaniumSecretsConfig.class));
+            final TypeAdapter<TaniumGraphqlInputSecretsConfig> adapterTaniumGraphqlInputSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TaniumGraphqlInputSecretsConfig.class));
+            final TypeAdapter<TeamAccessLogsSecretsConfig> adapterTeamAccessLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TeamAccessLogsSecretsConfig.class));
+            final TypeAdapter<TeamIntegrationLogsSecretsConfig> adapterTeamIntegrationLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TeamIntegrationLogsSecretsConfig.class));
+            final TypeAdapter<TelephonyLogsSecretsConfig> adapterTelephonyLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TelephonyLogsSecretsConfig.class));
+            final TypeAdapter<TeleportSecretConfig> adapterTeleportSecretConfig = gson.getDelegateAdapter(this, TypeToken.get(TeleportSecretConfig.class));
+            final TypeAdapter<TenableAssetsSecretsConfig> adapterTenableAssetsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TenableAssetsSecretsConfig.class));
+            final TypeAdapter<TenableAssetsCronSecretsConfig> adapterTenableAssetsCronSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TenableAssetsCronSecretsConfig.class));
+            final TypeAdapter<TenableVulnerabilitiesSecretsConfig> adapterTenableVulnerabilitiesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TenableVulnerabilitiesSecretsConfig.class));
+            final TypeAdapter<TenableVulnerabilitiesCronSecretsConfig> adapterTenableVulnerabilitiesCronSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TenableVulnerabilitiesCronSecretsConfig.class));
+            final TypeAdapter<TinesAuditLogsSecretsConfig> adapterTinesAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TinesAuditLogsSecretsConfig.class));
             final TypeAdapter<TinesEventsLogsSecretsConfig> adapterTinesEventsLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TinesEventsLogsSecretsConfig.class));
+            final TypeAdapter<TwilioEventsSecretsConfig> adapterTwilioEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TwilioEventsSecretsConfig.class));
+            final TypeAdapter<TwilioSendgridEmailActivitySecretsConfig> adapterTwilioSendgridEmailActivitySecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TwilioSendgridEmailActivitySecretsConfig.class));
+            final TypeAdapter<TwilioSendgridEventWebhookSecretsConfig> adapterTwilioSendgridEventWebhookSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(TwilioSendgridEventWebhookSecretsConfig.class));
+            final TypeAdapter<UniversalSecretsConfig> adapterUniversalSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(UniversalSecretsConfig.class));
+            final TypeAdapter<UsersSecretsConfig> adapterUsersSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(UsersSecretsConfig.class));
+            final TypeAdapter<VeracodeApplicationsSecretsConfig> adapterVeracodeApplicationsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(VeracodeApplicationsSecretsConfig.class));
+            final TypeAdapter<VercelUserEventsSecretsConfig> adapterVercelUserEventsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(VercelUserEventsSecretsConfig.class));
+            final TypeAdapter<VoltioAuditLogsSecretsConfig> adapterVoltioAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(VoltioAuditLogsSecretsConfig.class));
+            final TypeAdapter<VulnerabilitiesSecretsConfig> adapterVulnerabilitiesSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(VulnerabilitiesSecretsConfig.class));
+            final TypeAdapter<VulnerabilitiesCronSecretsConfig> adapterVulnerabilitiesCronSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(VulnerabilitiesCronSecretsConfig.class));
+            final TypeAdapter<VulnerabilityFindingsSecretsConfig> adapterVulnerabilityFindingsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(VulnerabilityFindingsSecretsConfig.class));
+            final TypeAdapter<WellsfargoSecretsConfig> adapterWellsfargoSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(WellsfargoSecretsConfig.class));
+            final TypeAdapter<WizAuditLogsSecretsConfig> adapterWizAuditLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(WizAuditLogsSecretsConfig.class));
+            final TypeAdapter<WorkatoSecretsConfig> adapterWorkatoSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(WorkatoSecretsConfig.class));
+            final TypeAdapter<WorkivaActivityLogsSecretsConfig> adapterWorkivaActivityLogsSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(WorkivaActivityLogsSecretsConfig.class));
+            final TypeAdapter<ZoomSecretsConfig> adapterZoomSecretsConfig = gson.getDelegateAdapter(this, TypeToken.get(ZoomSecretsConfig.class));
 
             return (TypeAdapter<T>) new TypeAdapter<SecretProcessesorInputConfigSecrets>() {
                 @Override
@@ -93,9 +453,153 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         return;
                     }
 
+                    // check if the actual instance is of the type `AikidoActivityLogSecretsConfig`
+                    if (value.getActualInstance() instanceof AikidoActivityLogSecretsConfig) {
+                        JsonElement element = adapterAikidoActivityLogSecretsConfig.toJsonTree((AikidoActivityLogSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AikidoIssuesSecretsConfig`
+                    if (value.getActualInstance() instanceof AikidoIssuesSecretsConfig) {
+                        JsonElement element = adapterAikidoIssuesSecretsConfig.toJsonTree((AikidoIssuesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AikidoOauthActivityLogSecretsConfig`
+                    if (value.getActualInstance() instanceof AikidoOauthActivityLogSecretsConfig) {
+                        JsonElement element = adapterAikidoOauthActivityLogSecretsConfig.toJsonTree((AikidoOauthActivityLogSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AikidoOauthIssuesSecretsConfig`
+                    if (value.getActualInstance() instanceof AikidoOauthIssuesSecretsConfig) {
+                        JsonElement element = adapterAikidoOauthIssuesSecretsConfig.toJsonTree((AikidoOauthIssuesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AivenServiceLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof AivenServiceLogsSecretsConfig) {
+                        JsonElement element = adapterAivenServiceLogsSecretsConfig.toJsonTree((AivenServiceLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AlienvaultOtxCredentials`
+                    if (value.getActualInstance() instanceof AlienvaultOtxCredentials) {
+                        JsonElement element = adapterAlienvaultOtxCredentials.toJsonTree((AlienvaultOtxCredentials)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AlienvaultOtxIndicatorsSecretsConfig`
+                    if (value.getActualInstance() instanceof AlienvaultOtxIndicatorsSecretsConfig) {
+                        JsonElement element = adapterAlienvaultOtxIndicatorsSecretsConfig.toJsonTree((AlienvaultOtxIndicatorsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicChatMessagesSecretsConfig`
+                    if (value.getActualInstance() instanceof AnthropicChatMessagesSecretsConfig) {
+                        JsonElement element = adapterAnthropicChatMessagesSecretsConfig.toJsonTree((AnthropicChatMessagesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicComplianceActivitiesSecretsConfig`
+                    if (value.getActualInstance() instanceof AnthropicComplianceActivitiesSecretsConfig) {
+                        JsonElement element = adapterAnthropicComplianceActivitiesSecretsConfig.toJsonTree((AnthropicComplianceActivitiesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicGroupsSecretsConfig`
+                    if (value.getActualInstance() instanceof AnthropicGroupsSecretsConfig) {
+                        JsonElement element = adapterAnthropicGroupsSecretsConfig.toJsonTree((AnthropicGroupsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicOrganizationsSecretsConfig`
+                    if (value.getActualInstance() instanceof AnthropicOrganizationsSecretsConfig) {
+                        JsonElement element = adapterAnthropicOrganizationsSecretsConfig.toJsonTree((AnthropicOrganizationsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicProjectsSecretsConfig`
+                    if (value.getActualInstance() instanceof AnthropicProjectsSecretsConfig) {
+                        JsonElement element = adapterAnthropicProjectsSecretsConfig.toJsonTree((AnthropicProjectsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicRolesSecretsConfig`
+                    if (value.getActualInstance() instanceof AnthropicRolesSecretsConfig) {
+                        JsonElement element = adapterAnthropicRolesSecretsConfig.toJsonTree((AnthropicRolesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicUsersSecretsConfig`
+                    if (value.getActualInstance() instanceof AnthropicUsersSecretsConfig) {
+                        JsonElement element = adapterAnthropicUsersSecretsConfig.toJsonTree((AnthropicUsersSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AppleBusinessAuditEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof AppleBusinessAuditEventsSecretsConfig) {
+                        JsonElement element = adapterAppleBusinessAuditEventsSecretsConfig.toJsonTree((AppleBusinessAuditEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ArizeAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof ArizeAuditLogsSecretsConfig) {
+                        JsonElement element = adapterArizeAuditLogsSecretsConfig.toJsonTree((ArizeAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AtlassianSecretsConfig`
+                    if (value.getActualInstance() instanceof AtlassianSecretsConfig) {
+                        JsonElement element = adapterAtlassianSecretsConfig.toJsonTree((AtlassianSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `Auth0ConfigSecrets`
+                    if (value.getActualInstance() instanceof Auth0ConfigSecrets) {
+                        JsonElement element = adapterAuth0ConfigSecrets.toJsonTree((Auth0ConfigSecrets)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AuthLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof AuthLogsSecretsConfig) {
+                        JsonElement element = adapterAuthLogsSecretsConfig.toJsonTree((AuthLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwsGuarddutySecretsConfig`
+                    if (value.getActualInstance() instanceof AwsGuarddutySecretsConfig) {
+                        JsonElement element = adapterAwsGuarddutySecretsConfig.toJsonTree((AwsGuarddutySecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwssecurityhubSecretsConfig`
+                    if (value.getActualInstance() instanceof AwssecurityhubSecretsConfig) {
+                        JsonElement element = adapterAwssecurityhubSecretsConfig.toJsonTree((AwssecurityhubSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AzureActivityLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof AzureActivityLogsSecretsConfig) {
+                        JsonElement element = adapterAzureActivityLogsSecretsConfig.toJsonTree((AzureActivityLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `AzureBlobStorageSecretsConfig`
                     if (value.getActualInstance() instanceof AzureBlobStorageSecretsConfig) {
                         JsonElement element = adapterAzureBlobStorageSecretsConfig.toJsonTree((AzureBlobStorageSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AzureEventHubsSecretsConfig`
+                    if (value.getActualInstance() instanceof AzureEventHubsSecretsConfig) {
+                        JsonElement element = adapterAzureEventHubsSecretsConfig.toJsonTree((AzureEventHubsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AzureVirtualMachineSettingsSecret`
+                    if (value.getActualInstance() instanceof AzureVirtualMachineSettingsSecret) {
+                        JsonElement element = adapterAzureVirtualMachineSettingsSecret.toJsonTree((AzureVirtualMachineSettingsSecret)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -105,15 +609,441 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
+                    // check if the actual instance is of the type `BackblazeB2SecretsConfig`
+                    if (value.getActualInstance() instanceof BackblazeB2SecretsConfig) {
+                        JsonElement element = adapterBackblazeB2SecretsConfig.toJsonTree((BackblazeB2SecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BedrockInvocationLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof BedrockInvocationLogsSecretsConfig) {
+                        JsonElement element = adapterBedrockInvocationLogsSecretsConfig.toJsonTree((BedrockInvocationLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BigqueryCronSecretsConfig`
+                    if (value.getActualInstance() instanceof BigqueryCronSecretsConfig) {
+                        JsonElement element = adapterBigqueryCronSecretsConfig.toJsonTree((BigqueryCronSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BigqueryInputSecretsConfig`
+                    if (value.getActualInstance() instanceof BigqueryInputSecretsConfig) {
+                        JsonElement element = adapterBigqueryInputSecretsConfig.toJsonTree((BigqueryInputSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BitwardenSecretsConfig`
+                    if (value.getActualInstance() instanceof BitwardenSecretsConfig) {
+                        JsonElement element = adapterBitwardenSecretsConfig.toJsonTree((BitwardenSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BoxEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof BoxEventsSecretsConfig) {
+                        JsonElement element = adapterBoxEventsSecretsConfig.toJsonTree((BoxEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BoxUsersSecretsConfig`
+                    if (value.getActualInstance() instanceof BoxUsersSecretsConfig) {
+                        JsonElement element = adapterBoxUsersSecretsConfig.toJsonTree((BoxUsersSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BrinqaAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof BrinqaAuditLogsSecretsConfig) {
+                        JsonElement element = adapterBrinqaAuditLogsSecretsConfig.toJsonTree((BrinqaAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BugsnagOrgEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof BugsnagOrgEventsSecretsConfig) {
+                        JsonElement element = adapterBugsnagOrgEventsSecretsConfig.toJsonTree((BugsnagOrgEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BuildkiteAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof BuildkiteAuditLogsSecretsConfig) {
+                        JsonElement element = adapterBuildkiteAuditLogsSecretsConfig.toJsonTree((BuildkiteAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BuildkiteGraphqlInputSecretsConfig`
+                    if (value.getActualInstance() instanceof BuildkiteGraphqlInputSecretsConfig) {
+                        JsonElement element = adapterBuildkiteGraphqlInputSecretsConfig.toJsonTree((BuildkiteGraphqlInputSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CaptivateIqAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof CaptivateIqAuditLogsSecretsConfig) {
+                        JsonElement element = adapterCaptivateIqAuditLogsSecretsConfig.toJsonTree((CaptivateIqAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CatoNetworksEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof CatoNetworksEventsSecretsConfig) {
+                        JsonElement element = adapterCatoNetworksEventsSecretsConfig.toJsonTree((CatoNetworksEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `Object`
                     if (value.getActualInstance() instanceof Object) {
                         JsonPrimitive primitive = adapterObject.toJsonTree((Object)value.getActualInstance()).getAsJsonPrimitive();
                         elementAdapter.write(out, primitive);
                         return;
                     }
+                    // check if the actual instance is of the type `CloudAssetInventorySecretsConfig`
+                    if (value.getActualInstance() instanceof CloudAssetInventorySecretsConfig) {
+                        JsonElement element = adapterCloudAssetInventorySecretsConfig.toJsonTree((CloudAssetInventorySecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudConfigurationFindingsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudConfigurationFindingsSecretsConfig) {
+                        JsonElement element = adapterCloudConfigurationFindingsSecretsConfig.toJsonTree((CloudConfigurationFindingsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudLogsSecretsConfig) {
+                        JsonElement element = adapterCloudLogsSecretsConfig.toJsonTree((CloudLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudResourceInventorySecretsConfig`
+                    if (value.getActualInstance() instanceof CloudResourceInventorySecretsConfig) {
+                        JsonElement element = adapterCloudResourceInventorySecretsConfig.toJsonTree((CloudResourceInventorySecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareAccessLoginEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareAccessLoginEventsSecretsConfig) {
+                        JsonElement element = adapterCloudflareAccessLoginEventsSecretsConfig.toJsonTree((CloudflareAccessLoginEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareAuditLogsSecretsConfig) {
+                        JsonElement element = adapterCloudflareAuditLogsSecretsConfig.toJsonTree((CloudflareAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareDdosAttackAnalyticsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareDdosAttackAnalyticsSecretsConfig) {
+                        JsonElement element = adapterCloudflareDdosAttackAnalyticsSecretsConfig.toJsonTree((CloudflareDdosAttackAnalyticsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareDnsRecordsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareDnsRecordsSecretsConfig) {
+                        JsonElement element = adapterCloudflareDnsRecordsSecretsConfig.toJsonTree((CloudflareDnsRecordsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareFirewallEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareFirewallEventsSecretsConfig) {
+                        JsonElement element = adapterCloudflareFirewallEventsSecretsConfig.toJsonTree((CloudflareFirewallEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareHttpRequestsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareHttpRequestsSecretsConfig) {
+                        JsonElement element = adapterCloudflareHttpRequestsSecretsConfig.toJsonTree((CloudflareHttpRequestsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflarePageShieldConnectionsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflarePageShieldConnectionsSecretsConfig) {
+                        JsonElement element = adapterCloudflarePageShieldConnectionsSecretsConfig.toJsonTree((CloudflarePageShieldConnectionsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareRulesetsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareRulesetsSecretsConfig) {
+                        JsonElement element = adapterCloudflareRulesetsSecretsConfig.toJsonTree((CloudflareRulesetsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareSecurityInsightsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareSecurityInsightsSecretsConfig) {
+                        JsonElement element = adapterCloudflareSecurityInsightsSecretsConfig.toJsonTree((CloudflareSecurityInsightsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareUrlScannerSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareUrlScannerSecretsConfig) {
+                        JsonElement element = adapterCloudflareUrlScannerSecretsConfig.toJsonTree((CloudflareUrlScannerSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareUsersSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareUsersSecretsConfig) {
+                        JsonElement element = adapterCloudflareUsersSecretsConfig.toJsonTree((CloudflareUsersSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareZeroTrustAccessRequestsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareZeroTrustAccessRequestsSecretsConfig) {
+                        JsonElement element = adapterCloudflareZeroTrustAccessRequestsSecretsConfig.toJsonTree((CloudflareZeroTrustAccessRequestsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareZonesSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudflareZonesSecretsConfig) {
+                        JsonElement element = adapterCloudflareZonesSecretsConfig.toJsonTree((CloudflareZonesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudsmithAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudsmithAuditLogsSecretsConfig) {
+                        JsonElement element = adapterCloudsmithAuditLogsSecretsConfig.toJsonTree((CloudsmithAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudwatchSecretsConfig`
+                    if (value.getActualInstance() instanceof CloudwatchSecretsConfig) {
+                        JsonElement element = adapterCloudwatchSecretsConfig.toJsonTree((CloudwatchSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ClumioAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof ClumioAuditLogsSecretsConfig) {
+                        JsonElement element = adapterClumioAuditLogsSecretsConfig.toJsonTree((ClumioAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ClumioConsolidatedAlertsSecretsConfig`
+                    if (value.getActualInstance() instanceof ClumioConsolidatedAlertsSecretsConfig) {
+                        JsonElement element = adapterClumioConsolidatedAlertsSecretsConfig.toJsonTree((ClumioConsolidatedAlertsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CodaAuditEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof CodaAuditEventsSecretsConfig) {
+                        JsonElement element = adapterCodaAuditEventsSecretsConfig.toJsonTree((CodaAuditEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CortexXsoarManagementLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof CortexXsoarManagementLogsSecretsConfig) {
+                        JsonElement element = adapterCortexXsoarManagementLogsSecretsConfig.toJsonTree((CortexXsoarManagementLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeEdrActorsInfoSecretsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeEdrActorsInfoSecretsConfig) {
+                        JsonElement element = adapterCrowdstrikeEdrActorsInfoSecretsConfig.toJsonTree((CrowdstrikeEdrActorsInfoSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeEdrDeviceDetailsSecretsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeEdrDeviceDetailsSecretsConfig) {
+                        JsonElement element = adapterCrowdstrikeEdrDeviceDetailsSecretsConfig.toJsonTree((CrowdstrikeEdrDeviceDetailsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeEdrLoginSessionsSecretsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeEdrLoginSessionsSecretsConfig) {
+                        JsonElement element = adapterCrowdstrikeEdrLoginSessionsSecretsConfig.toJsonTree((CrowdstrikeEdrLoginSessionsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeEdrRolesInfoSecretsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeEdrRolesInfoSecretsConfig) {
+                        JsonElement element = adapterCrowdstrikeEdrRolesInfoSecretsConfig.toJsonTree((CrowdstrikeEdrRolesInfoSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeEdrUsersInfoSecretsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeEdrUsersInfoSecretsConfig) {
+                        JsonElement element = adapterCrowdstrikeEdrUsersInfoSecretsConfig.toJsonTree((CrowdstrikeEdrUsersInfoSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeFdrSecretsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeFdrSecretsConfig) {
+                        JsonElement element = adapterCrowdstrikeFdrSecretsConfig.toJsonTree((CrowdstrikeFdrSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CustomerEventDataSecretsConfig`
+                    if (value.getActualInstance() instanceof CustomerEventDataSecretsConfig) {
+                        JsonElement element = adapterCustomerEventDataSecretsConfig.toJsonTree((CustomerEventDataSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DefenderForEndpointAlertsSecretsConfig`
+                    if (value.getActualInstance() instanceof DefenderForEndpointAlertsSecretsConfig) {
+                        JsonElement element = adapterDefenderForEndpointAlertsSecretsConfig.toJsonTree((DefenderForEndpointAlertsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DefenderXdrSecretsConfig`
+                    if (value.getActualInstance() instanceof DefenderXdrSecretsConfig) {
+                        JsonElement element = adapterDefenderXdrSecretsConfig.toJsonTree((DefenderXdrSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DefenderforcloudSecretsConfig`
+                    if (value.getActualInstance() instanceof DefenderforcloudSecretsConfig) {
+                        JsonElement element = adapterDefenderforcloudSecretsConfig.toJsonTree((DefenderforcloudSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DevicesSecretsConfig`
+                    if (value.getActualInstance() instanceof DevicesSecretsConfig) {
+                        JsonElement element = adapterDevicesSecretsConfig.toJsonTree((DevicesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DuoSecurityActivityLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof DuoSecurityActivityLogsSecretsConfig) {
+                        JsonElement element = adapterDuoSecurityActivityLogsSecretsConfig.toJsonTree((DuoSecurityActivityLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EksAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof EksAuditLogsSecretsConfig) {
+                        JsonElement element = adapterEksAuditLogsSecretsConfig.toJsonTree((EksAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EndorLabsAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof EndorLabsAuditLogsSecretsConfig) {
+                        JsonElement element = adapterEndorLabsAuditLogsSecretsConfig.toJsonTree((EndorLabsAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EntraIdSecretsConfig`
+                    if (value.getActualInstance() instanceof EntraIdSecretsConfig) {
+                        JsonElement element = adapterEntraIdSecretsConfig.toJsonTree((EntraIdSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EventSecretsConfig`
+                    if (value.getActualInstance() instanceof EventSecretsConfig) {
+                        JsonElement element = adapterEventSecretsConfig.toJsonTree((EventSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FleetdmActivityLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof FleetdmActivityLogsSecretsConfig) {
+                        JsonElement element = adapterFleetdmActivityLogsSecretsConfig.toJsonTree((FleetdmActivityLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FloqastAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof FloqastAuditLogsSecretsConfig) {
+                        JsonElement element = adapterFloqastAuditLogsSecretsConfig.toJsonTree((FloqastAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FullScansSecretsConfig`
+                    if (value.getActualInstance() instanceof FullScansSecretsConfig) {
+                        JsonElement element = adapterFullScansSecretsConfig.toJsonTree((FullScansSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GenesysCloudSecretsConfig`
+                    if (value.getActualInstance() instanceof GenesysCloudSecretsConfig) {
+                        JsonElement element = adapterGenesysCloudSecretsConfig.toJsonTree((GenesysCloudSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GithubAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof GithubAuditLogsSecretsConfig) {
+                        JsonElement element = adapterGithubAuditLogsSecretsConfig.toJsonTree((GithubAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig`
+                    if (value.getActualInstance() instanceof GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig) {
+                        JsonElement element = adapterGithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig.toJsonTree((GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GitlabIssuesSecretsConfig`
+                    if (value.getActualInstance() instanceof GitlabIssuesSecretsConfig) {
+                        JsonElement element = adapterGitlabIssuesSecretsConfig.toJsonTree((GitlabIssuesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GkeAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof GkeAuditLogsSecretsConfig) {
+                        JsonElement element = adapterGkeAuditLogsSecretsConfig.toJsonTree((GkeAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GleanSecretsConfig`
+                    if (value.getActualInstance() instanceof GleanSecretsConfig) {
+                        JsonElement element = adapterGleanSecretsConfig.toJsonTree((GleanSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GoogleCloudStorageSecretsConfig`
+                    if (value.getActualInstance() instanceof GoogleCloudStorageSecretsConfig) {
+                        JsonElement element = adapterGoogleCloudStorageSecretsConfig.toJsonTree((GoogleCloudStorageSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GooglePubsubSecretsConfig`
+                    if (value.getActualInstance() instanceof GooglePubsubSecretsConfig) {
+                        JsonElement element = adapterGooglePubsubSecretsConfig.toJsonTree((GooglePubsubSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `GoogleWorkspaceSecretsConfig`
                     if (value.getActualInstance() instanceof GoogleWorkspaceSecretsConfig) {
                         JsonElement element = adapterGoogleWorkspaceSecretsConfig.toJsonTree((GoogleWorkspaceSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GreenhouseAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof GreenhouseAuditLogsSecretsConfig) {
+                        JsonElement element = adapterGreenhouseAuditLogsSecretsConfig.toJsonTree((GreenhouseAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IndividualAlertsSecretsConfig`
+                    if (value.getActualInstance() instanceof IndividualAlertsSecretsConfig) {
+                        JsonElement element = adapterIndividualAlertsSecretsConfig.toJsonTree((IndividualAlertsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `InspectorSecretsConfig`
+                    if (value.getActualInstance() instanceof InspectorSecretsConfig) {
+                        JsonElement element = adapterInspectorSecretsConfig.toJsonTree((InspectorSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IssuesSecretsConfig`
+                    if (value.getActualInstance() instanceof IssuesSecretsConfig) {
+                        JsonElement element = adapterIssuesSecretsConfig.toJsonTree((IssuesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `JiraSecretsConfig`
+                    if (value.getActualInstance() instanceof JiraSecretsConfig) {
+                        JsonElement element = adapterJiraSecretsConfig.toJsonTree((JiraSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `JumpcloudEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof JumpcloudEventsSecretsConfig) {
+                        JsonElement element = adapterJumpcloudEventsSecretsConfig.toJsonTree((JumpcloudEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `KoiAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof KoiAuditLogsSecretsConfig) {
+                        JsonElement element = adapterKoiAuditLogsSecretsConfig.toJsonTree((KoiAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `KolideAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof KolideAuditLogsSecretsConfig) {
+                        JsonElement element = adapterKolideAuditLogsSecretsConfig.toJsonTree((KolideAuditLogsSecretsConfig)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -123,10 +1053,424 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
+                    // check if the actual instance is of the type `LogEventsStreamConfigSecrets`
+                    if (value.getActualInstance() instanceof LogEventsStreamConfigSecrets) {
+                        JsonElement element = adapterLogEventsStreamConfigSecrets.toJsonTree((LogEventsStreamConfigSecrets)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `LookerAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof LookerAuditLogsSecretsConfig) {
+                        JsonElement element = adapterLookerAuditLogsSecretsConfig.toJsonTree((LookerAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MerakiConfigLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof MerakiConfigLogsSecretsConfig) {
+                        JsonElement element = adapterMerakiConfigLogsSecretsConfig.toJsonTree((MerakiConfigLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `Microsoft365GenericSecretsConfig`
+                    if (value.getActualInstance() instanceof Microsoft365GenericSecretsConfig) {
+                        JsonElement element = adapterMicrosoft365GenericSecretsConfig.toJsonTree((Microsoft365GenericSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MicrosoftAzureQueueStorageSecretsConfig`
+                    if (value.getActualInstance() instanceof MicrosoftAzureQueueStorageSecretsConfig) {
+                        JsonElement element = adapterMicrosoftAzureQueueStorageSecretsConfig.toJsonTree((MicrosoftAzureQueueStorageSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `Map<String, Object>`
                     if (value.getActualInstance() instanceof Map<?, ?>) {
                         JsonObject object = adapterMapStringObject.toJsonTree((Map<String, Object>)value.getActualInstance()).getAsJsonObject();
                         elementAdapter.write(out, object);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MongodbSecretsConfig`
+                    if (value.getActualInstance() instanceof MongodbSecretsConfig) {
+                        JsonElement element = adapterMongodbSecretsConfig.toJsonTree((MongodbSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MulesoftAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof MulesoftAuditLogsSecretsConfig) {
+                        JsonElement element = adapterMulesoftAuditLogsSecretsConfig.toJsonTree((MulesoftAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `NetsuiteSuitebillingAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof NetsuiteSuitebillingAuditLogsSecretsConfig) {
+                        JsonElement element = adapterNetsuiteSuitebillingAuditLogsSecretsConfig.toJsonTree((NetsuiteSuitebillingAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `NightfallConfigSecrets`
+                    if (value.getActualInstance() instanceof NightfallConfigSecrets) {
+                        JsonElement element = adapterNightfallConfigSecrets.toJsonTree((NightfallConfigSecrets)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ObjectStorageInputSecretsConfig`
+                    if (value.getActualInstance() instanceof ObjectStorageInputSecretsConfig) {
+                        JsonElement element = adapterObjectStorageInputSecretsConfig.toJsonTree((ObjectStorageInputSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OktaSecretsConfig`
+                    if (value.getActualInstance() instanceof OktaSecretsConfig) {
+                        JsonElement element = adapterOktaSecretsConfig.toJsonTree((OktaSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OneloginEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof OneloginEventsSecretsConfig) {
+                        JsonElement element = adapterOneloginEventsSecretsConfig.toJsonTree((OneloginEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OpalEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof OpalEventsSecretsConfig) {
+                        JsonElement element = adapterOpalEventsSecretsConfig.toJsonTree((OpalEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OpenaiAuditLogsSecretConfig`
+                    if (value.getActualInstance() instanceof OpenaiAuditLogsSecretConfig) {
+                        JsonElement element = adapterOpenaiAuditLogsSecretConfig.toJsonTree((OpenaiAuditLogsSecretConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OpenctiIndicatorsSecretsConfig`
+                    if (value.getActualInstance() instanceof OpenctiIndicatorsSecretsConfig) {
+                        JsonElement element = adapterOpenctiIndicatorsSecretsConfig.toJsonTree((OpenctiIndicatorsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OperationLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof OperationLogsSecretsConfig) {
+                        JsonElement element = adapterOperationLogsSecretsConfig.toJsonTree((OperationLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OracleLoginEventsSecretConfig`
+                    if (value.getActualInstance() instanceof OracleLoginEventsSecretConfig) {
+                        JsonElement element = adapterOracleLoginEventsSecretConfig.toJsonTree((OracleLoginEventsSecretConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OrgAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof OrgAuditLogsSecretsConfig) {
+                        JsonElement element = adapterOrgAuditLogsSecretsConfig.toJsonTree((OrgAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OwnbackupAccountEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof OwnbackupAccountEventsSecretsConfig) {
+                        JsonElement element = adapterOwnbackupAccountEventsSecretsConfig.toJsonTree((OwnbackupAccountEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PagerdutyAuditRecordsSecretsConfig`
+                    if (value.getActualInstance() instanceof PagerdutyAuditRecordsSecretsConfig) {
+                        JsonElement element = adapterPagerdutyAuditRecordsSecretsConfig.toJsonTree((PagerdutyAuditRecordsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PaloAltoCloudsecuritySecretsConfig`
+                    if (value.getActualInstance() instanceof PaloAltoCloudsecuritySecretsConfig) {
+                        JsonElement element = adapterPaloAltoCloudsecuritySecretsConfig.toJsonTree((PaloAltoCloudsecuritySecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PaloAltoDataSecurityAlertsSecretsConfig`
+                    if (value.getActualInstance() instanceof PaloAltoDataSecurityAlertsSecretsConfig) {
+                        JsonElement element = adapterPaloAltoDataSecurityAlertsSecretsConfig.toJsonTree((PaloAltoDataSecurityAlertsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PasswordSecretsConfig`
+                    if (value.getActualInstance() instanceof PasswordSecretsConfig) {
+                        JsonElement element = adapterPasswordSecretsConfig.toJsonTree((PasswordSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PersonaSecretConfig`
+                    if (value.getActualInstance() instanceof PersonaSecretConfig) {
+                        JsonElement element = adapterPersonaSecretConfig.toJsonTree((PersonaSecretConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PolymerSecretsConfig`
+                    if (value.getActualInstance() instanceof PolymerSecretsConfig) {
+                        JsonElement element = adapterPolymerSecretsConfig.toJsonTree((PolymerSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PostmanAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof PostmanAuditLogsSecretsConfig) {
+                        JsonElement element = adapterPostmanAuditLogsSecretsConfig.toJsonTree((PostmanAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ProwlerComplianceOverviewSecretsConfig`
+                    if (value.getActualInstance() instanceof ProwlerComplianceOverviewSecretsConfig) {
+                        JsonElement element = adapterProwlerComplianceOverviewSecretsConfig.toJsonTree((ProwlerComplianceOverviewSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ProwlerFindingsSecretsConfig`
+                    if (value.getActualInstance() instanceof ProwlerFindingsSecretsConfig) {
+                        JsonElement element = adapterProwlerFindingsSecretsConfig.toJsonTree((ProwlerFindingsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PubsubSecretsConfig`
+                    if (value.getActualInstance() instanceof PubsubSecretsConfig) {
+                        JsonElement element = adapterPubsubSecretsConfig.toJsonTree((PubsubSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `Rapid7SecretsConfig`
+                    if (value.getActualInstance() instanceof Rapid7SecretsConfig) {
+                        JsonElement element = adapterRapid7SecretsConfig.toJsonTree((Rapid7SecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `RdsAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof RdsAuditLogsSecretsConfig) {
+                        JsonElement element = adapterRdsAuditLogsSecretsConfig.toJsonTree((RdsAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `RootlyAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof RootlyAuditLogsSecretsConfig) {
+                        JsonElement element = adapterRootlyAuditLogsSecretsConfig.toJsonTree((RootlyAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SalesforceSearchEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof SalesforceSearchEventsSecretsConfig) {
+                        JsonElement element = adapterSalesforceSearchEventsSecretsConfig.toJsonTree((SalesforceSearchEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SalesforceUsersSecretsConfig`
+                    if (value.getActualInstance() instanceof SalesforceUsersSecretsConfig) {
+                        JsonElement element = adapterSalesforceUsersSecretsConfig.toJsonTree((SalesforceUsersSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SemgrepCodeFindingsSecretsConfig`
+                    if (value.getActualInstance() instanceof SemgrepCodeFindingsSecretsConfig) {
+                        JsonElement element = adapterSemgrepCodeFindingsSecretsConfig.toJsonTree((SemgrepCodeFindingsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SemgrepDeploymentsSecretsConfig`
+                    if (value.getActualInstance() instanceof SemgrepDeploymentsSecretsConfig) {
+                        JsonElement element = adapterSemgrepDeploymentsSecretsConfig.toJsonTree((SemgrepDeploymentsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SemgrepProjectDetailsSecretsConfig`
+                    if (value.getActualInstance() instanceof SemgrepProjectDetailsSecretsConfig) {
+                        JsonElement element = adapterSemgrepProjectDetailsSecretsConfig.toJsonTree((SemgrepProjectDetailsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SemgrepProjectsSecretsConfig`
+                    if (value.getActualInstance() instanceof SemgrepProjectsSecretsConfig) {
+                        JsonElement element = adapterSemgrepProjectsSecretsConfig.toJsonTree((SemgrepProjectsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SemgrepSupplyChainFindingsSecretsConfig`
+                    if (value.getActualInstance() instanceof SemgrepSupplyChainFindingsSecretsConfig) {
+                        JsonElement element = adapterSemgrepSupplyChainFindingsSecretsConfig.toJsonTree((SemgrepSupplyChainFindingsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SentryOrgAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof SentryOrgAuditLogsSecretsConfig) {
+                        JsonElement element = adapterSentryOrgAuditLogsSecretsConfig.toJsonTree((SentryOrgAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ServicenowSecretsConfig`
+                    if (value.getActualInstance() instanceof ServicenowSecretsConfig) {
+                        JsonElement element = adapterServicenowSecretsConfig.toJsonTree((ServicenowSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SlackEnterpriseAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof SlackEnterpriseAuditLogsSecretsConfig) {
+                        JsonElement element = adapterSlackEnterpriseAuditLogsSecretsConfig.toJsonTree((SlackEnterpriseAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SlackUsersSecretsConfig`
+                    if (value.getActualInstance() instanceof SlackUsersSecretsConfig) {
+                        JsonElement element = adapterSlackUsersSecretsConfig.toJsonTree((SlackUsersSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SlackgroupsSecretsConfig`
+                    if (value.getActualInstance() instanceof SlackgroupsSecretsConfig) {
+                        JsonElement element = adapterSlackgroupsSecretsConfig.toJsonTree((SlackgroupsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnowflakeSecretsConfig`
+                    if (value.getActualInstance() instanceof SnowflakeSecretsConfig) {
+                        JsonElement element = adapterSnowflakeSecretsConfig.toJsonTree((SnowflakeSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnowflakeAuthenticationLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof SnowflakeAuthenticationLogsSecretsConfig) {
+                        JsonElement element = adapterSnowflakeAuthenticationLogsSecretsConfig.toJsonTree((SnowflakeAuthenticationLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnowflakeInputSecretsConfig`
+                    if (value.getActualInstance() instanceof SnowflakeInputSecretsConfig) {
+                        JsonElement element = adapterSnowflakeInputSecretsConfig.toJsonTree((SnowflakeInputSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnykIssuesSecretsConfig`
+                    if (value.getActualInstance() instanceof SnykIssuesSecretsConfig) {
+                        JsonElement element = adapterSnykIssuesSecretsConfig.toJsonTree((SnykIssuesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnykOrganizationsSecretsConfig`
+                    if (value.getActualInstance() instanceof SnykOrganizationsSecretsConfig) {
+                        JsonElement element = adapterSnykOrganizationsSecretsConfig.toJsonTree((SnykOrganizationsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnykProjectsSecretsConfig`
+                    if (value.getActualInstance() instanceof SnykProjectsSecretsConfig) {
+                        JsonElement element = adapterSnykProjectsSecretsConfig.toJsonTree((SnykProjectsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnykTargetsSecretsConfig`
+                    if (value.getActualInstance() instanceof SnykTargetsSecretsConfig) {
+                        JsonElement element = adapterSnykTargetsSecretsConfig.toJsonTree((SnykTargetsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SplunkEnterpriseNotableEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof SplunkEnterpriseNotableEventsSecretsConfig) {
+                        JsonElement element = adapterSplunkEnterpriseNotableEventsSecretsConfig.toJsonTree((SplunkEnterpriseNotableEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SplunkEnterpriseSearchResultsSecretsConfig`
+                    if (value.getActualInstance() instanceof SplunkEnterpriseSearchResultsSecretsConfig) {
+                        JsonElement element = adapterSplunkEnterpriseSearchResultsSecretsConfig.toJsonTree((SplunkEnterpriseSearchResultsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SplunkObservabilityIncidentsSecretsConfig`
+                    if (value.getActualInstance() instanceof SplunkObservabilityIncidentsSecretsConfig) {
+                        JsonElement element = adapterSplunkObservabilityIncidentsSecretsConfig.toJsonTree((SplunkObservabilityIncidentsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SplunkSoarSecretsConfig`
+                    if (value.getActualInstance() instanceof SplunkSoarSecretsConfig) {
+                        JsonElement element = adapterSplunkSoarSecretsConfig.toJsonTree((SplunkSoarSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TailscaleAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof TailscaleAuditLogsSecretsConfig) {
+                        JsonElement element = adapterTailscaleAuditLogsSecretsConfig.toJsonTree((TailscaleAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TailscaleNetworkFlowLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof TailscaleNetworkFlowLogsSecretsConfig) {
+                        JsonElement element = adapterTailscaleNetworkFlowLogsSecretsConfig.toJsonTree((TailscaleNetworkFlowLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TailscaleUsersSecretsConfig`
+                    if (value.getActualInstance() instanceof TailscaleUsersSecretsConfig) {
+                        JsonElement element = adapterTailscaleUsersSecretsConfig.toJsonTree((TailscaleUsersSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TaniumSecretsConfig`
+                    if (value.getActualInstance() instanceof TaniumSecretsConfig) {
+                        JsonElement element = adapterTaniumSecretsConfig.toJsonTree((TaniumSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TaniumGraphqlInputSecretsConfig`
+                    if (value.getActualInstance() instanceof TaniumGraphqlInputSecretsConfig) {
+                        JsonElement element = adapterTaniumGraphqlInputSecretsConfig.toJsonTree((TaniumGraphqlInputSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TeamAccessLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof TeamAccessLogsSecretsConfig) {
+                        JsonElement element = adapterTeamAccessLogsSecretsConfig.toJsonTree((TeamAccessLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TeamIntegrationLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof TeamIntegrationLogsSecretsConfig) {
+                        JsonElement element = adapterTeamIntegrationLogsSecretsConfig.toJsonTree((TeamIntegrationLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TelephonyLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof TelephonyLogsSecretsConfig) {
+                        JsonElement element = adapterTelephonyLogsSecretsConfig.toJsonTree((TelephonyLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TeleportSecretConfig`
+                    if (value.getActualInstance() instanceof TeleportSecretConfig) {
+                        JsonElement element = adapterTeleportSecretConfig.toJsonTree((TeleportSecretConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TenableAssetsSecretsConfig`
+                    if (value.getActualInstance() instanceof TenableAssetsSecretsConfig) {
+                        JsonElement element = adapterTenableAssetsSecretsConfig.toJsonTree((TenableAssetsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TenableAssetsCronSecretsConfig`
+                    if (value.getActualInstance() instanceof TenableAssetsCronSecretsConfig) {
+                        JsonElement element = adapterTenableAssetsCronSecretsConfig.toJsonTree((TenableAssetsCronSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TenableVulnerabilitiesSecretsConfig`
+                    if (value.getActualInstance() instanceof TenableVulnerabilitiesSecretsConfig) {
+                        JsonElement element = adapterTenableVulnerabilitiesSecretsConfig.toJsonTree((TenableVulnerabilitiesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TenableVulnerabilitiesCronSecretsConfig`
+                    if (value.getActualInstance() instanceof TenableVulnerabilitiesCronSecretsConfig) {
+                        JsonElement element = adapterTenableVulnerabilitiesCronSecretsConfig.toJsonTree((TenableVulnerabilitiesCronSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TinesAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof TinesAuditLogsSecretsConfig) {
+                        JsonElement element = adapterTinesAuditLogsSecretsConfig.toJsonTree((TinesAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
                         return;
                     }
                     // check if the actual instance is of the type `TinesEventsLogsSecretsConfig`
@@ -135,7 +1479,103 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map<String, Object>, Object, TinesEventsLogsSecretsConfig");
+                    // check if the actual instance is of the type `TwilioEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof TwilioEventsSecretsConfig) {
+                        JsonElement element = adapterTwilioEventsSecretsConfig.toJsonTree((TwilioEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TwilioSendgridEmailActivitySecretsConfig`
+                    if (value.getActualInstance() instanceof TwilioSendgridEmailActivitySecretsConfig) {
+                        JsonElement element = adapterTwilioSendgridEmailActivitySecretsConfig.toJsonTree((TwilioSendgridEmailActivitySecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TwilioSendgridEventWebhookSecretsConfig`
+                    if (value.getActualInstance() instanceof TwilioSendgridEventWebhookSecretsConfig) {
+                        JsonElement element = adapterTwilioSendgridEventWebhookSecretsConfig.toJsonTree((TwilioSendgridEventWebhookSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `UniversalSecretsConfig`
+                    if (value.getActualInstance() instanceof UniversalSecretsConfig) {
+                        JsonElement element = adapterUniversalSecretsConfig.toJsonTree((UniversalSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `UsersSecretsConfig`
+                    if (value.getActualInstance() instanceof UsersSecretsConfig) {
+                        JsonElement element = adapterUsersSecretsConfig.toJsonTree((UsersSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VeracodeApplicationsSecretsConfig`
+                    if (value.getActualInstance() instanceof VeracodeApplicationsSecretsConfig) {
+                        JsonElement element = adapterVeracodeApplicationsSecretsConfig.toJsonTree((VeracodeApplicationsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VercelUserEventsSecretsConfig`
+                    if (value.getActualInstance() instanceof VercelUserEventsSecretsConfig) {
+                        JsonElement element = adapterVercelUserEventsSecretsConfig.toJsonTree((VercelUserEventsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VoltioAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof VoltioAuditLogsSecretsConfig) {
+                        JsonElement element = adapterVoltioAuditLogsSecretsConfig.toJsonTree((VoltioAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VulnerabilitiesSecretsConfig`
+                    if (value.getActualInstance() instanceof VulnerabilitiesSecretsConfig) {
+                        JsonElement element = adapterVulnerabilitiesSecretsConfig.toJsonTree((VulnerabilitiesSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VulnerabilitiesCronSecretsConfig`
+                    if (value.getActualInstance() instanceof VulnerabilitiesCronSecretsConfig) {
+                        JsonElement element = adapterVulnerabilitiesCronSecretsConfig.toJsonTree((VulnerabilitiesCronSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VulnerabilityFindingsSecretsConfig`
+                    if (value.getActualInstance() instanceof VulnerabilityFindingsSecretsConfig) {
+                        JsonElement element = adapterVulnerabilityFindingsSecretsConfig.toJsonTree((VulnerabilityFindingsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `WellsfargoSecretsConfig`
+                    if (value.getActualInstance() instanceof WellsfargoSecretsConfig) {
+                        JsonElement element = adapterWellsfargoSecretsConfig.toJsonTree((WellsfargoSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `WizAuditLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof WizAuditLogsSecretsConfig) {
+                        JsonElement element = adapterWizAuditLogsSecretsConfig.toJsonTree((WizAuditLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `WorkatoSecretsConfig`
+                    if (value.getActualInstance() instanceof WorkatoSecretsConfig) {
+                        JsonElement element = adapterWorkatoSecretsConfig.toJsonTree((WorkatoSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `WorkivaActivityLogsSecretsConfig`
+                    if (value.getActualInstance() instanceof WorkivaActivityLogsSecretsConfig) {
+                        JsonElement element = adapterWorkivaActivityLogsSecretsConfig.toJsonTree((WorkivaActivityLogsSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ZoomSecretsConfig`
+                    if (value.getActualInstance() instanceof ZoomSecretsConfig) {
+                        JsonElement element = adapterZoomSecretsConfig.toJsonTree((ZoomSecretsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, Map<String, Object>, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, Object, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig");
                 }
 
                 @Override
@@ -147,6 +1587,270 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                     ArrayList<String> errorMessages = new ArrayList<>();
                     TypeAdapter actualAdapter = elementAdapter;
 
+                    // deserialize AikidoActivityLogSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AikidoActivityLogSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAikidoActivityLogSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AikidoActivityLogSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoActivityLogSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AikidoActivityLogSecretsConfig'", e);
+                    }
+                    // deserialize AikidoIssuesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AikidoIssuesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAikidoIssuesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AikidoIssuesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoIssuesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AikidoIssuesSecretsConfig'", e);
+                    }
+                    // deserialize AikidoOauthActivityLogSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AikidoOauthActivityLogSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAikidoOauthActivityLogSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AikidoOauthActivityLogSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoOauthActivityLogSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AikidoOauthActivityLogSecretsConfig'", e);
+                    }
+                    // deserialize AikidoOauthIssuesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AikidoOauthIssuesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAikidoOauthIssuesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AikidoOauthIssuesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoOauthIssuesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AikidoOauthIssuesSecretsConfig'", e);
+                    }
+                    // deserialize AivenServiceLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AivenServiceLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAivenServiceLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AivenServiceLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AivenServiceLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AivenServiceLogsSecretsConfig'", e);
+                    }
+                    // deserialize AlienvaultOtxCredentials
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AlienvaultOtxCredentials.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAlienvaultOtxCredentials;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AlienvaultOtxCredentials'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AlienvaultOtxCredentials failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AlienvaultOtxCredentials'", e);
+                    }
+                    // deserialize AlienvaultOtxIndicatorsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AlienvaultOtxIndicatorsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAlienvaultOtxIndicatorsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AlienvaultOtxIndicatorsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AlienvaultOtxIndicatorsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AlienvaultOtxIndicatorsSecretsConfig'", e);
+                    }
+                    // deserialize AnthropicChatMessagesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicChatMessagesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicChatMessagesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicChatMessagesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicChatMessagesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicChatMessagesSecretsConfig'", e);
+                    }
+                    // deserialize AnthropicComplianceActivitiesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicComplianceActivitiesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicComplianceActivitiesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicComplianceActivitiesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicComplianceActivitiesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicComplianceActivitiesSecretsConfig'", e);
+                    }
+                    // deserialize AnthropicGroupsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicGroupsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicGroupsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicGroupsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicGroupsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicGroupsSecretsConfig'", e);
+                    }
+                    // deserialize AnthropicOrganizationsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicOrganizationsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicOrganizationsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicOrganizationsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicOrganizationsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicOrganizationsSecretsConfig'", e);
+                    }
+                    // deserialize AnthropicProjectsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicProjectsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicProjectsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicProjectsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicProjectsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicProjectsSecretsConfig'", e);
+                    }
+                    // deserialize AnthropicRolesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicRolesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicRolesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicRolesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicRolesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicRolesSecretsConfig'", e);
+                    }
+                    // deserialize AnthropicUsersSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicUsersSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicUsersSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicUsersSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicUsersSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicUsersSecretsConfig'", e);
+                    }
+                    // deserialize AppleBusinessAuditEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AppleBusinessAuditEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAppleBusinessAuditEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AppleBusinessAuditEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AppleBusinessAuditEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AppleBusinessAuditEventsSecretsConfig'", e);
+                    }
+                    // deserialize ArizeAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ArizeAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterArizeAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ArizeAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ArizeAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ArizeAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize AtlassianSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AtlassianSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAtlassianSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AtlassianSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AtlassianSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AtlassianSecretsConfig'", e);
+                    }
+                    // deserialize Auth0ConfigSecrets
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        Auth0ConfigSecrets.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAuth0ConfigSecrets;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'Auth0ConfigSecrets'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Auth0ConfigSecrets failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'Auth0ConfigSecrets'", e);
+                    }
+                    // deserialize AuthLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AuthLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAuthLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AuthLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AuthLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AuthLogsSecretsConfig'", e);
+                    }
+                    // deserialize AwsGuarddutySecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwsGuarddutySecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwsGuarddutySecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwsGuarddutySecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsGuarddutySecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwsGuarddutySecretsConfig'", e);
+                    }
+                    // deserialize AwssecurityhubSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwssecurityhubSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwssecurityhubSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwssecurityhubSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwssecurityhubSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwssecurityhubSecretsConfig'", e);
+                    }
+                    // deserialize AzureActivityLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AzureActivityLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAzureActivityLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AzureActivityLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureActivityLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AzureActivityLogsSecretsConfig'", e);
+                    }
                     // deserialize AzureBlobStorageSecretsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -159,6 +1863,30 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureBlobStorageSecretsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'AzureBlobStorageSecretsConfig'", e);
                     }
+                    // deserialize AzureEventHubsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AzureEventHubsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAzureEventHubsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AzureEventHubsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureEventHubsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AzureEventHubsSecretsConfig'", e);
+                    }
+                    // deserialize AzureVirtualMachineSettingsSecret
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AzureVirtualMachineSettingsSecret.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAzureVirtualMachineSettingsSecret;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AzureVirtualMachineSettingsSecret'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureVirtualMachineSettingsSecret failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AzureVirtualMachineSettingsSecret'", e);
+                    }
                     // deserialize AzureVnetFlowLogsSecretsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -170,6 +1898,162 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureVnetFlowLogsSecretsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'AzureVnetFlowLogsSecretsConfig'", e);
+                    }
+                    // deserialize BackblazeB2SecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BackblazeB2SecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBackblazeB2SecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BackblazeB2SecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BackblazeB2SecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BackblazeB2SecretsConfig'", e);
+                    }
+                    // deserialize BedrockInvocationLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BedrockInvocationLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBedrockInvocationLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BedrockInvocationLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BedrockInvocationLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BedrockInvocationLogsSecretsConfig'", e);
+                    }
+                    // deserialize BigqueryCronSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BigqueryCronSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBigqueryCronSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BigqueryCronSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BigqueryCronSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BigqueryCronSecretsConfig'", e);
+                    }
+                    // deserialize BigqueryInputSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BigqueryInputSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBigqueryInputSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BigqueryInputSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BigqueryInputSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BigqueryInputSecretsConfig'", e);
+                    }
+                    // deserialize BitwardenSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BitwardenSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBitwardenSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BitwardenSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BitwardenSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BitwardenSecretsConfig'", e);
+                    }
+                    // deserialize BoxEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BoxEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBoxEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BoxEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BoxEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BoxEventsSecretsConfig'", e);
+                    }
+                    // deserialize BoxUsersSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BoxUsersSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBoxUsersSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BoxUsersSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BoxUsersSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BoxUsersSecretsConfig'", e);
+                    }
+                    // deserialize BrinqaAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BrinqaAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBrinqaAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BrinqaAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BrinqaAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BrinqaAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize BugsnagOrgEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BugsnagOrgEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBugsnagOrgEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BugsnagOrgEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BugsnagOrgEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BugsnagOrgEventsSecretsConfig'", e);
+                    }
+                    // deserialize BuildkiteAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BuildkiteAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBuildkiteAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BuildkiteAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BuildkiteAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BuildkiteAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize BuildkiteGraphqlInputSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BuildkiteGraphqlInputSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBuildkiteGraphqlInputSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BuildkiteGraphqlInputSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BuildkiteGraphqlInputSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BuildkiteGraphqlInputSecretsConfig'", e);
+                    }
+                    // deserialize CaptivateIqAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CaptivateIqAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCaptivateIqAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CaptivateIqAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CaptivateIqAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CaptivateIqAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize CatoNetworksEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CatoNetworksEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCatoNetworksEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CatoNetworksEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CatoNetworksEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CatoNetworksEventsSecretsConfig'", e);
                     }
                     // deserialize Object
                     try {
@@ -185,6 +2069,606 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Object failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'Object'", e);
                     }
+                    // deserialize CloudAssetInventorySecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudAssetInventorySecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudAssetInventorySecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudAssetInventorySecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudAssetInventorySecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudAssetInventorySecretsConfig'", e);
+                    }
+                    // deserialize CloudConfigurationFindingsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudConfigurationFindingsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudConfigurationFindingsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudConfigurationFindingsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudConfigurationFindingsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudConfigurationFindingsSecretsConfig'", e);
+                    }
+                    // deserialize CloudLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudLogsSecretsConfig'", e);
+                    }
+                    // deserialize CloudResourceInventorySecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudResourceInventorySecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudResourceInventorySecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudResourceInventorySecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudResourceInventorySecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudResourceInventorySecretsConfig'", e);
+                    }
+                    // deserialize CloudflareAccessLoginEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareAccessLoginEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareAccessLoginEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareAccessLoginEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareAccessLoginEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareAccessLoginEventsSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareDdosAttackAnalyticsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareDdosAttackAnalyticsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareDdosAttackAnalyticsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareDdosAttackAnalyticsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareDdosAttackAnalyticsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareDdosAttackAnalyticsSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareDnsRecordsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareDnsRecordsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareDnsRecordsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareDnsRecordsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareDnsRecordsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareDnsRecordsSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareFirewallEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareFirewallEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareFirewallEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareFirewallEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareFirewallEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareFirewallEventsSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareHttpRequestsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareHttpRequestsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareHttpRequestsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareHttpRequestsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareHttpRequestsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareHttpRequestsSecretsConfig'", e);
+                    }
+                    // deserialize CloudflarePageShieldConnectionsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflarePageShieldConnectionsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflarePageShieldConnectionsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflarePageShieldConnectionsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflarePageShieldConnectionsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflarePageShieldConnectionsSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareRulesetsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareRulesetsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareRulesetsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareRulesetsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareRulesetsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareRulesetsSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareSecurityInsightsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareSecurityInsightsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareSecurityInsightsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareSecurityInsightsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareSecurityInsightsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareSecurityInsightsSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareUrlScannerSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareUrlScannerSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareUrlScannerSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareUrlScannerSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareUrlScannerSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareUrlScannerSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareUsersSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareUsersSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareUsersSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareUsersSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareUsersSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareUsersSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareZeroTrustAccessRequestsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareZeroTrustAccessRequestsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareZeroTrustAccessRequestsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareZeroTrustAccessRequestsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareZeroTrustAccessRequestsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareZeroTrustAccessRequestsSecretsConfig'", e);
+                    }
+                    // deserialize CloudflareZonesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareZonesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareZonesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareZonesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareZonesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareZonesSecretsConfig'", e);
+                    }
+                    // deserialize CloudsmithAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudsmithAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudsmithAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudsmithAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudsmithAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudsmithAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize CloudwatchSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudwatchSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudwatchSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudwatchSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudwatchSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudwatchSecretsConfig'", e);
+                    }
+                    // deserialize ClumioAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ClumioAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterClumioAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ClumioAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ClumioAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ClumioAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize ClumioConsolidatedAlertsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ClumioConsolidatedAlertsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterClumioConsolidatedAlertsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ClumioConsolidatedAlertsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ClumioConsolidatedAlertsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ClumioConsolidatedAlertsSecretsConfig'", e);
+                    }
+                    // deserialize CodaAuditEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CodaAuditEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCodaAuditEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CodaAuditEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CodaAuditEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CodaAuditEventsSecretsConfig'", e);
+                    }
+                    // deserialize CortexXsoarManagementLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CortexXsoarManagementLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCortexXsoarManagementLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CortexXsoarManagementLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CortexXsoarManagementLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CortexXsoarManagementLogsSecretsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeEdrActorsInfoSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeEdrActorsInfoSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeEdrActorsInfoSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeEdrActorsInfoSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrActorsInfoSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeEdrActorsInfoSecretsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeEdrDeviceDetailsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeEdrDeviceDetailsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeEdrDeviceDetailsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeEdrDeviceDetailsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrDeviceDetailsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeEdrDeviceDetailsSecretsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeEdrLoginSessionsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeEdrLoginSessionsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeEdrLoginSessionsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeEdrLoginSessionsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrLoginSessionsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeEdrLoginSessionsSecretsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeEdrRolesInfoSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeEdrRolesInfoSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeEdrRolesInfoSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeEdrRolesInfoSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrRolesInfoSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeEdrRolesInfoSecretsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeEdrUsersInfoSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeEdrUsersInfoSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeEdrUsersInfoSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeEdrUsersInfoSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrUsersInfoSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeEdrUsersInfoSecretsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeFdrSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeFdrSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeFdrSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeFdrSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeFdrSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeFdrSecretsConfig'", e);
+                    }
+                    // deserialize CustomerEventDataSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CustomerEventDataSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCustomerEventDataSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CustomerEventDataSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CustomerEventDataSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CustomerEventDataSecretsConfig'", e);
+                    }
+                    // deserialize DefenderForEndpointAlertsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DefenderForEndpointAlertsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDefenderForEndpointAlertsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DefenderForEndpointAlertsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderForEndpointAlertsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DefenderForEndpointAlertsSecretsConfig'", e);
+                    }
+                    // deserialize DefenderXdrSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DefenderXdrSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDefenderXdrSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DefenderXdrSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderXdrSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DefenderXdrSecretsConfig'", e);
+                    }
+                    // deserialize DefenderforcloudSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DefenderforcloudSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDefenderforcloudSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DefenderforcloudSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderforcloudSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DefenderforcloudSecretsConfig'", e);
+                    }
+                    // deserialize DevicesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DevicesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDevicesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DevicesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DevicesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DevicesSecretsConfig'", e);
+                    }
+                    // deserialize DuoSecurityActivityLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DuoSecurityActivityLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDuoSecurityActivityLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DuoSecurityActivityLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DuoSecurityActivityLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DuoSecurityActivityLogsSecretsConfig'", e);
+                    }
+                    // deserialize EksAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EksAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEksAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EksAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EksAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EksAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize EndorLabsAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EndorLabsAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEndorLabsAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EndorLabsAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EndorLabsAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EndorLabsAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize EntraIdSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EntraIdSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEntraIdSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EntraIdSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EntraIdSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EntraIdSecretsConfig'", e);
+                    }
+                    // deserialize EventSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EventSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEventSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EventSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EventSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EventSecretsConfig'", e);
+                    }
+                    // deserialize FleetdmActivityLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FleetdmActivityLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFleetdmActivityLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FleetdmActivityLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FleetdmActivityLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FleetdmActivityLogsSecretsConfig'", e);
+                    }
+                    // deserialize FloqastAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FloqastAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFloqastAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FloqastAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FloqastAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FloqastAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize FullScansSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FullScansSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFullScansSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FullScansSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FullScansSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FullScansSecretsConfig'", e);
+                    }
+                    // deserialize GenesysCloudSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GenesysCloudSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGenesysCloudSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GenesysCloudSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GenesysCloudSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GenesysCloudSecretsConfig'", e);
+                    }
+                    // deserialize GithubAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GithubAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGithubAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GithubAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GithubAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig'", e);
+                    }
+                    // deserialize GitlabIssuesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GitlabIssuesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGitlabIssuesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GitlabIssuesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GitlabIssuesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GitlabIssuesSecretsConfig'", e);
+                    }
+                    // deserialize GkeAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GkeAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGkeAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GkeAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GkeAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GkeAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize GleanSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GleanSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGleanSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GleanSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GleanSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GleanSecretsConfig'", e);
+                    }
+                    // deserialize GoogleCloudStorageSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GoogleCloudStorageSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGoogleCloudStorageSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GoogleCloudStorageSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GoogleCloudStorageSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GoogleCloudStorageSecretsConfig'", e);
+                    }
+                    // deserialize GooglePubsubSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GooglePubsubSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGooglePubsubSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GooglePubsubSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GooglePubsubSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GooglePubsubSecretsConfig'", e);
+                    }
                     // deserialize GoogleWorkspaceSecretsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -197,6 +2681,102 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GoogleWorkspaceSecretsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'GoogleWorkspaceSecretsConfig'", e);
                     }
+                    // deserialize GreenhouseAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GreenhouseAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGreenhouseAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GreenhouseAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GreenhouseAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GreenhouseAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize IndividualAlertsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IndividualAlertsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIndividualAlertsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IndividualAlertsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IndividualAlertsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IndividualAlertsSecretsConfig'", e);
+                    }
+                    // deserialize InspectorSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        InspectorSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterInspectorSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'InspectorSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for InspectorSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'InspectorSecretsConfig'", e);
+                    }
+                    // deserialize IssuesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IssuesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIssuesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IssuesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IssuesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IssuesSecretsConfig'", e);
+                    }
+                    // deserialize JiraSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        JiraSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterJiraSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'JiraSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JiraSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'JiraSecretsConfig'", e);
+                    }
+                    // deserialize JumpcloudEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        JumpcloudEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterJumpcloudEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'JumpcloudEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JumpcloudEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'JumpcloudEventsSecretsConfig'", e);
+                    }
+                    // deserialize KoiAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        KoiAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterKoiAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'KoiAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KoiAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'KoiAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize KolideAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        KolideAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterKolideAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'KolideAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KolideAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'KolideAuditLogsSecretsConfig'", e);
+                    }
                     // deserialize LogAnalyticsQuerySecretsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -208,6 +2788,66 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LogAnalyticsQuerySecretsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'LogAnalyticsQuerySecretsConfig'", e);
+                    }
+                    // deserialize LogEventsStreamConfigSecrets
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        LogEventsStreamConfigSecrets.validateJsonElement(jsonElement);
+                        actualAdapter = adapterLogEventsStreamConfigSecrets;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'LogEventsStreamConfigSecrets'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LogEventsStreamConfigSecrets failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'LogEventsStreamConfigSecrets'", e);
+                    }
+                    // deserialize LookerAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        LookerAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterLookerAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'LookerAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LookerAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'LookerAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize MerakiConfigLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MerakiConfigLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMerakiConfigLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MerakiConfigLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MerakiConfigLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MerakiConfigLogsSecretsConfig'", e);
+                    }
+                    // deserialize Microsoft365GenericSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        Microsoft365GenericSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMicrosoft365GenericSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'Microsoft365GenericSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Microsoft365GenericSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'Microsoft365GenericSecretsConfig'", e);
+                    }
+                    // deserialize MicrosoftAzureQueueStorageSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MicrosoftAzureQueueStorageSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMicrosoftAzureQueueStorageSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MicrosoftAzureQueueStorageSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MicrosoftAzureQueueStorageSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MicrosoftAzureQueueStorageSecretsConfig'", e);
                     }
                     // deserialize Map<String, Object>
                     try {
@@ -224,6 +2864,774 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Map<String, Object> failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'Map<String, Object>'", e);
                     }
+                    // deserialize MongodbSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MongodbSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMongodbSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MongodbSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MongodbSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MongodbSecretsConfig'", e);
+                    }
+                    // deserialize MulesoftAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MulesoftAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMulesoftAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MulesoftAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MulesoftAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MulesoftAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize NetsuiteSuitebillingAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        NetsuiteSuitebillingAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterNetsuiteSuitebillingAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'NetsuiteSuitebillingAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetsuiteSuitebillingAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'NetsuiteSuitebillingAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize NightfallConfigSecrets
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        NightfallConfigSecrets.validateJsonElement(jsonElement);
+                        actualAdapter = adapterNightfallConfigSecrets;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'NightfallConfigSecrets'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NightfallConfigSecrets failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'NightfallConfigSecrets'", e);
+                    }
+                    // deserialize ObjectStorageInputSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ObjectStorageInputSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterObjectStorageInputSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ObjectStorageInputSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ObjectStorageInputSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ObjectStorageInputSecretsConfig'", e);
+                    }
+                    // deserialize OktaSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OktaSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOktaSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OktaSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OktaSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OktaSecretsConfig'", e);
+                    }
+                    // deserialize OneloginEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OneloginEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOneloginEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OneloginEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OneloginEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OneloginEventsSecretsConfig'", e);
+                    }
+                    // deserialize OpalEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OpalEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOpalEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OpalEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpalEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OpalEventsSecretsConfig'", e);
+                    }
+                    // deserialize OpenaiAuditLogsSecretConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OpenaiAuditLogsSecretConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOpenaiAuditLogsSecretConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OpenaiAuditLogsSecretConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenaiAuditLogsSecretConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OpenaiAuditLogsSecretConfig'", e);
+                    }
+                    // deserialize OpenctiIndicatorsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OpenctiIndicatorsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOpenctiIndicatorsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OpenctiIndicatorsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenctiIndicatorsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OpenctiIndicatorsSecretsConfig'", e);
+                    }
+                    // deserialize OperationLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OperationLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOperationLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OperationLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OperationLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OperationLogsSecretsConfig'", e);
+                    }
+                    // deserialize OracleLoginEventsSecretConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OracleLoginEventsSecretConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOracleLoginEventsSecretConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OracleLoginEventsSecretConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OracleLoginEventsSecretConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OracleLoginEventsSecretConfig'", e);
+                    }
+                    // deserialize OrgAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OrgAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOrgAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OrgAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OrgAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OrgAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize OwnbackupAccountEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OwnbackupAccountEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOwnbackupAccountEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OwnbackupAccountEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OwnbackupAccountEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OwnbackupAccountEventsSecretsConfig'", e);
+                    }
+                    // deserialize PagerdutyAuditRecordsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PagerdutyAuditRecordsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPagerdutyAuditRecordsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PagerdutyAuditRecordsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PagerdutyAuditRecordsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PagerdutyAuditRecordsSecretsConfig'", e);
+                    }
+                    // deserialize PaloAltoCloudsecuritySecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PaloAltoCloudsecuritySecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPaloAltoCloudsecuritySecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PaloAltoCloudsecuritySecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PaloAltoCloudsecuritySecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PaloAltoCloudsecuritySecretsConfig'", e);
+                    }
+                    // deserialize PaloAltoDataSecurityAlertsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PaloAltoDataSecurityAlertsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPaloAltoDataSecurityAlertsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PaloAltoDataSecurityAlertsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PaloAltoDataSecurityAlertsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PaloAltoDataSecurityAlertsSecretsConfig'", e);
+                    }
+                    // deserialize PasswordSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PasswordSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPasswordSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PasswordSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PasswordSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PasswordSecretsConfig'", e);
+                    }
+                    // deserialize PersonaSecretConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PersonaSecretConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPersonaSecretConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PersonaSecretConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PersonaSecretConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PersonaSecretConfig'", e);
+                    }
+                    // deserialize PolymerSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PolymerSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPolymerSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PolymerSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PolymerSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PolymerSecretsConfig'", e);
+                    }
+                    // deserialize PostmanAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PostmanAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPostmanAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PostmanAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PostmanAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PostmanAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize ProwlerComplianceOverviewSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ProwlerComplianceOverviewSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterProwlerComplianceOverviewSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ProwlerComplianceOverviewSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ProwlerComplianceOverviewSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ProwlerComplianceOverviewSecretsConfig'", e);
+                    }
+                    // deserialize ProwlerFindingsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ProwlerFindingsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterProwlerFindingsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ProwlerFindingsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ProwlerFindingsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ProwlerFindingsSecretsConfig'", e);
+                    }
+                    // deserialize PubsubSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PubsubSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPubsubSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PubsubSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PubsubSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PubsubSecretsConfig'", e);
+                    }
+                    // deserialize Rapid7SecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        Rapid7SecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRapid7SecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'Rapid7SecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Rapid7SecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'Rapid7SecretsConfig'", e);
+                    }
+                    // deserialize RdsAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        RdsAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRdsAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'RdsAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RdsAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'RdsAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize RootlyAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        RootlyAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRootlyAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'RootlyAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RootlyAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'RootlyAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize SalesforceSearchEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SalesforceSearchEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSalesforceSearchEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SalesforceSearchEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SalesforceSearchEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SalesforceSearchEventsSecretsConfig'", e);
+                    }
+                    // deserialize SalesforceUsersSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SalesforceUsersSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSalesforceUsersSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SalesforceUsersSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SalesforceUsersSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SalesforceUsersSecretsConfig'", e);
+                    }
+                    // deserialize SemgrepCodeFindingsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SemgrepCodeFindingsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSemgrepCodeFindingsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SemgrepCodeFindingsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepCodeFindingsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SemgrepCodeFindingsSecretsConfig'", e);
+                    }
+                    // deserialize SemgrepDeploymentsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SemgrepDeploymentsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSemgrepDeploymentsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SemgrepDeploymentsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepDeploymentsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SemgrepDeploymentsSecretsConfig'", e);
+                    }
+                    // deserialize SemgrepProjectDetailsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SemgrepProjectDetailsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSemgrepProjectDetailsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SemgrepProjectDetailsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepProjectDetailsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SemgrepProjectDetailsSecretsConfig'", e);
+                    }
+                    // deserialize SemgrepProjectsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SemgrepProjectsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSemgrepProjectsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SemgrepProjectsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepProjectsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SemgrepProjectsSecretsConfig'", e);
+                    }
+                    // deserialize SemgrepSupplyChainFindingsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SemgrepSupplyChainFindingsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSemgrepSupplyChainFindingsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SemgrepSupplyChainFindingsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepSupplyChainFindingsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SemgrepSupplyChainFindingsSecretsConfig'", e);
+                    }
+                    // deserialize SentryOrgAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SentryOrgAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSentryOrgAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SentryOrgAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SentryOrgAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SentryOrgAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize ServicenowSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ServicenowSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterServicenowSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ServicenowSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ServicenowSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ServicenowSecretsConfig'", e);
+                    }
+                    // deserialize SlackEnterpriseAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SlackEnterpriseAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSlackEnterpriseAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SlackEnterpriseAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackEnterpriseAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SlackEnterpriseAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize SlackUsersSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SlackUsersSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSlackUsersSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SlackUsersSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackUsersSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SlackUsersSecretsConfig'", e);
+                    }
+                    // deserialize SlackgroupsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SlackgroupsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSlackgroupsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SlackgroupsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackgroupsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SlackgroupsSecretsConfig'", e);
+                    }
+                    // deserialize SnowflakeSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnowflakeSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnowflakeSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnowflakeSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnowflakeSecretsConfig'", e);
+                    }
+                    // deserialize SnowflakeAuthenticationLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnowflakeAuthenticationLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnowflakeAuthenticationLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnowflakeAuthenticationLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeAuthenticationLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnowflakeAuthenticationLogsSecretsConfig'", e);
+                    }
+                    // deserialize SnowflakeInputSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnowflakeInputSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnowflakeInputSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnowflakeInputSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeInputSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnowflakeInputSecretsConfig'", e);
+                    }
+                    // deserialize SnykIssuesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnykIssuesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnykIssuesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnykIssuesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykIssuesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnykIssuesSecretsConfig'", e);
+                    }
+                    // deserialize SnykOrganizationsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnykOrganizationsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnykOrganizationsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnykOrganizationsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykOrganizationsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnykOrganizationsSecretsConfig'", e);
+                    }
+                    // deserialize SnykProjectsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnykProjectsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnykProjectsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnykProjectsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykProjectsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnykProjectsSecretsConfig'", e);
+                    }
+                    // deserialize SnykTargetsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnykTargetsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnykTargetsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnykTargetsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykTargetsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnykTargetsSecretsConfig'", e);
+                    }
+                    // deserialize SplunkEnterpriseNotableEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SplunkEnterpriseNotableEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSplunkEnterpriseNotableEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SplunkEnterpriseNotableEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkEnterpriseNotableEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SplunkEnterpriseNotableEventsSecretsConfig'", e);
+                    }
+                    // deserialize SplunkEnterpriseSearchResultsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SplunkEnterpriseSearchResultsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSplunkEnterpriseSearchResultsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SplunkEnterpriseSearchResultsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkEnterpriseSearchResultsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SplunkEnterpriseSearchResultsSecretsConfig'", e);
+                    }
+                    // deserialize SplunkObservabilityIncidentsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SplunkObservabilityIncidentsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSplunkObservabilityIncidentsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SplunkObservabilityIncidentsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkObservabilityIncidentsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SplunkObservabilityIncidentsSecretsConfig'", e);
+                    }
+                    // deserialize SplunkSoarSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SplunkSoarSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSplunkSoarSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SplunkSoarSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkSoarSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SplunkSoarSecretsConfig'", e);
+                    }
+                    // deserialize TailscaleAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TailscaleAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTailscaleAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TailscaleAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TailscaleAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize TailscaleNetworkFlowLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TailscaleNetworkFlowLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTailscaleNetworkFlowLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TailscaleNetworkFlowLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleNetworkFlowLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TailscaleNetworkFlowLogsSecretsConfig'", e);
+                    }
+                    // deserialize TailscaleUsersSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TailscaleUsersSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTailscaleUsersSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TailscaleUsersSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleUsersSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TailscaleUsersSecretsConfig'", e);
+                    }
+                    // deserialize TaniumSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TaniumSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTaniumSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TaniumSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TaniumSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TaniumSecretsConfig'", e);
+                    }
+                    // deserialize TaniumGraphqlInputSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TaniumGraphqlInputSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTaniumGraphqlInputSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TaniumGraphqlInputSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TaniumGraphqlInputSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TaniumGraphqlInputSecretsConfig'", e);
+                    }
+                    // deserialize TeamAccessLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TeamAccessLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTeamAccessLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TeamAccessLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeamAccessLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TeamAccessLogsSecretsConfig'", e);
+                    }
+                    // deserialize TeamIntegrationLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TeamIntegrationLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTeamIntegrationLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TeamIntegrationLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeamIntegrationLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TeamIntegrationLogsSecretsConfig'", e);
+                    }
+                    // deserialize TelephonyLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TelephonyLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTelephonyLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TelephonyLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TelephonyLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TelephonyLogsSecretsConfig'", e);
+                    }
+                    // deserialize TeleportSecretConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TeleportSecretConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTeleportSecretConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TeleportSecretConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeleportSecretConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TeleportSecretConfig'", e);
+                    }
+                    // deserialize TenableAssetsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TenableAssetsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTenableAssetsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TenableAssetsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableAssetsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TenableAssetsSecretsConfig'", e);
+                    }
+                    // deserialize TenableAssetsCronSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TenableAssetsCronSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTenableAssetsCronSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TenableAssetsCronSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableAssetsCronSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TenableAssetsCronSecretsConfig'", e);
+                    }
+                    // deserialize TenableVulnerabilitiesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TenableVulnerabilitiesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTenableVulnerabilitiesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TenableVulnerabilitiesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableVulnerabilitiesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TenableVulnerabilitiesSecretsConfig'", e);
+                    }
+                    // deserialize TenableVulnerabilitiesCronSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TenableVulnerabilitiesCronSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTenableVulnerabilitiesCronSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TenableVulnerabilitiesCronSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableVulnerabilitiesCronSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TenableVulnerabilitiesCronSecretsConfig'", e);
+                    }
+                    // deserialize TinesAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TinesAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTinesAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TinesAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TinesAuditLogsSecretsConfig'", e);
+                    }
                     // deserialize TinesEventsLogsSecretsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -235,6 +3643,198 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesEventsLogsSecretsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'TinesEventsLogsSecretsConfig'", e);
+                    }
+                    // deserialize TwilioEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TwilioEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTwilioEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TwilioEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TwilioEventsSecretsConfig'", e);
+                    }
+                    // deserialize TwilioSendgridEmailActivitySecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TwilioSendgridEmailActivitySecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTwilioSendgridEmailActivitySecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TwilioSendgridEmailActivitySecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioSendgridEmailActivitySecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TwilioSendgridEmailActivitySecretsConfig'", e);
+                    }
+                    // deserialize TwilioSendgridEventWebhookSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TwilioSendgridEventWebhookSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTwilioSendgridEventWebhookSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TwilioSendgridEventWebhookSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioSendgridEventWebhookSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TwilioSendgridEventWebhookSecretsConfig'", e);
+                    }
+                    // deserialize UniversalSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        UniversalSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterUniversalSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'UniversalSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UniversalSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'UniversalSecretsConfig'", e);
+                    }
+                    // deserialize UsersSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        UsersSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterUsersSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'UsersSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UsersSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'UsersSecretsConfig'", e);
+                    }
+                    // deserialize VeracodeApplicationsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VeracodeApplicationsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVeracodeApplicationsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VeracodeApplicationsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VeracodeApplicationsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VeracodeApplicationsSecretsConfig'", e);
+                    }
+                    // deserialize VercelUserEventsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VercelUserEventsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVercelUserEventsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VercelUserEventsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VercelUserEventsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VercelUserEventsSecretsConfig'", e);
+                    }
+                    // deserialize VoltioAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VoltioAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVoltioAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VoltioAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VoltioAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VoltioAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize VulnerabilitiesSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VulnerabilitiesSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVulnerabilitiesSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VulnerabilitiesSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilitiesSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VulnerabilitiesSecretsConfig'", e);
+                    }
+                    // deserialize VulnerabilitiesCronSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VulnerabilitiesCronSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVulnerabilitiesCronSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VulnerabilitiesCronSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilitiesCronSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VulnerabilitiesCronSecretsConfig'", e);
+                    }
+                    // deserialize VulnerabilityFindingsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VulnerabilityFindingsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVulnerabilityFindingsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VulnerabilityFindingsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilityFindingsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VulnerabilityFindingsSecretsConfig'", e);
+                    }
+                    // deserialize WellsfargoSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        WellsfargoSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterWellsfargoSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'WellsfargoSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WellsfargoSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'WellsfargoSecretsConfig'", e);
+                    }
+                    // deserialize WizAuditLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        WizAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterWizAuditLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'WizAuditLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WizAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'WizAuditLogsSecretsConfig'", e);
+                    }
+                    // deserialize WorkatoSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        WorkatoSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterWorkatoSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'WorkatoSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WorkatoSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'WorkatoSecretsConfig'", e);
+                    }
+                    // deserialize WorkivaActivityLogsSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        WorkivaActivityLogsSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterWorkivaActivityLogsSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'WorkivaActivityLogsSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WorkivaActivityLogsSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'WorkivaActivityLogsSecretsConfig'", e);
+                    }
+                    // deserialize ZoomSecretsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ZoomSecretsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterZoomSecretsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ZoomSecretsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ZoomSecretsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ZoomSecretsConfig'", e);
                     }
 
                     if (match == 1) {
@@ -262,13 +3862,193 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     }
 
     static {
+        schemas.put("AikidoActivityLogSecretsConfig", AikidoActivityLogSecretsConfig.class);
+        schemas.put("AikidoIssuesSecretsConfig", AikidoIssuesSecretsConfig.class);
+        schemas.put("AikidoOauthActivityLogSecretsConfig", AikidoOauthActivityLogSecretsConfig.class);
+        schemas.put("AikidoOauthIssuesSecretsConfig", AikidoOauthIssuesSecretsConfig.class);
+        schemas.put("AivenServiceLogsSecretsConfig", AivenServiceLogsSecretsConfig.class);
+        schemas.put("AlienvaultOtxCredentials", AlienvaultOtxCredentials.class);
+        schemas.put("AlienvaultOtxIndicatorsSecretsConfig", AlienvaultOtxIndicatorsSecretsConfig.class);
+        schemas.put("AnthropicChatMessagesSecretsConfig", AnthropicChatMessagesSecretsConfig.class);
+        schemas.put("AnthropicComplianceActivitiesSecretsConfig", AnthropicComplianceActivitiesSecretsConfig.class);
+        schemas.put("AnthropicGroupsSecretsConfig", AnthropicGroupsSecretsConfig.class);
+        schemas.put("AnthropicOrganizationsSecretsConfig", AnthropicOrganizationsSecretsConfig.class);
+        schemas.put("AnthropicProjectsSecretsConfig", AnthropicProjectsSecretsConfig.class);
+        schemas.put("AnthropicRolesSecretsConfig", AnthropicRolesSecretsConfig.class);
+        schemas.put("AnthropicUsersSecretsConfig", AnthropicUsersSecretsConfig.class);
+        schemas.put("AppleBusinessAuditEventsSecretsConfig", AppleBusinessAuditEventsSecretsConfig.class);
+        schemas.put("ArizeAuditLogsSecretsConfig", ArizeAuditLogsSecretsConfig.class);
+        schemas.put("AtlassianSecretsConfig", AtlassianSecretsConfig.class);
+        schemas.put("Auth0ConfigSecrets", Auth0ConfigSecrets.class);
+        schemas.put("AuthLogsSecretsConfig", AuthLogsSecretsConfig.class);
+        schemas.put("AwsGuarddutySecretsConfig", AwsGuarddutySecretsConfig.class);
+        schemas.put("AwssecurityhubSecretsConfig", AwssecurityhubSecretsConfig.class);
+        schemas.put("AzureActivityLogsSecretsConfig", AzureActivityLogsSecretsConfig.class);
         schemas.put("AzureBlobStorageSecretsConfig", AzureBlobStorageSecretsConfig.class);
+        schemas.put("AzureEventHubsSecretsConfig", AzureEventHubsSecretsConfig.class);
+        schemas.put("AzureVirtualMachineSettingsSecret", AzureVirtualMachineSettingsSecret.class);
         schemas.put("AzureVnetFlowLogsSecretsConfig", AzureVnetFlowLogsSecretsConfig.class);
+        schemas.put("BackblazeB2SecretsConfig", BackblazeB2SecretsConfig.class);
+        schemas.put("BedrockInvocationLogsSecretsConfig", BedrockInvocationLogsSecretsConfig.class);
+        schemas.put("BigqueryCronSecretsConfig", BigqueryCronSecretsConfig.class);
+        schemas.put("BigqueryInputSecretsConfig", BigqueryInputSecretsConfig.class);
+        schemas.put("BitwardenSecretsConfig", BitwardenSecretsConfig.class);
+        schemas.put("BoxEventsSecretsConfig", BoxEventsSecretsConfig.class);
+        schemas.put("BoxUsersSecretsConfig", BoxUsersSecretsConfig.class);
+        schemas.put("BrinqaAuditLogsSecretsConfig", BrinqaAuditLogsSecretsConfig.class);
+        schemas.put("BugsnagOrgEventsSecretsConfig", BugsnagOrgEventsSecretsConfig.class);
+        schemas.put("BuildkiteAuditLogsSecretsConfig", BuildkiteAuditLogsSecretsConfig.class);
+        schemas.put("BuildkiteGraphqlInputSecretsConfig", BuildkiteGraphqlInputSecretsConfig.class);
+        schemas.put("CaptivateIqAuditLogsSecretsConfig", CaptivateIqAuditLogsSecretsConfig.class);
+        schemas.put("CatoNetworksEventsSecretsConfig", CatoNetworksEventsSecretsConfig.class);
         schemas.put("Object", Object.class);
+        schemas.put("CloudAssetInventorySecretsConfig", CloudAssetInventorySecretsConfig.class);
+        schemas.put("CloudConfigurationFindingsSecretsConfig", CloudConfigurationFindingsSecretsConfig.class);
+        schemas.put("CloudLogsSecretsConfig", CloudLogsSecretsConfig.class);
+        schemas.put("CloudResourceInventorySecretsConfig", CloudResourceInventorySecretsConfig.class);
+        schemas.put("CloudflareAccessLoginEventsSecretsConfig", CloudflareAccessLoginEventsSecretsConfig.class);
+        schemas.put("CloudflareAuditLogsSecretsConfig", CloudflareAuditLogsSecretsConfig.class);
+        schemas.put("CloudflareDdosAttackAnalyticsSecretsConfig", CloudflareDdosAttackAnalyticsSecretsConfig.class);
+        schemas.put("CloudflareDnsRecordsSecretsConfig", CloudflareDnsRecordsSecretsConfig.class);
+        schemas.put("CloudflareFirewallEventsSecretsConfig", CloudflareFirewallEventsSecretsConfig.class);
+        schemas.put("CloudflareHttpRequestsSecretsConfig", CloudflareHttpRequestsSecretsConfig.class);
+        schemas.put("CloudflarePageShieldConnectionsSecretsConfig", CloudflarePageShieldConnectionsSecretsConfig.class);
+        schemas.put("CloudflareRulesetsSecretsConfig", CloudflareRulesetsSecretsConfig.class);
+        schemas.put("CloudflareSecurityInsightsSecretsConfig", CloudflareSecurityInsightsSecretsConfig.class);
+        schemas.put("CloudflareUrlScannerSecretsConfig", CloudflareUrlScannerSecretsConfig.class);
+        schemas.put("CloudflareUsersSecretsConfig", CloudflareUsersSecretsConfig.class);
+        schemas.put("CloudflareZeroTrustAccessRequestsSecretsConfig", CloudflareZeroTrustAccessRequestsSecretsConfig.class);
+        schemas.put("CloudflareZonesSecretsConfig", CloudflareZonesSecretsConfig.class);
+        schemas.put("CloudsmithAuditLogsSecretsConfig", CloudsmithAuditLogsSecretsConfig.class);
+        schemas.put("CloudwatchSecretsConfig", CloudwatchSecretsConfig.class);
+        schemas.put("ClumioAuditLogsSecretsConfig", ClumioAuditLogsSecretsConfig.class);
+        schemas.put("ClumioConsolidatedAlertsSecretsConfig", ClumioConsolidatedAlertsSecretsConfig.class);
+        schemas.put("CodaAuditEventsSecretsConfig", CodaAuditEventsSecretsConfig.class);
+        schemas.put("CortexXsoarManagementLogsSecretsConfig", CortexXsoarManagementLogsSecretsConfig.class);
+        schemas.put("CrowdstrikeEdrActorsInfoSecretsConfig", CrowdstrikeEdrActorsInfoSecretsConfig.class);
+        schemas.put("CrowdstrikeEdrDeviceDetailsSecretsConfig", CrowdstrikeEdrDeviceDetailsSecretsConfig.class);
+        schemas.put("CrowdstrikeEdrLoginSessionsSecretsConfig", CrowdstrikeEdrLoginSessionsSecretsConfig.class);
+        schemas.put("CrowdstrikeEdrRolesInfoSecretsConfig", CrowdstrikeEdrRolesInfoSecretsConfig.class);
+        schemas.put("CrowdstrikeEdrUsersInfoSecretsConfig", CrowdstrikeEdrUsersInfoSecretsConfig.class);
+        schemas.put("CrowdstrikeFdrSecretsConfig", CrowdstrikeFdrSecretsConfig.class);
+        schemas.put("CustomerEventDataSecretsConfig", CustomerEventDataSecretsConfig.class);
+        schemas.put("DefenderForEndpointAlertsSecretsConfig", DefenderForEndpointAlertsSecretsConfig.class);
+        schemas.put("DefenderXdrSecretsConfig", DefenderXdrSecretsConfig.class);
+        schemas.put("DefenderforcloudSecretsConfig", DefenderforcloudSecretsConfig.class);
+        schemas.put("DevicesSecretsConfig", DevicesSecretsConfig.class);
+        schemas.put("DuoSecurityActivityLogsSecretsConfig", DuoSecurityActivityLogsSecretsConfig.class);
+        schemas.put("EksAuditLogsSecretsConfig", EksAuditLogsSecretsConfig.class);
+        schemas.put("EndorLabsAuditLogsSecretsConfig", EndorLabsAuditLogsSecretsConfig.class);
+        schemas.put("EntraIdSecretsConfig", EntraIdSecretsConfig.class);
+        schemas.put("EventSecretsConfig", EventSecretsConfig.class);
+        schemas.put("FleetdmActivityLogsSecretsConfig", FleetdmActivityLogsSecretsConfig.class);
+        schemas.put("FloqastAuditLogsSecretsConfig", FloqastAuditLogsSecretsConfig.class);
+        schemas.put("FullScansSecretsConfig", FullScansSecretsConfig.class);
+        schemas.put("GenesysCloudSecretsConfig", GenesysCloudSecretsConfig.class);
+        schemas.put("GithubAuditLogsSecretsConfig", GithubAuditLogsSecretsConfig.class);
+        schemas.put("GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig", GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig.class);
+        schemas.put("GitlabIssuesSecretsConfig", GitlabIssuesSecretsConfig.class);
+        schemas.put("GkeAuditLogsSecretsConfig", GkeAuditLogsSecretsConfig.class);
+        schemas.put("GleanSecretsConfig", GleanSecretsConfig.class);
+        schemas.put("GoogleCloudStorageSecretsConfig", GoogleCloudStorageSecretsConfig.class);
+        schemas.put("GooglePubsubSecretsConfig", GooglePubsubSecretsConfig.class);
         schemas.put("GoogleWorkspaceSecretsConfig", GoogleWorkspaceSecretsConfig.class);
+        schemas.put("GreenhouseAuditLogsSecretsConfig", GreenhouseAuditLogsSecretsConfig.class);
+        schemas.put("IndividualAlertsSecretsConfig", IndividualAlertsSecretsConfig.class);
+        schemas.put("InspectorSecretsConfig", InspectorSecretsConfig.class);
+        schemas.put("IssuesSecretsConfig", IssuesSecretsConfig.class);
+        schemas.put("JiraSecretsConfig", JiraSecretsConfig.class);
+        schemas.put("JumpcloudEventsSecretsConfig", JumpcloudEventsSecretsConfig.class);
+        schemas.put("KoiAuditLogsSecretsConfig", KoiAuditLogsSecretsConfig.class);
+        schemas.put("KolideAuditLogsSecretsConfig", KolideAuditLogsSecretsConfig.class);
         schemas.put("LogAnalyticsQuerySecretsConfig", LogAnalyticsQuerySecretsConfig.class);
+        schemas.put("LogEventsStreamConfigSecrets", LogEventsStreamConfigSecrets.class);
+        schemas.put("LookerAuditLogsSecretsConfig", LookerAuditLogsSecretsConfig.class);
+        schemas.put("MerakiConfigLogsSecretsConfig", MerakiConfigLogsSecretsConfig.class);
+        schemas.put("Microsoft365GenericSecretsConfig", Microsoft365GenericSecretsConfig.class);
+        schemas.put("MicrosoftAzureQueueStorageSecretsConfig", MicrosoftAzureQueueStorageSecretsConfig.class);
         schemas.put("Map<String, Object>", Map.class);
+        schemas.put("MongodbSecretsConfig", MongodbSecretsConfig.class);
+        schemas.put("MulesoftAuditLogsSecretsConfig", MulesoftAuditLogsSecretsConfig.class);
+        schemas.put("NetsuiteSuitebillingAuditLogsSecretsConfig", NetsuiteSuitebillingAuditLogsSecretsConfig.class);
+        schemas.put("NightfallConfigSecrets", NightfallConfigSecrets.class);
+        schemas.put("ObjectStorageInputSecretsConfig", ObjectStorageInputSecretsConfig.class);
+        schemas.put("OktaSecretsConfig", OktaSecretsConfig.class);
+        schemas.put("OneloginEventsSecretsConfig", OneloginEventsSecretsConfig.class);
+        schemas.put("OpalEventsSecretsConfig", OpalEventsSecretsConfig.class);
+        schemas.put("OpenaiAuditLogsSecretConfig", OpenaiAuditLogsSecretConfig.class);
+        schemas.put("OpenctiIndicatorsSecretsConfig", OpenctiIndicatorsSecretsConfig.class);
+        schemas.put("OperationLogsSecretsConfig", OperationLogsSecretsConfig.class);
+        schemas.put("OracleLoginEventsSecretConfig", OracleLoginEventsSecretConfig.class);
+        schemas.put("OrgAuditLogsSecretsConfig", OrgAuditLogsSecretsConfig.class);
+        schemas.put("OwnbackupAccountEventsSecretsConfig", OwnbackupAccountEventsSecretsConfig.class);
+        schemas.put("PagerdutyAuditRecordsSecretsConfig", PagerdutyAuditRecordsSecretsConfig.class);
+        schemas.put("PaloAltoCloudsecuritySecretsConfig", PaloAltoCloudsecuritySecretsConfig.class);
+        schemas.put("PaloAltoDataSecurityAlertsSecretsConfig", PaloAltoDataSecurityAlertsSecretsConfig.class);
+        schemas.put("PasswordSecretsConfig", PasswordSecretsConfig.class);
+        schemas.put("PersonaSecretConfig", PersonaSecretConfig.class);
+        schemas.put("PolymerSecretsConfig", PolymerSecretsConfig.class);
+        schemas.put("PostmanAuditLogsSecretsConfig", PostmanAuditLogsSecretsConfig.class);
+        schemas.put("ProwlerComplianceOverviewSecretsConfig", ProwlerComplianceOverviewSecretsConfig.class);
+        schemas.put("ProwlerFindingsSecretsConfig", ProwlerFindingsSecretsConfig.class);
+        schemas.put("PubsubSecretsConfig", PubsubSecretsConfig.class);
+        schemas.put("Rapid7SecretsConfig", Rapid7SecretsConfig.class);
+        schemas.put("RdsAuditLogsSecretsConfig", RdsAuditLogsSecretsConfig.class);
+        schemas.put("RootlyAuditLogsSecretsConfig", RootlyAuditLogsSecretsConfig.class);
+        schemas.put("SalesforceSearchEventsSecretsConfig", SalesforceSearchEventsSecretsConfig.class);
+        schemas.put("SalesforceUsersSecretsConfig", SalesforceUsersSecretsConfig.class);
+        schemas.put("SemgrepCodeFindingsSecretsConfig", SemgrepCodeFindingsSecretsConfig.class);
+        schemas.put("SemgrepDeploymentsSecretsConfig", SemgrepDeploymentsSecretsConfig.class);
+        schemas.put("SemgrepProjectDetailsSecretsConfig", SemgrepProjectDetailsSecretsConfig.class);
+        schemas.put("SemgrepProjectsSecretsConfig", SemgrepProjectsSecretsConfig.class);
+        schemas.put("SemgrepSupplyChainFindingsSecretsConfig", SemgrepSupplyChainFindingsSecretsConfig.class);
+        schemas.put("SentryOrgAuditLogsSecretsConfig", SentryOrgAuditLogsSecretsConfig.class);
+        schemas.put("ServicenowSecretsConfig", ServicenowSecretsConfig.class);
+        schemas.put("SlackEnterpriseAuditLogsSecretsConfig", SlackEnterpriseAuditLogsSecretsConfig.class);
+        schemas.put("SlackUsersSecretsConfig", SlackUsersSecretsConfig.class);
+        schemas.put("SlackgroupsSecretsConfig", SlackgroupsSecretsConfig.class);
+        schemas.put("SnowflakeSecretsConfig", SnowflakeSecretsConfig.class);
+        schemas.put("SnowflakeAuthenticationLogsSecretsConfig", SnowflakeAuthenticationLogsSecretsConfig.class);
+        schemas.put("SnowflakeInputSecretsConfig", SnowflakeInputSecretsConfig.class);
+        schemas.put("SnykIssuesSecretsConfig", SnykIssuesSecretsConfig.class);
+        schemas.put("SnykOrganizationsSecretsConfig", SnykOrganizationsSecretsConfig.class);
+        schemas.put("SnykProjectsSecretsConfig", SnykProjectsSecretsConfig.class);
+        schemas.put("SnykTargetsSecretsConfig", SnykTargetsSecretsConfig.class);
+        schemas.put("SplunkEnterpriseNotableEventsSecretsConfig", SplunkEnterpriseNotableEventsSecretsConfig.class);
+        schemas.put("SplunkEnterpriseSearchResultsSecretsConfig", SplunkEnterpriseSearchResultsSecretsConfig.class);
+        schemas.put("SplunkObservabilityIncidentsSecretsConfig", SplunkObservabilityIncidentsSecretsConfig.class);
+        schemas.put("SplunkSoarSecretsConfig", SplunkSoarSecretsConfig.class);
+        schemas.put("TailscaleAuditLogsSecretsConfig", TailscaleAuditLogsSecretsConfig.class);
+        schemas.put("TailscaleNetworkFlowLogsSecretsConfig", TailscaleNetworkFlowLogsSecretsConfig.class);
+        schemas.put("TailscaleUsersSecretsConfig", TailscaleUsersSecretsConfig.class);
+        schemas.put("TaniumSecretsConfig", TaniumSecretsConfig.class);
+        schemas.put("TaniumGraphqlInputSecretsConfig", TaniumGraphqlInputSecretsConfig.class);
+        schemas.put("TeamAccessLogsSecretsConfig", TeamAccessLogsSecretsConfig.class);
+        schemas.put("TeamIntegrationLogsSecretsConfig", TeamIntegrationLogsSecretsConfig.class);
+        schemas.put("TelephonyLogsSecretsConfig", TelephonyLogsSecretsConfig.class);
+        schemas.put("TeleportSecretConfig", TeleportSecretConfig.class);
+        schemas.put("TenableAssetsSecretsConfig", TenableAssetsSecretsConfig.class);
+        schemas.put("TenableAssetsCronSecretsConfig", TenableAssetsCronSecretsConfig.class);
+        schemas.put("TenableVulnerabilitiesSecretsConfig", TenableVulnerabilitiesSecretsConfig.class);
+        schemas.put("TenableVulnerabilitiesCronSecretsConfig", TenableVulnerabilitiesCronSecretsConfig.class);
+        schemas.put("TinesAuditLogsSecretsConfig", TinesAuditLogsSecretsConfig.class);
         schemas.put("TinesEventsLogsSecretsConfig", TinesEventsLogsSecretsConfig.class);
+        schemas.put("TwilioEventsSecretsConfig", TwilioEventsSecretsConfig.class);
+        schemas.put("TwilioSendgridEmailActivitySecretsConfig", TwilioSendgridEmailActivitySecretsConfig.class);
+        schemas.put("TwilioSendgridEventWebhookSecretsConfig", TwilioSendgridEventWebhookSecretsConfig.class);
+        schemas.put("UniversalSecretsConfig", UniversalSecretsConfig.class);
+        schemas.put("UsersSecretsConfig", UsersSecretsConfig.class);
+        schemas.put("VeracodeApplicationsSecretsConfig", VeracodeApplicationsSecretsConfig.class);
+        schemas.put("VercelUserEventsSecretsConfig", VercelUserEventsSecretsConfig.class);
+        schemas.put("VoltioAuditLogsSecretsConfig", VoltioAuditLogsSecretsConfig.class);
+        schemas.put("VulnerabilitiesSecretsConfig", VulnerabilitiesSecretsConfig.class);
+        schemas.put("VulnerabilitiesCronSecretsConfig", VulnerabilitiesCronSecretsConfig.class);
+        schemas.put("VulnerabilityFindingsSecretsConfig", VulnerabilityFindingsSecretsConfig.class);
+        schemas.put("WellsfargoSecretsConfig", WellsfargoSecretsConfig.class);
+        schemas.put("WizAuditLogsSecretsConfig", WizAuditLogsSecretsConfig.class);
+        schemas.put("WorkatoSecretsConfig", WorkatoSecretsConfig.class);
+        schemas.put("WorkivaActivityLogsSecretsConfig", WorkivaActivityLogsSecretsConfig.class);
+        schemas.put("ZoomSecretsConfig", ZoomSecretsConfig.class);
     }
 
     @Override
@@ -279,13 +4059,133 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map&lt;String, Object&gt;, Object, TinesEventsLogsSecretsConfig
+     * AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, Map&lt;String, Object&gt;, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, Object, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
+        if (instance instanceof AikidoActivityLogSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AikidoIssuesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AikidoOauthActivityLogSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AikidoOauthIssuesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AivenServiceLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AlienvaultOtxCredentials) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AlienvaultOtxIndicatorsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicChatMessagesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicComplianceActivitiesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicGroupsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicOrganizationsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicProjectsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicRolesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicUsersSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AppleBusinessAuditEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ArizeAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AtlassianSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof Auth0ConfigSecrets) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AuthLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwsGuarddutySecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwssecurityhubSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AzureActivityLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof AzureBlobStorageSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AzureEventHubsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AzureVirtualMachineSettingsSecret) {
             super.setActualInstance(instance);
             return;
         }
@@ -295,7 +4195,322 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof BackblazeB2SecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BedrockInvocationLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BigqueryCronSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BigqueryInputSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BitwardenSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BoxEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BoxUsersSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BrinqaAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BugsnagOrgEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BuildkiteAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BuildkiteGraphqlInputSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CaptivateIqAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CatoNetworksEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof Object) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudAssetInventorySecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudConfigurationFindingsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudResourceInventorySecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareAccessLoginEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareDdosAttackAnalyticsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareDnsRecordsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareFirewallEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareHttpRequestsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflarePageShieldConnectionsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareRulesetsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareSecurityInsightsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareUrlScannerSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareUsersSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareZeroTrustAccessRequestsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareZonesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudsmithAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudwatchSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ClumioAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ClumioConsolidatedAlertsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CodaAuditEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CortexXsoarManagementLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeEdrActorsInfoSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeEdrDeviceDetailsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeEdrLoginSessionsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeEdrRolesInfoSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeEdrUsersInfoSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeFdrSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CustomerEventDataSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DefenderForEndpointAlertsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DefenderXdrSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DefenderforcloudSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DevicesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DuoSecurityActivityLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EksAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EndorLabsAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EntraIdSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EventSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FleetdmActivityLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FloqastAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FullScansSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GenesysCloudSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GithubAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GitlabIssuesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GkeAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GleanSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GoogleCloudStorageSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GooglePubsubSecretsConfig) {
             super.setActualInstance(instance);
             return;
         }
@@ -305,7 +4520,72 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof GreenhouseAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IndividualAlertsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof InspectorSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IssuesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof JiraSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof JumpcloudEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof KoiAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof KolideAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof LogAnalyticsQuerySecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof LogEventsStreamConfigSecrets) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof LookerAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MerakiConfigLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof Microsoft365GenericSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MicrosoftAzureQueueStorageSecretsConfig) {
             super.setActualInstance(instance);
             return;
         }
@@ -315,24 +4595,688 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             return;
         }
 
+        if (instance instanceof MongodbSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MulesoftAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof NetsuiteSuitebillingAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof NightfallConfigSecrets) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ObjectStorageInputSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OktaSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OneloginEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OpalEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OpenaiAuditLogsSecretConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OpenctiIndicatorsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OperationLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OracleLoginEventsSecretConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OrgAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OwnbackupAccountEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PagerdutyAuditRecordsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PaloAltoCloudsecuritySecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PaloAltoDataSecurityAlertsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PasswordSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PersonaSecretConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PolymerSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PostmanAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ProwlerComplianceOverviewSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ProwlerFindingsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PubsubSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof Rapid7SecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof RdsAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof RootlyAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SalesforceSearchEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SalesforceUsersSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SemgrepCodeFindingsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SemgrepDeploymentsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SemgrepProjectDetailsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SemgrepProjectsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SemgrepSupplyChainFindingsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SentryOrgAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ServicenowSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SlackEnterpriseAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SlackUsersSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SlackgroupsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnowflakeSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnowflakeAuthenticationLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnowflakeInputSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnykIssuesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnykOrganizationsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnykProjectsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnykTargetsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SplunkEnterpriseNotableEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SplunkEnterpriseSearchResultsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SplunkObservabilityIncidentsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SplunkSoarSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TailscaleAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TailscaleNetworkFlowLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TailscaleUsersSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TaniumSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TaniumGraphqlInputSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TeamAccessLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TeamIntegrationLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TelephonyLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TeleportSecretConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TenableAssetsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TenableAssetsCronSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TenableVulnerabilitiesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TenableVulnerabilitiesCronSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TinesAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof TinesEventsLogsSecretsConfig) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map<String, Object>, Object, TinesEventsLogsSecretsConfig");
+        if (instance instanceof TwilioEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TwilioSendgridEmailActivitySecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TwilioSendgridEventWebhookSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof UniversalSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof UsersSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VeracodeApplicationsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VercelUserEventsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VoltioAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VulnerabilitiesSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VulnerabilitiesCronSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VulnerabilityFindingsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof WellsfargoSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof WizAuditLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof WorkatoSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof WorkivaActivityLogsSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ZoomSecretsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, Map<String, Object>, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, Object, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map&lt;String, Object&gt;, Object, TinesEventsLogsSecretsConfig
+     * AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, Map&lt;String, Object&gt;, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, Object, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig
      *
-     * @return The actual instance (AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map&lt;String, Object&gt;, Object, TinesEventsLogsSecretsConfig)
+     * @return The actual instance (AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, Map&lt;String, Object&gt;, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, Object, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig)
      */
     @SuppressWarnings("unchecked")
     @Override
     public Object getActualInstance() {
         return super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AikidoActivityLogSecretsConfig`. If the actual instance is not `AikidoActivityLogSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AikidoActivityLogSecretsConfig`
+     * @throws ClassCastException if the instance is not `AikidoActivityLogSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AikidoActivityLogSecretsConfig getAikidoActivityLogSecretsConfig() throws ClassCastException {
+        return (AikidoActivityLogSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AikidoIssuesSecretsConfig`. If the actual instance is not `AikidoIssuesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AikidoIssuesSecretsConfig`
+     * @throws ClassCastException if the instance is not `AikidoIssuesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AikidoIssuesSecretsConfig getAikidoIssuesSecretsConfig() throws ClassCastException {
+        return (AikidoIssuesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AikidoOauthActivityLogSecretsConfig`. If the actual instance is not `AikidoOauthActivityLogSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AikidoOauthActivityLogSecretsConfig`
+     * @throws ClassCastException if the instance is not `AikidoOauthActivityLogSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AikidoOauthActivityLogSecretsConfig getAikidoOauthActivityLogSecretsConfig() throws ClassCastException {
+        return (AikidoOauthActivityLogSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AikidoOauthIssuesSecretsConfig`. If the actual instance is not `AikidoOauthIssuesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AikidoOauthIssuesSecretsConfig`
+     * @throws ClassCastException if the instance is not `AikidoOauthIssuesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AikidoOauthIssuesSecretsConfig getAikidoOauthIssuesSecretsConfig() throws ClassCastException {
+        return (AikidoOauthIssuesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AivenServiceLogsSecretsConfig`. If the actual instance is not `AivenServiceLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AivenServiceLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `AivenServiceLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AivenServiceLogsSecretsConfig getAivenServiceLogsSecretsConfig() throws ClassCastException {
+        return (AivenServiceLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AlienvaultOtxCredentials`. If the actual instance is not `AlienvaultOtxCredentials`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AlienvaultOtxCredentials`
+     * @throws ClassCastException if the instance is not `AlienvaultOtxCredentials`
+     */
+    @SuppressWarnings("unchecked")
+    public AlienvaultOtxCredentials getAlienvaultOtxCredentials() throws ClassCastException {
+        return (AlienvaultOtxCredentials)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AlienvaultOtxIndicatorsSecretsConfig`. If the actual instance is not `AlienvaultOtxIndicatorsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AlienvaultOtxIndicatorsSecretsConfig`
+     * @throws ClassCastException if the instance is not `AlienvaultOtxIndicatorsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AlienvaultOtxIndicatorsSecretsConfig getAlienvaultOtxIndicatorsSecretsConfig() throws ClassCastException {
+        return (AlienvaultOtxIndicatorsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicChatMessagesSecretsConfig`. If the actual instance is not `AnthropicChatMessagesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicChatMessagesSecretsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicChatMessagesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicChatMessagesSecretsConfig getAnthropicChatMessagesSecretsConfig() throws ClassCastException {
+        return (AnthropicChatMessagesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicComplianceActivitiesSecretsConfig`. If the actual instance is not `AnthropicComplianceActivitiesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicComplianceActivitiesSecretsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicComplianceActivitiesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicComplianceActivitiesSecretsConfig getAnthropicComplianceActivitiesSecretsConfig() throws ClassCastException {
+        return (AnthropicComplianceActivitiesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicGroupsSecretsConfig`. If the actual instance is not `AnthropicGroupsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicGroupsSecretsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicGroupsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicGroupsSecretsConfig getAnthropicGroupsSecretsConfig() throws ClassCastException {
+        return (AnthropicGroupsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicOrganizationsSecretsConfig`. If the actual instance is not `AnthropicOrganizationsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicOrganizationsSecretsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicOrganizationsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicOrganizationsSecretsConfig getAnthropicOrganizationsSecretsConfig() throws ClassCastException {
+        return (AnthropicOrganizationsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicProjectsSecretsConfig`. If the actual instance is not `AnthropicProjectsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicProjectsSecretsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicProjectsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicProjectsSecretsConfig getAnthropicProjectsSecretsConfig() throws ClassCastException {
+        return (AnthropicProjectsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicRolesSecretsConfig`. If the actual instance is not `AnthropicRolesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicRolesSecretsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicRolesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicRolesSecretsConfig getAnthropicRolesSecretsConfig() throws ClassCastException {
+        return (AnthropicRolesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicUsersSecretsConfig`. If the actual instance is not `AnthropicUsersSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicUsersSecretsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicUsersSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicUsersSecretsConfig getAnthropicUsersSecretsConfig() throws ClassCastException {
+        return (AnthropicUsersSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AppleBusinessAuditEventsSecretsConfig`. If the actual instance is not `AppleBusinessAuditEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AppleBusinessAuditEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `AppleBusinessAuditEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AppleBusinessAuditEventsSecretsConfig getAppleBusinessAuditEventsSecretsConfig() throws ClassCastException {
+        return (AppleBusinessAuditEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ArizeAuditLogsSecretsConfig`. If the actual instance is not `ArizeAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ArizeAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `ArizeAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ArizeAuditLogsSecretsConfig getArizeAuditLogsSecretsConfig() throws ClassCastException {
+        return (ArizeAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AtlassianSecretsConfig`. If the actual instance is not `AtlassianSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AtlassianSecretsConfig`
+     * @throws ClassCastException if the instance is not `AtlassianSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AtlassianSecretsConfig getAtlassianSecretsConfig() throws ClassCastException {
+        return (AtlassianSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `Auth0ConfigSecrets`. If the actual instance is not `Auth0ConfigSecrets`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `Auth0ConfigSecrets`
+     * @throws ClassCastException if the instance is not `Auth0ConfigSecrets`
+     */
+    @SuppressWarnings("unchecked")
+    public Auth0ConfigSecrets getAuth0ConfigSecrets() throws ClassCastException {
+        return (Auth0ConfigSecrets)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AuthLogsSecretsConfig`. If the actual instance is not `AuthLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AuthLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `AuthLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AuthLogsSecretsConfig getAuthLogsSecretsConfig() throws ClassCastException {
+        return (AuthLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwsGuarddutySecretsConfig`. If the actual instance is not `AwsGuarddutySecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwsGuarddutySecretsConfig`
+     * @throws ClassCastException if the instance is not `AwsGuarddutySecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwsGuarddutySecretsConfig getAwsGuarddutySecretsConfig() throws ClassCastException {
+        return (AwsGuarddutySecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwssecurityhubSecretsConfig`. If the actual instance is not `AwssecurityhubSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwssecurityhubSecretsConfig`
+     * @throws ClassCastException if the instance is not `AwssecurityhubSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwssecurityhubSecretsConfig getAwssecurityhubSecretsConfig() throws ClassCastException {
+        return (AwssecurityhubSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AzureActivityLogsSecretsConfig`. If the actual instance is not `AzureActivityLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AzureActivityLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `AzureActivityLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AzureActivityLogsSecretsConfig getAzureActivityLogsSecretsConfig() throws ClassCastException {
+        return (AzureActivityLogsSecretsConfig)super.getActualInstance();
     }
 
     /**
@@ -348,6 +5292,30 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `AzureEventHubsSecretsConfig`. If the actual instance is not `AzureEventHubsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AzureEventHubsSecretsConfig`
+     * @throws ClassCastException if the instance is not `AzureEventHubsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AzureEventHubsSecretsConfig getAzureEventHubsSecretsConfig() throws ClassCastException {
+        return (AzureEventHubsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AzureVirtualMachineSettingsSecret`. If the actual instance is not `AzureVirtualMachineSettingsSecret`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AzureVirtualMachineSettingsSecret`
+     * @throws ClassCastException if the instance is not `AzureVirtualMachineSettingsSecret`
+     */
+    @SuppressWarnings("unchecked")
+    public AzureVirtualMachineSettingsSecret getAzureVirtualMachineSettingsSecret() throws ClassCastException {
+        return (AzureVirtualMachineSettingsSecret)super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `AzureVnetFlowLogsSecretsConfig`. If the actual instance is not `AzureVnetFlowLogsSecretsConfig`,
      * the ClassCastException will be thrown.
      *
@@ -357,6 +5325,162 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     @SuppressWarnings("unchecked")
     public AzureVnetFlowLogsSecretsConfig getAzureVnetFlowLogsSecretsConfig() throws ClassCastException {
         return (AzureVnetFlowLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BackblazeB2SecretsConfig`. If the actual instance is not `BackblazeB2SecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BackblazeB2SecretsConfig`
+     * @throws ClassCastException if the instance is not `BackblazeB2SecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BackblazeB2SecretsConfig getBackblazeB2SecretsConfig() throws ClassCastException {
+        return (BackblazeB2SecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BedrockInvocationLogsSecretsConfig`. If the actual instance is not `BedrockInvocationLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BedrockInvocationLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `BedrockInvocationLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BedrockInvocationLogsSecretsConfig getBedrockInvocationLogsSecretsConfig() throws ClassCastException {
+        return (BedrockInvocationLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BigqueryCronSecretsConfig`. If the actual instance is not `BigqueryCronSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BigqueryCronSecretsConfig`
+     * @throws ClassCastException if the instance is not `BigqueryCronSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BigqueryCronSecretsConfig getBigqueryCronSecretsConfig() throws ClassCastException {
+        return (BigqueryCronSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BigqueryInputSecretsConfig`. If the actual instance is not `BigqueryInputSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BigqueryInputSecretsConfig`
+     * @throws ClassCastException if the instance is not `BigqueryInputSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BigqueryInputSecretsConfig getBigqueryInputSecretsConfig() throws ClassCastException {
+        return (BigqueryInputSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BitwardenSecretsConfig`. If the actual instance is not `BitwardenSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BitwardenSecretsConfig`
+     * @throws ClassCastException if the instance is not `BitwardenSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BitwardenSecretsConfig getBitwardenSecretsConfig() throws ClassCastException {
+        return (BitwardenSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BoxEventsSecretsConfig`. If the actual instance is not `BoxEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BoxEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `BoxEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BoxEventsSecretsConfig getBoxEventsSecretsConfig() throws ClassCastException {
+        return (BoxEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BoxUsersSecretsConfig`. If the actual instance is not `BoxUsersSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BoxUsersSecretsConfig`
+     * @throws ClassCastException if the instance is not `BoxUsersSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BoxUsersSecretsConfig getBoxUsersSecretsConfig() throws ClassCastException {
+        return (BoxUsersSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BrinqaAuditLogsSecretsConfig`. If the actual instance is not `BrinqaAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BrinqaAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `BrinqaAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BrinqaAuditLogsSecretsConfig getBrinqaAuditLogsSecretsConfig() throws ClassCastException {
+        return (BrinqaAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BugsnagOrgEventsSecretsConfig`. If the actual instance is not `BugsnagOrgEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BugsnagOrgEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `BugsnagOrgEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BugsnagOrgEventsSecretsConfig getBugsnagOrgEventsSecretsConfig() throws ClassCastException {
+        return (BugsnagOrgEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BuildkiteAuditLogsSecretsConfig`. If the actual instance is not `BuildkiteAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BuildkiteAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `BuildkiteAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BuildkiteAuditLogsSecretsConfig getBuildkiteAuditLogsSecretsConfig() throws ClassCastException {
+        return (BuildkiteAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BuildkiteGraphqlInputSecretsConfig`. If the actual instance is not `BuildkiteGraphqlInputSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BuildkiteGraphqlInputSecretsConfig`
+     * @throws ClassCastException if the instance is not `BuildkiteGraphqlInputSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BuildkiteGraphqlInputSecretsConfig getBuildkiteGraphqlInputSecretsConfig() throws ClassCastException {
+        return (BuildkiteGraphqlInputSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CaptivateIqAuditLogsSecretsConfig`. If the actual instance is not `CaptivateIqAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CaptivateIqAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CaptivateIqAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CaptivateIqAuditLogsSecretsConfig getCaptivateIqAuditLogsSecretsConfig() throws ClassCastException {
+        return (CaptivateIqAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CatoNetworksEventsSecretsConfig`. If the actual instance is not `CatoNetworksEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CatoNetworksEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CatoNetworksEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CatoNetworksEventsSecretsConfig getCatoNetworksEventsSecretsConfig() throws ClassCastException {
+        return (CatoNetworksEventsSecretsConfig)super.getActualInstance();
     }
 
     /**
@@ -372,6 +5496,606 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `CloudAssetInventorySecretsConfig`. If the actual instance is not `CloudAssetInventorySecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudAssetInventorySecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudAssetInventorySecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudAssetInventorySecretsConfig getCloudAssetInventorySecretsConfig() throws ClassCastException {
+        return (CloudAssetInventorySecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudConfigurationFindingsSecretsConfig`. If the actual instance is not `CloudConfigurationFindingsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudConfigurationFindingsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudConfigurationFindingsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudConfigurationFindingsSecretsConfig getCloudConfigurationFindingsSecretsConfig() throws ClassCastException {
+        return (CloudConfigurationFindingsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudLogsSecretsConfig`. If the actual instance is not `CloudLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudLogsSecretsConfig getCloudLogsSecretsConfig() throws ClassCastException {
+        return (CloudLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudResourceInventorySecretsConfig`. If the actual instance is not `CloudResourceInventorySecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudResourceInventorySecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudResourceInventorySecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudResourceInventorySecretsConfig getCloudResourceInventorySecretsConfig() throws ClassCastException {
+        return (CloudResourceInventorySecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareAccessLoginEventsSecretsConfig`. If the actual instance is not `CloudflareAccessLoginEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareAccessLoginEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareAccessLoginEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareAccessLoginEventsSecretsConfig getCloudflareAccessLoginEventsSecretsConfig() throws ClassCastException {
+        return (CloudflareAccessLoginEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareAuditLogsSecretsConfig`. If the actual instance is not `CloudflareAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareAuditLogsSecretsConfig getCloudflareAuditLogsSecretsConfig() throws ClassCastException {
+        return (CloudflareAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareDdosAttackAnalyticsSecretsConfig`. If the actual instance is not `CloudflareDdosAttackAnalyticsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareDdosAttackAnalyticsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareDdosAttackAnalyticsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareDdosAttackAnalyticsSecretsConfig getCloudflareDdosAttackAnalyticsSecretsConfig() throws ClassCastException {
+        return (CloudflareDdosAttackAnalyticsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareDnsRecordsSecretsConfig`. If the actual instance is not `CloudflareDnsRecordsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareDnsRecordsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareDnsRecordsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareDnsRecordsSecretsConfig getCloudflareDnsRecordsSecretsConfig() throws ClassCastException {
+        return (CloudflareDnsRecordsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareFirewallEventsSecretsConfig`. If the actual instance is not `CloudflareFirewallEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareFirewallEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareFirewallEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareFirewallEventsSecretsConfig getCloudflareFirewallEventsSecretsConfig() throws ClassCastException {
+        return (CloudflareFirewallEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareHttpRequestsSecretsConfig`. If the actual instance is not `CloudflareHttpRequestsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareHttpRequestsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareHttpRequestsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareHttpRequestsSecretsConfig getCloudflareHttpRequestsSecretsConfig() throws ClassCastException {
+        return (CloudflareHttpRequestsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflarePageShieldConnectionsSecretsConfig`. If the actual instance is not `CloudflarePageShieldConnectionsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflarePageShieldConnectionsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflarePageShieldConnectionsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflarePageShieldConnectionsSecretsConfig getCloudflarePageShieldConnectionsSecretsConfig() throws ClassCastException {
+        return (CloudflarePageShieldConnectionsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareRulesetsSecretsConfig`. If the actual instance is not `CloudflareRulesetsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareRulesetsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareRulesetsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareRulesetsSecretsConfig getCloudflareRulesetsSecretsConfig() throws ClassCastException {
+        return (CloudflareRulesetsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareSecurityInsightsSecretsConfig`. If the actual instance is not `CloudflareSecurityInsightsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareSecurityInsightsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareSecurityInsightsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareSecurityInsightsSecretsConfig getCloudflareSecurityInsightsSecretsConfig() throws ClassCastException {
+        return (CloudflareSecurityInsightsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareUrlScannerSecretsConfig`. If the actual instance is not `CloudflareUrlScannerSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareUrlScannerSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareUrlScannerSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareUrlScannerSecretsConfig getCloudflareUrlScannerSecretsConfig() throws ClassCastException {
+        return (CloudflareUrlScannerSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareUsersSecretsConfig`. If the actual instance is not `CloudflareUsersSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareUsersSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareUsersSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareUsersSecretsConfig getCloudflareUsersSecretsConfig() throws ClassCastException {
+        return (CloudflareUsersSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareZeroTrustAccessRequestsSecretsConfig`. If the actual instance is not `CloudflareZeroTrustAccessRequestsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareZeroTrustAccessRequestsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareZeroTrustAccessRequestsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareZeroTrustAccessRequestsSecretsConfig getCloudflareZeroTrustAccessRequestsSecretsConfig() throws ClassCastException {
+        return (CloudflareZeroTrustAccessRequestsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareZonesSecretsConfig`. If the actual instance is not `CloudflareZonesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareZonesSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareZonesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareZonesSecretsConfig getCloudflareZonesSecretsConfig() throws ClassCastException {
+        return (CloudflareZonesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudsmithAuditLogsSecretsConfig`. If the actual instance is not `CloudsmithAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudsmithAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudsmithAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudsmithAuditLogsSecretsConfig getCloudsmithAuditLogsSecretsConfig() throws ClassCastException {
+        return (CloudsmithAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudwatchSecretsConfig`. If the actual instance is not `CloudwatchSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudwatchSecretsConfig`
+     * @throws ClassCastException if the instance is not `CloudwatchSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudwatchSecretsConfig getCloudwatchSecretsConfig() throws ClassCastException {
+        return (CloudwatchSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ClumioAuditLogsSecretsConfig`. If the actual instance is not `ClumioAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ClumioAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `ClumioAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ClumioAuditLogsSecretsConfig getClumioAuditLogsSecretsConfig() throws ClassCastException {
+        return (ClumioAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ClumioConsolidatedAlertsSecretsConfig`. If the actual instance is not `ClumioConsolidatedAlertsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ClumioConsolidatedAlertsSecretsConfig`
+     * @throws ClassCastException if the instance is not `ClumioConsolidatedAlertsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ClumioConsolidatedAlertsSecretsConfig getClumioConsolidatedAlertsSecretsConfig() throws ClassCastException {
+        return (ClumioConsolidatedAlertsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CodaAuditEventsSecretsConfig`. If the actual instance is not `CodaAuditEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CodaAuditEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CodaAuditEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CodaAuditEventsSecretsConfig getCodaAuditEventsSecretsConfig() throws ClassCastException {
+        return (CodaAuditEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CortexXsoarManagementLogsSecretsConfig`. If the actual instance is not `CortexXsoarManagementLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CortexXsoarManagementLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CortexXsoarManagementLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CortexXsoarManagementLogsSecretsConfig getCortexXsoarManagementLogsSecretsConfig() throws ClassCastException {
+        return (CortexXsoarManagementLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeEdrActorsInfoSecretsConfig`. If the actual instance is not `CrowdstrikeEdrActorsInfoSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeEdrActorsInfoSecretsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeEdrActorsInfoSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeEdrActorsInfoSecretsConfig getCrowdstrikeEdrActorsInfoSecretsConfig() throws ClassCastException {
+        return (CrowdstrikeEdrActorsInfoSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeEdrDeviceDetailsSecretsConfig`. If the actual instance is not `CrowdstrikeEdrDeviceDetailsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeEdrDeviceDetailsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeEdrDeviceDetailsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeEdrDeviceDetailsSecretsConfig getCrowdstrikeEdrDeviceDetailsSecretsConfig() throws ClassCastException {
+        return (CrowdstrikeEdrDeviceDetailsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeEdrLoginSessionsSecretsConfig`. If the actual instance is not `CrowdstrikeEdrLoginSessionsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeEdrLoginSessionsSecretsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeEdrLoginSessionsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeEdrLoginSessionsSecretsConfig getCrowdstrikeEdrLoginSessionsSecretsConfig() throws ClassCastException {
+        return (CrowdstrikeEdrLoginSessionsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeEdrRolesInfoSecretsConfig`. If the actual instance is not `CrowdstrikeEdrRolesInfoSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeEdrRolesInfoSecretsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeEdrRolesInfoSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeEdrRolesInfoSecretsConfig getCrowdstrikeEdrRolesInfoSecretsConfig() throws ClassCastException {
+        return (CrowdstrikeEdrRolesInfoSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeEdrUsersInfoSecretsConfig`. If the actual instance is not `CrowdstrikeEdrUsersInfoSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeEdrUsersInfoSecretsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeEdrUsersInfoSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeEdrUsersInfoSecretsConfig getCrowdstrikeEdrUsersInfoSecretsConfig() throws ClassCastException {
+        return (CrowdstrikeEdrUsersInfoSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeFdrSecretsConfig`. If the actual instance is not `CrowdstrikeFdrSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeFdrSecretsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeFdrSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeFdrSecretsConfig getCrowdstrikeFdrSecretsConfig() throws ClassCastException {
+        return (CrowdstrikeFdrSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CustomerEventDataSecretsConfig`. If the actual instance is not `CustomerEventDataSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CustomerEventDataSecretsConfig`
+     * @throws ClassCastException if the instance is not `CustomerEventDataSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CustomerEventDataSecretsConfig getCustomerEventDataSecretsConfig() throws ClassCastException {
+        return (CustomerEventDataSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DefenderForEndpointAlertsSecretsConfig`. If the actual instance is not `DefenderForEndpointAlertsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DefenderForEndpointAlertsSecretsConfig`
+     * @throws ClassCastException if the instance is not `DefenderForEndpointAlertsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DefenderForEndpointAlertsSecretsConfig getDefenderForEndpointAlertsSecretsConfig() throws ClassCastException {
+        return (DefenderForEndpointAlertsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DefenderXdrSecretsConfig`. If the actual instance is not `DefenderXdrSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DefenderXdrSecretsConfig`
+     * @throws ClassCastException if the instance is not `DefenderXdrSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DefenderXdrSecretsConfig getDefenderXdrSecretsConfig() throws ClassCastException {
+        return (DefenderXdrSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DefenderforcloudSecretsConfig`. If the actual instance is not `DefenderforcloudSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DefenderforcloudSecretsConfig`
+     * @throws ClassCastException if the instance is not `DefenderforcloudSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DefenderforcloudSecretsConfig getDefenderforcloudSecretsConfig() throws ClassCastException {
+        return (DefenderforcloudSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DevicesSecretsConfig`. If the actual instance is not `DevicesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DevicesSecretsConfig`
+     * @throws ClassCastException if the instance is not `DevicesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DevicesSecretsConfig getDevicesSecretsConfig() throws ClassCastException {
+        return (DevicesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DuoSecurityActivityLogsSecretsConfig`. If the actual instance is not `DuoSecurityActivityLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DuoSecurityActivityLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `DuoSecurityActivityLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DuoSecurityActivityLogsSecretsConfig getDuoSecurityActivityLogsSecretsConfig() throws ClassCastException {
+        return (DuoSecurityActivityLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EksAuditLogsSecretsConfig`. If the actual instance is not `EksAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EksAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `EksAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public EksAuditLogsSecretsConfig getEksAuditLogsSecretsConfig() throws ClassCastException {
+        return (EksAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EndorLabsAuditLogsSecretsConfig`. If the actual instance is not `EndorLabsAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EndorLabsAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `EndorLabsAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public EndorLabsAuditLogsSecretsConfig getEndorLabsAuditLogsSecretsConfig() throws ClassCastException {
+        return (EndorLabsAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EntraIdSecretsConfig`. If the actual instance is not `EntraIdSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EntraIdSecretsConfig`
+     * @throws ClassCastException if the instance is not `EntraIdSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public EntraIdSecretsConfig getEntraIdSecretsConfig() throws ClassCastException {
+        return (EntraIdSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EventSecretsConfig`. If the actual instance is not `EventSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EventSecretsConfig`
+     * @throws ClassCastException if the instance is not `EventSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public EventSecretsConfig getEventSecretsConfig() throws ClassCastException {
+        return (EventSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FleetdmActivityLogsSecretsConfig`. If the actual instance is not `FleetdmActivityLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FleetdmActivityLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `FleetdmActivityLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FleetdmActivityLogsSecretsConfig getFleetdmActivityLogsSecretsConfig() throws ClassCastException {
+        return (FleetdmActivityLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FloqastAuditLogsSecretsConfig`. If the actual instance is not `FloqastAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FloqastAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `FloqastAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FloqastAuditLogsSecretsConfig getFloqastAuditLogsSecretsConfig() throws ClassCastException {
+        return (FloqastAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FullScansSecretsConfig`. If the actual instance is not `FullScansSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FullScansSecretsConfig`
+     * @throws ClassCastException if the instance is not `FullScansSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FullScansSecretsConfig getFullScansSecretsConfig() throws ClassCastException {
+        return (FullScansSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GenesysCloudSecretsConfig`. If the actual instance is not `GenesysCloudSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GenesysCloudSecretsConfig`
+     * @throws ClassCastException if the instance is not `GenesysCloudSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GenesysCloudSecretsConfig getGenesysCloudSecretsConfig() throws ClassCastException {
+        return (GenesysCloudSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GithubAuditLogsSecretsConfig`. If the actual instance is not `GithubAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GithubAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `GithubAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GithubAuditLogsSecretsConfig getGithubAuditLogsSecretsConfig() throws ClassCastException {
+        return (GithubAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig`. If the actual instance is not `GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig`
+     * @throws ClassCastException if the instance is not `GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig getGithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig() throws ClassCastException {
+        return (GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GitlabIssuesSecretsConfig`. If the actual instance is not `GitlabIssuesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GitlabIssuesSecretsConfig`
+     * @throws ClassCastException if the instance is not `GitlabIssuesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GitlabIssuesSecretsConfig getGitlabIssuesSecretsConfig() throws ClassCastException {
+        return (GitlabIssuesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GkeAuditLogsSecretsConfig`. If the actual instance is not `GkeAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GkeAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `GkeAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GkeAuditLogsSecretsConfig getGkeAuditLogsSecretsConfig() throws ClassCastException {
+        return (GkeAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GleanSecretsConfig`. If the actual instance is not `GleanSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GleanSecretsConfig`
+     * @throws ClassCastException if the instance is not `GleanSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GleanSecretsConfig getGleanSecretsConfig() throws ClassCastException {
+        return (GleanSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GoogleCloudStorageSecretsConfig`. If the actual instance is not `GoogleCloudStorageSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GoogleCloudStorageSecretsConfig`
+     * @throws ClassCastException if the instance is not `GoogleCloudStorageSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GoogleCloudStorageSecretsConfig getGoogleCloudStorageSecretsConfig() throws ClassCastException {
+        return (GoogleCloudStorageSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GooglePubsubSecretsConfig`. If the actual instance is not `GooglePubsubSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GooglePubsubSecretsConfig`
+     * @throws ClassCastException if the instance is not `GooglePubsubSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GooglePubsubSecretsConfig getGooglePubsubSecretsConfig() throws ClassCastException {
+        return (GooglePubsubSecretsConfig)super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `GoogleWorkspaceSecretsConfig`. If the actual instance is not `GoogleWorkspaceSecretsConfig`,
      * the ClassCastException will be thrown.
      *
@@ -381,6 +6105,102 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     @SuppressWarnings("unchecked")
     public GoogleWorkspaceSecretsConfig getGoogleWorkspaceSecretsConfig() throws ClassCastException {
         return (GoogleWorkspaceSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GreenhouseAuditLogsSecretsConfig`. If the actual instance is not `GreenhouseAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GreenhouseAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `GreenhouseAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GreenhouseAuditLogsSecretsConfig getGreenhouseAuditLogsSecretsConfig() throws ClassCastException {
+        return (GreenhouseAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IndividualAlertsSecretsConfig`. If the actual instance is not `IndividualAlertsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IndividualAlertsSecretsConfig`
+     * @throws ClassCastException if the instance is not `IndividualAlertsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IndividualAlertsSecretsConfig getIndividualAlertsSecretsConfig() throws ClassCastException {
+        return (IndividualAlertsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `InspectorSecretsConfig`. If the actual instance is not `InspectorSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `InspectorSecretsConfig`
+     * @throws ClassCastException if the instance is not `InspectorSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public InspectorSecretsConfig getInspectorSecretsConfig() throws ClassCastException {
+        return (InspectorSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IssuesSecretsConfig`. If the actual instance is not `IssuesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IssuesSecretsConfig`
+     * @throws ClassCastException if the instance is not `IssuesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IssuesSecretsConfig getIssuesSecretsConfig() throws ClassCastException {
+        return (IssuesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `JiraSecretsConfig`. If the actual instance is not `JiraSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `JiraSecretsConfig`
+     * @throws ClassCastException if the instance is not `JiraSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public JiraSecretsConfig getJiraSecretsConfig() throws ClassCastException {
+        return (JiraSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `JumpcloudEventsSecretsConfig`. If the actual instance is not `JumpcloudEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `JumpcloudEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `JumpcloudEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public JumpcloudEventsSecretsConfig getJumpcloudEventsSecretsConfig() throws ClassCastException {
+        return (JumpcloudEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `KoiAuditLogsSecretsConfig`. If the actual instance is not `KoiAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `KoiAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `KoiAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public KoiAuditLogsSecretsConfig getKoiAuditLogsSecretsConfig() throws ClassCastException {
+        return (KoiAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `KolideAuditLogsSecretsConfig`. If the actual instance is not `KolideAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `KolideAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `KolideAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public KolideAuditLogsSecretsConfig getKolideAuditLogsSecretsConfig() throws ClassCastException {
+        return (KolideAuditLogsSecretsConfig)super.getActualInstance();
     }
 
     /**
@@ -396,6 +6216,66 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `LogEventsStreamConfigSecrets`. If the actual instance is not `LogEventsStreamConfigSecrets`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `LogEventsStreamConfigSecrets`
+     * @throws ClassCastException if the instance is not `LogEventsStreamConfigSecrets`
+     */
+    @SuppressWarnings("unchecked")
+    public LogEventsStreamConfigSecrets getLogEventsStreamConfigSecrets() throws ClassCastException {
+        return (LogEventsStreamConfigSecrets)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `LookerAuditLogsSecretsConfig`. If the actual instance is not `LookerAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `LookerAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `LookerAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public LookerAuditLogsSecretsConfig getLookerAuditLogsSecretsConfig() throws ClassCastException {
+        return (LookerAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MerakiConfigLogsSecretsConfig`. If the actual instance is not `MerakiConfigLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MerakiConfigLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `MerakiConfigLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MerakiConfigLogsSecretsConfig getMerakiConfigLogsSecretsConfig() throws ClassCastException {
+        return (MerakiConfigLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `Microsoft365GenericSecretsConfig`. If the actual instance is not `Microsoft365GenericSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `Microsoft365GenericSecretsConfig`
+     * @throws ClassCastException if the instance is not `Microsoft365GenericSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public Microsoft365GenericSecretsConfig getMicrosoft365GenericSecretsConfig() throws ClassCastException {
+        return (Microsoft365GenericSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MicrosoftAzureQueueStorageSecretsConfig`. If the actual instance is not `MicrosoftAzureQueueStorageSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MicrosoftAzureQueueStorageSecretsConfig`
+     * @throws ClassCastException if the instance is not `MicrosoftAzureQueueStorageSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MicrosoftAzureQueueStorageSecretsConfig getMicrosoftAzureQueueStorageSecretsConfig() throws ClassCastException {
+        return (MicrosoftAzureQueueStorageSecretsConfig)super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `Map&lt;String, Object&gt;`. If the actual instance is not `Map&lt;String, Object&gt;`,
      * the ClassCastException will be thrown.
      *
@@ -405,6 +6285,774 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     @SuppressWarnings("unchecked")
     public Map<String, Object> getMapStringObject() throws ClassCastException {
         return (Map<String, Object>)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MongodbSecretsConfig`. If the actual instance is not `MongodbSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MongodbSecretsConfig`
+     * @throws ClassCastException if the instance is not `MongodbSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MongodbSecretsConfig getMongodbSecretsConfig() throws ClassCastException {
+        return (MongodbSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MulesoftAuditLogsSecretsConfig`. If the actual instance is not `MulesoftAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MulesoftAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `MulesoftAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MulesoftAuditLogsSecretsConfig getMulesoftAuditLogsSecretsConfig() throws ClassCastException {
+        return (MulesoftAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `NetsuiteSuitebillingAuditLogsSecretsConfig`. If the actual instance is not `NetsuiteSuitebillingAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `NetsuiteSuitebillingAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `NetsuiteSuitebillingAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public NetsuiteSuitebillingAuditLogsSecretsConfig getNetsuiteSuitebillingAuditLogsSecretsConfig() throws ClassCastException {
+        return (NetsuiteSuitebillingAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `NightfallConfigSecrets`. If the actual instance is not `NightfallConfigSecrets`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `NightfallConfigSecrets`
+     * @throws ClassCastException if the instance is not `NightfallConfigSecrets`
+     */
+    @SuppressWarnings("unchecked")
+    public NightfallConfigSecrets getNightfallConfigSecrets() throws ClassCastException {
+        return (NightfallConfigSecrets)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ObjectStorageInputSecretsConfig`. If the actual instance is not `ObjectStorageInputSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ObjectStorageInputSecretsConfig`
+     * @throws ClassCastException if the instance is not `ObjectStorageInputSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ObjectStorageInputSecretsConfig getObjectStorageInputSecretsConfig() throws ClassCastException {
+        return (ObjectStorageInputSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OktaSecretsConfig`. If the actual instance is not `OktaSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OktaSecretsConfig`
+     * @throws ClassCastException if the instance is not `OktaSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OktaSecretsConfig getOktaSecretsConfig() throws ClassCastException {
+        return (OktaSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OneloginEventsSecretsConfig`. If the actual instance is not `OneloginEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OneloginEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `OneloginEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OneloginEventsSecretsConfig getOneloginEventsSecretsConfig() throws ClassCastException {
+        return (OneloginEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OpalEventsSecretsConfig`. If the actual instance is not `OpalEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OpalEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `OpalEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OpalEventsSecretsConfig getOpalEventsSecretsConfig() throws ClassCastException {
+        return (OpalEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OpenaiAuditLogsSecretConfig`. If the actual instance is not `OpenaiAuditLogsSecretConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OpenaiAuditLogsSecretConfig`
+     * @throws ClassCastException if the instance is not `OpenaiAuditLogsSecretConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OpenaiAuditLogsSecretConfig getOpenaiAuditLogsSecretConfig() throws ClassCastException {
+        return (OpenaiAuditLogsSecretConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OpenctiIndicatorsSecretsConfig`. If the actual instance is not `OpenctiIndicatorsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OpenctiIndicatorsSecretsConfig`
+     * @throws ClassCastException if the instance is not `OpenctiIndicatorsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OpenctiIndicatorsSecretsConfig getOpenctiIndicatorsSecretsConfig() throws ClassCastException {
+        return (OpenctiIndicatorsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OperationLogsSecretsConfig`. If the actual instance is not `OperationLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OperationLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `OperationLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OperationLogsSecretsConfig getOperationLogsSecretsConfig() throws ClassCastException {
+        return (OperationLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OracleLoginEventsSecretConfig`. If the actual instance is not `OracleLoginEventsSecretConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OracleLoginEventsSecretConfig`
+     * @throws ClassCastException if the instance is not `OracleLoginEventsSecretConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OracleLoginEventsSecretConfig getOracleLoginEventsSecretConfig() throws ClassCastException {
+        return (OracleLoginEventsSecretConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OrgAuditLogsSecretsConfig`. If the actual instance is not `OrgAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OrgAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `OrgAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OrgAuditLogsSecretsConfig getOrgAuditLogsSecretsConfig() throws ClassCastException {
+        return (OrgAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OwnbackupAccountEventsSecretsConfig`. If the actual instance is not `OwnbackupAccountEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OwnbackupAccountEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `OwnbackupAccountEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OwnbackupAccountEventsSecretsConfig getOwnbackupAccountEventsSecretsConfig() throws ClassCastException {
+        return (OwnbackupAccountEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PagerdutyAuditRecordsSecretsConfig`. If the actual instance is not `PagerdutyAuditRecordsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PagerdutyAuditRecordsSecretsConfig`
+     * @throws ClassCastException if the instance is not `PagerdutyAuditRecordsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PagerdutyAuditRecordsSecretsConfig getPagerdutyAuditRecordsSecretsConfig() throws ClassCastException {
+        return (PagerdutyAuditRecordsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PaloAltoCloudsecuritySecretsConfig`. If the actual instance is not `PaloAltoCloudsecuritySecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PaloAltoCloudsecuritySecretsConfig`
+     * @throws ClassCastException if the instance is not `PaloAltoCloudsecuritySecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PaloAltoCloudsecuritySecretsConfig getPaloAltoCloudsecuritySecretsConfig() throws ClassCastException {
+        return (PaloAltoCloudsecuritySecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PaloAltoDataSecurityAlertsSecretsConfig`. If the actual instance is not `PaloAltoDataSecurityAlertsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PaloAltoDataSecurityAlertsSecretsConfig`
+     * @throws ClassCastException if the instance is not `PaloAltoDataSecurityAlertsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PaloAltoDataSecurityAlertsSecretsConfig getPaloAltoDataSecurityAlertsSecretsConfig() throws ClassCastException {
+        return (PaloAltoDataSecurityAlertsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PasswordSecretsConfig`. If the actual instance is not `PasswordSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PasswordSecretsConfig`
+     * @throws ClassCastException if the instance is not `PasswordSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PasswordSecretsConfig getPasswordSecretsConfig() throws ClassCastException {
+        return (PasswordSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PersonaSecretConfig`. If the actual instance is not `PersonaSecretConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PersonaSecretConfig`
+     * @throws ClassCastException if the instance is not `PersonaSecretConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PersonaSecretConfig getPersonaSecretConfig() throws ClassCastException {
+        return (PersonaSecretConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PolymerSecretsConfig`. If the actual instance is not `PolymerSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PolymerSecretsConfig`
+     * @throws ClassCastException if the instance is not `PolymerSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PolymerSecretsConfig getPolymerSecretsConfig() throws ClassCastException {
+        return (PolymerSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PostmanAuditLogsSecretsConfig`. If the actual instance is not `PostmanAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PostmanAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `PostmanAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PostmanAuditLogsSecretsConfig getPostmanAuditLogsSecretsConfig() throws ClassCastException {
+        return (PostmanAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ProwlerComplianceOverviewSecretsConfig`. If the actual instance is not `ProwlerComplianceOverviewSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ProwlerComplianceOverviewSecretsConfig`
+     * @throws ClassCastException if the instance is not `ProwlerComplianceOverviewSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ProwlerComplianceOverviewSecretsConfig getProwlerComplianceOverviewSecretsConfig() throws ClassCastException {
+        return (ProwlerComplianceOverviewSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ProwlerFindingsSecretsConfig`. If the actual instance is not `ProwlerFindingsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ProwlerFindingsSecretsConfig`
+     * @throws ClassCastException if the instance is not `ProwlerFindingsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ProwlerFindingsSecretsConfig getProwlerFindingsSecretsConfig() throws ClassCastException {
+        return (ProwlerFindingsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PubsubSecretsConfig`. If the actual instance is not `PubsubSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PubsubSecretsConfig`
+     * @throws ClassCastException if the instance is not `PubsubSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PubsubSecretsConfig getPubsubSecretsConfig() throws ClassCastException {
+        return (PubsubSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `Rapid7SecretsConfig`. If the actual instance is not `Rapid7SecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `Rapid7SecretsConfig`
+     * @throws ClassCastException if the instance is not `Rapid7SecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public Rapid7SecretsConfig getRapid7SecretsConfig() throws ClassCastException {
+        return (Rapid7SecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `RdsAuditLogsSecretsConfig`. If the actual instance is not `RdsAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `RdsAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `RdsAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public RdsAuditLogsSecretsConfig getRdsAuditLogsSecretsConfig() throws ClassCastException {
+        return (RdsAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `RootlyAuditLogsSecretsConfig`. If the actual instance is not `RootlyAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `RootlyAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `RootlyAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public RootlyAuditLogsSecretsConfig getRootlyAuditLogsSecretsConfig() throws ClassCastException {
+        return (RootlyAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SalesforceSearchEventsSecretsConfig`. If the actual instance is not `SalesforceSearchEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SalesforceSearchEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SalesforceSearchEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SalesforceSearchEventsSecretsConfig getSalesforceSearchEventsSecretsConfig() throws ClassCastException {
+        return (SalesforceSearchEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SalesforceUsersSecretsConfig`. If the actual instance is not `SalesforceUsersSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SalesforceUsersSecretsConfig`
+     * @throws ClassCastException if the instance is not `SalesforceUsersSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SalesforceUsersSecretsConfig getSalesforceUsersSecretsConfig() throws ClassCastException {
+        return (SalesforceUsersSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SemgrepCodeFindingsSecretsConfig`. If the actual instance is not `SemgrepCodeFindingsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SemgrepCodeFindingsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SemgrepCodeFindingsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SemgrepCodeFindingsSecretsConfig getSemgrepCodeFindingsSecretsConfig() throws ClassCastException {
+        return (SemgrepCodeFindingsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SemgrepDeploymentsSecretsConfig`. If the actual instance is not `SemgrepDeploymentsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SemgrepDeploymentsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SemgrepDeploymentsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SemgrepDeploymentsSecretsConfig getSemgrepDeploymentsSecretsConfig() throws ClassCastException {
+        return (SemgrepDeploymentsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SemgrepProjectDetailsSecretsConfig`. If the actual instance is not `SemgrepProjectDetailsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SemgrepProjectDetailsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SemgrepProjectDetailsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SemgrepProjectDetailsSecretsConfig getSemgrepProjectDetailsSecretsConfig() throws ClassCastException {
+        return (SemgrepProjectDetailsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SemgrepProjectsSecretsConfig`. If the actual instance is not `SemgrepProjectsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SemgrepProjectsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SemgrepProjectsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SemgrepProjectsSecretsConfig getSemgrepProjectsSecretsConfig() throws ClassCastException {
+        return (SemgrepProjectsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SemgrepSupplyChainFindingsSecretsConfig`. If the actual instance is not `SemgrepSupplyChainFindingsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SemgrepSupplyChainFindingsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SemgrepSupplyChainFindingsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SemgrepSupplyChainFindingsSecretsConfig getSemgrepSupplyChainFindingsSecretsConfig() throws ClassCastException {
+        return (SemgrepSupplyChainFindingsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SentryOrgAuditLogsSecretsConfig`. If the actual instance is not `SentryOrgAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SentryOrgAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SentryOrgAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SentryOrgAuditLogsSecretsConfig getSentryOrgAuditLogsSecretsConfig() throws ClassCastException {
+        return (SentryOrgAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ServicenowSecretsConfig`. If the actual instance is not `ServicenowSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ServicenowSecretsConfig`
+     * @throws ClassCastException if the instance is not `ServicenowSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ServicenowSecretsConfig getServicenowSecretsConfig() throws ClassCastException {
+        return (ServicenowSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SlackEnterpriseAuditLogsSecretsConfig`. If the actual instance is not `SlackEnterpriseAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SlackEnterpriseAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SlackEnterpriseAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SlackEnterpriseAuditLogsSecretsConfig getSlackEnterpriseAuditLogsSecretsConfig() throws ClassCastException {
+        return (SlackEnterpriseAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SlackUsersSecretsConfig`. If the actual instance is not `SlackUsersSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SlackUsersSecretsConfig`
+     * @throws ClassCastException if the instance is not `SlackUsersSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SlackUsersSecretsConfig getSlackUsersSecretsConfig() throws ClassCastException {
+        return (SlackUsersSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SlackgroupsSecretsConfig`. If the actual instance is not `SlackgroupsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SlackgroupsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SlackgroupsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SlackgroupsSecretsConfig getSlackgroupsSecretsConfig() throws ClassCastException {
+        return (SlackgroupsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnowflakeSecretsConfig`. If the actual instance is not `SnowflakeSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnowflakeSecretsConfig`
+     * @throws ClassCastException if the instance is not `SnowflakeSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnowflakeSecretsConfig getSnowflakeSecretsConfig() throws ClassCastException {
+        return (SnowflakeSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnowflakeAuthenticationLogsSecretsConfig`. If the actual instance is not `SnowflakeAuthenticationLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnowflakeAuthenticationLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SnowflakeAuthenticationLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnowflakeAuthenticationLogsSecretsConfig getSnowflakeAuthenticationLogsSecretsConfig() throws ClassCastException {
+        return (SnowflakeAuthenticationLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnowflakeInputSecretsConfig`. If the actual instance is not `SnowflakeInputSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnowflakeInputSecretsConfig`
+     * @throws ClassCastException if the instance is not `SnowflakeInputSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnowflakeInputSecretsConfig getSnowflakeInputSecretsConfig() throws ClassCastException {
+        return (SnowflakeInputSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnykIssuesSecretsConfig`. If the actual instance is not `SnykIssuesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnykIssuesSecretsConfig`
+     * @throws ClassCastException if the instance is not `SnykIssuesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnykIssuesSecretsConfig getSnykIssuesSecretsConfig() throws ClassCastException {
+        return (SnykIssuesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnykOrganizationsSecretsConfig`. If the actual instance is not `SnykOrganizationsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnykOrganizationsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SnykOrganizationsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnykOrganizationsSecretsConfig getSnykOrganizationsSecretsConfig() throws ClassCastException {
+        return (SnykOrganizationsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnykProjectsSecretsConfig`. If the actual instance is not `SnykProjectsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnykProjectsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SnykProjectsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnykProjectsSecretsConfig getSnykProjectsSecretsConfig() throws ClassCastException {
+        return (SnykProjectsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnykTargetsSecretsConfig`. If the actual instance is not `SnykTargetsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnykTargetsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SnykTargetsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnykTargetsSecretsConfig getSnykTargetsSecretsConfig() throws ClassCastException {
+        return (SnykTargetsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SplunkEnterpriseNotableEventsSecretsConfig`. If the actual instance is not `SplunkEnterpriseNotableEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SplunkEnterpriseNotableEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SplunkEnterpriseNotableEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SplunkEnterpriseNotableEventsSecretsConfig getSplunkEnterpriseNotableEventsSecretsConfig() throws ClassCastException {
+        return (SplunkEnterpriseNotableEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SplunkEnterpriseSearchResultsSecretsConfig`. If the actual instance is not `SplunkEnterpriseSearchResultsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SplunkEnterpriseSearchResultsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SplunkEnterpriseSearchResultsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SplunkEnterpriseSearchResultsSecretsConfig getSplunkEnterpriseSearchResultsSecretsConfig() throws ClassCastException {
+        return (SplunkEnterpriseSearchResultsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SplunkObservabilityIncidentsSecretsConfig`. If the actual instance is not `SplunkObservabilityIncidentsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SplunkObservabilityIncidentsSecretsConfig`
+     * @throws ClassCastException if the instance is not `SplunkObservabilityIncidentsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SplunkObservabilityIncidentsSecretsConfig getSplunkObservabilityIncidentsSecretsConfig() throws ClassCastException {
+        return (SplunkObservabilityIncidentsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SplunkSoarSecretsConfig`. If the actual instance is not `SplunkSoarSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SplunkSoarSecretsConfig`
+     * @throws ClassCastException if the instance is not `SplunkSoarSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SplunkSoarSecretsConfig getSplunkSoarSecretsConfig() throws ClassCastException {
+        return (SplunkSoarSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TailscaleAuditLogsSecretsConfig`. If the actual instance is not `TailscaleAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TailscaleAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `TailscaleAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TailscaleAuditLogsSecretsConfig getTailscaleAuditLogsSecretsConfig() throws ClassCastException {
+        return (TailscaleAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TailscaleNetworkFlowLogsSecretsConfig`. If the actual instance is not `TailscaleNetworkFlowLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TailscaleNetworkFlowLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `TailscaleNetworkFlowLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TailscaleNetworkFlowLogsSecretsConfig getTailscaleNetworkFlowLogsSecretsConfig() throws ClassCastException {
+        return (TailscaleNetworkFlowLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TailscaleUsersSecretsConfig`. If the actual instance is not `TailscaleUsersSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TailscaleUsersSecretsConfig`
+     * @throws ClassCastException if the instance is not `TailscaleUsersSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TailscaleUsersSecretsConfig getTailscaleUsersSecretsConfig() throws ClassCastException {
+        return (TailscaleUsersSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TaniumSecretsConfig`. If the actual instance is not `TaniumSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TaniumSecretsConfig`
+     * @throws ClassCastException if the instance is not `TaniumSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TaniumSecretsConfig getTaniumSecretsConfig() throws ClassCastException {
+        return (TaniumSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TaniumGraphqlInputSecretsConfig`. If the actual instance is not `TaniumGraphqlInputSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TaniumGraphqlInputSecretsConfig`
+     * @throws ClassCastException if the instance is not `TaniumGraphqlInputSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TaniumGraphqlInputSecretsConfig getTaniumGraphqlInputSecretsConfig() throws ClassCastException {
+        return (TaniumGraphqlInputSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TeamAccessLogsSecretsConfig`. If the actual instance is not `TeamAccessLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TeamAccessLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `TeamAccessLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TeamAccessLogsSecretsConfig getTeamAccessLogsSecretsConfig() throws ClassCastException {
+        return (TeamAccessLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TeamIntegrationLogsSecretsConfig`. If the actual instance is not `TeamIntegrationLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TeamIntegrationLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `TeamIntegrationLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TeamIntegrationLogsSecretsConfig getTeamIntegrationLogsSecretsConfig() throws ClassCastException {
+        return (TeamIntegrationLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TelephonyLogsSecretsConfig`. If the actual instance is not `TelephonyLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TelephonyLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `TelephonyLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TelephonyLogsSecretsConfig getTelephonyLogsSecretsConfig() throws ClassCastException {
+        return (TelephonyLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TeleportSecretConfig`. If the actual instance is not `TeleportSecretConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TeleportSecretConfig`
+     * @throws ClassCastException if the instance is not `TeleportSecretConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TeleportSecretConfig getTeleportSecretConfig() throws ClassCastException {
+        return (TeleportSecretConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TenableAssetsSecretsConfig`. If the actual instance is not `TenableAssetsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TenableAssetsSecretsConfig`
+     * @throws ClassCastException if the instance is not `TenableAssetsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TenableAssetsSecretsConfig getTenableAssetsSecretsConfig() throws ClassCastException {
+        return (TenableAssetsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TenableAssetsCronSecretsConfig`. If the actual instance is not `TenableAssetsCronSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TenableAssetsCronSecretsConfig`
+     * @throws ClassCastException if the instance is not `TenableAssetsCronSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TenableAssetsCronSecretsConfig getTenableAssetsCronSecretsConfig() throws ClassCastException {
+        return (TenableAssetsCronSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TenableVulnerabilitiesSecretsConfig`. If the actual instance is not `TenableVulnerabilitiesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TenableVulnerabilitiesSecretsConfig`
+     * @throws ClassCastException if the instance is not `TenableVulnerabilitiesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TenableVulnerabilitiesSecretsConfig getTenableVulnerabilitiesSecretsConfig() throws ClassCastException {
+        return (TenableVulnerabilitiesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TenableVulnerabilitiesCronSecretsConfig`. If the actual instance is not `TenableVulnerabilitiesCronSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TenableVulnerabilitiesCronSecretsConfig`
+     * @throws ClassCastException if the instance is not `TenableVulnerabilitiesCronSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TenableVulnerabilitiesCronSecretsConfig getTenableVulnerabilitiesCronSecretsConfig() throws ClassCastException {
+        return (TenableVulnerabilitiesCronSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TinesAuditLogsSecretsConfig`. If the actual instance is not `TinesAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TinesAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `TinesAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TinesAuditLogsSecretsConfig getTinesAuditLogsSecretsConfig() throws ClassCastException {
+        return (TinesAuditLogsSecretsConfig)super.getActualInstance();
     }
 
     /**
@@ -420,6 +7068,198 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `TwilioEventsSecretsConfig`. If the actual instance is not `TwilioEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TwilioEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `TwilioEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TwilioEventsSecretsConfig getTwilioEventsSecretsConfig() throws ClassCastException {
+        return (TwilioEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TwilioSendgridEmailActivitySecretsConfig`. If the actual instance is not `TwilioSendgridEmailActivitySecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TwilioSendgridEmailActivitySecretsConfig`
+     * @throws ClassCastException if the instance is not `TwilioSendgridEmailActivitySecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TwilioSendgridEmailActivitySecretsConfig getTwilioSendgridEmailActivitySecretsConfig() throws ClassCastException {
+        return (TwilioSendgridEmailActivitySecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TwilioSendgridEventWebhookSecretsConfig`. If the actual instance is not `TwilioSendgridEventWebhookSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TwilioSendgridEventWebhookSecretsConfig`
+     * @throws ClassCastException if the instance is not `TwilioSendgridEventWebhookSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TwilioSendgridEventWebhookSecretsConfig getTwilioSendgridEventWebhookSecretsConfig() throws ClassCastException {
+        return (TwilioSendgridEventWebhookSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `UniversalSecretsConfig`. If the actual instance is not `UniversalSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `UniversalSecretsConfig`
+     * @throws ClassCastException if the instance is not `UniversalSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public UniversalSecretsConfig getUniversalSecretsConfig() throws ClassCastException {
+        return (UniversalSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `UsersSecretsConfig`. If the actual instance is not `UsersSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `UsersSecretsConfig`
+     * @throws ClassCastException if the instance is not `UsersSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public UsersSecretsConfig getUsersSecretsConfig() throws ClassCastException {
+        return (UsersSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VeracodeApplicationsSecretsConfig`. If the actual instance is not `VeracodeApplicationsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VeracodeApplicationsSecretsConfig`
+     * @throws ClassCastException if the instance is not `VeracodeApplicationsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VeracodeApplicationsSecretsConfig getVeracodeApplicationsSecretsConfig() throws ClassCastException {
+        return (VeracodeApplicationsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VercelUserEventsSecretsConfig`. If the actual instance is not `VercelUserEventsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VercelUserEventsSecretsConfig`
+     * @throws ClassCastException if the instance is not `VercelUserEventsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VercelUserEventsSecretsConfig getVercelUserEventsSecretsConfig() throws ClassCastException {
+        return (VercelUserEventsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VoltioAuditLogsSecretsConfig`. If the actual instance is not `VoltioAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VoltioAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `VoltioAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VoltioAuditLogsSecretsConfig getVoltioAuditLogsSecretsConfig() throws ClassCastException {
+        return (VoltioAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VulnerabilitiesSecretsConfig`. If the actual instance is not `VulnerabilitiesSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VulnerabilitiesSecretsConfig`
+     * @throws ClassCastException if the instance is not `VulnerabilitiesSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VulnerabilitiesSecretsConfig getVulnerabilitiesSecretsConfig() throws ClassCastException {
+        return (VulnerabilitiesSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VulnerabilitiesCronSecretsConfig`. If the actual instance is not `VulnerabilitiesCronSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VulnerabilitiesCronSecretsConfig`
+     * @throws ClassCastException if the instance is not `VulnerabilitiesCronSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VulnerabilitiesCronSecretsConfig getVulnerabilitiesCronSecretsConfig() throws ClassCastException {
+        return (VulnerabilitiesCronSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VulnerabilityFindingsSecretsConfig`. If the actual instance is not `VulnerabilityFindingsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VulnerabilityFindingsSecretsConfig`
+     * @throws ClassCastException if the instance is not `VulnerabilityFindingsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VulnerabilityFindingsSecretsConfig getVulnerabilityFindingsSecretsConfig() throws ClassCastException {
+        return (VulnerabilityFindingsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `WellsfargoSecretsConfig`. If the actual instance is not `WellsfargoSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `WellsfargoSecretsConfig`
+     * @throws ClassCastException if the instance is not `WellsfargoSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public WellsfargoSecretsConfig getWellsfargoSecretsConfig() throws ClassCastException {
+        return (WellsfargoSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `WizAuditLogsSecretsConfig`. If the actual instance is not `WizAuditLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `WizAuditLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `WizAuditLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public WizAuditLogsSecretsConfig getWizAuditLogsSecretsConfig() throws ClassCastException {
+        return (WizAuditLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `WorkatoSecretsConfig`. If the actual instance is not `WorkatoSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `WorkatoSecretsConfig`
+     * @throws ClassCastException if the instance is not `WorkatoSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public WorkatoSecretsConfig getWorkatoSecretsConfig() throws ClassCastException {
+        return (WorkatoSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `WorkivaActivityLogsSecretsConfig`. If the actual instance is not `WorkivaActivityLogsSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `WorkivaActivityLogsSecretsConfig`
+     * @throws ClassCastException if the instance is not `WorkivaActivityLogsSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public WorkivaActivityLogsSecretsConfig getWorkivaActivityLogsSecretsConfig() throws ClassCastException {
+        return (WorkivaActivityLogsSecretsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ZoomSecretsConfig`. If the actual instance is not `ZoomSecretsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ZoomSecretsConfig`
+     * @throws ClassCastException if the instance is not `ZoomSecretsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ZoomSecretsConfig getZoomSecretsConfig() throws ClassCastException {
+        return (ZoomSecretsConfig)super.getActualInstance();
+    }
+
+    /**
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
@@ -429,6 +7269,182 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
+        // validate the json string with AikidoActivityLogSecretsConfig
+        try {
+            AikidoActivityLogSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoActivityLogSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AikidoIssuesSecretsConfig
+        try {
+            AikidoIssuesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoIssuesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AikidoOauthActivityLogSecretsConfig
+        try {
+            AikidoOauthActivityLogSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoOauthActivityLogSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AikidoOauthIssuesSecretsConfig
+        try {
+            AikidoOauthIssuesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoOauthIssuesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AivenServiceLogsSecretsConfig
+        try {
+            AivenServiceLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AivenServiceLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AlienvaultOtxCredentials
+        try {
+            AlienvaultOtxCredentials.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AlienvaultOtxCredentials failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AlienvaultOtxIndicatorsSecretsConfig
+        try {
+            AlienvaultOtxIndicatorsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AlienvaultOtxIndicatorsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicChatMessagesSecretsConfig
+        try {
+            AnthropicChatMessagesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicChatMessagesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicComplianceActivitiesSecretsConfig
+        try {
+            AnthropicComplianceActivitiesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicComplianceActivitiesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicGroupsSecretsConfig
+        try {
+            AnthropicGroupsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicGroupsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicOrganizationsSecretsConfig
+        try {
+            AnthropicOrganizationsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicOrganizationsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicProjectsSecretsConfig
+        try {
+            AnthropicProjectsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicProjectsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicRolesSecretsConfig
+        try {
+            AnthropicRolesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicRolesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicUsersSecretsConfig
+        try {
+            AnthropicUsersSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicUsersSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AppleBusinessAuditEventsSecretsConfig
+        try {
+            AppleBusinessAuditEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AppleBusinessAuditEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ArizeAuditLogsSecretsConfig
+        try {
+            ArizeAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ArizeAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AtlassianSecretsConfig
+        try {
+            AtlassianSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AtlassianSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with Auth0ConfigSecrets
+        try {
+            Auth0ConfigSecrets.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Auth0ConfigSecrets failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AuthLogsSecretsConfig
+        try {
+            AuthLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AuthLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwsGuarddutySecretsConfig
+        try {
+            AwsGuarddutySecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsGuarddutySecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwssecurityhubSecretsConfig
+        try {
+            AwssecurityhubSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwssecurityhubSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AzureActivityLogsSecretsConfig
+        try {
+            AzureActivityLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureActivityLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with AzureBlobStorageSecretsConfig
         try {
             AzureBlobStorageSecretsConfig.validateJsonElement(jsonElement);
@@ -437,12 +7453,132 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureBlobStorageSecretsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with AzureEventHubsSecretsConfig
+        try {
+            AzureEventHubsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureEventHubsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AzureVirtualMachineSettingsSecret
+        try {
+            AzureVirtualMachineSettingsSecret.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureVirtualMachineSettingsSecret failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with AzureVnetFlowLogsSecretsConfig
         try {
             AzureVnetFlowLogsSecretsConfig.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureVnetFlowLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BackblazeB2SecretsConfig
+        try {
+            BackblazeB2SecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BackblazeB2SecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BedrockInvocationLogsSecretsConfig
+        try {
+            BedrockInvocationLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BedrockInvocationLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BigqueryCronSecretsConfig
+        try {
+            BigqueryCronSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BigqueryCronSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BigqueryInputSecretsConfig
+        try {
+            BigqueryInputSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BigqueryInputSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BitwardenSecretsConfig
+        try {
+            BitwardenSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BitwardenSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BoxEventsSecretsConfig
+        try {
+            BoxEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BoxEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BoxUsersSecretsConfig
+        try {
+            BoxUsersSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BoxUsersSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BrinqaAuditLogsSecretsConfig
+        try {
+            BrinqaAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BrinqaAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BugsnagOrgEventsSecretsConfig
+        try {
+            BugsnagOrgEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BugsnagOrgEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BuildkiteAuditLogsSecretsConfig
+        try {
+            BuildkiteAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BuildkiteAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BuildkiteGraphqlInputSecretsConfig
+        try {
+            BuildkiteGraphqlInputSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BuildkiteGraphqlInputSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CaptivateIqAuditLogsSecretsConfig
+        try {
+            CaptivateIqAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CaptivateIqAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CatoNetworksEventsSecretsConfig
+        try {
+            CatoNetworksEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CatoNetworksEventsSecretsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         // validate the json string with Object
@@ -455,6 +7591,406 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Object failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with CloudAssetInventorySecretsConfig
+        try {
+            CloudAssetInventorySecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudAssetInventorySecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudConfigurationFindingsSecretsConfig
+        try {
+            CloudConfigurationFindingsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudConfigurationFindingsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudLogsSecretsConfig
+        try {
+            CloudLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudResourceInventorySecretsConfig
+        try {
+            CloudResourceInventorySecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudResourceInventorySecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareAccessLoginEventsSecretsConfig
+        try {
+            CloudflareAccessLoginEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareAccessLoginEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareAuditLogsSecretsConfig
+        try {
+            CloudflareAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareDdosAttackAnalyticsSecretsConfig
+        try {
+            CloudflareDdosAttackAnalyticsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareDdosAttackAnalyticsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareDnsRecordsSecretsConfig
+        try {
+            CloudflareDnsRecordsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareDnsRecordsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareFirewallEventsSecretsConfig
+        try {
+            CloudflareFirewallEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareFirewallEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareHttpRequestsSecretsConfig
+        try {
+            CloudflareHttpRequestsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareHttpRequestsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflarePageShieldConnectionsSecretsConfig
+        try {
+            CloudflarePageShieldConnectionsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflarePageShieldConnectionsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareRulesetsSecretsConfig
+        try {
+            CloudflareRulesetsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareRulesetsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareSecurityInsightsSecretsConfig
+        try {
+            CloudflareSecurityInsightsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareSecurityInsightsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareUrlScannerSecretsConfig
+        try {
+            CloudflareUrlScannerSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareUrlScannerSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareUsersSecretsConfig
+        try {
+            CloudflareUsersSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareUsersSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareZeroTrustAccessRequestsSecretsConfig
+        try {
+            CloudflareZeroTrustAccessRequestsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareZeroTrustAccessRequestsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareZonesSecretsConfig
+        try {
+            CloudflareZonesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareZonesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudsmithAuditLogsSecretsConfig
+        try {
+            CloudsmithAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudsmithAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudwatchSecretsConfig
+        try {
+            CloudwatchSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudwatchSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ClumioAuditLogsSecretsConfig
+        try {
+            ClumioAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ClumioAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ClumioConsolidatedAlertsSecretsConfig
+        try {
+            ClumioConsolidatedAlertsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ClumioConsolidatedAlertsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CodaAuditEventsSecretsConfig
+        try {
+            CodaAuditEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CodaAuditEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CortexXsoarManagementLogsSecretsConfig
+        try {
+            CortexXsoarManagementLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CortexXsoarManagementLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeEdrActorsInfoSecretsConfig
+        try {
+            CrowdstrikeEdrActorsInfoSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrActorsInfoSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeEdrDeviceDetailsSecretsConfig
+        try {
+            CrowdstrikeEdrDeviceDetailsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrDeviceDetailsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeEdrLoginSessionsSecretsConfig
+        try {
+            CrowdstrikeEdrLoginSessionsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrLoginSessionsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeEdrRolesInfoSecretsConfig
+        try {
+            CrowdstrikeEdrRolesInfoSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrRolesInfoSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeEdrUsersInfoSecretsConfig
+        try {
+            CrowdstrikeEdrUsersInfoSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrUsersInfoSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeFdrSecretsConfig
+        try {
+            CrowdstrikeFdrSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeFdrSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CustomerEventDataSecretsConfig
+        try {
+            CustomerEventDataSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CustomerEventDataSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DefenderForEndpointAlertsSecretsConfig
+        try {
+            DefenderForEndpointAlertsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderForEndpointAlertsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DefenderXdrSecretsConfig
+        try {
+            DefenderXdrSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderXdrSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DefenderforcloudSecretsConfig
+        try {
+            DefenderforcloudSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderforcloudSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DevicesSecretsConfig
+        try {
+            DevicesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DevicesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DuoSecurityActivityLogsSecretsConfig
+        try {
+            DuoSecurityActivityLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DuoSecurityActivityLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EksAuditLogsSecretsConfig
+        try {
+            EksAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EksAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EndorLabsAuditLogsSecretsConfig
+        try {
+            EndorLabsAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EndorLabsAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EntraIdSecretsConfig
+        try {
+            EntraIdSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EntraIdSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EventSecretsConfig
+        try {
+            EventSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EventSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FleetdmActivityLogsSecretsConfig
+        try {
+            FleetdmActivityLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FleetdmActivityLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FloqastAuditLogsSecretsConfig
+        try {
+            FloqastAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FloqastAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FullScansSecretsConfig
+        try {
+            FullScansSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FullScansSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GenesysCloudSecretsConfig
+        try {
+            GenesysCloudSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GenesysCloudSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GithubAuditLogsSecretsConfig
+        try {
+            GithubAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig
+        try {
+            GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GitlabIssuesSecretsConfig
+        try {
+            GitlabIssuesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GitlabIssuesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GkeAuditLogsSecretsConfig
+        try {
+            GkeAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GkeAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GleanSecretsConfig
+        try {
+            GleanSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GleanSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GoogleCloudStorageSecretsConfig
+        try {
+            GoogleCloudStorageSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GoogleCloudStorageSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GooglePubsubSecretsConfig
+        try {
+            GooglePubsubSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GooglePubsubSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with GoogleWorkspaceSecretsConfig
         try {
             GoogleWorkspaceSecretsConfig.validateJsonElement(jsonElement);
@@ -463,12 +7999,116 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GoogleWorkspaceSecretsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with GreenhouseAuditLogsSecretsConfig
+        try {
+            GreenhouseAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GreenhouseAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IndividualAlertsSecretsConfig
+        try {
+            IndividualAlertsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IndividualAlertsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with InspectorSecretsConfig
+        try {
+            InspectorSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for InspectorSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IssuesSecretsConfig
+        try {
+            IssuesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IssuesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with JiraSecretsConfig
+        try {
+            JiraSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JiraSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with JumpcloudEventsSecretsConfig
+        try {
+            JumpcloudEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JumpcloudEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with KoiAuditLogsSecretsConfig
+        try {
+            KoiAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KoiAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with KolideAuditLogsSecretsConfig
+        try {
+            KolideAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KolideAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with LogAnalyticsQuerySecretsConfig
         try {
             LogAnalyticsQuerySecretsConfig.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LogAnalyticsQuerySecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with LogEventsStreamConfigSecrets
+        try {
+            LogEventsStreamConfigSecrets.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LogEventsStreamConfigSecrets failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with LookerAuditLogsSecretsConfig
+        try {
+            LookerAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LookerAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MerakiConfigLogsSecretsConfig
+        try {
+            MerakiConfigLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MerakiConfigLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with Microsoft365GenericSecretsConfig
+        try {
+            Microsoft365GenericSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Microsoft365GenericSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MicrosoftAzureQueueStorageSecretsConfig
+        try {
+            MicrosoftAzureQueueStorageSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MicrosoftAzureQueueStorageSecretsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         // validate the json string with Map<String, Object>
@@ -482,6 +8122,518 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Map<String, Object> failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with MongodbSecretsConfig
+        try {
+            MongodbSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MongodbSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MulesoftAuditLogsSecretsConfig
+        try {
+            MulesoftAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MulesoftAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with NetsuiteSuitebillingAuditLogsSecretsConfig
+        try {
+            NetsuiteSuitebillingAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetsuiteSuitebillingAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with NightfallConfigSecrets
+        try {
+            NightfallConfigSecrets.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NightfallConfigSecrets failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ObjectStorageInputSecretsConfig
+        try {
+            ObjectStorageInputSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ObjectStorageInputSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OktaSecretsConfig
+        try {
+            OktaSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OktaSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OneloginEventsSecretsConfig
+        try {
+            OneloginEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OneloginEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OpalEventsSecretsConfig
+        try {
+            OpalEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpalEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OpenaiAuditLogsSecretConfig
+        try {
+            OpenaiAuditLogsSecretConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenaiAuditLogsSecretConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OpenctiIndicatorsSecretsConfig
+        try {
+            OpenctiIndicatorsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenctiIndicatorsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OperationLogsSecretsConfig
+        try {
+            OperationLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OperationLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OracleLoginEventsSecretConfig
+        try {
+            OracleLoginEventsSecretConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OracleLoginEventsSecretConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OrgAuditLogsSecretsConfig
+        try {
+            OrgAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OrgAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OwnbackupAccountEventsSecretsConfig
+        try {
+            OwnbackupAccountEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OwnbackupAccountEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PagerdutyAuditRecordsSecretsConfig
+        try {
+            PagerdutyAuditRecordsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PagerdutyAuditRecordsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PaloAltoCloudsecuritySecretsConfig
+        try {
+            PaloAltoCloudsecuritySecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PaloAltoCloudsecuritySecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PaloAltoDataSecurityAlertsSecretsConfig
+        try {
+            PaloAltoDataSecurityAlertsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PaloAltoDataSecurityAlertsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PasswordSecretsConfig
+        try {
+            PasswordSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PasswordSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PersonaSecretConfig
+        try {
+            PersonaSecretConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PersonaSecretConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PolymerSecretsConfig
+        try {
+            PolymerSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PolymerSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PostmanAuditLogsSecretsConfig
+        try {
+            PostmanAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PostmanAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ProwlerComplianceOverviewSecretsConfig
+        try {
+            ProwlerComplianceOverviewSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ProwlerComplianceOverviewSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ProwlerFindingsSecretsConfig
+        try {
+            ProwlerFindingsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ProwlerFindingsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PubsubSecretsConfig
+        try {
+            PubsubSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PubsubSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with Rapid7SecretsConfig
+        try {
+            Rapid7SecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Rapid7SecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with RdsAuditLogsSecretsConfig
+        try {
+            RdsAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RdsAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with RootlyAuditLogsSecretsConfig
+        try {
+            RootlyAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RootlyAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SalesforceSearchEventsSecretsConfig
+        try {
+            SalesforceSearchEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SalesforceSearchEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SalesforceUsersSecretsConfig
+        try {
+            SalesforceUsersSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SalesforceUsersSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SemgrepCodeFindingsSecretsConfig
+        try {
+            SemgrepCodeFindingsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepCodeFindingsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SemgrepDeploymentsSecretsConfig
+        try {
+            SemgrepDeploymentsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepDeploymentsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SemgrepProjectDetailsSecretsConfig
+        try {
+            SemgrepProjectDetailsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepProjectDetailsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SemgrepProjectsSecretsConfig
+        try {
+            SemgrepProjectsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepProjectsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SemgrepSupplyChainFindingsSecretsConfig
+        try {
+            SemgrepSupplyChainFindingsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepSupplyChainFindingsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SentryOrgAuditLogsSecretsConfig
+        try {
+            SentryOrgAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SentryOrgAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ServicenowSecretsConfig
+        try {
+            ServicenowSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ServicenowSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SlackEnterpriseAuditLogsSecretsConfig
+        try {
+            SlackEnterpriseAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackEnterpriseAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SlackUsersSecretsConfig
+        try {
+            SlackUsersSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackUsersSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SlackgroupsSecretsConfig
+        try {
+            SlackgroupsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackgroupsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnowflakeSecretsConfig
+        try {
+            SnowflakeSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnowflakeAuthenticationLogsSecretsConfig
+        try {
+            SnowflakeAuthenticationLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeAuthenticationLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnowflakeInputSecretsConfig
+        try {
+            SnowflakeInputSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeInputSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnykIssuesSecretsConfig
+        try {
+            SnykIssuesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykIssuesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnykOrganizationsSecretsConfig
+        try {
+            SnykOrganizationsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykOrganizationsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnykProjectsSecretsConfig
+        try {
+            SnykProjectsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykProjectsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnykTargetsSecretsConfig
+        try {
+            SnykTargetsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykTargetsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SplunkEnterpriseNotableEventsSecretsConfig
+        try {
+            SplunkEnterpriseNotableEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkEnterpriseNotableEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SplunkEnterpriseSearchResultsSecretsConfig
+        try {
+            SplunkEnterpriseSearchResultsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkEnterpriseSearchResultsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SplunkObservabilityIncidentsSecretsConfig
+        try {
+            SplunkObservabilityIncidentsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkObservabilityIncidentsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SplunkSoarSecretsConfig
+        try {
+            SplunkSoarSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkSoarSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TailscaleAuditLogsSecretsConfig
+        try {
+            TailscaleAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TailscaleNetworkFlowLogsSecretsConfig
+        try {
+            TailscaleNetworkFlowLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleNetworkFlowLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TailscaleUsersSecretsConfig
+        try {
+            TailscaleUsersSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleUsersSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TaniumSecretsConfig
+        try {
+            TaniumSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TaniumSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TaniumGraphqlInputSecretsConfig
+        try {
+            TaniumGraphqlInputSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TaniumGraphqlInputSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TeamAccessLogsSecretsConfig
+        try {
+            TeamAccessLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeamAccessLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TeamIntegrationLogsSecretsConfig
+        try {
+            TeamIntegrationLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeamIntegrationLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TelephonyLogsSecretsConfig
+        try {
+            TelephonyLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TelephonyLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TeleportSecretConfig
+        try {
+            TeleportSecretConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeleportSecretConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TenableAssetsSecretsConfig
+        try {
+            TenableAssetsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableAssetsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TenableAssetsCronSecretsConfig
+        try {
+            TenableAssetsCronSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableAssetsCronSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TenableVulnerabilitiesSecretsConfig
+        try {
+            TenableVulnerabilitiesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableVulnerabilitiesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TenableVulnerabilitiesCronSecretsConfig
+        try {
+            TenableVulnerabilitiesCronSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableVulnerabilitiesCronSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TinesAuditLogsSecretsConfig
+        try {
+            TinesAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with TinesEventsLogsSecretsConfig
         try {
             TinesEventsLogsSecretsConfig.validateJsonElement(jsonElement);
@@ -490,8 +8642,136 @@ public class SecretProcessesorInputConfigSecrets extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesEventsLogsSecretsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with TwilioEventsSecretsConfig
+        try {
+            TwilioEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TwilioSendgridEmailActivitySecretsConfig
+        try {
+            TwilioSendgridEmailActivitySecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioSendgridEmailActivitySecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TwilioSendgridEventWebhookSecretsConfig
+        try {
+            TwilioSendgridEventWebhookSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioSendgridEventWebhookSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with UniversalSecretsConfig
+        try {
+            UniversalSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UniversalSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with UsersSecretsConfig
+        try {
+            UsersSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UsersSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VeracodeApplicationsSecretsConfig
+        try {
+            VeracodeApplicationsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VeracodeApplicationsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VercelUserEventsSecretsConfig
+        try {
+            VercelUserEventsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VercelUserEventsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VoltioAuditLogsSecretsConfig
+        try {
+            VoltioAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VoltioAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VulnerabilitiesSecretsConfig
+        try {
+            VulnerabilitiesSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilitiesSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VulnerabilitiesCronSecretsConfig
+        try {
+            VulnerabilitiesCronSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilitiesCronSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VulnerabilityFindingsSecretsConfig
+        try {
+            VulnerabilityFindingsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilityFindingsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with WellsfargoSecretsConfig
+        try {
+            WellsfargoSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WellsfargoSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with WizAuditLogsSecretsConfig
+        try {
+            WizAuditLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WizAuditLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with WorkatoSecretsConfig
+        try {
+            WorkatoSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WorkatoSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with WorkivaActivityLogsSecretsConfig
+        try {
+            WorkivaActivityLogsSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WorkivaActivityLogsSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ZoomSecretsConfig
+        try {
+            ZoomSecretsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ZoomSecretsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSecrets with oneOf schemas: AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, Map<String, Object>, Object, TinesEventsLogsSecretsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSecrets with oneOf schemas: AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, Map<String, Object>, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, Object, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

@@ -20,24 +20,328 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import org.openapitools.client.model.AbnormalSettingsConfig;
+import org.openapitools.client.model.AikidoActivityLogSettingsConfig;
+import org.openapitools.client.model.AikidoIssuesSettingsConfig;
+import org.openapitools.client.model.AikidoOauthActivityLogSettingsConfig;
+import org.openapitools.client.model.AikidoOauthIssuesSettingsConfig;
+import org.openapitools.client.model.AivenServiceLogsSettingsConfig;
 import org.openapitools.client.model.AksAuditLogsSettingsConfig;
-import org.openapitools.client.model.AksAuditLogsSourceConfig;
+import org.openapitools.client.model.AlienvaultOtxCommonSettings;
+import org.openapitools.client.model.AlienvaultOtxIndicatorsSettingsConfig;
+import org.openapitools.client.model.AnaplanAuditLogsSettingsConfig;
+import org.openapitools.client.model.AnthropicChatMessagesSettingsConfig;
+import org.openapitools.client.model.AnthropicClaudeCodeSettings;
+import org.openapitools.client.model.AnthropicClaudeCoworkSettings;
+import org.openapitools.client.model.AnthropicComplianceActivitiesSettingsConfig;
+import org.openapitools.client.model.AnthropicGroupsSettingsConfig;
+import org.openapitools.client.model.AnthropicOrganizationsSettingsConfig;
+import org.openapitools.client.model.AnthropicProjectsSettingsConfig;
+import org.openapitools.client.model.AnthropicRolesSettingsConfig;
+import org.openapitools.client.model.AnthropicUsersSettingsConfig;
+import org.openapitools.client.model.AppleBusinessAuditEventsSettingsConfig;
+import org.openapitools.client.model.ArizeAuditLogsSettingsConfig;
+import org.openapitools.client.model.ArmorcodeAuditLogsAuditLogLevel;
+import org.openapitools.client.model.ArmorcodeAuditLogsSettingsConfig;
+import org.openapitools.client.model.AtlassianCronSettingsConfig;
+import org.openapitools.client.model.AtlassianSettingsConfig;
+import org.openapitools.client.model.Auth0ConfigSettings;
+import org.openapitools.client.model.AuthLogsSettingsConfig;
+import org.openapitools.client.model.AwsConfigInventorySettingsConfig;
+import org.openapitools.client.model.AwsGuarddutySettingsConfig;
+import org.openapitools.client.model.AwsIamAliasesAccount;
+import org.openapitools.client.model.AwsIamAliasesSettingsConfig;
+import org.openapitools.client.model.AwsOrganizationsSettingsConfig;
+import org.openapitools.client.model.AwsS3SettingsConfig;
+import org.openapitools.client.model.AwsSqsS3BedrockInvocationLogsSettingsConfig;
+import org.openapitools.client.model.AwsSqsS3CloudtrailChunkingMode;
+import org.openapitools.client.model.AwsSqsS3CloudtrailSettingsConfig;
+import org.openapitools.client.model.AwsSqsS3GuarddutySettingsConfig;
+import org.openapitools.client.model.AwssecurityhubSettingsConfig;
+import org.openapitools.client.model.Awssqss3SettingsConfig;
+import org.openapitools.client.model.AzureActivityLogsSettingsConfig;
+import org.openapitools.client.model.AzureBlobStorageQueueSettingsConfig;
 import org.openapitools.client.model.AzureBlobStorageSettingsConfig;
+import org.openapitools.client.model.AzureEventHubsSettingsConfig;
+import org.openapitools.client.model.AzureVirtualMachineSettingsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSettingsConfig;
+import org.openapitools.client.model.BackblazeB2SettingsConfig;
+import org.openapitools.client.model.BedrockInvocationLogsSettingsConfig;
+import org.openapitools.client.model.BigqueryCronSettingsConfig;
+import org.openapitools.client.model.BigqueryInputSettingsConfig;
+import org.openapitools.client.model.BitwardenEventsSettingsConfig;
+import org.openapitools.client.model.BitwardenUsersSettingsConfig;
+import org.openapitools.client.model.BoxEventsSettingsConfig;
+import org.openapitools.client.model.BoxUsersSettingsConfig;
+import org.openapitools.client.model.BraintrustAuditLogsSettingsConfig;
+import org.openapitools.client.model.BrinqaAuditLogsSettingsConfig;
+import org.openapitools.client.model.BugsnagOrgEventsSettingsConfig;
+import org.openapitools.client.model.BuildkiteAuditLogsSettingsConfig;
+import org.openapitools.client.model.BuildkiteGraphqlInputSettingsConfig;
+import org.openapitools.client.model.CaptivateIqAuditLogsSettingsConfig;
+import org.openapitools.client.model.CatoNetworksEventsSettingsConfig;
 import org.openapitools.client.model.CisaUserSettingsConfig;
+import org.openapitools.client.model.CloudAssetInventorySettingsConfig;
+import org.openapitools.client.model.CloudConfigurationFindingsSettingsConfig;
+import org.openapitools.client.model.CloudLogsSettingsConfig;
+import org.openapitools.client.model.CloudResourceInventorySettingsConfig;
+import org.openapitools.client.model.CloudflareAccessLoginEventsSettingsConfig;
+import org.openapitools.client.model.CloudflareAuditLogsSettingsConfig;
+import org.openapitools.client.model.CloudflareDdosAttackAnalyticsSettingsConfig;
+import org.openapitools.client.model.CloudflareDnsRecordsSettingsConfig;
+import org.openapitools.client.model.CloudflareFirewallEventsSettingsConfig;
+import org.openapitools.client.model.CloudflareHttpRequestsSettingsConfig;
+import org.openapitools.client.model.CloudflarePageShieldConnectionsSettingsConfig;
+import org.openapitools.client.model.CloudflareRulesetsSettingsConfig;
+import org.openapitools.client.model.CloudflareSecurityInsightsSettingsConfig;
+import org.openapitools.client.model.CloudflareUrlScannerSettingsConfig;
+import org.openapitools.client.model.CloudflareUsersSettingsConfig;
+import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSettingsConfig;
+import org.openapitools.client.model.CloudflareZonesSettingsConfig;
+import org.openapitools.client.model.CloudsmithAuditLogsSettingsConfig;
+import org.openapitools.client.model.CloudtrailSettingsConfig;
+import org.openapitools.client.model.CloudwatchLogsStreamSettings;
+import org.openapitools.client.model.CloudwatchSettingsConfig;
+import org.openapitools.client.model.ClumioAuditLogsSettingsConfig;
+import org.openapitools.client.model.ClumioConsolidatedAlertsSettingsConfig;
+import org.openapitools.client.model.CodaAuditEventsSettingsConfig;
+import org.openapitools.client.model.CognitoUsersFilter;
+import org.openapitools.client.model.CognitoUsersSettingsConfig;
+import org.openapitools.client.model.ConfluentAuditLogsSettingsConfig;
+import org.openapitools.client.model.ConfluentMessagesSettingsConfig;
+import org.openapitools.client.model.ContactCenterOperationLogsSettingsConfig;
+import org.openapitools.client.model.CortexXsoarManagementLogsSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrActorsInfoSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrDeviceDetailsSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrLoginSessionsSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrRolesInfoSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrUsersInfoSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeFdrSettingsConfig;
+import org.openapitools.client.model.CursorAuditLogsSettingsConfig;
+import org.openapitools.client.model.CustomerEventDataSettingsConfig;
+import org.openapitools.client.model.DatadogLogsSettingsConfig;
+import org.openapitools.client.model.DefenderForEndpointAlertsSettingsConfig;
+import org.openapitools.client.model.DefenderXdrSettingsConfig;
+import org.openapitools.client.model.DefenderforcloudSettingsConfig;
+import org.openapitools.client.model.DevicesSettingsConfig;
+import org.openapitools.client.model.DialpadChangeLogSettingsConfig;
+import org.openapitools.client.model.DtmAlertsSettingsConfig;
+import org.openapitools.client.model.DuoSecurityActivityLogsSettingsConfig;
+import org.openapitools.client.model.EksAuditLogsSettingsConfig;
+import org.openapitools.client.model.EndorLabsAuditLogsSettingsConfig;
+import org.openapitools.client.model.EntraIdSettingsConfig;
+import org.openapitools.client.model.EventSettingsConfig;
+import org.openapitools.client.model.ExperianAuditLogsSettingsConfig;
+import org.openapitools.client.model.FinxactErrlogSettingsConfig;
+import org.openapitools.client.model.FinxactLoginEventsSettingsConfig;
+import org.openapitools.client.model.FinxactMsgrqMsgrsSettingsConfig;
+import org.openapitools.client.model.FinxactRulelogSettingsConfig;
+import org.openapitools.client.model.FinxactSettingsConfig;
+import org.openapitools.client.model.FleetdmActivityLogsSettingsConfig;
+import org.openapitools.client.model.FloqastAuditLogsSettingsConfig;
+import org.openapitools.client.model.FullScansSettingsConfig;
+import org.openapitools.client.model.GenesysCloudSettingsConfig;
+import org.openapitools.client.model.GithubActionsWorkflowLogsSettingsConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookScopeConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookSettingsConfig;
-import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig;
+import org.openapitools.client.model.GithubAdvisoryDbSettingsConfig;
+import org.openapitools.client.model.GithubAuditLogsSettingsConfig;
+import org.openapitools.client.model.GithubCopilotLogsSettingsConfig;
+import org.openapitools.client.model.GithubDependabotAlertsSettingsConfig;
+import org.openapitools.client.model.GitlabIssuesSettingsConfig;
+import org.openapitools.client.model.GkeAuditLogsSettingsConfig;
+import org.openapitools.client.model.GleanSettingsConfig;
+import org.openapitools.client.model.GoogleCloudStoragePubsubSettingsConfig;
+import org.openapitools.client.model.GoogleCloudStorageSettingsConfig;
+import org.openapitools.client.model.GooglePubsubSettingsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSettingsConfig;
+import org.openapitools.client.model.GreenhouseAuditLogsSettingsConfig;
+import org.openapitools.client.model.IamAccessAnalyzerSettingsConfig;
+import org.openapitools.client.model.IdiraDetailedRawEventsSettingsConfig;
+import org.openapitools.client.model.IdiraSettingsConfig;
+import org.openapitools.client.model.IndividualAlertsSettingsConfig;
+import org.openapitools.client.model.InspectorSettingsConfig;
+import org.openapitools.client.model.IocSettingsConfig;
+import org.openapitools.client.model.IslandCompromisedCredentialsSettingsConfig;
+import org.openapitools.client.model.IslandDevicesSettingsConfig;
+import org.openapitools.client.model.IslandSiemEventSettingsConfig;
+import org.openapitools.client.model.IslandUsersSettingsConfig;
+import org.openapitools.client.model.IssuesSettingsConfig;
+import org.openapitools.client.model.JamfComputersInventorySettingsConfig;
+import org.openapitools.client.model.JamfMobileDevicesSettingsConfig;
+import org.openapitools.client.model.JamfUsersSettingsConfig;
+import org.openapitools.client.model.JiraSettingsConfig;
+import org.openapitools.client.model.JobrunrSettingsConfig;
+import org.openapitools.client.model.JumpcloudEventsSettingsConfig;
+import org.openapitools.client.model.KafkaMessagesSettingsConfig;
+import org.openapitools.client.model.KafkabaseSecurityConfig;
+import org.openapitools.client.model.KafkabaseStartOffset;
+import org.openapitools.client.model.KeyFilterKeyFilter;
+import org.openapitools.client.model.KmsKMSTtype;
+import org.openapitools.client.model.KmsSettingsConfig;
+import org.openapitools.client.model.KoiAuditLogsSettingsConfig;
+import org.openapitools.client.model.KolideAuditLogsSettingsConfig;
+import org.openapitools.client.model.LansweeperVulnerabilitiesSettingsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySettingsConfig;
+import org.openapitools.client.model.LogEventsStreamConfigSettings;
+import org.openapitools.client.model.LogEventsStreamInputMode;
+import org.openapitools.client.model.LookerAuditLogsSettingsConfig;
+import org.openapitools.client.model.MerakiConfigLogsSettingsConfig;
+import org.openapitools.client.model.MethodFinancialAccountsSettingsConfig;
+import org.openapitools.client.model.MethodFinancialEventsSettingsConfig;
+import org.openapitools.client.model.MethodFinancialWebhooksSettingsConfig;
+import org.openapitools.client.model.Microsoft365GenericSettingsConfig;
+import org.openapitools.client.model.MicrosoftAzureQueueStorageSettingsConfig;
+import org.openapitools.client.model.MlflowExperimentsSettingsConfig;
+import org.openapitools.client.model.MlflowGenaiTracesSettings;
 import org.openapitools.client.model.ModelsInputRateLimit;
 import org.openapitools.client.model.ModelsSecret;
+import org.openapitools.client.model.MonadGraphqlInputVariable;
 import org.openapitools.client.model.MonadLogSettingsConfig;
+import org.openapitools.client.model.MongodbSettingsConfig;
+import org.openapitools.client.model.MulesoftAuditLogsSettingsConfig;
+import org.openapitools.client.model.NeatPulseAuditLogsSettingsConfig;
+import org.openapitools.client.model.NetsuiteSuitebillingAuditLogsSettingsConfig;
+import org.openapitools.client.model.NightfallConfigSettings;
+import org.openapitools.client.model.NistCVSSV3Severity;
+import org.openapitools.client.model.NistCveSettingsConfig;
+import org.openapitools.client.model.ObjectStorageInputSettingsConfig;
+import org.openapitools.client.model.OktaAppsSettingsConfig;
+import org.openapitools.client.model.OktaGroupsSettingsConfig;
+import org.openapitools.client.model.OktaSystemlogSettingsConfig;
+import org.openapitools.client.model.OktaUsersSettingsConfig;
+import org.openapitools.client.model.OneloginEventsSettingsConfig;
+import org.openapitools.client.model.OpalEventsSettingsConfig;
+import org.openapitools.client.model.OpenaiAuditLogsSettingsConfig;
+import org.openapitools.client.model.OpenaiChatCompletionsSettingsConfig;
+import org.openapitools.client.model.OpenaiComplianceLogsSettingsConfig;
+import org.openapitools.client.model.OpenctiIndicatorsSettingsConfig;
+import org.openapitools.client.model.OperationLogsSettingsConfig;
+import org.openapitools.client.model.OracleLoginEventsSettingsConfig;
+import org.openapitools.client.model.OracleOciAuditEventsSettingsConfig;
+import org.openapitools.client.model.OracleOciLogsSettingsConfig;
+import org.openapitools.client.model.OrgAuditLogsSettingsConfig;
+import org.openapitools.client.model.OwnbackupAccountEventsSettingsConfig;
+import org.openapitools.client.model.PagerdutyAuditRecordsSettingsConfig;
+import org.openapitools.client.model.PaloAltoCloudsecuritySettingsConfig;
+import org.openapitools.client.model.PaloAltoDataSecurityAlertsSettingsConfig;
+import org.openapitools.client.model.PasswordSettingsConfig;
+import org.openapitools.client.model.PersonaSettingsConfig;
+import org.openapitools.client.model.PlaidWebhooksSettingsConfig;
+import org.openapitools.client.model.PolymerSettingsConfig;
+import org.openapitools.client.model.PostmanAuditLogsSettingsConfig;
+import org.openapitools.client.model.ProofpointSettingsConfig;
+import org.openapitools.client.model.ProwlerComplianceOverviewSettingsConfig;
+import org.openapitools.client.model.ProwlerFindingsSettingsConfig;
+import org.openapitools.client.model.PubsubSettingsConfig;
+import org.openapitools.client.model.Rapid7SettingsConfig;
+import org.openapitools.client.model.RdsAuditLogsSettingsConfig;
+import org.openapitools.client.model.RedshiftAuditLogsSettingsConfig;
+import org.openapitools.client.model.ResourceEvaluationsSettingsConfig;
+import org.openapitools.client.model.RootlyAuditLogsSettingsConfig;
+import org.openapitools.client.model.RunzeroAssetsSettings;
+import org.openapitools.client.model.RunzeroAuthConfig;
+import org.openapitools.client.model.RunzeroFindingsSettings;
+import org.openapitools.client.model.RunzeroUsersSettings;
+import org.openapitools.client.model.RunzeroVulnerabilitiesSettings;
+import org.openapitools.client.model.SailpointEventsAuthConfig;
+import org.openapitools.client.model.SailpointEventsSettingsConfig;
+import org.openapitools.client.model.SalesforceSearchEventsSettingsConfig;
+import org.openapitools.client.model.SalesforceUsersSettingsConfig;
+import org.openapitools.client.model.SecretsmanagerSettingsConfig;
+import org.openapitools.client.model.SecurityGroupsFilter;
+import org.openapitools.client.model.SecurityGroupsSettingsConfig;
+import org.openapitools.client.model.SemgrepCodeFindingsSettingsConfig;
+import org.openapitools.client.model.SemgrepDeploymentsSettingsConfig;
+import org.openapitools.client.model.SemgrepProjectDetailsSettingsConfig;
+import org.openapitools.client.model.SemgrepProjectsSettingsConfig;
+import org.openapitools.client.model.SemgrepSupplyChainFindingsSettingsConfig;
+import org.openapitools.client.model.SentryOrgAuditLogsSettingsConfig;
+import org.openapitools.client.model.ServalAuditLogsSettingsConfig;
+import org.openapitools.client.model.ServicenowSettingsConfig;
+import org.openapitools.client.model.SlackEnterpriseAuditLogsSettingsConfig;
+import org.openapitools.client.model.SlackUsersSettingsConfig;
+import org.openapitools.client.model.SlackgroupsSettingsConfig;
+import org.openapitools.client.model.SnowflakeAuthenticationLogsSettingsConfig;
+import org.openapitools.client.model.SnowflakeAuthenticationLogsSource;
+import org.openapitools.client.model.SnowflakeInputSettingsConfig;
+import org.openapitools.client.model.SnowflakeSettingsConfig;
+import org.openapitools.client.model.SnykIssuesSettingsConfig;
+import org.openapitools.client.model.SnykOrganizationsSettingsConfig;
+import org.openapitools.client.model.SnykProjectsSettingsConfig;
+import org.openapitools.client.model.SnykTargetsSettingsConfig;
+import org.openapitools.client.model.SplunkEnterpriseNotableEventsSettingsConfig;
+import org.openapitools.client.model.SplunkEnterpriseSearchResultsSettingsConfig;
+import org.openapitools.client.model.SplunkObservabilityIncidentsSettingsConfig;
+import org.openapitools.client.model.SplunkSoarSettingsConfig;
+import org.openapitools.client.model.SprinklrUserWebhooksSettingsConfig;
+import org.openapitools.client.model.SqsSettingsConfig;
 import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
 import org.openapitools.client.model.SyntheticDataSettingsConfig;
+import org.openapitools.client.model.SyslogCertFingerprint;
+import org.openapitools.client.model.SyslogSettings;
+import org.openapitools.client.model.TailscaleAuditLogsSettingsConfig;
+import org.openapitools.client.model.TailscaleDeviceFields;
+import org.openapitools.client.model.TailscaleNetworkFlowLogsSettingsConfig;
+import org.openapitools.client.model.TailscaleUserRole;
+import org.openapitools.client.model.TailscaleUserType;
+import org.openapitools.client.model.TailscaleUsersSettingsConfig;
+import org.openapitools.client.model.TaniumGraphqlInputSettingsConfig;
+import org.openapitools.client.model.TaniumSettingsConfig;
+import org.openapitools.client.model.TeamAccessLogsSettingsConfig;
+import org.openapitools.client.model.TeamIntegrationLogsSettingsConfig;
+import org.openapitools.client.model.TelephonyLogsSettingsConfig;
+import org.openapitools.client.model.TeleportSettingsConfig;
+import org.openapitools.client.model.TenableAssetsCronSettingsConfig;
+import org.openapitools.client.model.TenableAssetsSettingsConfig;
+import org.openapitools.client.model.TenableVulnerabilitiesCronSettingsConfig;
+import org.openapitools.client.model.TenableVulnerabilitiesSettingsConfig;
+import org.openapitools.client.model.TinesAuditLogsSettingsConfig;
 import org.openapitools.client.model.TinesEventsLogsSettingsConfig;
+import org.openapitools.client.model.TwilioEventsSettingsConfig;
+import org.openapitools.client.model.TwilioSendgridEmailActivitySettingsConfig;
+import org.openapitools.client.model.TypesChildType;
+import org.openapitools.client.model.UniversalSettingsConfig;
+import org.openapitools.client.model.UpwindSecurityConfigurationFindingsSettingsConfig;
+import org.openapitools.client.model.UpwindSecurityInventoryAssetsSettingsConfig;
+import org.openapitools.client.model.UpwindSecurityThreatDetectionsSettingsConfig;
+import org.openapitools.client.model.UpwindSecurityVulnerabilityFindingsSettingsConfig;
+import org.openapitools.client.model.UsersSettingsConfig;
+import org.openapitools.client.model.VeracodeApplicationsSettingsConfig;
+import org.openapitools.client.model.VercelUserEventsSettingsConfig;
+import org.openapitools.client.model.VoltioAuditLogsSettingsConfig;
+import org.openapitools.client.model.VulnerabilitiesCronSettingsConfig;
+import org.openapitools.client.model.VulnerabilitiesSettingsConfig;
+import org.openapitools.client.model.VulnerabilityFindingsSettingsConfig;
+import org.openapitools.client.model.WellsfargoSettingsConfig;
+import org.openapitools.client.model.WizAssetStatus;
+import org.openapitools.client.model.WizAssetType;
+import org.openapitools.client.model.WizAuditLogsSettingsConfig;
+import org.openapitools.client.model.WizCloudPlatform;
+import org.openapitools.client.model.WizDetectionMethod;
+import org.openapitools.client.model.WizEntityType;
+import org.openapitools.client.model.WizIssueSeverity;
+import org.openapitools.client.model.WizIssueType;
+import org.openapitools.client.model.WizNoteFilter;
+import org.openapitools.client.model.WizRemediationFilter;
+import org.openapitools.client.model.WizResolutionReason;
+import org.openapitools.client.model.WizResult;
+import org.openapitools.client.model.WizRiskType;
+import org.openapitools.client.model.WizServiceTicketFilter;
+import org.openapitools.client.model.WizStackLayer;
+import org.openapitools.client.model.WizStatus;
+import org.openapitools.client.model.WizVendorSeverity;
+import org.openapitools.client.model.WorkatoSettingsConfig;
+import org.openapitools.client.model.WorkivaActivityLogsSettingsConfig;
+import org.openapitools.client.model.ZendeskAuditLogsAuthConfig;
+import org.openapitools.client.model.ZendeskAuditLogsSettingsConfig;
+import org.openapitools.client.model.ZoomSettingsConfig;
 
 
 
@@ -86,19 +390,285 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                 return null; // this class only serializes 'SecretProcessesorInputConfigSettings' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
+            final TypeAdapter<AbnormalSettingsConfig> adapterAbnormalSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AbnormalSettingsConfig.class));
+            final TypeAdapter<AikidoActivityLogSettingsConfig> adapterAikidoActivityLogSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AikidoActivityLogSettingsConfig.class));
+            final TypeAdapter<AikidoIssuesSettingsConfig> adapterAikidoIssuesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AikidoIssuesSettingsConfig.class));
+            final TypeAdapter<AikidoOauthActivityLogSettingsConfig> adapterAikidoOauthActivityLogSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AikidoOauthActivityLogSettingsConfig.class));
+            final TypeAdapter<AikidoOauthIssuesSettingsConfig> adapterAikidoOauthIssuesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AikidoOauthIssuesSettingsConfig.class));
+            final TypeAdapter<AivenServiceLogsSettingsConfig> adapterAivenServiceLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AivenServiceLogsSettingsConfig.class));
             final TypeAdapter<AksAuditLogsSettingsConfig> adapterAksAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AksAuditLogsSettingsConfig.class));
+            final TypeAdapter<AlienvaultOtxCommonSettings> adapterAlienvaultOtxCommonSettings = gson.getDelegateAdapter(this, TypeToken.get(AlienvaultOtxCommonSettings.class));
+            final TypeAdapter<AlienvaultOtxIndicatorsSettingsConfig> adapterAlienvaultOtxIndicatorsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AlienvaultOtxIndicatorsSettingsConfig.class));
+            final TypeAdapter<AnaplanAuditLogsSettingsConfig> adapterAnaplanAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnaplanAuditLogsSettingsConfig.class));
+            final TypeAdapter<AnthropicChatMessagesSettingsConfig> adapterAnthropicChatMessagesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicChatMessagesSettingsConfig.class));
+            final TypeAdapter<AnthropicClaudeCodeSettings> adapterAnthropicClaudeCodeSettings = gson.getDelegateAdapter(this, TypeToken.get(AnthropicClaudeCodeSettings.class));
+            final TypeAdapter<AnthropicClaudeCoworkSettings> adapterAnthropicClaudeCoworkSettings = gson.getDelegateAdapter(this, TypeToken.get(AnthropicClaudeCoworkSettings.class));
+            final TypeAdapter<AnthropicComplianceActivitiesSettingsConfig> adapterAnthropicComplianceActivitiesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicComplianceActivitiesSettingsConfig.class));
+            final TypeAdapter<AnthropicGroupsSettingsConfig> adapterAnthropicGroupsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicGroupsSettingsConfig.class));
+            final TypeAdapter<AnthropicOrganizationsSettingsConfig> adapterAnthropicOrganizationsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicOrganizationsSettingsConfig.class));
+            final TypeAdapter<AnthropicProjectsSettingsConfig> adapterAnthropicProjectsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicProjectsSettingsConfig.class));
+            final TypeAdapter<AnthropicRolesSettingsConfig> adapterAnthropicRolesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicRolesSettingsConfig.class));
+            final TypeAdapter<AnthropicUsersSettingsConfig> adapterAnthropicUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AnthropicUsersSettingsConfig.class));
+            final TypeAdapter<AppleBusinessAuditEventsSettingsConfig> adapterAppleBusinessAuditEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AppleBusinessAuditEventsSettingsConfig.class));
+            final TypeAdapter<ArizeAuditLogsSettingsConfig> adapterArizeAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ArizeAuditLogsSettingsConfig.class));
+            final TypeAdapter<ArmorcodeAuditLogsSettingsConfig> adapterArmorcodeAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ArmorcodeAuditLogsSettingsConfig.class));
+            final TypeAdapter<AtlassianCronSettingsConfig> adapterAtlassianCronSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AtlassianCronSettingsConfig.class));
+            final TypeAdapter<AtlassianSettingsConfig> adapterAtlassianSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AtlassianSettingsConfig.class));
+            final TypeAdapter<Auth0ConfigSettings> adapterAuth0ConfigSettings = gson.getDelegateAdapter(this, TypeToken.get(Auth0ConfigSettings.class));
+            final TypeAdapter<AuthLogsSettingsConfig> adapterAuthLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AuthLogsSettingsConfig.class));
+            final TypeAdapter<AwsConfigInventorySettingsConfig> adapterAwsConfigInventorySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwsConfigInventorySettingsConfig.class));
+            final TypeAdapter<AwsGuarddutySettingsConfig> adapterAwsGuarddutySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwsGuarddutySettingsConfig.class));
+            final TypeAdapter<AwsIamAliasesSettingsConfig> adapterAwsIamAliasesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwsIamAliasesSettingsConfig.class));
+            final TypeAdapter<AwsOrganizationsSettingsConfig> adapterAwsOrganizationsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwsOrganizationsSettingsConfig.class));
+            final TypeAdapter<AwsS3SettingsConfig> adapterAwsS3SettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwsS3SettingsConfig.class));
+            final TypeAdapter<AwsSqsS3BedrockInvocationLogsSettingsConfig> adapterAwsSqsS3BedrockInvocationLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwsSqsS3BedrockInvocationLogsSettingsConfig.class));
+            final TypeAdapter<AwsSqsS3CloudtrailSettingsConfig> adapterAwsSqsS3CloudtrailSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwsSqsS3CloudtrailSettingsConfig.class));
+            final TypeAdapter<AwsSqsS3GuarddutySettingsConfig> adapterAwsSqsS3GuarddutySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwsSqsS3GuarddutySettingsConfig.class));
+            final TypeAdapter<AwssecurityhubSettingsConfig> adapterAwssecurityhubSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AwssecurityhubSettingsConfig.class));
+            final TypeAdapter<Awssqss3SettingsConfig> adapterAwssqss3SettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(Awssqss3SettingsConfig.class));
+            final TypeAdapter<AzureActivityLogsSettingsConfig> adapterAzureActivityLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureActivityLogsSettingsConfig.class));
             final TypeAdapter<AzureBlobStorageSettingsConfig> adapterAzureBlobStorageSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureBlobStorageSettingsConfig.class));
+            final TypeAdapter<AzureBlobStorageQueueSettingsConfig> adapterAzureBlobStorageQueueSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureBlobStorageQueueSettingsConfig.class));
+            final TypeAdapter<AzureEventHubsSettingsConfig> adapterAzureEventHubsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureEventHubsSettingsConfig.class));
+            final TypeAdapter<AzureVirtualMachineSettingsConfig> adapterAzureVirtualMachineSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureVirtualMachineSettingsConfig.class));
             final TypeAdapter<AzureVnetFlowLogsSettingsConfig> adapterAzureVnetFlowLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(AzureVnetFlowLogsSettingsConfig.class));
+            final TypeAdapter<BackblazeB2SettingsConfig> adapterBackblazeB2SettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BackblazeB2SettingsConfig.class));
+            final TypeAdapter<BedrockInvocationLogsSettingsConfig> adapterBedrockInvocationLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BedrockInvocationLogsSettingsConfig.class));
+            final TypeAdapter<BigqueryCronSettingsConfig> adapterBigqueryCronSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BigqueryCronSettingsConfig.class));
+            final TypeAdapter<BigqueryInputSettingsConfig> adapterBigqueryInputSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BigqueryInputSettingsConfig.class));
+            final TypeAdapter<BitwardenEventsSettingsConfig> adapterBitwardenEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BitwardenEventsSettingsConfig.class));
+            final TypeAdapter<BitwardenUsersSettingsConfig> adapterBitwardenUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BitwardenUsersSettingsConfig.class));
+            final TypeAdapter<BoxEventsSettingsConfig> adapterBoxEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BoxEventsSettingsConfig.class));
+            final TypeAdapter<BoxUsersSettingsConfig> adapterBoxUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BoxUsersSettingsConfig.class));
+            final TypeAdapter<BraintrustAuditLogsSettingsConfig> adapterBraintrustAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BraintrustAuditLogsSettingsConfig.class));
+            final TypeAdapter<BrinqaAuditLogsSettingsConfig> adapterBrinqaAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BrinqaAuditLogsSettingsConfig.class));
+            final TypeAdapter<BugsnagOrgEventsSettingsConfig> adapterBugsnagOrgEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BugsnagOrgEventsSettingsConfig.class));
+            final TypeAdapter<BuildkiteAuditLogsSettingsConfig> adapterBuildkiteAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BuildkiteAuditLogsSettingsConfig.class));
+            final TypeAdapter<BuildkiteGraphqlInputSettingsConfig> adapterBuildkiteGraphqlInputSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(BuildkiteGraphqlInputSettingsConfig.class));
+            final TypeAdapter<CaptivateIqAuditLogsSettingsConfig> adapterCaptivateIqAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CaptivateIqAuditLogsSettingsConfig.class));
+            final TypeAdapter<CatoNetworksEventsSettingsConfig> adapterCatoNetworksEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CatoNetworksEventsSettingsConfig.class));
             final TypeAdapter<CisaUserSettingsConfig> adapterCisaUserSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CisaUserSettingsConfig.class));
+            final TypeAdapter<CloudAssetInventorySettingsConfig> adapterCloudAssetInventorySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudAssetInventorySettingsConfig.class));
+            final TypeAdapter<CloudConfigurationFindingsSettingsConfig> adapterCloudConfigurationFindingsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudConfigurationFindingsSettingsConfig.class));
+            final TypeAdapter<CloudLogsSettingsConfig> adapterCloudLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudLogsSettingsConfig.class));
+            final TypeAdapter<CloudResourceInventorySettingsConfig> adapterCloudResourceInventorySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudResourceInventorySettingsConfig.class));
+            final TypeAdapter<CloudflareAccessLoginEventsSettingsConfig> adapterCloudflareAccessLoginEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareAccessLoginEventsSettingsConfig.class));
+            final TypeAdapter<CloudflareAuditLogsSettingsConfig> adapterCloudflareAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareAuditLogsSettingsConfig.class));
+            final TypeAdapter<CloudflareDdosAttackAnalyticsSettingsConfig> adapterCloudflareDdosAttackAnalyticsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareDdosAttackAnalyticsSettingsConfig.class));
+            final TypeAdapter<CloudflareDnsRecordsSettingsConfig> adapterCloudflareDnsRecordsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareDnsRecordsSettingsConfig.class));
+            final TypeAdapter<CloudflareFirewallEventsSettingsConfig> adapterCloudflareFirewallEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareFirewallEventsSettingsConfig.class));
+            final TypeAdapter<CloudflareHttpRequestsSettingsConfig> adapterCloudflareHttpRequestsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareHttpRequestsSettingsConfig.class));
+            final TypeAdapter<CloudflarePageShieldConnectionsSettingsConfig> adapterCloudflarePageShieldConnectionsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflarePageShieldConnectionsSettingsConfig.class));
+            final TypeAdapter<CloudflareRulesetsSettingsConfig> adapterCloudflareRulesetsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareRulesetsSettingsConfig.class));
+            final TypeAdapter<CloudflareSecurityInsightsSettingsConfig> adapterCloudflareSecurityInsightsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareSecurityInsightsSettingsConfig.class));
+            final TypeAdapter<CloudflareUrlScannerSettingsConfig> adapterCloudflareUrlScannerSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareUrlScannerSettingsConfig.class));
+            final TypeAdapter<CloudflareUsersSettingsConfig> adapterCloudflareUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareUsersSettingsConfig.class));
+            final TypeAdapter<CloudflareZeroTrustAccessRequestsSettingsConfig> adapterCloudflareZeroTrustAccessRequestsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareZeroTrustAccessRequestsSettingsConfig.class));
+            final TypeAdapter<CloudflareZonesSettingsConfig> adapterCloudflareZonesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudflareZonesSettingsConfig.class));
+            final TypeAdapter<CloudsmithAuditLogsSettingsConfig> adapterCloudsmithAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudsmithAuditLogsSettingsConfig.class));
+            final TypeAdapter<CloudtrailSettingsConfig> adapterCloudtrailSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudtrailSettingsConfig.class));
+            final TypeAdapter<CloudwatchSettingsConfig> adapterCloudwatchSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CloudwatchSettingsConfig.class));
+            final TypeAdapter<CloudwatchLogsStreamSettings> adapterCloudwatchLogsStreamSettings = gson.getDelegateAdapter(this, TypeToken.get(CloudwatchLogsStreamSettings.class));
+            final TypeAdapter<ClumioAuditLogsSettingsConfig> adapterClumioAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ClumioAuditLogsSettingsConfig.class));
+            final TypeAdapter<ClumioConsolidatedAlertsSettingsConfig> adapterClumioConsolidatedAlertsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ClumioConsolidatedAlertsSettingsConfig.class));
+            final TypeAdapter<CodaAuditEventsSettingsConfig> adapterCodaAuditEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CodaAuditEventsSettingsConfig.class));
+            final TypeAdapter<CognitoUsersSettingsConfig> adapterCognitoUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CognitoUsersSettingsConfig.class));
+            final TypeAdapter<ConfluentAuditLogsSettingsConfig> adapterConfluentAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ConfluentAuditLogsSettingsConfig.class));
+            final TypeAdapter<ConfluentMessagesSettingsConfig> adapterConfluentMessagesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ConfluentMessagesSettingsConfig.class));
+            final TypeAdapter<ContactCenterOperationLogsSettingsConfig> adapterContactCenterOperationLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ContactCenterOperationLogsSettingsConfig.class));
+            final TypeAdapter<CortexXsoarManagementLogsSettingsConfig> adapterCortexXsoarManagementLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CortexXsoarManagementLogsSettingsConfig.class));
+            final TypeAdapter<CrowdstrikeEdrActorsInfoSettingsConfig> adapterCrowdstrikeEdrActorsInfoSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeEdrActorsInfoSettingsConfig.class));
+            final TypeAdapter<CrowdstrikeEdrDeviceDetailsSettingsConfig> adapterCrowdstrikeEdrDeviceDetailsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeEdrDeviceDetailsSettingsConfig.class));
+            final TypeAdapter<CrowdstrikeEdrLoginSessionsSettingsConfig> adapterCrowdstrikeEdrLoginSessionsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeEdrLoginSessionsSettingsConfig.class));
+            final TypeAdapter<CrowdstrikeEdrRolesInfoSettingsConfig> adapterCrowdstrikeEdrRolesInfoSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeEdrRolesInfoSettingsConfig.class));
+            final TypeAdapter<CrowdstrikeEdrUsersInfoSettingsConfig> adapterCrowdstrikeEdrUsersInfoSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeEdrUsersInfoSettingsConfig.class));
+            final TypeAdapter<CrowdstrikeFdrSettingsConfig> adapterCrowdstrikeFdrSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CrowdstrikeFdrSettingsConfig.class));
+            final TypeAdapter<CursorAuditLogsSettingsConfig> adapterCursorAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CursorAuditLogsSettingsConfig.class));
+            final TypeAdapter<CustomerEventDataSettingsConfig> adapterCustomerEventDataSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(CustomerEventDataSettingsConfig.class));
+            final TypeAdapter<DatadogLogsSettingsConfig> adapterDatadogLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(DatadogLogsSettingsConfig.class));
+            final TypeAdapter<DefenderForEndpointAlertsSettingsConfig> adapterDefenderForEndpointAlertsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(DefenderForEndpointAlertsSettingsConfig.class));
+            final TypeAdapter<DefenderXdrSettingsConfig> adapterDefenderXdrSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(DefenderXdrSettingsConfig.class));
+            final TypeAdapter<DefenderforcloudSettingsConfig> adapterDefenderforcloudSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(DefenderforcloudSettingsConfig.class));
+            final TypeAdapter<DevicesSettingsConfig> adapterDevicesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(DevicesSettingsConfig.class));
+            final TypeAdapter<DialpadChangeLogSettingsConfig> adapterDialpadChangeLogSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(DialpadChangeLogSettingsConfig.class));
+            final TypeAdapter<DtmAlertsSettingsConfig> adapterDtmAlertsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(DtmAlertsSettingsConfig.class));
+            final TypeAdapter<DuoSecurityActivityLogsSettingsConfig> adapterDuoSecurityActivityLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(DuoSecurityActivityLogsSettingsConfig.class));
+            final TypeAdapter<EksAuditLogsSettingsConfig> adapterEksAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(EksAuditLogsSettingsConfig.class));
+            final TypeAdapter<EndorLabsAuditLogsSettingsConfig> adapterEndorLabsAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(EndorLabsAuditLogsSettingsConfig.class));
+            final TypeAdapter<EntraIdSettingsConfig> adapterEntraIdSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(EntraIdSettingsConfig.class));
+            final TypeAdapter<EventSettingsConfig> adapterEventSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(EventSettingsConfig.class));
+            final TypeAdapter<ExperianAuditLogsSettingsConfig> adapterExperianAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ExperianAuditLogsSettingsConfig.class));
+            final TypeAdapter<FinxactSettingsConfig> adapterFinxactSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(FinxactSettingsConfig.class));
+            final TypeAdapter<FinxactErrlogSettingsConfig> adapterFinxactErrlogSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(FinxactErrlogSettingsConfig.class));
+            final TypeAdapter<FinxactLoginEventsSettingsConfig> adapterFinxactLoginEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(FinxactLoginEventsSettingsConfig.class));
+            final TypeAdapter<FinxactMsgrqMsgrsSettingsConfig> adapterFinxactMsgrqMsgrsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(FinxactMsgrqMsgrsSettingsConfig.class));
+            final TypeAdapter<FinxactRulelogSettingsConfig> adapterFinxactRulelogSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(FinxactRulelogSettingsConfig.class));
+            final TypeAdapter<FleetdmActivityLogsSettingsConfig> adapterFleetdmActivityLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(FleetdmActivityLogsSettingsConfig.class));
+            final TypeAdapter<FloqastAuditLogsSettingsConfig> adapterFloqastAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(FloqastAuditLogsSettingsConfig.class));
+            final TypeAdapter<FullScansSettingsConfig> adapterFullScansSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(FullScansSettingsConfig.class));
+            final TypeAdapter<Object> adapterObject = gson.getDelegateAdapter(this, TypeToken.get(Object.class));
+            final TypeAdapter<GenesysCloudSettingsConfig> adapterGenesysCloudSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GenesysCloudSettingsConfig.class));
+            final TypeAdapter<GithubActionsWorkflowLogsSettingsConfig> adapterGithubActionsWorkflowLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GithubActionsWorkflowLogsSettingsConfig.class));
             final TypeAdapter<GithubActionsWorkflowLogsWebhookSettingsConfig> adapterGithubActionsWorkflowLogsWebhookSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GithubActionsWorkflowLogsWebhookSettingsConfig.class));
+            final TypeAdapter<GithubAdvisoryDbSettingsConfig> adapterGithubAdvisoryDbSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GithubAdvisoryDbSettingsConfig.class));
+            final TypeAdapter<GithubAuditLogsSettingsConfig> adapterGithubAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GithubAuditLogsSettingsConfig.class));
+            final TypeAdapter<GithubCopilotLogsSettingsConfig> adapterGithubCopilotLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GithubCopilotLogsSettingsConfig.class));
+            final TypeAdapter<GithubDependabotAlertsSettingsConfig> adapterGithubDependabotAlertsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GithubDependabotAlertsSettingsConfig.class));
+            final TypeAdapter<GitlabIssuesSettingsConfig> adapterGitlabIssuesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GitlabIssuesSettingsConfig.class));
+            final TypeAdapter<GkeAuditLogsSettingsConfig> adapterGkeAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GkeAuditLogsSettingsConfig.class));
+            final TypeAdapter<GleanSettingsConfig> adapterGleanSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GleanSettingsConfig.class));
+            final TypeAdapter<GoogleCloudStorageSettingsConfig> adapterGoogleCloudStorageSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GoogleCloudStorageSettingsConfig.class));
+            final TypeAdapter<GoogleCloudStoragePubsubSettingsConfig> adapterGoogleCloudStoragePubsubSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GoogleCloudStoragePubsubSettingsConfig.class));
+            final TypeAdapter<GooglePubsubSettingsConfig> adapterGooglePubsubSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GooglePubsubSettingsConfig.class));
             final TypeAdapter<GoogleWorkspaceSettingsConfig> adapterGoogleWorkspaceSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GoogleWorkspaceSettingsConfig.class));
+            final TypeAdapter<GreenhouseAuditLogsSettingsConfig> adapterGreenhouseAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(GreenhouseAuditLogsSettingsConfig.class));
+            final TypeAdapter<IamAccessAnalyzerSettingsConfig> adapterIamAccessAnalyzerSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(IamAccessAnalyzerSettingsConfig.class));
+            final TypeAdapter<IdiraSettingsConfig> adapterIdiraSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(IdiraSettingsConfig.class));
+            final TypeAdapter<IdiraDetailedRawEventsSettingsConfig> adapterIdiraDetailedRawEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(IdiraDetailedRawEventsSettingsConfig.class));
+            final TypeAdapter<IndividualAlertsSettingsConfig> adapterIndividualAlertsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(IndividualAlertsSettingsConfig.class));
+            final TypeAdapter<InspectorSettingsConfig> adapterInspectorSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(InspectorSettingsConfig.class));
+            final TypeAdapter<IocSettingsConfig> adapterIocSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(IocSettingsConfig.class));
+            final TypeAdapter<IslandCompromisedCredentialsSettingsConfig> adapterIslandCompromisedCredentialsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(IslandCompromisedCredentialsSettingsConfig.class));
+            final TypeAdapter<IslandDevicesSettingsConfig> adapterIslandDevicesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(IslandDevicesSettingsConfig.class));
+            final TypeAdapter<IslandSiemEventSettingsConfig> adapterIslandSiemEventSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(IslandSiemEventSettingsConfig.class));
+            final TypeAdapter<IslandUsersSettingsConfig> adapterIslandUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(IslandUsersSettingsConfig.class));
+            final TypeAdapter<IssuesSettingsConfig> adapterIssuesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(IssuesSettingsConfig.class));
+            final TypeAdapter<JamfComputersInventorySettingsConfig> adapterJamfComputersInventorySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(JamfComputersInventorySettingsConfig.class));
+            final TypeAdapter<JamfMobileDevicesSettingsConfig> adapterJamfMobileDevicesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(JamfMobileDevicesSettingsConfig.class));
+            final TypeAdapter<JamfUsersSettingsConfig> adapterJamfUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(JamfUsersSettingsConfig.class));
+            final TypeAdapter<JiraSettingsConfig> adapterJiraSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(JiraSettingsConfig.class));
+            final TypeAdapter<JobrunrSettingsConfig> adapterJobrunrSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(JobrunrSettingsConfig.class));
+            final TypeAdapter<JumpcloudEventsSettingsConfig> adapterJumpcloudEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(JumpcloudEventsSettingsConfig.class));
+            final TypeAdapter<KafkaMessagesSettingsConfig> adapterKafkaMessagesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(KafkaMessagesSettingsConfig.class));
+            final TypeAdapter<KmsSettingsConfig> adapterKmsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(KmsSettingsConfig.class));
+            final TypeAdapter<KoiAuditLogsSettingsConfig> adapterKoiAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(KoiAuditLogsSettingsConfig.class));
+            final TypeAdapter<KolideAuditLogsSettingsConfig> adapterKolideAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(KolideAuditLogsSettingsConfig.class));
+            final TypeAdapter<LansweeperVulnerabilitiesSettingsConfig> adapterLansweeperVulnerabilitiesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(LansweeperVulnerabilitiesSettingsConfig.class));
             final TypeAdapter<LogAnalyticsQuerySettingsConfig> adapterLogAnalyticsQuerySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(LogAnalyticsQuerySettingsConfig.class));
+            final TypeAdapter<LogEventsStreamConfigSettings> adapterLogEventsStreamConfigSettings = gson.getDelegateAdapter(this, TypeToken.get(LogEventsStreamConfigSettings.class));
+            final TypeAdapter<LookerAuditLogsSettingsConfig> adapterLookerAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(LookerAuditLogsSettingsConfig.class));
+            final TypeAdapter<MerakiConfigLogsSettingsConfig> adapterMerakiConfigLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(MerakiConfigLogsSettingsConfig.class));
+            final TypeAdapter<MethodFinancialAccountsSettingsConfig> adapterMethodFinancialAccountsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(MethodFinancialAccountsSettingsConfig.class));
+            final TypeAdapter<MethodFinancialEventsSettingsConfig> adapterMethodFinancialEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(MethodFinancialEventsSettingsConfig.class));
+            final TypeAdapter<MethodFinancialWebhooksSettingsConfig> adapterMethodFinancialWebhooksSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(MethodFinancialWebhooksSettingsConfig.class));
+            final TypeAdapter<Microsoft365GenericSettingsConfig> adapterMicrosoft365GenericSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(Microsoft365GenericSettingsConfig.class));
+            final TypeAdapter<MicrosoftAzureQueueStorageSettingsConfig> adapterMicrosoftAzureQueueStorageSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(MicrosoftAzureQueueStorageSettingsConfig.class));
+            final TypeAdapter<MlflowExperimentsSettingsConfig> adapterMlflowExperimentsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(MlflowExperimentsSettingsConfig.class));
+            final TypeAdapter<MlflowGenaiTracesSettings> adapterMlflowGenaiTracesSettings = gson.getDelegateAdapter(this, TypeToken.get(MlflowGenaiTracesSettings.class));
             final Type typeInstanceMapStringObject = new TypeToken<Map<String, Object>>(){}.getType();
             final TypeAdapter<Map<String, Object>> adapterMapStringObject = (TypeAdapter<Map<String, Object>>) gson.getDelegateAdapter(this, TypeToken.get(typeInstanceMapStringObject));
             final TypeAdapter<MonadLogSettingsConfig> adapterMonadLogSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(MonadLogSettingsConfig.class));
+            final TypeAdapter<MongodbSettingsConfig> adapterMongodbSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(MongodbSettingsConfig.class));
+            final TypeAdapter<MulesoftAuditLogsSettingsConfig> adapterMulesoftAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(MulesoftAuditLogsSettingsConfig.class));
+            final TypeAdapter<NeatPulseAuditLogsSettingsConfig> adapterNeatPulseAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(NeatPulseAuditLogsSettingsConfig.class));
+            final TypeAdapter<NetsuiteSuitebillingAuditLogsSettingsConfig> adapterNetsuiteSuitebillingAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(NetsuiteSuitebillingAuditLogsSettingsConfig.class));
+            final TypeAdapter<NightfallConfigSettings> adapterNightfallConfigSettings = gson.getDelegateAdapter(this, TypeToken.get(NightfallConfigSettings.class));
+            final TypeAdapter<NistCveSettingsConfig> adapterNistCveSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(NistCveSettingsConfig.class));
+            final TypeAdapter<ObjectStorageInputSettingsConfig> adapterObjectStorageInputSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ObjectStorageInputSettingsConfig.class));
+            final TypeAdapter<OktaAppsSettingsConfig> adapterOktaAppsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OktaAppsSettingsConfig.class));
+            final TypeAdapter<OktaGroupsSettingsConfig> adapterOktaGroupsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OktaGroupsSettingsConfig.class));
+            final TypeAdapter<OktaSystemlogSettingsConfig> adapterOktaSystemlogSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OktaSystemlogSettingsConfig.class));
+            final TypeAdapter<OktaUsersSettingsConfig> adapterOktaUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OktaUsersSettingsConfig.class));
+            final TypeAdapter<OneloginEventsSettingsConfig> adapterOneloginEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OneloginEventsSettingsConfig.class));
+            final TypeAdapter<OpalEventsSettingsConfig> adapterOpalEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OpalEventsSettingsConfig.class));
+            final TypeAdapter<OpenaiAuditLogsSettingsConfig> adapterOpenaiAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OpenaiAuditLogsSettingsConfig.class));
+            final TypeAdapter<OpenaiChatCompletionsSettingsConfig> adapterOpenaiChatCompletionsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OpenaiChatCompletionsSettingsConfig.class));
+            final TypeAdapter<OpenaiComplianceLogsSettingsConfig> adapterOpenaiComplianceLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OpenaiComplianceLogsSettingsConfig.class));
+            final TypeAdapter<OpenctiIndicatorsSettingsConfig> adapterOpenctiIndicatorsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OpenctiIndicatorsSettingsConfig.class));
+            final TypeAdapter<OperationLogsSettingsConfig> adapterOperationLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OperationLogsSettingsConfig.class));
+            final TypeAdapter<OracleLoginEventsSettingsConfig> adapterOracleLoginEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OracleLoginEventsSettingsConfig.class));
+            final TypeAdapter<OracleOciAuditEventsSettingsConfig> adapterOracleOciAuditEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OracleOciAuditEventsSettingsConfig.class));
+            final TypeAdapter<OracleOciLogsSettingsConfig> adapterOracleOciLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OracleOciLogsSettingsConfig.class));
+            final TypeAdapter<OrgAuditLogsSettingsConfig> adapterOrgAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OrgAuditLogsSettingsConfig.class));
+            final TypeAdapter<OwnbackupAccountEventsSettingsConfig> adapterOwnbackupAccountEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(OwnbackupAccountEventsSettingsConfig.class));
+            final TypeAdapter<PagerdutyAuditRecordsSettingsConfig> adapterPagerdutyAuditRecordsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(PagerdutyAuditRecordsSettingsConfig.class));
+            final TypeAdapter<PaloAltoCloudsecuritySettingsConfig> adapterPaloAltoCloudsecuritySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(PaloAltoCloudsecuritySettingsConfig.class));
+            final TypeAdapter<PaloAltoDataSecurityAlertsSettingsConfig> adapterPaloAltoDataSecurityAlertsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(PaloAltoDataSecurityAlertsSettingsConfig.class));
+            final TypeAdapter<PasswordSettingsConfig> adapterPasswordSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(PasswordSettingsConfig.class));
+            final TypeAdapter<PersonaSettingsConfig> adapterPersonaSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(PersonaSettingsConfig.class));
+            final TypeAdapter<PlaidWebhooksSettingsConfig> adapterPlaidWebhooksSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(PlaidWebhooksSettingsConfig.class));
+            final TypeAdapter<PolymerSettingsConfig> adapterPolymerSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(PolymerSettingsConfig.class));
+            final TypeAdapter<PostmanAuditLogsSettingsConfig> adapterPostmanAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(PostmanAuditLogsSettingsConfig.class));
+            final TypeAdapter<ProofpointSettingsConfig> adapterProofpointSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ProofpointSettingsConfig.class));
+            final TypeAdapter<ProwlerComplianceOverviewSettingsConfig> adapterProwlerComplianceOverviewSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ProwlerComplianceOverviewSettingsConfig.class));
+            final TypeAdapter<ProwlerFindingsSettingsConfig> adapterProwlerFindingsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ProwlerFindingsSettingsConfig.class));
+            final TypeAdapter<PubsubSettingsConfig> adapterPubsubSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(PubsubSettingsConfig.class));
+            final TypeAdapter<Rapid7SettingsConfig> adapterRapid7SettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(Rapid7SettingsConfig.class));
+            final TypeAdapter<RdsAuditLogsSettingsConfig> adapterRdsAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(RdsAuditLogsSettingsConfig.class));
+            final TypeAdapter<RedshiftAuditLogsSettingsConfig> adapterRedshiftAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(RedshiftAuditLogsSettingsConfig.class));
+            final TypeAdapter<ResourceEvaluationsSettingsConfig> adapterResourceEvaluationsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ResourceEvaluationsSettingsConfig.class));
+            final TypeAdapter<RootlyAuditLogsSettingsConfig> adapterRootlyAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(RootlyAuditLogsSettingsConfig.class));
+            final TypeAdapter<RunzeroAssetsSettings> adapterRunzeroAssetsSettings = gson.getDelegateAdapter(this, TypeToken.get(RunzeroAssetsSettings.class));
+            final TypeAdapter<RunzeroFindingsSettings> adapterRunzeroFindingsSettings = gson.getDelegateAdapter(this, TypeToken.get(RunzeroFindingsSettings.class));
+            final TypeAdapter<RunzeroUsersSettings> adapterRunzeroUsersSettings = gson.getDelegateAdapter(this, TypeToken.get(RunzeroUsersSettings.class));
+            final TypeAdapter<RunzeroVulnerabilitiesSettings> adapterRunzeroVulnerabilitiesSettings = gson.getDelegateAdapter(this, TypeToken.get(RunzeroVulnerabilitiesSettings.class));
+            final TypeAdapter<SailpointEventsSettingsConfig> adapterSailpointEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SailpointEventsSettingsConfig.class));
+            final TypeAdapter<SalesforceSearchEventsSettingsConfig> adapterSalesforceSearchEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SalesforceSearchEventsSettingsConfig.class));
+            final TypeAdapter<SalesforceUsersSettingsConfig> adapterSalesforceUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SalesforceUsersSettingsConfig.class));
+            final TypeAdapter<SecretsmanagerSettingsConfig> adapterSecretsmanagerSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SecretsmanagerSettingsConfig.class));
+            final TypeAdapter<SecurityGroupsSettingsConfig> adapterSecurityGroupsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SecurityGroupsSettingsConfig.class));
+            final TypeAdapter<SemgrepCodeFindingsSettingsConfig> adapterSemgrepCodeFindingsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SemgrepCodeFindingsSettingsConfig.class));
+            final TypeAdapter<SemgrepDeploymentsSettingsConfig> adapterSemgrepDeploymentsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SemgrepDeploymentsSettingsConfig.class));
+            final TypeAdapter<SemgrepProjectDetailsSettingsConfig> adapterSemgrepProjectDetailsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SemgrepProjectDetailsSettingsConfig.class));
+            final TypeAdapter<SemgrepProjectsSettingsConfig> adapterSemgrepProjectsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SemgrepProjectsSettingsConfig.class));
+            final TypeAdapter<SemgrepSupplyChainFindingsSettingsConfig> adapterSemgrepSupplyChainFindingsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SemgrepSupplyChainFindingsSettingsConfig.class));
+            final TypeAdapter<SentryOrgAuditLogsSettingsConfig> adapterSentryOrgAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SentryOrgAuditLogsSettingsConfig.class));
+            final TypeAdapter<ServalAuditLogsSettingsConfig> adapterServalAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ServalAuditLogsSettingsConfig.class));
+            final TypeAdapter<ServicenowSettingsConfig> adapterServicenowSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ServicenowSettingsConfig.class));
+            final TypeAdapter<SlackEnterpriseAuditLogsSettingsConfig> adapterSlackEnterpriseAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SlackEnterpriseAuditLogsSettingsConfig.class));
+            final TypeAdapter<SlackUsersSettingsConfig> adapterSlackUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SlackUsersSettingsConfig.class));
+            final TypeAdapter<SlackgroupsSettingsConfig> adapterSlackgroupsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SlackgroupsSettingsConfig.class));
+            final TypeAdapter<SnowflakeSettingsConfig> adapterSnowflakeSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnowflakeSettingsConfig.class));
+            final TypeAdapter<SnowflakeAuthenticationLogsSettingsConfig> adapterSnowflakeAuthenticationLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnowflakeAuthenticationLogsSettingsConfig.class));
+            final TypeAdapter<SnowflakeInputSettingsConfig> adapterSnowflakeInputSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnowflakeInputSettingsConfig.class));
+            final TypeAdapter<SnykIssuesSettingsConfig> adapterSnykIssuesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnykIssuesSettingsConfig.class));
+            final TypeAdapter<SnykOrganizationsSettingsConfig> adapterSnykOrganizationsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnykOrganizationsSettingsConfig.class));
+            final TypeAdapter<SnykProjectsSettingsConfig> adapterSnykProjectsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnykProjectsSettingsConfig.class));
+            final TypeAdapter<SnykTargetsSettingsConfig> adapterSnykTargetsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SnykTargetsSettingsConfig.class));
+            final TypeAdapter<SplunkEnterpriseNotableEventsSettingsConfig> adapterSplunkEnterpriseNotableEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SplunkEnterpriseNotableEventsSettingsConfig.class));
+            final TypeAdapter<SplunkEnterpriseSearchResultsSettingsConfig> adapterSplunkEnterpriseSearchResultsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SplunkEnterpriseSearchResultsSettingsConfig.class));
+            final TypeAdapter<SplunkObservabilityIncidentsSettingsConfig> adapterSplunkObservabilityIncidentsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SplunkObservabilityIncidentsSettingsConfig.class));
+            final TypeAdapter<SplunkSoarSettingsConfig> adapterSplunkSoarSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SplunkSoarSettingsConfig.class));
+            final TypeAdapter<SprinklrUserWebhooksSettingsConfig> adapterSprinklrUserWebhooksSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SprinklrUserWebhooksSettingsConfig.class));
+            final TypeAdapter<SqsSettingsConfig> adapterSqsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SqsSettingsConfig.class));
             final TypeAdapter<SyntheticDataSettingsConfig> adapterSyntheticDataSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SyntheticDataSettingsConfig.class));
             final TypeAdapter<SyntheticDataCustomSettingsConfig> adapterSyntheticDataCustomSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(SyntheticDataCustomSettingsConfig.class));
+            final TypeAdapter<SyslogSettings> adapterSyslogSettings = gson.getDelegateAdapter(this, TypeToken.get(SyslogSettings.class));
+            final TypeAdapter<TailscaleAuditLogsSettingsConfig> adapterTailscaleAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TailscaleAuditLogsSettingsConfig.class));
+            final TypeAdapter<TailscaleNetworkFlowLogsSettingsConfig> adapterTailscaleNetworkFlowLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TailscaleNetworkFlowLogsSettingsConfig.class));
+            final TypeAdapter<TailscaleUsersSettingsConfig> adapterTailscaleUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TailscaleUsersSettingsConfig.class));
+            final TypeAdapter<TaniumSettingsConfig> adapterTaniumSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TaniumSettingsConfig.class));
+            final TypeAdapter<TaniumGraphqlInputSettingsConfig> adapterTaniumGraphqlInputSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TaniumGraphqlInputSettingsConfig.class));
+            final TypeAdapter<TeamAccessLogsSettingsConfig> adapterTeamAccessLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TeamAccessLogsSettingsConfig.class));
+            final TypeAdapter<TeamIntegrationLogsSettingsConfig> adapterTeamIntegrationLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TeamIntegrationLogsSettingsConfig.class));
+            final TypeAdapter<TelephonyLogsSettingsConfig> adapterTelephonyLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TelephonyLogsSettingsConfig.class));
+            final TypeAdapter<TeleportSettingsConfig> adapterTeleportSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TeleportSettingsConfig.class));
+            final TypeAdapter<TenableAssetsSettingsConfig> adapterTenableAssetsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TenableAssetsSettingsConfig.class));
+            final TypeAdapter<TenableAssetsCronSettingsConfig> adapterTenableAssetsCronSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TenableAssetsCronSettingsConfig.class));
+            final TypeAdapter<TenableVulnerabilitiesSettingsConfig> adapterTenableVulnerabilitiesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TenableVulnerabilitiesSettingsConfig.class));
+            final TypeAdapter<TenableVulnerabilitiesCronSettingsConfig> adapterTenableVulnerabilitiesCronSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TenableVulnerabilitiesCronSettingsConfig.class));
+            final TypeAdapter<TinesAuditLogsSettingsConfig> adapterTinesAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TinesAuditLogsSettingsConfig.class));
             final TypeAdapter<TinesEventsLogsSettingsConfig> adapterTinesEventsLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TinesEventsLogsSettingsConfig.class));
+            final TypeAdapter<TwilioEventsSettingsConfig> adapterTwilioEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TwilioEventsSettingsConfig.class));
+            final TypeAdapter<TwilioSendgridEmailActivitySettingsConfig> adapterTwilioSendgridEmailActivitySettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(TwilioSendgridEmailActivitySettingsConfig.class));
+            final TypeAdapter<UniversalSettingsConfig> adapterUniversalSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(UniversalSettingsConfig.class));
+            final TypeAdapter<UpwindSecurityConfigurationFindingsSettingsConfig> adapterUpwindSecurityConfigurationFindingsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(UpwindSecurityConfigurationFindingsSettingsConfig.class));
+            final TypeAdapter<UpwindSecurityInventoryAssetsSettingsConfig> adapterUpwindSecurityInventoryAssetsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(UpwindSecurityInventoryAssetsSettingsConfig.class));
+            final TypeAdapter<UpwindSecurityThreatDetectionsSettingsConfig> adapterUpwindSecurityThreatDetectionsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(UpwindSecurityThreatDetectionsSettingsConfig.class));
+            final TypeAdapter<UpwindSecurityVulnerabilityFindingsSettingsConfig> adapterUpwindSecurityVulnerabilityFindingsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(UpwindSecurityVulnerabilityFindingsSettingsConfig.class));
+            final TypeAdapter<UsersSettingsConfig> adapterUsersSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(UsersSettingsConfig.class));
+            final TypeAdapter<VeracodeApplicationsSettingsConfig> adapterVeracodeApplicationsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(VeracodeApplicationsSettingsConfig.class));
+            final TypeAdapter<VercelUserEventsSettingsConfig> adapterVercelUserEventsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(VercelUserEventsSettingsConfig.class));
+            final TypeAdapter<VoltioAuditLogsSettingsConfig> adapterVoltioAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(VoltioAuditLogsSettingsConfig.class));
+            final TypeAdapter<VulnerabilitiesSettingsConfig> adapterVulnerabilitiesSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(VulnerabilitiesSettingsConfig.class));
+            final TypeAdapter<VulnerabilitiesCronSettingsConfig> adapterVulnerabilitiesCronSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(VulnerabilitiesCronSettingsConfig.class));
+            final TypeAdapter<VulnerabilityFindingsSettingsConfig> adapterVulnerabilityFindingsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(VulnerabilityFindingsSettingsConfig.class));
+            final TypeAdapter<WellsfargoSettingsConfig> adapterWellsfargoSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(WellsfargoSettingsConfig.class));
+            final TypeAdapter<WizAuditLogsSettingsConfig> adapterWizAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(WizAuditLogsSettingsConfig.class));
+            final TypeAdapter<WorkatoSettingsConfig> adapterWorkatoSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(WorkatoSettingsConfig.class));
+            final TypeAdapter<WorkivaActivityLogsSettingsConfig> adapterWorkivaActivityLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(WorkivaActivityLogsSettingsConfig.class));
+            final TypeAdapter<ZendeskAuditLogsSettingsConfig> adapterZendeskAuditLogsSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ZendeskAuditLogsSettingsConfig.class));
+            final TypeAdapter<ZoomSettingsConfig> adapterZoomSettingsConfig = gson.getDelegateAdapter(this, TypeToken.get(ZoomSettingsConfig.class));
 
             return (TypeAdapter<T>) new TypeAdapter<SecretProcessesorInputConfigSettings>() {
                 @Override
@@ -108,9 +678,225 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         return;
                     }
 
+                    // check if the actual instance is of the type `AbnormalSettingsConfig`
+                    if (value.getActualInstance() instanceof AbnormalSettingsConfig) {
+                        JsonElement element = adapterAbnormalSettingsConfig.toJsonTree((AbnormalSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AikidoActivityLogSettingsConfig`
+                    if (value.getActualInstance() instanceof AikidoActivityLogSettingsConfig) {
+                        JsonElement element = adapterAikidoActivityLogSettingsConfig.toJsonTree((AikidoActivityLogSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AikidoIssuesSettingsConfig`
+                    if (value.getActualInstance() instanceof AikidoIssuesSettingsConfig) {
+                        JsonElement element = adapterAikidoIssuesSettingsConfig.toJsonTree((AikidoIssuesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AikidoOauthActivityLogSettingsConfig`
+                    if (value.getActualInstance() instanceof AikidoOauthActivityLogSettingsConfig) {
+                        JsonElement element = adapterAikidoOauthActivityLogSettingsConfig.toJsonTree((AikidoOauthActivityLogSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AikidoOauthIssuesSettingsConfig`
+                    if (value.getActualInstance() instanceof AikidoOauthIssuesSettingsConfig) {
+                        JsonElement element = adapterAikidoOauthIssuesSettingsConfig.toJsonTree((AikidoOauthIssuesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AivenServiceLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof AivenServiceLogsSettingsConfig) {
+                        JsonElement element = adapterAivenServiceLogsSettingsConfig.toJsonTree((AivenServiceLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `AksAuditLogsSettingsConfig`
                     if (value.getActualInstance() instanceof AksAuditLogsSettingsConfig) {
                         JsonElement element = adapterAksAuditLogsSettingsConfig.toJsonTree((AksAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AlienvaultOtxCommonSettings`
+                    if (value.getActualInstance() instanceof AlienvaultOtxCommonSettings) {
+                        JsonElement element = adapterAlienvaultOtxCommonSettings.toJsonTree((AlienvaultOtxCommonSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AlienvaultOtxIndicatorsSettingsConfig`
+                    if (value.getActualInstance() instanceof AlienvaultOtxIndicatorsSettingsConfig) {
+                        JsonElement element = adapterAlienvaultOtxIndicatorsSettingsConfig.toJsonTree((AlienvaultOtxIndicatorsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnaplanAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof AnaplanAuditLogsSettingsConfig) {
+                        JsonElement element = adapterAnaplanAuditLogsSettingsConfig.toJsonTree((AnaplanAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicChatMessagesSettingsConfig`
+                    if (value.getActualInstance() instanceof AnthropicChatMessagesSettingsConfig) {
+                        JsonElement element = adapterAnthropicChatMessagesSettingsConfig.toJsonTree((AnthropicChatMessagesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicClaudeCodeSettings`
+                    if (value.getActualInstance() instanceof AnthropicClaudeCodeSettings) {
+                        JsonElement element = adapterAnthropicClaudeCodeSettings.toJsonTree((AnthropicClaudeCodeSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicClaudeCoworkSettings`
+                    if (value.getActualInstance() instanceof AnthropicClaudeCoworkSettings) {
+                        JsonElement element = adapterAnthropicClaudeCoworkSettings.toJsonTree((AnthropicClaudeCoworkSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicComplianceActivitiesSettingsConfig`
+                    if (value.getActualInstance() instanceof AnthropicComplianceActivitiesSettingsConfig) {
+                        JsonElement element = adapterAnthropicComplianceActivitiesSettingsConfig.toJsonTree((AnthropicComplianceActivitiesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicGroupsSettingsConfig`
+                    if (value.getActualInstance() instanceof AnthropicGroupsSettingsConfig) {
+                        JsonElement element = adapterAnthropicGroupsSettingsConfig.toJsonTree((AnthropicGroupsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicOrganizationsSettingsConfig`
+                    if (value.getActualInstance() instanceof AnthropicOrganizationsSettingsConfig) {
+                        JsonElement element = adapterAnthropicOrganizationsSettingsConfig.toJsonTree((AnthropicOrganizationsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicProjectsSettingsConfig`
+                    if (value.getActualInstance() instanceof AnthropicProjectsSettingsConfig) {
+                        JsonElement element = adapterAnthropicProjectsSettingsConfig.toJsonTree((AnthropicProjectsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicRolesSettingsConfig`
+                    if (value.getActualInstance() instanceof AnthropicRolesSettingsConfig) {
+                        JsonElement element = adapterAnthropicRolesSettingsConfig.toJsonTree((AnthropicRolesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AnthropicUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof AnthropicUsersSettingsConfig) {
+                        JsonElement element = adapterAnthropicUsersSettingsConfig.toJsonTree((AnthropicUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AppleBusinessAuditEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof AppleBusinessAuditEventsSettingsConfig) {
+                        JsonElement element = adapterAppleBusinessAuditEventsSettingsConfig.toJsonTree((AppleBusinessAuditEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ArizeAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof ArizeAuditLogsSettingsConfig) {
+                        JsonElement element = adapterArizeAuditLogsSettingsConfig.toJsonTree((ArizeAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ArmorcodeAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof ArmorcodeAuditLogsSettingsConfig) {
+                        JsonElement element = adapterArmorcodeAuditLogsSettingsConfig.toJsonTree((ArmorcodeAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AtlassianCronSettingsConfig`
+                    if (value.getActualInstance() instanceof AtlassianCronSettingsConfig) {
+                        JsonElement element = adapterAtlassianCronSettingsConfig.toJsonTree((AtlassianCronSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AtlassianSettingsConfig`
+                    if (value.getActualInstance() instanceof AtlassianSettingsConfig) {
+                        JsonElement element = adapterAtlassianSettingsConfig.toJsonTree((AtlassianSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `Auth0ConfigSettings`
+                    if (value.getActualInstance() instanceof Auth0ConfigSettings) {
+                        JsonElement element = adapterAuth0ConfigSettings.toJsonTree((Auth0ConfigSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AuthLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof AuthLogsSettingsConfig) {
+                        JsonElement element = adapterAuthLogsSettingsConfig.toJsonTree((AuthLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwsConfigInventorySettingsConfig`
+                    if (value.getActualInstance() instanceof AwsConfigInventorySettingsConfig) {
+                        JsonElement element = adapterAwsConfigInventorySettingsConfig.toJsonTree((AwsConfigInventorySettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwsGuarddutySettingsConfig`
+                    if (value.getActualInstance() instanceof AwsGuarddutySettingsConfig) {
+                        JsonElement element = adapterAwsGuarddutySettingsConfig.toJsonTree((AwsGuarddutySettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwsIamAliasesSettingsConfig`
+                    if (value.getActualInstance() instanceof AwsIamAliasesSettingsConfig) {
+                        JsonElement element = adapterAwsIamAliasesSettingsConfig.toJsonTree((AwsIamAliasesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwsOrganizationsSettingsConfig`
+                    if (value.getActualInstance() instanceof AwsOrganizationsSettingsConfig) {
+                        JsonElement element = adapterAwsOrganizationsSettingsConfig.toJsonTree((AwsOrganizationsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwsS3SettingsConfig`
+                    if (value.getActualInstance() instanceof AwsS3SettingsConfig) {
+                        JsonElement element = adapterAwsS3SettingsConfig.toJsonTree((AwsS3SettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwsSqsS3BedrockInvocationLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof AwsSqsS3BedrockInvocationLogsSettingsConfig) {
+                        JsonElement element = adapterAwsSqsS3BedrockInvocationLogsSettingsConfig.toJsonTree((AwsSqsS3BedrockInvocationLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwsSqsS3CloudtrailSettingsConfig`
+                    if (value.getActualInstance() instanceof AwsSqsS3CloudtrailSettingsConfig) {
+                        JsonElement element = adapterAwsSqsS3CloudtrailSettingsConfig.toJsonTree((AwsSqsS3CloudtrailSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwsSqsS3GuarddutySettingsConfig`
+                    if (value.getActualInstance() instanceof AwsSqsS3GuarddutySettingsConfig) {
+                        JsonElement element = adapterAwsSqsS3GuarddutySettingsConfig.toJsonTree((AwsSqsS3GuarddutySettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AwssecurityhubSettingsConfig`
+                    if (value.getActualInstance() instanceof AwssecurityhubSettingsConfig) {
+                        JsonElement element = adapterAwssecurityhubSettingsConfig.toJsonTree((AwssecurityhubSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `Awssqss3SettingsConfig`
+                    if (value.getActualInstance() instanceof Awssqss3SettingsConfig) {
+                        JsonElement element = adapterAwssqss3SettingsConfig.toJsonTree((Awssqss3SettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AzureActivityLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof AzureActivityLogsSettingsConfig) {
+                        JsonElement element = adapterAzureActivityLogsSettingsConfig.toJsonTree((AzureActivityLogsSettingsConfig)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -120,9 +906,117 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         elementAdapter.write(out, element);
                         return;
                     }
+                    // check if the actual instance is of the type `AzureBlobStorageQueueSettingsConfig`
+                    if (value.getActualInstance() instanceof AzureBlobStorageQueueSettingsConfig) {
+                        JsonElement element = adapterAzureBlobStorageQueueSettingsConfig.toJsonTree((AzureBlobStorageQueueSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AzureEventHubsSettingsConfig`
+                    if (value.getActualInstance() instanceof AzureEventHubsSettingsConfig) {
+                        JsonElement element = adapterAzureEventHubsSettingsConfig.toJsonTree((AzureEventHubsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `AzureVirtualMachineSettingsConfig`
+                    if (value.getActualInstance() instanceof AzureVirtualMachineSettingsConfig) {
+                        JsonElement element = adapterAzureVirtualMachineSettingsConfig.toJsonTree((AzureVirtualMachineSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `AzureVnetFlowLogsSettingsConfig`
                     if (value.getActualInstance() instanceof AzureVnetFlowLogsSettingsConfig) {
                         JsonElement element = adapterAzureVnetFlowLogsSettingsConfig.toJsonTree((AzureVnetFlowLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BackblazeB2SettingsConfig`
+                    if (value.getActualInstance() instanceof BackblazeB2SettingsConfig) {
+                        JsonElement element = adapterBackblazeB2SettingsConfig.toJsonTree((BackblazeB2SettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BedrockInvocationLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof BedrockInvocationLogsSettingsConfig) {
+                        JsonElement element = adapterBedrockInvocationLogsSettingsConfig.toJsonTree((BedrockInvocationLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BigqueryCronSettingsConfig`
+                    if (value.getActualInstance() instanceof BigqueryCronSettingsConfig) {
+                        JsonElement element = adapterBigqueryCronSettingsConfig.toJsonTree((BigqueryCronSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BigqueryInputSettingsConfig`
+                    if (value.getActualInstance() instanceof BigqueryInputSettingsConfig) {
+                        JsonElement element = adapterBigqueryInputSettingsConfig.toJsonTree((BigqueryInputSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BitwardenEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof BitwardenEventsSettingsConfig) {
+                        JsonElement element = adapterBitwardenEventsSettingsConfig.toJsonTree((BitwardenEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BitwardenUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof BitwardenUsersSettingsConfig) {
+                        JsonElement element = adapterBitwardenUsersSettingsConfig.toJsonTree((BitwardenUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BoxEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof BoxEventsSettingsConfig) {
+                        JsonElement element = adapterBoxEventsSettingsConfig.toJsonTree((BoxEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BoxUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof BoxUsersSettingsConfig) {
+                        JsonElement element = adapterBoxUsersSettingsConfig.toJsonTree((BoxUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BraintrustAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof BraintrustAuditLogsSettingsConfig) {
+                        JsonElement element = adapterBraintrustAuditLogsSettingsConfig.toJsonTree((BraintrustAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BrinqaAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof BrinqaAuditLogsSettingsConfig) {
+                        JsonElement element = adapterBrinqaAuditLogsSettingsConfig.toJsonTree((BrinqaAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BugsnagOrgEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof BugsnagOrgEventsSettingsConfig) {
+                        JsonElement element = adapterBugsnagOrgEventsSettingsConfig.toJsonTree((BugsnagOrgEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BuildkiteAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof BuildkiteAuditLogsSettingsConfig) {
+                        JsonElement element = adapterBuildkiteAuditLogsSettingsConfig.toJsonTree((BuildkiteAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `BuildkiteGraphqlInputSettingsConfig`
+                    if (value.getActualInstance() instanceof BuildkiteGraphqlInputSettingsConfig) {
+                        JsonElement element = adapterBuildkiteGraphqlInputSettingsConfig.toJsonTree((BuildkiteGraphqlInputSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CaptivateIqAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof CaptivateIqAuditLogsSettingsConfig) {
+                        JsonElement element = adapterCaptivateIqAuditLogsSettingsConfig.toJsonTree((CaptivateIqAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CatoNetworksEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof CatoNetworksEventsSettingsConfig) {
+                        JsonElement element = adapterCatoNetworksEventsSettingsConfig.toJsonTree((CatoNetworksEventsSettingsConfig)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -132,9 +1026,435 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         elementAdapter.write(out, element);
                         return;
                     }
+                    // check if the actual instance is of the type `CloudAssetInventorySettingsConfig`
+                    if (value.getActualInstance() instanceof CloudAssetInventorySettingsConfig) {
+                        JsonElement element = adapterCloudAssetInventorySettingsConfig.toJsonTree((CloudAssetInventorySettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudConfigurationFindingsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudConfigurationFindingsSettingsConfig) {
+                        JsonElement element = adapterCloudConfigurationFindingsSettingsConfig.toJsonTree((CloudConfigurationFindingsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudLogsSettingsConfig) {
+                        JsonElement element = adapterCloudLogsSettingsConfig.toJsonTree((CloudLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudResourceInventorySettingsConfig`
+                    if (value.getActualInstance() instanceof CloudResourceInventorySettingsConfig) {
+                        JsonElement element = adapterCloudResourceInventorySettingsConfig.toJsonTree((CloudResourceInventorySettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareAccessLoginEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareAccessLoginEventsSettingsConfig) {
+                        JsonElement element = adapterCloudflareAccessLoginEventsSettingsConfig.toJsonTree((CloudflareAccessLoginEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareAuditLogsSettingsConfig) {
+                        JsonElement element = adapterCloudflareAuditLogsSettingsConfig.toJsonTree((CloudflareAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareDdosAttackAnalyticsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareDdosAttackAnalyticsSettingsConfig) {
+                        JsonElement element = adapterCloudflareDdosAttackAnalyticsSettingsConfig.toJsonTree((CloudflareDdosAttackAnalyticsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareDnsRecordsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareDnsRecordsSettingsConfig) {
+                        JsonElement element = adapterCloudflareDnsRecordsSettingsConfig.toJsonTree((CloudflareDnsRecordsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareFirewallEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareFirewallEventsSettingsConfig) {
+                        JsonElement element = adapterCloudflareFirewallEventsSettingsConfig.toJsonTree((CloudflareFirewallEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareHttpRequestsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareHttpRequestsSettingsConfig) {
+                        JsonElement element = adapterCloudflareHttpRequestsSettingsConfig.toJsonTree((CloudflareHttpRequestsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflarePageShieldConnectionsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflarePageShieldConnectionsSettingsConfig) {
+                        JsonElement element = adapterCloudflarePageShieldConnectionsSettingsConfig.toJsonTree((CloudflarePageShieldConnectionsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareRulesetsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareRulesetsSettingsConfig) {
+                        JsonElement element = adapterCloudflareRulesetsSettingsConfig.toJsonTree((CloudflareRulesetsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareSecurityInsightsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareSecurityInsightsSettingsConfig) {
+                        JsonElement element = adapterCloudflareSecurityInsightsSettingsConfig.toJsonTree((CloudflareSecurityInsightsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareUrlScannerSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareUrlScannerSettingsConfig) {
+                        JsonElement element = adapterCloudflareUrlScannerSettingsConfig.toJsonTree((CloudflareUrlScannerSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareUsersSettingsConfig) {
+                        JsonElement element = adapterCloudflareUsersSettingsConfig.toJsonTree((CloudflareUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareZeroTrustAccessRequestsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareZeroTrustAccessRequestsSettingsConfig) {
+                        JsonElement element = adapterCloudflareZeroTrustAccessRequestsSettingsConfig.toJsonTree((CloudflareZeroTrustAccessRequestsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudflareZonesSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudflareZonesSettingsConfig) {
+                        JsonElement element = adapterCloudflareZonesSettingsConfig.toJsonTree((CloudflareZonesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudsmithAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudsmithAuditLogsSettingsConfig) {
+                        JsonElement element = adapterCloudsmithAuditLogsSettingsConfig.toJsonTree((CloudsmithAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudtrailSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudtrailSettingsConfig) {
+                        JsonElement element = adapterCloudtrailSettingsConfig.toJsonTree((CloudtrailSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudwatchSettingsConfig`
+                    if (value.getActualInstance() instanceof CloudwatchSettingsConfig) {
+                        JsonElement element = adapterCloudwatchSettingsConfig.toJsonTree((CloudwatchSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CloudwatchLogsStreamSettings`
+                    if (value.getActualInstance() instanceof CloudwatchLogsStreamSettings) {
+                        JsonElement element = adapterCloudwatchLogsStreamSettings.toJsonTree((CloudwatchLogsStreamSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ClumioAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof ClumioAuditLogsSettingsConfig) {
+                        JsonElement element = adapterClumioAuditLogsSettingsConfig.toJsonTree((ClumioAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ClumioConsolidatedAlertsSettingsConfig`
+                    if (value.getActualInstance() instanceof ClumioConsolidatedAlertsSettingsConfig) {
+                        JsonElement element = adapterClumioConsolidatedAlertsSettingsConfig.toJsonTree((ClumioConsolidatedAlertsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CodaAuditEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof CodaAuditEventsSettingsConfig) {
+                        JsonElement element = adapterCodaAuditEventsSettingsConfig.toJsonTree((CodaAuditEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CognitoUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof CognitoUsersSettingsConfig) {
+                        JsonElement element = adapterCognitoUsersSettingsConfig.toJsonTree((CognitoUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ConfluentAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof ConfluentAuditLogsSettingsConfig) {
+                        JsonElement element = adapterConfluentAuditLogsSettingsConfig.toJsonTree((ConfluentAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ConfluentMessagesSettingsConfig`
+                    if (value.getActualInstance() instanceof ConfluentMessagesSettingsConfig) {
+                        JsonElement element = adapterConfluentMessagesSettingsConfig.toJsonTree((ConfluentMessagesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ContactCenterOperationLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof ContactCenterOperationLogsSettingsConfig) {
+                        JsonElement element = adapterContactCenterOperationLogsSettingsConfig.toJsonTree((ContactCenterOperationLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CortexXsoarManagementLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof CortexXsoarManagementLogsSettingsConfig) {
+                        JsonElement element = adapterCortexXsoarManagementLogsSettingsConfig.toJsonTree((CortexXsoarManagementLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeEdrActorsInfoSettingsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeEdrActorsInfoSettingsConfig) {
+                        JsonElement element = adapterCrowdstrikeEdrActorsInfoSettingsConfig.toJsonTree((CrowdstrikeEdrActorsInfoSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeEdrDeviceDetailsSettingsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeEdrDeviceDetailsSettingsConfig) {
+                        JsonElement element = adapterCrowdstrikeEdrDeviceDetailsSettingsConfig.toJsonTree((CrowdstrikeEdrDeviceDetailsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeEdrLoginSessionsSettingsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeEdrLoginSessionsSettingsConfig) {
+                        JsonElement element = adapterCrowdstrikeEdrLoginSessionsSettingsConfig.toJsonTree((CrowdstrikeEdrLoginSessionsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeEdrRolesInfoSettingsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeEdrRolesInfoSettingsConfig) {
+                        JsonElement element = adapterCrowdstrikeEdrRolesInfoSettingsConfig.toJsonTree((CrowdstrikeEdrRolesInfoSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeEdrUsersInfoSettingsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeEdrUsersInfoSettingsConfig) {
+                        JsonElement element = adapterCrowdstrikeEdrUsersInfoSettingsConfig.toJsonTree((CrowdstrikeEdrUsersInfoSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CrowdstrikeFdrSettingsConfig`
+                    if (value.getActualInstance() instanceof CrowdstrikeFdrSettingsConfig) {
+                        JsonElement element = adapterCrowdstrikeFdrSettingsConfig.toJsonTree((CrowdstrikeFdrSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CursorAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof CursorAuditLogsSettingsConfig) {
+                        JsonElement element = adapterCursorAuditLogsSettingsConfig.toJsonTree((CursorAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `CustomerEventDataSettingsConfig`
+                    if (value.getActualInstance() instanceof CustomerEventDataSettingsConfig) {
+                        JsonElement element = adapterCustomerEventDataSettingsConfig.toJsonTree((CustomerEventDataSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DatadogLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof DatadogLogsSettingsConfig) {
+                        JsonElement element = adapterDatadogLogsSettingsConfig.toJsonTree((DatadogLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DefenderForEndpointAlertsSettingsConfig`
+                    if (value.getActualInstance() instanceof DefenderForEndpointAlertsSettingsConfig) {
+                        JsonElement element = adapterDefenderForEndpointAlertsSettingsConfig.toJsonTree((DefenderForEndpointAlertsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DefenderXdrSettingsConfig`
+                    if (value.getActualInstance() instanceof DefenderXdrSettingsConfig) {
+                        JsonElement element = adapterDefenderXdrSettingsConfig.toJsonTree((DefenderXdrSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DefenderforcloudSettingsConfig`
+                    if (value.getActualInstance() instanceof DefenderforcloudSettingsConfig) {
+                        JsonElement element = adapterDefenderforcloudSettingsConfig.toJsonTree((DefenderforcloudSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DevicesSettingsConfig`
+                    if (value.getActualInstance() instanceof DevicesSettingsConfig) {
+                        JsonElement element = adapterDevicesSettingsConfig.toJsonTree((DevicesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DialpadChangeLogSettingsConfig`
+                    if (value.getActualInstance() instanceof DialpadChangeLogSettingsConfig) {
+                        JsonElement element = adapterDialpadChangeLogSettingsConfig.toJsonTree((DialpadChangeLogSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DtmAlertsSettingsConfig`
+                    if (value.getActualInstance() instanceof DtmAlertsSettingsConfig) {
+                        JsonElement element = adapterDtmAlertsSettingsConfig.toJsonTree((DtmAlertsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `DuoSecurityActivityLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof DuoSecurityActivityLogsSettingsConfig) {
+                        JsonElement element = adapterDuoSecurityActivityLogsSettingsConfig.toJsonTree((DuoSecurityActivityLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EksAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof EksAuditLogsSettingsConfig) {
+                        JsonElement element = adapterEksAuditLogsSettingsConfig.toJsonTree((EksAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EndorLabsAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof EndorLabsAuditLogsSettingsConfig) {
+                        JsonElement element = adapterEndorLabsAuditLogsSettingsConfig.toJsonTree((EndorLabsAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EntraIdSettingsConfig`
+                    if (value.getActualInstance() instanceof EntraIdSettingsConfig) {
+                        JsonElement element = adapterEntraIdSettingsConfig.toJsonTree((EntraIdSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `EventSettingsConfig`
+                    if (value.getActualInstance() instanceof EventSettingsConfig) {
+                        JsonElement element = adapterEventSettingsConfig.toJsonTree((EventSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ExperianAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof ExperianAuditLogsSettingsConfig) {
+                        JsonElement element = adapterExperianAuditLogsSettingsConfig.toJsonTree((ExperianAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FinxactSettingsConfig`
+                    if (value.getActualInstance() instanceof FinxactSettingsConfig) {
+                        JsonElement element = adapterFinxactSettingsConfig.toJsonTree((FinxactSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FinxactErrlogSettingsConfig`
+                    if (value.getActualInstance() instanceof FinxactErrlogSettingsConfig) {
+                        JsonElement element = adapterFinxactErrlogSettingsConfig.toJsonTree((FinxactErrlogSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FinxactLoginEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof FinxactLoginEventsSettingsConfig) {
+                        JsonElement element = adapterFinxactLoginEventsSettingsConfig.toJsonTree((FinxactLoginEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FinxactMsgrqMsgrsSettingsConfig`
+                    if (value.getActualInstance() instanceof FinxactMsgrqMsgrsSettingsConfig) {
+                        JsonElement element = adapterFinxactMsgrqMsgrsSettingsConfig.toJsonTree((FinxactMsgrqMsgrsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FinxactRulelogSettingsConfig`
+                    if (value.getActualInstance() instanceof FinxactRulelogSettingsConfig) {
+                        JsonElement element = adapterFinxactRulelogSettingsConfig.toJsonTree((FinxactRulelogSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FleetdmActivityLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof FleetdmActivityLogsSettingsConfig) {
+                        JsonElement element = adapterFleetdmActivityLogsSettingsConfig.toJsonTree((FleetdmActivityLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FloqastAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof FloqastAuditLogsSettingsConfig) {
+                        JsonElement element = adapterFloqastAuditLogsSettingsConfig.toJsonTree((FloqastAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `FullScansSettingsConfig`
+                    if (value.getActualInstance() instanceof FullScansSettingsConfig) {
+                        JsonElement element = adapterFullScansSettingsConfig.toJsonTree((FullScansSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `Object`
+                    if (value.getActualInstance() instanceof Object) {
+                        JsonPrimitive primitive = adapterObject.toJsonTree((Object)value.getActualInstance()).getAsJsonPrimitive();
+                        elementAdapter.write(out, primitive);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GenesysCloudSettingsConfig`
+                    if (value.getActualInstance() instanceof GenesysCloudSettingsConfig) {
+                        JsonElement element = adapterGenesysCloudSettingsConfig.toJsonTree((GenesysCloudSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GithubActionsWorkflowLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof GithubActionsWorkflowLogsSettingsConfig) {
+                        JsonElement element = adapterGithubActionsWorkflowLogsSettingsConfig.toJsonTree((GithubActionsWorkflowLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `GithubActionsWorkflowLogsWebhookSettingsConfig`
                     if (value.getActualInstance() instanceof GithubActionsWorkflowLogsWebhookSettingsConfig) {
                         JsonElement element = adapterGithubActionsWorkflowLogsWebhookSettingsConfig.toJsonTree((GithubActionsWorkflowLogsWebhookSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GithubAdvisoryDbSettingsConfig`
+                    if (value.getActualInstance() instanceof GithubAdvisoryDbSettingsConfig) {
+                        JsonElement element = adapterGithubAdvisoryDbSettingsConfig.toJsonTree((GithubAdvisoryDbSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GithubAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof GithubAuditLogsSettingsConfig) {
+                        JsonElement element = adapterGithubAuditLogsSettingsConfig.toJsonTree((GithubAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GithubCopilotLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof GithubCopilotLogsSettingsConfig) {
+                        JsonElement element = adapterGithubCopilotLogsSettingsConfig.toJsonTree((GithubCopilotLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GithubDependabotAlertsSettingsConfig`
+                    if (value.getActualInstance() instanceof GithubDependabotAlertsSettingsConfig) {
+                        JsonElement element = adapterGithubDependabotAlertsSettingsConfig.toJsonTree((GithubDependabotAlertsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GitlabIssuesSettingsConfig`
+                    if (value.getActualInstance() instanceof GitlabIssuesSettingsConfig) {
+                        JsonElement element = adapterGitlabIssuesSettingsConfig.toJsonTree((GitlabIssuesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GkeAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof GkeAuditLogsSettingsConfig) {
+                        JsonElement element = adapterGkeAuditLogsSettingsConfig.toJsonTree((GkeAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GleanSettingsConfig`
+                    if (value.getActualInstance() instanceof GleanSettingsConfig) {
+                        JsonElement element = adapterGleanSettingsConfig.toJsonTree((GleanSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GoogleCloudStorageSettingsConfig`
+                    if (value.getActualInstance() instanceof GoogleCloudStorageSettingsConfig) {
+                        JsonElement element = adapterGoogleCloudStorageSettingsConfig.toJsonTree((GoogleCloudStorageSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GoogleCloudStoragePubsubSettingsConfig`
+                    if (value.getActualInstance() instanceof GoogleCloudStoragePubsubSettingsConfig) {
+                        JsonElement element = adapterGoogleCloudStoragePubsubSettingsConfig.toJsonTree((GoogleCloudStoragePubsubSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `GooglePubsubSettingsConfig`
+                    if (value.getActualInstance() instanceof GooglePubsubSettingsConfig) {
+                        JsonElement element = adapterGooglePubsubSettingsConfig.toJsonTree((GooglePubsubSettingsConfig)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -144,9 +1464,207 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         elementAdapter.write(out, element);
                         return;
                     }
+                    // check if the actual instance is of the type `GreenhouseAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof GreenhouseAuditLogsSettingsConfig) {
+                        JsonElement element = adapterGreenhouseAuditLogsSettingsConfig.toJsonTree((GreenhouseAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IamAccessAnalyzerSettingsConfig`
+                    if (value.getActualInstance() instanceof IamAccessAnalyzerSettingsConfig) {
+                        JsonElement element = adapterIamAccessAnalyzerSettingsConfig.toJsonTree((IamAccessAnalyzerSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IdiraSettingsConfig`
+                    if (value.getActualInstance() instanceof IdiraSettingsConfig) {
+                        JsonElement element = adapterIdiraSettingsConfig.toJsonTree((IdiraSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IdiraDetailedRawEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof IdiraDetailedRawEventsSettingsConfig) {
+                        JsonElement element = adapterIdiraDetailedRawEventsSettingsConfig.toJsonTree((IdiraDetailedRawEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IndividualAlertsSettingsConfig`
+                    if (value.getActualInstance() instanceof IndividualAlertsSettingsConfig) {
+                        JsonElement element = adapterIndividualAlertsSettingsConfig.toJsonTree((IndividualAlertsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `InspectorSettingsConfig`
+                    if (value.getActualInstance() instanceof InspectorSettingsConfig) {
+                        JsonElement element = adapterInspectorSettingsConfig.toJsonTree((InspectorSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IocSettingsConfig`
+                    if (value.getActualInstance() instanceof IocSettingsConfig) {
+                        JsonElement element = adapterIocSettingsConfig.toJsonTree((IocSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IslandCompromisedCredentialsSettingsConfig`
+                    if (value.getActualInstance() instanceof IslandCompromisedCredentialsSettingsConfig) {
+                        JsonElement element = adapterIslandCompromisedCredentialsSettingsConfig.toJsonTree((IslandCompromisedCredentialsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IslandDevicesSettingsConfig`
+                    if (value.getActualInstance() instanceof IslandDevicesSettingsConfig) {
+                        JsonElement element = adapterIslandDevicesSettingsConfig.toJsonTree((IslandDevicesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IslandSiemEventSettingsConfig`
+                    if (value.getActualInstance() instanceof IslandSiemEventSettingsConfig) {
+                        JsonElement element = adapterIslandSiemEventSettingsConfig.toJsonTree((IslandSiemEventSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IslandUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof IslandUsersSettingsConfig) {
+                        JsonElement element = adapterIslandUsersSettingsConfig.toJsonTree((IslandUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `IssuesSettingsConfig`
+                    if (value.getActualInstance() instanceof IssuesSettingsConfig) {
+                        JsonElement element = adapterIssuesSettingsConfig.toJsonTree((IssuesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `JamfComputersInventorySettingsConfig`
+                    if (value.getActualInstance() instanceof JamfComputersInventorySettingsConfig) {
+                        JsonElement element = adapterJamfComputersInventorySettingsConfig.toJsonTree((JamfComputersInventorySettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `JamfMobileDevicesSettingsConfig`
+                    if (value.getActualInstance() instanceof JamfMobileDevicesSettingsConfig) {
+                        JsonElement element = adapterJamfMobileDevicesSettingsConfig.toJsonTree((JamfMobileDevicesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `JamfUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof JamfUsersSettingsConfig) {
+                        JsonElement element = adapterJamfUsersSettingsConfig.toJsonTree((JamfUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `JiraSettingsConfig`
+                    if (value.getActualInstance() instanceof JiraSettingsConfig) {
+                        JsonElement element = adapterJiraSettingsConfig.toJsonTree((JiraSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `JobrunrSettingsConfig`
+                    if (value.getActualInstance() instanceof JobrunrSettingsConfig) {
+                        JsonElement element = adapterJobrunrSettingsConfig.toJsonTree((JobrunrSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `JumpcloudEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof JumpcloudEventsSettingsConfig) {
+                        JsonElement element = adapterJumpcloudEventsSettingsConfig.toJsonTree((JumpcloudEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `KafkaMessagesSettingsConfig`
+                    if (value.getActualInstance() instanceof KafkaMessagesSettingsConfig) {
+                        JsonElement element = adapterKafkaMessagesSettingsConfig.toJsonTree((KafkaMessagesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `KmsSettingsConfig`
+                    if (value.getActualInstance() instanceof KmsSettingsConfig) {
+                        JsonElement element = adapterKmsSettingsConfig.toJsonTree((KmsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `KoiAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof KoiAuditLogsSettingsConfig) {
+                        JsonElement element = adapterKoiAuditLogsSettingsConfig.toJsonTree((KoiAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `KolideAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof KolideAuditLogsSettingsConfig) {
+                        JsonElement element = adapterKolideAuditLogsSettingsConfig.toJsonTree((KolideAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `LansweeperVulnerabilitiesSettingsConfig`
+                    if (value.getActualInstance() instanceof LansweeperVulnerabilitiesSettingsConfig) {
+                        JsonElement element = adapterLansweeperVulnerabilitiesSettingsConfig.toJsonTree((LansweeperVulnerabilitiesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `LogAnalyticsQuerySettingsConfig`
                     if (value.getActualInstance() instanceof LogAnalyticsQuerySettingsConfig) {
                         JsonElement element = adapterLogAnalyticsQuerySettingsConfig.toJsonTree((LogAnalyticsQuerySettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `LogEventsStreamConfigSettings`
+                    if (value.getActualInstance() instanceof LogEventsStreamConfigSettings) {
+                        JsonElement element = adapterLogEventsStreamConfigSettings.toJsonTree((LogEventsStreamConfigSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `LookerAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof LookerAuditLogsSettingsConfig) {
+                        JsonElement element = adapterLookerAuditLogsSettingsConfig.toJsonTree((LookerAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MerakiConfigLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof MerakiConfigLogsSettingsConfig) {
+                        JsonElement element = adapterMerakiConfigLogsSettingsConfig.toJsonTree((MerakiConfigLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MethodFinancialAccountsSettingsConfig`
+                    if (value.getActualInstance() instanceof MethodFinancialAccountsSettingsConfig) {
+                        JsonElement element = adapterMethodFinancialAccountsSettingsConfig.toJsonTree((MethodFinancialAccountsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MethodFinancialEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof MethodFinancialEventsSettingsConfig) {
+                        JsonElement element = adapterMethodFinancialEventsSettingsConfig.toJsonTree((MethodFinancialEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MethodFinancialWebhooksSettingsConfig`
+                    if (value.getActualInstance() instanceof MethodFinancialWebhooksSettingsConfig) {
+                        JsonElement element = adapterMethodFinancialWebhooksSettingsConfig.toJsonTree((MethodFinancialWebhooksSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `Microsoft365GenericSettingsConfig`
+                    if (value.getActualInstance() instanceof Microsoft365GenericSettingsConfig) {
+                        JsonElement element = adapterMicrosoft365GenericSettingsConfig.toJsonTree((Microsoft365GenericSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MicrosoftAzureQueueStorageSettingsConfig`
+                    if (value.getActualInstance() instanceof MicrosoftAzureQueueStorageSettingsConfig) {
+                        JsonElement element = adapterMicrosoftAzureQueueStorageSettingsConfig.toJsonTree((MicrosoftAzureQueueStorageSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MlflowExperimentsSettingsConfig`
+                    if (value.getActualInstance() instanceof MlflowExperimentsSettingsConfig) {
+                        JsonElement element = adapterMlflowExperimentsSettingsConfig.toJsonTree((MlflowExperimentsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MlflowGenaiTracesSettings`
+                    if (value.getActualInstance() instanceof MlflowGenaiTracesSettings) {
+                        JsonElement element = adapterMlflowGenaiTracesSettings.toJsonTree((MlflowGenaiTracesSettings)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -162,6 +1680,444 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         elementAdapter.write(out, element);
                         return;
                     }
+                    // check if the actual instance is of the type `MongodbSettingsConfig`
+                    if (value.getActualInstance() instanceof MongodbSettingsConfig) {
+                        JsonElement element = adapterMongodbSettingsConfig.toJsonTree((MongodbSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `MulesoftAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof MulesoftAuditLogsSettingsConfig) {
+                        JsonElement element = adapterMulesoftAuditLogsSettingsConfig.toJsonTree((MulesoftAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `NeatPulseAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof NeatPulseAuditLogsSettingsConfig) {
+                        JsonElement element = adapterNeatPulseAuditLogsSettingsConfig.toJsonTree((NeatPulseAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `NetsuiteSuitebillingAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof NetsuiteSuitebillingAuditLogsSettingsConfig) {
+                        JsonElement element = adapterNetsuiteSuitebillingAuditLogsSettingsConfig.toJsonTree((NetsuiteSuitebillingAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `NightfallConfigSettings`
+                    if (value.getActualInstance() instanceof NightfallConfigSettings) {
+                        JsonElement element = adapterNightfallConfigSettings.toJsonTree((NightfallConfigSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `NistCveSettingsConfig`
+                    if (value.getActualInstance() instanceof NistCveSettingsConfig) {
+                        JsonElement element = adapterNistCveSettingsConfig.toJsonTree((NistCveSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ObjectStorageInputSettingsConfig`
+                    if (value.getActualInstance() instanceof ObjectStorageInputSettingsConfig) {
+                        JsonElement element = adapterObjectStorageInputSettingsConfig.toJsonTree((ObjectStorageInputSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OktaAppsSettingsConfig`
+                    if (value.getActualInstance() instanceof OktaAppsSettingsConfig) {
+                        JsonElement element = adapterOktaAppsSettingsConfig.toJsonTree((OktaAppsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OktaGroupsSettingsConfig`
+                    if (value.getActualInstance() instanceof OktaGroupsSettingsConfig) {
+                        JsonElement element = adapterOktaGroupsSettingsConfig.toJsonTree((OktaGroupsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OktaSystemlogSettingsConfig`
+                    if (value.getActualInstance() instanceof OktaSystemlogSettingsConfig) {
+                        JsonElement element = adapterOktaSystemlogSettingsConfig.toJsonTree((OktaSystemlogSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OktaUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof OktaUsersSettingsConfig) {
+                        JsonElement element = adapterOktaUsersSettingsConfig.toJsonTree((OktaUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OneloginEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof OneloginEventsSettingsConfig) {
+                        JsonElement element = adapterOneloginEventsSettingsConfig.toJsonTree((OneloginEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OpalEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof OpalEventsSettingsConfig) {
+                        JsonElement element = adapterOpalEventsSettingsConfig.toJsonTree((OpalEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OpenaiAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof OpenaiAuditLogsSettingsConfig) {
+                        JsonElement element = adapterOpenaiAuditLogsSettingsConfig.toJsonTree((OpenaiAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OpenaiChatCompletionsSettingsConfig`
+                    if (value.getActualInstance() instanceof OpenaiChatCompletionsSettingsConfig) {
+                        JsonElement element = adapterOpenaiChatCompletionsSettingsConfig.toJsonTree((OpenaiChatCompletionsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OpenaiComplianceLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof OpenaiComplianceLogsSettingsConfig) {
+                        JsonElement element = adapterOpenaiComplianceLogsSettingsConfig.toJsonTree((OpenaiComplianceLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OpenctiIndicatorsSettingsConfig`
+                    if (value.getActualInstance() instanceof OpenctiIndicatorsSettingsConfig) {
+                        JsonElement element = adapterOpenctiIndicatorsSettingsConfig.toJsonTree((OpenctiIndicatorsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OperationLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof OperationLogsSettingsConfig) {
+                        JsonElement element = adapterOperationLogsSettingsConfig.toJsonTree((OperationLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OracleLoginEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof OracleLoginEventsSettingsConfig) {
+                        JsonElement element = adapterOracleLoginEventsSettingsConfig.toJsonTree((OracleLoginEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OracleOciAuditEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof OracleOciAuditEventsSettingsConfig) {
+                        JsonElement element = adapterOracleOciAuditEventsSettingsConfig.toJsonTree((OracleOciAuditEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OracleOciLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof OracleOciLogsSettingsConfig) {
+                        JsonElement element = adapterOracleOciLogsSettingsConfig.toJsonTree((OracleOciLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OrgAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof OrgAuditLogsSettingsConfig) {
+                        JsonElement element = adapterOrgAuditLogsSettingsConfig.toJsonTree((OrgAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `OwnbackupAccountEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof OwnbackupAccountEventsSettingsConfig) {
+                        JsonElement element = adapterOwnbackupAccountEventsSettingsConfig.toJsonTree((OwnbackupAccountEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PagerdutyAuditRecordsSettingsConfig`
+                    if (value.getActualInstance() instanceof PagerdutyAuditRecordsSettingsConfig) {
+                        JsonElement element = adapterPagerdutyAuditRecordsSettingsConfig.toJsonTree((PagerdutyAuditRecordsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PaloAltoCloudsecuritySettingsConfig`
+                    if (value.getActualInstance() instanceof PaloAltoCloudsecuritySettingsConfig) {
+                        JsonElement element = adapterPaloAltoCloudsecuritySettingsConfig.toJsonTree((PaloAltoCloudsecuritySettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PaloAltoDataSecurityAlertsSettingsConfig`
+                    if (value.getActualInstance() instanceof PaloAltoDataSecurityAlertsSettingsConfig) {
+                        JsonElement element = adapterPaloAltoDataSecurityAlertsSettingsConfig.toJsonTree((PaloAltoDataSecurityAlertsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PasswordSettingsConfig`
+                    if (value.getActualInstance() instanceof PasswordSettingsConfig) {
+                        JsonElement element = adapterPasswordSettingsConfig.toJsonTree((PasswordSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PersonaSettingsConfig`
+                    if (value.getActualInstance() instanceof PersonaSettingsConfig) {
+                        JsonElement element = adapterPersonaSettingsConfig.toJsonTree((PersonaSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PlaidWebhooksSettingsConfig`
+                    if (value.getActualInstance() instanceof PlaidWebhooksSettingsConfig) {
+                        JsonElement element = adapterPlaidWebhooksSettingsConfig.toJsonTree((PlaidWebhooksSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PolymerSettingsConfig`
+                    if (value.getActualInstance() instanceof PolymerSettingsConfig) {
+                        JsonElement element = adapterPolymerSettingsConfig.toJsonTree((PolymerSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PostmanAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof PostmanAuditLogsSettingsConfig) {
+                        JsonElement element = adapterPostmanAuditLogsSettingsConfig.toJsonTree((PostmanAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ProofpointSettingsConfig`
+                    if (value.getActualInstance() instanceof ProofpointSettingsConfig) {
+                        JsonElement element = adapterProofpointSettingsConfig.toJsonTree((ProofpointSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ProwlerComplianceOverviewSettingsConfig`
+                    if (value.getActualInstance() instanceof ProwlerComplianceOverviewSettingsConfig) {
+                        JsonElement element = adapterProwlerComplianceOverviewSettingsConfig.toJsonTree((ProwlerComplianceOverviewSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ProwlerFindingsSettingsConfig`
+                    if (value.getActualInstance() instanceof ProwlerFindingsSettingsConfig) {
+                        JsonElement element = adapterProwlerFindingsSettingsConfig.toJsonTree((ProwlerFindingsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `PubsubSettingsConfig`
+                    if (value.getActualInstance() instanceof PubsubSettingsConfig) {
+                        JsonElement element = adapterPubsubSettingsConfig.toJsonTree((PubsubSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `Rapid7SettingsConfig`
+                    if (value.getActualInstance() instanceof Rapid7SettingsConfig) {
+                        JsonElement element = adapterRapid7SettingsConfig.toJsonTree((Rapid7SettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `RdsAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof RdsAuditLogsSettingsConfig) {
+                        JsonElement element = adapterRdsAuditLogsSettingsConfig.toJsonTree((RdsAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `RedshiftAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof RedshiftAuditLogsSettingsConfig) {
+                        JsonElement element = adapterRedshiftAuditLogsSettingsConfig.toJsonTree((RedshiftAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ResourceEvaluationsSettingsConfig`
+                    if (value.getActualInstance() instanceof ResourceEvaluationsSettingsConfig) {
+                        JsonElement element = adapterResourceEvaluationsSettingsConfig.toJsonTree((ResourceEvaluationsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `RootlyAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof RootlyAuditLogsSettingsConfig) {
+                        JsonElement element = adapterRootlyAuditLogsSettingsConfig.toJsonTree((RootlyAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `RunzeroAssetsSettings`
+                    if (value.getActualInstance() instanceof RunzeroAssetsSettings) {
+                        JsonElement element = adapterRunzeroAssetsSettings.toJsonTree((RunzeroAssetsSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `RunzeroFindingsSettings`
+                    if (value.getActualInstance() instanceof RunzeroFindingsSettings) {
+                        JsonElement element = adapterRunzeroFindingsSettings.toJsonTree((RunzeroFindingsSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `RunzeroUsersSettings`
+                    if (value.getActualInstance() instanceof RunzeroUsersSettings) {
+                        JsonElement element = adapterRunzeroUsersSettings.toJsonTree((RunzeroUsersSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `RunzeroVulnerabilitiesSettings`
+                    if (value.getActualInstance() instanceof RunzeroVulnerabilitiesSettings) {
+                        JsonElement element = adapterRunzeroVulnerabilitiesSettings.toJsonTree((RunzeroVulnerabilitiesSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SailpointEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof SailpointEventsSettingsConfig) {
+                        JsonElement element = adapterSailpointEventsSettingsConfig.toJsonTree((SailpointEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SalesforceSearchEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof SalesforceSearchEventsSettingsConfig) {
+                        JsonElement element = adapterSalesforceSearchEventsSettingsConfig.toJsonTree((SalesforceSearchEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SalesforceUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof SalesforceUsersSettingsConfig) {
+                        JsonElement element = adapterSalesforceUsersSettingsConfig.toJsonTree((SalesforceUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SecretsmanagerSettingsConfig`
+                    if (value.getActualInstance() instanceof SecretsmanagerSettingsConfig) {
+                        JsonElement element = adapterSecretsmanagerSettingsConfig.toJsonTree((SecretsmanagerSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SecurityGroupsSettingsConfig`
+                    if (value.getActualInstance() instanceof SecurityGroupsSettingsConfig) {
+                        JsonElement element = adapterSecurityGroupsSettingsConfig.toJsonTree((SecurityGroupsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SemgrepCodeFindingsSettingsConfig`
+                    if (value.getActualInstance() instanceof SemgrepCodeFindingsSettingsConfig) {
+                        JsonElement element = adapterSemgrepCodeFindingsSettingsConfig.toJsonTree((SemgrepCodeFindingsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SemgrepDeploymentsSettingsConfig`
+                    if (value.getActualInstance() instanceof SemgrepDeploymentsSettingsConfig) {
+                        JsonElement element = adapterSemgrepDeploymentsSettingsConfig.toJsonTree((SemgrepDeploymentsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SemgrepProjectDetailsSettingsConfig`
+                    if (value.getActualInstance() instanceof SemgrepProjectDetailsSettingsConfig) {
+                        JsonElement element = adapterSemgrepProjectDetailsSettingsConfig.toJsonTree((SemgrepProjectDetailsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SemgrepProjectsSettingsConfig`
+                    if (value.getActualInstance() instanceof SemgrepProjectsSettingsConfig) {
+                        JsonElement element = adapterSemgrepProjectsSettingsConfig.toJsonTree((SemgrepProjectsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SemgrepSupplyChainFindingsSettingsConfig`
+                    if (value.getActualInstance() instanceof SemgrepSupplyChainFindingsSettingsConfig) {
+                        JsonElement element = adapterSemgrepSupplyChainFindingsSettingsConfig.toJsonTree((SemgrepSupplyChainFindingsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SentryOrgAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof SentryOrgAuditLogsSettingsConfig) {
+                        JsonElement element = adapterSentryOrgAuditLogsSettingsConfig.toJsonTree((SentryOrgAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ServalAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof ServalAuditLogsSettingsConfig) {
+                        JsonElement element = adapterServalAuditLogsSettingsConfig.toJsonTree((ServalAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ServicenowSettingsConfig`
+                    if (value.getActualInstance() instanceof ServicenowSettingsConfig) {
+                        JsonElement element = adapterServicenowSettingsConfig.toJsonTree((ServicenowSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SlackEnterpriseAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof SlackEnterpriseAuditLogsSettingsConfig) {
+                        JsonElement element = adapterSlackEnterpriseAuditLogsSettingsConfig.toJsonTree((SlackEnterpriseAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SlackUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof SlackUsersSettingsConfig) {
+                        JsonElement element = adapterSlackUsersSettingsConfig.toJsonTree((SlackUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SlackgroupsSettingsConfig`
+                    if (value.getActualInstance() instanceof SlackgroupsSettingsConfig) {
+                        JsonElement element = adapterSlackgroupsSettingsConfig.toJsonTree((SlackgroupsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnowflakeSettingsConfig`
+                    if (value.getActualInstance() instanceof SnowflakeSettingsConfig) {
+                        JsonElement element = adapterSnowflakeSettingsConfig.toJsonTree((SnowflakeSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnowflakeAuthenticationLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof SnowflakeAuthenticationLogsSettingsConfig) {
+                        JsonElement element = adapterSnowflakeAuthenticationLogsSettingsConfig.toJsonTree((SnowflakeAuthenticationLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnowflakeInputSettingsConfig`
+                    if (value.getActualInstance() instanceof SnowflakeInputSettingsConfig) {
+                        JsonElement element = adapterSnowflakeInputSettingsConfig.toJsonTree((SnowflakeInputSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnykIssuesSettingsConfig`
+                    if (value.getActualInstance() instanceof SnykIssuesSettingsConfig) {
+                        JsonElement element = adapterSnykIssuesSettingsConfig.toJsonTree((SnykIssuesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnykOrganizationsSettingsConfig`
+                    if (value.getActualInstance() instanceof SnykOrganizationsSettingsConfig) {
+                        JsonElement element = adapterSnykOrganizationsSettingsConfig.toJsonTree((SnykOrganizationsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnykProjectsSettingsConfig`
+                    if (value.getActualInstance() instanceof SnykProjectsSettingsConfig) {
+                        JsonElement element = adapterSnykProjectsSettingsConfig.toJsonTree((SnykProjectsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SnykTargetsSettingsConfig`
+                    if (value.getActualInstance() instanceof SnykTargetsSettingsConfig) {
+                        JsonElement element = adapterSnykTargetsSettingsConfig.toJsonTree((SnykTargetsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SplunkEnterpriseNotableEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof SplunkEnterpriseNotableEventsSettingsConfig) {
+                        JsonElement element = adapterSplunkEnterpriseNotableEventsSettingsConfig.toJsonTree((SplunkEnterpriseNotableEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SplunkEnterpriseSearchResultsSettingsConfig`
+                    if (value.getActualInstance() instanceof SplunkEnterpriseSearchResultsSettingsConfig) {
+                        JsonElement element = adapterSplunkEnterpriseSearchResultsSettingsConfig.toJsonTree((SplunkEnterpriseSearchResultsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SplunkObservabilityIncidentsSettingsConfig`
+                    if (value.getActualInstance() instanceof SplunkObservabilityIncidentsSettingsConfig) {
+                        JsonElement element = adapterSplunkObservabilityIncidentsSettingsConfig.toJsonTree((SplunkObservabilityIncidentsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SplunkSoarSettingsConfig`
+                    if (value.getActualInstance() instanceof SplunkSoarSettingsConfig) {
+                        JsonElement element = adapterSplunkSoarSettingsConfig.toJsonTree((SplunkSoarSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SprinklrUserWebhooksSettingsConfig`
+                    if (value.getActualInstance() instanceof SprinklrUserWebhooksSettingsConfig) {
+                        JsonElement element = adapterSprinklrUserWebhooksSettingsConfig.toJsonTree((SprinklrUserWebhooksSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `SqsSettingsConfig`
+                    if (value.getActualInstance() instanceof SqsSettingsConfig) {
+                        JsonElement element = adapterSqsSettingsConfig.toJsonTree((SqsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `SyntheticDataSettingsConfig`
                     if (value.getActualInstance() instanceof SyntheticDataSettingsConfig) {
                         JsonElement element = adapterSyntheticDataSettingsConfig.toJsonTree((SyntheticDataSettingsConfig)value.getActualInstance());
@@ -174,13 +2130,223 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         elementAdapter.write(out, element);
                         return;
                     }
+                    // check if the actual instance is of the type `SyslogSettings`
+                    if (value.getActualInstance() instanceof SyslogSettings) {
+                        JsonElement element = adapterSyslogSettings.toJsonTree((SyslogSettings)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TailscaleAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof TailscaleAuditLogsSettingsConfig) {
+                        JsonElement element = adapterTailscaleAuditLogsSettingsConfig.toJsonTree((TailscaleAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TailscaleNetworkFlowLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof TailscaleNetworkFlowLogsSettingsConfig) {
+                        JsonElement element = adapterTailscaleNetworkFlowLogsSettingsConfig.toJsonTree((TailscaleNetworkFlowLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TailscaleUsersSettingsConfig`
+                    if (value.getActualInstance() instanceof TailscaleUsersSettingsConfig) {
+                        JsonElement element = adapterTailscaleUsersSettingsConfig.toJsonTree((TailscaleUsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TaniumSettingsConfig`
+                    if (value.getActualInstance() instanceof TaniumSettingsConfig) {
+                        JsonElement element = adapterTaniumSettingsConfig.toJsonTree((TaniumSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TaniumGraphqlInputSettingsConfig`
+                    if (value.getActualInstance() instanceof TaniumGraphqlInputSettingsConfig) {
+                        JsonElement element = adapterTaniumGraphqlInputSettingsConfig.toJsonTree((TaniumGraphqlInputSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TeamAccessLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof TeamAccessLogsSettingsConfig) {
+                        JsonElement element = adapterTeamAccessLogsSettingsConfig.toJsonTree((TeamAccessLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TeamIntegrationLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof TeamIntegrationLogsSettingsConfig) {
+                        JsonElement element = adapterTeamIntegrationLogsSettingsConfig.toJsonTree((TeamIntegrationLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TelephonyLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof TelephonyLogsSettingsConfig) {
+                        JsonElement element = adapterTelephonyLogsSettingsConfig.toJsonTree((TelephonyLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TeleportSettingsConfig`
+                    if (value.getActualInstance() instanceof TeleportSettingsConfig) {
+                        JsonElement element = adapterTeleportSettingsConfig.toJsonTree((TeleportSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TenableAssetsSettingsConfig`
+                    if (value.getActualInstance() instanceof TenableAssetsSettingsConfig) {
+                        JsonElement element = adapterTenableAssetsSettingsConfig.toJsonTree((TenableAssetsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TenableAssetsCronSettingsConfig`
+                    if (value.getActualInstance() instanceof TenableAssetsCronSettingsConfig) {
+                        JsonElement element = adapterTenableAssetsCronSettingsConfig.toJsonTree((TenableAssetsCronSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TenableVulnerabilitiesSettingsConfig`
+                    if (value.getActualInstance() instanceof TenableVulnerabilitiesSettingsConfig) {
+                        JsonElement element = adapterTenableVulnerabilitiesSettingsConfig.toJsonTree((TenableVulnerabilitiesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TenableVulnerabilitiesCronSettingsConfig`
+                    if (value.getActualInstance() instanceof TenableVulnerabilitiesCronSettingsConfig) {
+                        JsonElement element = adapterTenableVulnerabilitiesCronSettingsConfig.toJsonTree((TenableVulnerabilitiesCronSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TinesAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof TinesAuditLogsSettingsConfig) {
+                        JsonElement element = adapterTinesAuditLogsSettingsConfig.toJsonTree((TinesAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
                     // check if the actual instance is of the type `TinesEventsLogsSettingsConfig`
                     if (value.getActualInstance() instanceof TinesEventsLogsSettingsConfig) {
                         JsonElement element = adapterTinesEventsLogsSettingsConfig.toJsonTree((TinesEventsLogsSettingsConfig)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig");
+                    // check if the actual instance is of the type `TwilioEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof TwilioEventsSettingsConfig) {
+                        JsonElement element = adapterTwilioEventsSettingsConfig.toJsonTree((TwilioEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `TwilioSendgridEmailActivitySettingsConfig`
+                    if (value.getActualInstance() instanceof TwilioSendgridEmailActivitySettingsConfig) {
+                        JsonElement element = adapterTwilioSendgridEmailActivitySettingsConfig.toJsonTree((TwilioSendgridEmailActivitySettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `UniversalSettingsConfig`
+                    if (value.getActualInstance() instanceof UniversalSettingsConfig) {
+                        JsonElement element = adapterUniversalSettingsConfig.toJsonTree((UniversalSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `UpwindSecurityConfigurationFindingsSettingsConfig`
+                    if (value.getActualInstance() instanceof UpwindSecurityConfigurationFindingsSettingsConfig) {
+                        JsonElement element = adapterUpwindSecurityConfigurationFindingsSettingsConfig.toJsonTree((UpwindSecurityConfigurationFindingsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `UpwindSecurityInventoryAssetsSettingsConfig`
+                    if (value.getActualInstance() instanceof UpwindSecurityInventoryAssetsSettingsConfig) {
+                        JsonElement element = adapterUpwindSecurityInventoryAssetsSettingsConfig.toJsonTree((UpwindSecurityInventoryAssetsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `UpwindSecurityThreatDetectionsSettingsConfig`
+                    if (value.getActualInstance() instanceof UpwindSecurityThreatDetectionsSettingsConfig) {
+                        JsonElement element = adapterUpwindSecurityThreatDetectionsSettingsConfig.toJsonTree((UpwindSecurityThreatDetectionsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `UpwindSecurityVulnerabilityFindingsSettingsConfig`
+                    if (value.getActualInstance() instanceof UpwindSecurityVulnerabilityFindingsSettingsConfig) {
+                        JsonElement element = adapterUpwindSecurityVulnerabilityFindingsSettingsConfig.toJsonTree((UpwindSecurityVulnerabilityFindingsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `UsersSettingsConfig`
+                    if (value.getActualInstance() instanceof UsersSettingsConfig) {
+                        JsonElement element = adapterUsersSettingsConfig.toJsonTree((UsersSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VeracodeApplicationsSettingsConfig`
+                    if (value.getActualInstance() instanceof VeracodeApplicationsSettingsConfig) {
+                        JsonElement element = adapterVeracodeApplicationsSettingsConfig.toJsonTree((VeracodeApplicationsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VercelUserEventsSettingsConfig`
+                    if (value.getActualInstance() instanceof VercelUserEventsSettingsConfig) {
+                        JsonElement element = adapterVercelUserEventsSettingsConfig.toJsonTree((VercelUserEventsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VoltioAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof VoltioAuditLogsSettingsConfig) {
+                        JsonElement element = adapterVoltioAuditLogsSettingsConfig.toJsonTree((VoltioAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VulnerabilitiesSettingsConfig`
+                    if (value.getActualInstance() instanceof VulnerabilitiesSettingsConfig) {
+                        JsonElement element = adapterVulnerabilitiesSettingsConfig.toJsonTree((VulnerabilitiesSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VulnerabilitiesCronSettingsConfig`
+                    if (value.getActualInstance() instanceof VulnerabilitiesCronSettingsConfig) {
+                        JsonElement element = adapterVulnerabilitiesCronSettingsConfig.toJsonTree((VulnerabilitiesCronSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `VulnerabilityFindingsSettingsConfig`
+                    if (value.getActualInstance() instanceof VulnerabilityFindingsSettingsConfig) {
+                        JsonElement element = adapterVulnerabilityFindingsSettingsConfig.toJsonTree((VulnerabilityFindingsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `WellsfargoSettingsConfig`
+                    if (value.getActualInstance() instanceof WellsfargoSettingsConfig) {
+                        JsonElement element = adapterWellsfargoSettingsConfig.toJsonTree((WellsfargoSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `WizAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof WizAuditLogsSettingsConfig) {
+                        JsonElement element = adapterWizAuditLogsSettingsConfig.toJsonTree((WizAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `WorkatoSettingsConfig`
+                    if (value.getActualInstance() instanceof WorkatoSettingsConfig) {
+                        JsonElement element = adapterWorkatoSettingsConfig.toJsonTree((WorkatoSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `WorkivaActivityLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof WorkivaActivityLogsSettingsConfig) {
+                        JsonElement element = adapterWorkivaActivityLogsSettingsConfig.toJsonTree((WorkivaActivityLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ZendeskAuditLogsSettingsConfig`
+                    if (value.getActualInstance() instanceof ZendeskAuditLogsSettingsConfig) {
+                        JsonElement element = adapterZendeskAuditLogsSettingsConfig.toJsonTree((ZendeskAuditLogsSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ZoomSettingsConfig`
+                    if (value.getActualInstance() instanceof ZoomSettingsConfig) {
+                        JsonElement element = adapterZoomSettingsConfig.toJsonTree((ZoomSettingsConfig)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, Map<String, Object>, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, Object, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig");
                 }
 
                 @Override
@@ -192,6 +2358,78 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                     ArrayList<String> errorMessages = new ArrayList<>();
                     TypeAdapter actualAdapter = elementAdapter;
 
+                    // deserialize AbnormalSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AbnormalSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAbnormalSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AbnormalSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AbnormalSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AbnormalSettingsConfig'", e);
+                    }
+                    // deserialize AikidoActivityLogSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AikidoActivityLogSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAikidoActivityLogSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AikidoActivityLogSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoActivityLogSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AikidoActivityLogSettingsConfig'", e);
+                    }
+                    // deserialize AikidoIssuesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AikidoIssuesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAikidoIssuesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AikidoIssuesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoIssuesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AikidoIssuesSettingsConfig'", e);
+                    }
+                    // deserialize AikidoOauthActivityLogSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AikidoOauthActivityLogSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAikidoOauthActivityLogSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AikidoOauthActivityLogSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoOauthActivityLogSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AikidoOauthActivityLogSettingsConfig'", e);
+                    }
+                    // deserialize AikidoOauthIssuesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AikidoOauthIssuesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAikidoOauthIssuesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AikidoOauthIssuesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoOauthIssuesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AikidoOauthIssuesSettingsConfig'", e);
+                    }
+                    // deserialize AivenServiceLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AivenServiceLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAivenServiceLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AivenServiceLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AivenServiceLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AivenServiceLogsSettingsConfig'", e);
+                    }
                     // deserialize AksAuditLogsSettingsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -203,6 +2441,366 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AksAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'AksAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize AlienvaultOtxCommonSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AlienvaultOtxCommonSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAlienvaultOtxCommonSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AlienvaultOtxCommonSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AlienvaultOtxCommonSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AlienvaultOtxCommonSettings'", e);
+                    }
+                    // deserialize AlienvaultOtxIndicatorsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AlienvaultOtxIndicatorsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAlienvaultOtxIndicatorsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AlienvaultOtxIndicatorsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AlienvaultOtxIndicatorsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AlienvaultOtxIndicatorsSettingsConfig'", e);
+                    }
+                    // deserialize AnaplanAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnaplanAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnaplanAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnaplanAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnaplanAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnaplanAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize AnthropicChatMessagesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicChatMessagesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicChatMessagesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicChatMessagesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicChatMessagesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicChatMessagesSettingsConfig'", e);
+                    }
+                    // deserialize AnthropicClaudeCodeSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicClaudeCodeSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicClaudeCodeSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicClaudeCodeSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicClaudeCodeSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicClaudeCodeSettings'", e);
+                    }
+                    // deserialize AnthropicClaudeCoworkSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicClaudeCoworkSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicClaudeCoworkSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicClaudeCoworkSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicClaudeCoworkSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicClaudeCoworkSettings'", e);
+                    }
+                    // deserialize AnthropicComplianceActivitiesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicComplianceActivitiesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicComplianceActivitiesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicComplianceActivitiesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicComplianceActivitiesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicComplianceActivitiesSettingsConfig'", e);
+                    }
+                    // deserialize AnthropicGroupsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicGroupsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicGroupsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicGroupsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicGroupsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicGroupsSettingsConfig'", e);
+                    }
+                    // deserialize AnthropicOrganizationsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicOrganizationsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicOrganizationsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicOrganizationsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicOrganizationsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicOrganizationsSettingsConfig'", e);
+                    }
+                    // deserialize AnthropicProjectsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicProjectsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicProjectsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicProjectsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicProjectsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicProjectsSettingsConfig'", e);
+                    }
+                    // deserialize AnthropicRolesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicRolesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicRolesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicRolesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicRolesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicRolesSettingsConfig'", e);
+                    }
+                    // deserialize AnthropicUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AnthropicUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAnthropicUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AnthropicUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AnthropicUsersSettingsConfig'", e);
+                    }
+                    // deserialize AppleBusinessAuditEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AppleBusinessAuditEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAppleBusinessAuditEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AppleBusinessAuditEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AppleBusinessAuditEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AppleBusinessAuditEventsSettingsConfig'", e);
+                    }
+                    // deserialize ArizeAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ArizeAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterArizeAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ArizeAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ArizeAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ArizeAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize ArmorcodeAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ArmorcodeAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterArmorcodeAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ArmorcodeAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ArmorcodeAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ArmorcodeAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize AtlassianCronSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AtlassianCronSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAtlassianCronSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AtlassianCronSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AtlassianCronSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AtlassianCronSettingsConfig'", e);
+                    }
+                    // deserialize AtlassianSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AtlassianSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAtlassianSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AtlassianSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AtlassianSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AtlassianSettingsConfig'", e);
+                    }
+                    // deserialize Auth0ConfigSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        Auth0ConfigSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAuth0ConfigSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'Auth0ConfigSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Auth0ConfigSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'Auth0ConfigSettings'", e);
+                    }
+                    // deserialize AuthLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AuthLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAuthLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AuthLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AuthLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AuthLogsSettingsConfig'", e);
+                    }
+                    // deserialize AwsConfigInventorySettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwsConfigInventorySettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwsConfigInventorySettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwsConfigInventorySettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsConfigInventorySettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwsConfigInventorySettingsConfig'", e);
+                    }
+                    // deserialize AwsGuarddutySettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwsGuarddutySettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwsGuarddutySettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwsGuarddutySettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsGuarddutySettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwsGuarddutySettingsConfig'", e);
+                    }
+                    // deserialize AwsIamAliasesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwsIamAliasesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwsIamAliasesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwsIamAliasesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsIamAliasesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwsIamAliasesSettingsConfig'", e);
+                    }
+                    // deserialize AwsOrganizationsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwsOrganizationsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwsOrganizationsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwsOrganizationsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsOrganizationsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwsOrganizationsSettingsConfig'", e);
+                    }
+                    // deserialize AwsS3SettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwsS3SettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwsS3SettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwsS3SettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsS3SettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwsS3SettingsConfig'", e);
+                    }
+                    // deserialize AwsSqsS3BedrockInvocationLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwsSqsS3BedrockInvocationLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwsSqsS3BedrockInvocationLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwsSqsS3BedrockInvocationLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsSqsS3BedrockInvocationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwsSqsS3BedrockInvocationLogsSettingsConfig'", e);
+                    }
+                    // deserialize AwsSqsS3CloudtrailSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwsSqsS3CloudtrailSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwsSqsS3CloudtrailSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwsSqsS3CloudtrailSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsSqsS3CloudtrailSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwsSqsS3CloudtrailSettingsConfig'", e);
+                    }
+                    // deserialize AwsSqsS3GuarddutySettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwsSqsS3GuarddutySettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwsSqsS3GuarddutySettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwsSqsS3GuarddutySettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsSqsS3GuarddutySettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwsSqsS3GuarddutySettingsConfig'", e);
+                    }
+                    // deserialize AwssecurityhubSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AwssecurityhubSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwssecurityhubSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AwssecurityhubSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwssecurityhubSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AwssecurityhubSettingsConfig'", e);
+                    }
+                    // deserialize Awssqss3SettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        Awssqss3SettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAwssqss3SettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'Awssqss3SettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Awssqss3SettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'Awssqss3SettingsConfig'", e);
+                    }
+                    // deserialize AzureActivityLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AzureActivityLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAzureActivityLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AzureActivityLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureActivityLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AzureActivityLogsSettingsConfig'", e);
                     }
                     // deserialize AzureBlobStorageSettingsConfig
                     try {
@@ -216,6 +2814,42 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureBlobStorageSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'AzureBlobStorageSettingsConfig'", e);
                     }
+                    // deserialize AzureBlobStorageQueueSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AzureBlobStorageQueueSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAzureBlobStorageQueueSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AzureBlobStorageQueueSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureBlobStorageQueueSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AzureBlobStorageQueueSettingsConfig'", e);
+                    }
+                    // deserialize AzureEventHubsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AzureEventHubsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAzureEventHubsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AzureEventHubsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureEventHubsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AzureEventHubsSettingsConfig'", e);
+                    }
+                    // deserialize AzureVirtualMachineSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        AzureVirtualMachineSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterAzureVirtualMachineSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'AzureVirtualMachineSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureVirtualMachineSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'AzureVirtualMachineSettingsConfig'", e);
+                    }
                     // deserialize AzureVnetFlowLogsSettingsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -227,6 +2861,186 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureVnetFlowLogsSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'AzureVnetFlowLogsSettingsConfig'", e);
+                    }
+                    // deserialize BackblazeB2SettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BackblazeB2SettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBackblazeB2SettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BackblazeB2SettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BackblazeB2SettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BackblazeB2SettingsConfig'", e);
+                    }
+                    // deserialize BedrockInvocationLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BedrockInvocationLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBedrockInvocationLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BedrockInvocationLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BedrockInvocationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BedrockInvocationLogsSettingsConfig'", e);
+                    }
+                    // deserialize BigqueryCronSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BigqueryCronSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBigqueryCronSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BigqueryCronSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BigqueryCronSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BigqueryCronSettingsConfig'", e);
+                    }
+                    // deserialize BigqueryInputSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BigqueryInputSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBigqueryInputSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BigqueryInputSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BigqueryInputSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BigqueryInputSettingsConfig'", e);
+                    }
+                    // deserialize BitwardenEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BitwardenEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBitwardenEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BitwardenEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BitwardenEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BitwardenEventsSettingsConfig'", e);
+                    }
+                    // deserialize BitwardenUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BitwardenUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBitwardenUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BitwardenUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BitwardenUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BitwardenUsersSettingsConfig'", e);
+                    }
+                    // deserialize BoxEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BoxEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBoxEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BoxEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BoxEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BoxEventsSettingsConfig'", e);
+                    }
+                    // deserialize BoxUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BoxUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBoxUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BoxUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BoxUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BoxUsersSettingsConfig'", e);
+                    }
+                    // deserialize BraintrustAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BraintrustAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBraintrustAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BraintrustAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BraintrustAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BraintrustAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize BrinqaAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BrinqaAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBrinqaAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BrinqaAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BrinqaAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BrinqaAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize BugsnagOrgEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BugsnagOrgEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBugsnagOrgEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BugsnagOrgEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BugsnagOrgEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BugsnagOrgEventsSettingsConfig'", e);
+                    }
+                    // deserialize BuildkiteAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BuildkiteAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBuildkiteAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BuildkiteAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BuildkiteAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BuildkiteAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize BuildkiteGraphqlInputSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        BuildkiteGraphqlInputSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBuildkiteGraphqlInputSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'BuildkiteGraphqlInputSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BuildkiteGraphqlInputSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BuildkiteGraphqlInputSettingsConfig'", e);
+                    }
+                    // deserialize CaptivateIqAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CaptivateIqAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCaptivateIqAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CaptivateIqAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CaptivateIqAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CaptivateIqAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize CatoNetworksEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CatoNetworksEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCatoNetworksEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CatoNetworksEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CatoNetworksEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CatoNetworksEventsSettingsConfig'", e);
                     }
                     // deserialize CisaUserSettingsConfig
                     try {
@@ -240,6 +3054,740 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CisaUserSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'CisaUserSettingsConfig'", e);
                     }
+                    // deserialize CloudAssetInventorySettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudAssetInventorySettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudAssetInventorySettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudAssetInventorySettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudAssetInventorySettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudAssetInventorySettingsConfig'", e);
+                    }
+                    // deserialize CloudConfigurationFindingsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudConfigurationFindingsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudConfigurationFindingsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudConfigurationFindingsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudConfigurationFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudConfigurationFindingsSettingsConfig'", e);
+                    }
+                    // deserialize CloudLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudLogsSettingsConfig'", e);
+                    }
+                    // deserialize CloudResourceInventorySettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudResourceInventorySettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudResourceInventorySettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudResourceInventorySettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudResourceInventorySettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudResourceInventorySettingsConfig'", e);
+                    }
+                    // deserialize CloudflareAccessLoginEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareAccessLoginEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareAccessLoginEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareAccessLoginEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareAccessLoginEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareAccessLoginEventsSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareDdosAttackAnalyticsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareDdosAttackAnalyticsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareDdosAttackAnalyticsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareDdosAttackAnalyticsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareDdosAttackAnalyticsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareDdosAttackAnalyticsSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareDnsRecordsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareDnsRecordsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareDnsRecordsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareDnsRecordsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareDnsRecordsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareDnsRecordsSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareFirewallEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareFirewallEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareFirewallEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareFirewallEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareFirewallEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareFirewallEventsSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareHttpRequestsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareHttpRequestsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareHttpRequestsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareHttpRequestsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareHttpRequestsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareHttpRequestsSettingsConfig'", e);
+                    }
+                    // deserialize CloudflarePageShieldConnectionsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflarePageShieldConnectionsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflarePageShieldConnectionsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflarePageShieldConnectionsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflarePageShieldConnectionsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflarePageShieldConnectionsSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareRulesetsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareRulesetsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareRulesetsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareRulesetsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareRulesetsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareRulesetsSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareSecurityInsightsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareSecurityInsightsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareSecurityInsightsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareSecurityInsightsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareSecurityInsightsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareSecurityInsightsSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareUrlScannerSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareUrlScannerSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareUrlScannerSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareUrlScannerSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareUrlScannerSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareUrlScannerSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareUsersSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareZeroTrustAccessRequestsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareZeroTrustAccessRequestsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareZeroTrustAccessRequestsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareZeroTrustAccessRequestsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareZeroTrustAccessRequestsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareZeroTrustAccessRequestsSettingsConfig'", e);
+                    }
+                    // deserialize CloudflareZonesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudflareZonesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudflareZonesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudflareZonesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareZonesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudflareZonesSettingsConfig'", e);
+                    }
+                    // deserialize CloudsmithAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudsmithAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudsmithAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudsmithAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudsmithAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudsmithAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize CloudtrailSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudtrailSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudtrailSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudtrailSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudtrailSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudtrailSettingsConfig'", e);
+                    }
+                    // deserialize CloudwatchSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudwatchSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudwatchSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudwatchSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudwatchSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudwatchSettingsConfig'", e);
+                    }
+                    // deserialize CloudwatchLogsStreamSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CloudwatchLogsStreamSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCloudwatchLogsStreamSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CloudwatchLogsStreamSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudwatchLogsStreamSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CloudwatchLogsStreamSettings'", e);
+                    }
+                    // deserialize ClumioAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ClumioAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterClumioAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ClumioAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ClumioAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ClumioAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize ClumioConsolidatedAlertsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ClumioConsolidatedAlertsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterClumioConsolidatedAlertsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ClumioConsolidatedAlertsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ClumioConsolidatedAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ClumioConsolidatedAlertsSettingsConfig'", e);
+                    }
+                    // deserialize CodaAuditEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CodaAuditEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCodaAuditEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CodaAuditEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CodaAuditEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CodaAuditEventsSettingsConfig'", e);
+                    }
+                    // deserialize CognitoUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CognitoUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCognitoUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CognitoUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CognitoUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CognitoUsersSettingsConfig'", e);
+                    }
+                    // deserialize ConfluentAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ConfluentAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterConfluentAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ConfluentAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ConfluentAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ConfluentAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize ConfluentMessagesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ConfluentMessagesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterConfluentMessagesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ConfluentMessagesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ConfluentMessagesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ConfluentMessagesSettingsConfig'", e);
+                    }
+                    // deserialize ContactCenterOperationLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ContactCenterOperationLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterContactCenterOperationLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ContactCenterOperationLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ContactCenterOperationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ContactCenterOperationLogsSettingsConfig'", e);
+                    }
+                    // deserialize CortexXsoarManagementLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CortexXsoarManagementLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCortexXsoarManagementLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CortexXsoarManagementLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CortexXsoarManagementLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CortexXsoarManagementLogsSettingsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeEdrActorsInfoSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeEdrActorsInfoSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeEdrActorsInfoSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeEdrActorsInfoSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrActorsInfoSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeEdrActorsInfoSettingsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeEdrDeviceDetailsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeEdrDeviceDetailsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeEdrDeviceDetailsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeEdrDeviceDetailsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrDeviceDetailsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeEdrDeviceDetailsSettingsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeEdrLoginSessionsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeEdrLoginSessionsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeEdrLoginSessionsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeEdrLoginSessionsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrLoginSessionsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeEdrLoginSessionsSettingsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeEdrRolesInfoSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeEdrRolesInfoSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeEdrRolesInfoSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeEdrRolesInfoSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrRolesInfoSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeEdrRolesInfoSettingsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeEdrUsersInfoSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeEdrUsersInfoSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeEdrUsersInfoSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeEdrUsersInfoSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrUsersInfoSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeEdrUsersInfoSettingsConfig'", e);
+                    }
+                    // deserialize CrowdstrikeFdrSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CrowdstrikeFdrSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCrowdstrikeFdrSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CrowdstrikeFdrSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeFdrSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CrowdstrikeFdrSettingsConfig'", e);
+                    }
+                    // deserialize CursorAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CursorAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCursorAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CursorAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CursorAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CursorAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize CustomerEventDataSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        CustomerEventDataSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCustomerEventDataSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'CustomerEventDataSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CustomerEventDataSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CustomerEventDataSettingsConfig'", e);
+                    }
+                    // deserialize DatadogLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DatadogLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDatadogLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DatadogLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DatadogLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DatadogLogsSettingsConfig'", e);
+                    }
+                    // deserialize DefenderForEndpointAlertsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DefenderForEndpointAlertsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDefenderForEndpointAlertsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DefenderForEndpointAlertsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderForEndpointAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DefenderForEndpointAlertsSettingsConfig'", e);
+                    }
+                    // deserialize DefenderXdrSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DefenderXdrSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDefenderXdrSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DefenderXdrSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderXdrSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DefenderXdrSettingsConfig'", e);
+                    }
+                    // deserialize DefenderforcloudSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DefenderforcloudSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDefenderforcloudSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DefenderforcloudSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderforcloudSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DefenderforcloudSettingsConfig'", e);
+                    }
+                    // deserialize DevicesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DevicesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDevicesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DevicesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DevicesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DevicesSettingsConfig'", e);
+                    }
+                    // deserialize DialpadChangeLogSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DialpadChangeLogSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDialpadChangeLogSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DialpadChangeLogSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DialpadChangeLogSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DialpadChangeLogSettingsConfig'", e);
+                    }
+                    // deserialize DtmAlertsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DtmAlertsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDtmAlertsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DtmAlertsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DtmAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DtmAlertsSettingsConfig'", e);
+                    }
+                    // deserialize DuoSecurityActivityLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        DuoSecurityActivityLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterDuoSecurityActivityLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'DuoSecurityActivityLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DuoSecurityActivityLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'DuoSecurityActivityLogsSettingsConfig'", e);
+                    }
+                    // deserialize EksAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EksAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEksAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EksAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EksAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EksAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize EndorLabsAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EndorLabsAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEndorLabsAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EndorLabsAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EndorLabsAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EndorLabsAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize EntraIdSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EntraIdSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEntraIdSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EntraIdSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EntraIdSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EntraIdSettingsConfig'", e);
+                    }
+                    // deserialize EventSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        EventSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterEventSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'EventSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EventSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'EventSettingsConfig'", e);
+                    }
+                    // deserialize ExperianAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ExperianAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterExperianAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ExperianAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ExperianAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ExperianAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize FinxactSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FinxactSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFinxactSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FinxactSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FinxactSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FinxactSettingsConfig'", e);
+                    }
+                    // deserialize FinxactErrlogSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FinxactErrlogSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFinxactErrlogSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FinxactErrlogSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FinxactErrlogSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FinxactErrlogSettingsConfig'", e);
+                    }
+                    // deserialize FinxactLoginEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FinxactLoginEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFinxactLoginEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FinxactLoginEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FinxactLoginEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FinxactLoginEventsSettingsConfig'", e);
+                    }
+                    // deserialize FinxactMsgrqMsgrsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FinxactMsgrqMsgrsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFinxactMsgrqMsgrsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FinxactMsgrqMsgrsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FinxactMsgrqMsgrsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FinxactMsgrqMsgrsSettingsConfig'", e);
+                    }
+                    // deserialize FinxactRulelogSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FinxactRulelogSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFinxactRulelogSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FinxactRulelogSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FinxactRulelogSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FinxactRulelogSettingsConfig'", e);
+                    }
+                    // deserialize FleetdmActivityLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FleetdmActivityLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFleetdmActivityLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FleetdmActivityLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FleetdmActivityLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FleetdmActivityLogsSettingsConfig'", e);
+                    }
+                    // deserialize FloqastAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FloqastAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFloqastAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FloqastAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FloqastAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FloqastAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize FullScansSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        FullScansSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterFullScansSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'FullScansSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FullScansSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'FullScansSettingsConfig'", e);
+                    }
+                    // deserialize Object
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        if (!jsonElement.getAsJsonPrimitive().isNumber()) {
+                            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected json element to be of type Number in the JSON string but got `%s`", jsonElement.toString()));
+                        }
+                        actualAdapter = adapterObject;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'Object'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Object failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'Object'", e);
+                    }
+                    // deserialize GenesysCloudSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GenesysCloudSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGenesysCloudSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GenesysCloudSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GenesysCloudSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GenesysCloudSettingsConfig'", e);
+                    }
+                    // deserialize GithubActionsWorkflowLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GithubActionsWorkflowLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGithubActionsWorkflowLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GithubActionsWorkflowLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubActionsWorkflowLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GithubActionsWorkflowLogsSettingsConfig'", e);
+                    }
                     // deserialize GithubActionsWorkflowLogsWebhookSettingsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -251,6 +3799,126 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubActionsWorkflowLogsWebhookSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'GithubActionsWorkflowLogsWebhookSettingsConfig'", e);
+                    }
+                    // deserialize GithubAdvisoryDbSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GithubAdvisoryDbSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGithubAdvisoryDbSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GithubAdvisoryDbSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubAdvisoryDbSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GithubAdvisoryDbSettingsConfig'", e);
+                    }
+                    // deserialize GithubAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GithubAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGithubAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GithubAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GithubAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize GithubCopilotLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GithubCopilotLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGithubCopilotLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GithubCopilotLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubCopilotLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GithubCopilotLogsSettingsConfig'", e);
+                    }
+                    // deserialize GithubDependabotAlertsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GithubDependabotAlertsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGithubDependabotAlertsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GithubDependabotAlertsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubDependabotAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GithubDependabotAlertsSettingsConfig'", e);
+                    }
+                    // deserialize GitlabIssuesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GitlabIssuesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGitlabIssuesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GitlabIssuesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GitlabIssuesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GitlabIssuesSettingsConfig'", e);
+                    }
+                    // deserialize GkeAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GkeAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGkeAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GkeAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GkeAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GkeAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize GleanSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GleanSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGleanSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GleanSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GleanSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GleanSettingsConfig'", e);
+                    }
+                    // deserialize GoogleCloudStorageSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GoogleCloudStorageSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGoogleCloudStorageSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GoogleCloudStorageSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GoogleCloudStorageSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GoogleCloudStorageSettingsConfig'", e);
+                    }
+                    // deserialize GoogleCloudStoragePubsubSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GoogleCloudStoragePubsubSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGoogleCloudStoragePubsubSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GoogleCloudStoragePubsubSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GoogleCloudStoragePubsubSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GoogleCloudStoragePubsubSettingsConfig'", e);
+                    }
+                    // deserialize GooglePubsubSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GooglePubsubSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGooglePubsubSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GooglePubsubSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GooglePubsubSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GooglePubsubSettingsConfig'", e);
                     }
                     // deserialize GoogleWorkspaceSettingsConfig
                     try {
@@ -264,6 +3932,282 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GoogleWorkspaceSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'GoogleWorkspaceSettingsConfig'", e);
                     }
+                    // deserialize GreenhouseAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        GreenhouseAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGreenhouseAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'GreenhouseAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GreenhouseAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GreenhouseAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize IamAccessAnalyzerSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IamAccessAnalyzerSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIamAccessAnalyzerSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IamAccessAnalyzerSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IamAccessAnalyzerSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IamAccessAnalyzerSettingsConfig'", e);
+                    }
+                    // deserialize IdiraSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IdiraSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIdiraSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IdiraSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IdiraSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IdiraSettingsConfig'", e);
+                    }
+                    // deserialize IdiraDetailedRawEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IdiraDetailedRawEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIdiraDetailedRawEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IdiraDetailedRawEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IdiraDetailedRawEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IdiraDetailedRawEventsSettingsConfig'", e);
+                    }
+                    // deserialize IndividualAlertsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IndividualAlertsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIndividualAlertsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IndividualAlertsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IndividualAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IndividualAlertsSettingsConfig'", e);
+                    }
+                    // deserialize InspectorSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        InspectorSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterInspectorSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'InspectorSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for InspectorSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'InspectorSettingsConfig'", e);
+                    }
+                    // deserialize IocSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IocSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIocSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IocSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IocSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IocSettingsConfig'", e);
+                    }
+                    // deserialize IslandCompromisedCredentialsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IslandCompromisedCredentialsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIslandCompromisedCredentialsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IslandCompromisedCredentialsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IslandCompromisedCredentialsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IslandCompromisedCredentialsSettingsConfig'", e);
+                    }
+                    // deserialize IslandDevicesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IslandDevicesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIslandDevicesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IslandDevicesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IslandDevicesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IslandDevicesSettingsConfig'", e);
+                    }
+                    // deserialize IslandSiemEventSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IslandSiemEventSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIslandSiemEventSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IslandSiemEventSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IslandSiemEventSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IslandSiemEventSettingsConfig'", e);
+                    }
+                    // deserialize IslandUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IslandUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIslandUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IslandUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IslandUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IslandUsersSettingsConfig'", e);
+                    }
+                    // deserialize IssuesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        IssuesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterIssuesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'IssuesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IssuesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'IssuesSettingsConfig'", e);
+                    }
+                    // deserialize JamfComputersInventorySettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        JamfComputersInventorySettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterJamfComputersInventorySettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'JamfComputersInventorySettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JamfComputersInventorySettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'JamfComputersInventorySettingsConfig'", e);
+                    }
+                    // deserialize JamfMobileDevicesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        JamfMobileDevicesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterJamfMobileDevicesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'JamfMobileDevicesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JamfMobileDevicesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'JamfMobileDevicesSettingsConfig'", e);
+                    }
+                    // deserialize JamfUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        JamfUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterJamfUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'JamfUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JamfUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'JamfUsersSettingsConfig'", e);
+                    }
+                    // deserialize JiraSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        JiraSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterJiraSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'JiraSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JiraSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'JiraSettingsConfig'", e);
+                    }
+                    // deserialize JobrunrSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        JobrunrSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterJobrunrSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'JobrunrSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JobrunrSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'JobrunrSettingsConfig'", e);
+                    }
+                    // deserialize JumpcloudEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        JumpcloudEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterJumpcloudEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'JumpcloudEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JumpcloudEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'JumpcloudEventsSettingsConfig'", e);
+                    }
+                    // deserialize KafkaMessagesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        KafkaMessagesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterKafkaMessagesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'KafkaMessagesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KafkaMessagesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'KafkaMessagesSettingsConfig'", e);
+                    }
+                    // deserialize KmsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        KmsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterKmsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'KmsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KmsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'KmsSettingsConfig'", e);
+                    }
+                    // deserialize KoiAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        KoiAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterKoiAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'KoiAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KoiAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'KoiAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize KolideAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        KolideAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterKolideAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'KolideAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KolideAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'KolideAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize LansweeperVulnerabilitiesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        LansweeperVulnerabilitiesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterLansweeperVulnerabilitiesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'LansweeperVulnerabilitiesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LansweeperVulnerabilitiesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'LansweeperVulnerabilitiesSettingsConfig'", e);
+                    }
                     // deserialize LogAnalyticsQuerySettingsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -275,6 +4219,126 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LogAnalyticsQuerySettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'LogAnalyticsQuerySettingsConfig'", e);
+                    }
+                    // deserialize LogEventsStreamConfigSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        LogEventsStreamConfigSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterLogEventsStreamConfigSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'LogEventsStreamConfigSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LogEventsStreamConfigSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'LogEventsStreamConfigSettings'", e);
+                    }
+                    // deserialize LookerAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        LookerAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterLookerAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'LookerAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LookerAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'LookerAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize MerakiConfigLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MerakiConfigLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMerakiConfigLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MerakiConfigLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MerakiConfigLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MerakiConfigLogsSettingsConfig'", e);
+                    }
+                    // deserialize MethodFinancialAccountsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MethodFinancialAccountsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMethodFinancialAccountsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MethodFinancialAccountsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MethodFinancialAccountsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MethodFinancialAccountsSettingsConfig'", e);
+                    }
+                    // deserialize MethodFinancialEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MethodFinancialEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMethodFinancialEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MethodFinancialEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MethodFinancialEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MethodFinancialEventsSettingsConfig'", e);
+                    }
+                    // deserialize MethodFinancialWebhooksSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MethodFinancialWebhooksSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMethodFinancialWebhooksSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MethodFinancialWebhooksSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MethodFinancialWebhooksSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MethodFinancialWebhooksSettingsConfig'", e);
+                    }
+                    // deserialize Microsoft365GenericSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        Microsoft365GenericSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMicrosoft365GenericSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'Microsoft365GenericSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Microsoft365GenericSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'Microsoft365GenericSettingsConfig'", e);
+                    }
+                    // deserialize MicrosoftAzureQueueStorageSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MicrosoftAzureQueueStorageSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMicrosoftAzureQueueStorageSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MicrosoftAzureQueueStorageSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MicrosoftAzureQueueStorageSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MicrosoftAzureQueueStorageSettingsConfig'", e);
+                    }
+                    // deserialize MlflowExperimentsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MlflowExperimentsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMlflowExperimentsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MlflowExperimentsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MlflowExperimentsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MlflowExperimentsSettingsConfig'", e);
+                    }
+                    // deserialize MlflowGenaiTracesSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MlflowGenaiTracesSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMlflowGenaiTracesSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MlflowGenaiTracesSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MlflowGenaiTracesSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MlflowGenaiTracesSettings'", e);
                     }
                     // deserialize Map<String, Object>
                     try {
@@ -303,6 +4367,882 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MonadLogSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'MonadLogSettingsConfig'", e);
                     }
+                    // deserialize MongodbSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MongodbSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMongodbSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MongodbSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MongodbSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MongodbSettingsConfig'", e);
+                    }
+                    // deserialize MulesoftAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        MulesoftAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterMulesoftAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'MulesoftAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MulesoftAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'MulesoftAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize NeatPulseAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        NeatPulseAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterNeatPulseAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'NeatPulseAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NeatPulseAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'NeatPulseAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize NetsuiteSuitebillingAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        NetsuiteSuitebillingAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterNetsuiteSuitebillingAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'NetsuiteSuitebillingAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetsuiteSuitebillingAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'NetsuiteSuitebillingAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize NightfallConfigSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        NightfallConfigSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterNightfallConfigSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'NightfallConfigSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NightfallConfigSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'NightfallConfigSettings'", e);
+                    }
+                    // deserialize NistCveSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        NistCveSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterNistCveSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'NistCveSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NistCveSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'NistCveSettingsConfig'", e);
+                    }
+                    // deserialize ObjectStorageInputSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ObjectStorageInputSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterObjectStorageInputSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ObjectStorageInputSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ObjectStorageInputSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ObjectStorageInputSettingsConfig'", e);
+                    }
+                    // deserialize OktaAppsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OktaAppsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOktaAppsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OktaAppsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OktaAppsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OktaAppsSettingsConfig'", e);
+                    }
+                    // deserialize OktaGroupsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OktaGroupsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOktaGroupsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OktaGroupsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OktaGroupsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OktaGroupsSettingsConfig'", e);
+                    }
+                    // deserialize OktaSystemlogSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OktaSystemlogSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOktaSystemlogSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OktaSystemlogSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OktaSystemlogSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OktaSystemlogSettingsConfig'", e);
+                    }
+                    // deserialize OktaUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OktaUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOktaUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OktaUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OktaUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OktaUsersSettingsConfig'", e);
+                    }
+                    // deserialize OneloginEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OneloginEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOneloginEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OneloginEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OneloginEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OneloginEventsSettingsConfig'", e);
+                    }
+                    // deserialize OpalEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OpalEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOpalEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OpalEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpalEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OpalEventsSettingsConfig'", e);
+                    }
+                    // deserialize OpenaiAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OpenaiAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOpenaiAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OpenaiAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenaiAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OpenaiAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize OpenaiChatCompletionsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OpenaiChatCompletionsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOpenaiChatCompletionsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OpenaiChatCompletionsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenaiChatCompletionsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OpenaiChatCompletionsSettingsConfig'", e);
+                    }
+                    // deserialize OpenaiComplianceLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OpenaiComplianceLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOpenaiComplianceLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OpenaiComplianceLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenaiComplianceLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OpenaiComplianceLogsSettingsConfig'", e);
+                    }
+                    // deserialize OpenctiIndicatorsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OpenctiIndicatorsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOpenctiIndicatorsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OpenctiIndicatorsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenctiIndicatorsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OpenctiIndicatorsSettingsConfig'", e);
+                    }
+                    // deserialize OperationLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OperationLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOperationLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OperationLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OperationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OperationLogsSettingsConfig'", e);
+                    }
+                    // deserialize OracleLoginEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OracleLoginEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOracleLoginEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OracleLoginEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OracleLoginEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OracleLoginEventsSettingsConfig'", e);
+                    }
+                    // deserialize OracleOciAuditEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OracleOciAuditEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOracleOciAuditEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OracleOciAuditEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OracleOciAuditEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OracleOciAuditEventsSettingsConfig'", e);
+                    }
+                    // deserialize OracleOciLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OracleOciLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOracleOciLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OracleOciLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OracleOciLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OracleOciLogsSettingsConfig'", e);
+                    }
+                    // deserialize OrgAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OrgAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOrgAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OrgAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OrgAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OrgAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize OwnbackupAccountEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OwnbackupAccountEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOwnbackupAccountEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OwnbackupAccountEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OwnbackupAccountEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OwnbackupAccountEventsSettingsConfig'", e);
+                    }
+                    // deserialize PagerdutyAuditRecordsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PagerdutyAuditRecordsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPagerdutyAuditRecordsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PagerdutyAuditRecordsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PagerdutyAuditRecordsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PagerdutyAuditRecordsSettingsConfig'", e);
+                    }
+                    // deserialize PaloAltoCloudsecuritySettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PaloAltoCloudsecuritySettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPaloAltoCloudsecuritySettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PaloAltoCloudsecuritySettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PaloAltoCloudsecuritySettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PaloAltoCloudsecuritySettingsConfig'", e);
+                    }
+                    // deserialize PaloAltoDataSecurityAlertsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PaloAltoDataSecurityAlertsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPaloAltoDataSecurityAlertsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PaloAltoDataSecurityAlertsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PaloAltoDataSecurityAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PaloAltoDataSecurityAlertsSettingsConfig'", e);
+                    }
+                    // deserialize PasswordSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PasswordSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPasswordSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PasswordSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PasswordSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PasswordSettingsConfig'", e);
+                    }
+                    // deserialize PersonaSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PersonaSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPersonaSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PersonaSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PersonaSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PersonaSettingsConfig'", e);
+                    }
+                    // deserialize PlaidWebhooksSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PlaidWebhooksSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPlaidWebhooksSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PlaidWebhooksSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PlaidWebhooksSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PlaidWebhooksSettingsConfig'", e);
+                    }
+                    // deserialize PolymerSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PolymerSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPolymerSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PolymerSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PolymerSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PolymerSettingsConfig'", e);
+                    }
+                    // deserialize PostmanAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PostmanAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPostmanAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PostmanAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PostmanAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PostmanAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize ProofpointSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ProofpointSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterProofpointSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ProofpointSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ProofpointSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ProofpointSettingsConfig'", e);
+                    }
+                    // deserialize ProwlerComplianceOverviewSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ProwlerComplianceOverviewSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterProwlerComplianceOverviewSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ProwlerComplianceOverviewSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ProwlerComplianceOverviewSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ProwlerComplianceOverviewSettingsConfig'", e);
+                    }
+                    // deserialize ProwlerFindingsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ProwlerFindingsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterProwlerFindingsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ProwlerFindingsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ProwlerFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ProwlerFindingsSettingsConfig'", e);
+                    }
+                    // deserialize PubsubSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PubsubSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPubsubSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PubsubSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PubsubSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PubsubSettingsConfig'", e);
+                    }
+                    // deserialize Rapid7SettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        Rapid7SettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRapid7SettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'Rapid7SettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Rapid7SettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'Rapid7SettingsConfig'", e);
+                    }
+                    // deserialize RdsAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        RdsAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRdsAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'RdsAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RdsAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'RdsAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize RedshiftAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        RedshiftAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRedshiftAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'RedshiftAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RedshiftAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'RedshiftAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize ResourceEvaluationsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ResourceEvaluationsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterResourceEvaluationsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ResourceEvaluationsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ResourceEvaluationsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ResourceEvaluationsSettingsConfig'", e);
+                    }
+                    // deserialize RootlyAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        RootlyAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRootlyAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'RootlyAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RootlyAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'RootlyAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize RunzeroAssetsSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        RunzeroAssetsSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRunzeroAssetsSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'RunzeroAssetsSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RunzeroAssetsSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'RunzeroAssetsSettings'", e);
+                    }
+                    // deserialize RunzeroFindingsSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        RunzeroFindingsSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRunzeroFindingsSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'RunzeroFindingsSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RunzeroFindingsSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'RunzeroFindingsSettings'", e);
+                    }
+                    // deserialize RunzeroUsersSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        RunzeroUsersSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRunzeroUsersSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'RunzeroUsersSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RunzeroUsersSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'RunzeroUsersSettings'", e);
+                    }
+                    // deserialize RunzeroVulnerabilitiesSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        RunzeroVulnerabilitiesSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterRunzeroVulnerabilitiesSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'RunzeroVulnerabilitiesSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RunzeroVulnerabilitiesSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'RunzeroVulnerabilitiesSettings'", e);
+                    }
+                    // deserialize SailpointEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SailpointEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSailpointEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SailpointEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SailpointEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SailpointEventsSettingsConfig'", e);
+                    }
+                    // deserialize SalesforceSearchEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SalesforceSearchEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSalesforceSearchEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SalesforceSearchEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SalesforceSearchEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SalesforceSearchEventsSettingsConfig'", e);
+                    }
+                    // deserialize SalesforceUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SalesforceUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSalesforceUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SalesforceUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SalesforceUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SalesforceUsersSettingsConfig'", e);
+                    }
+                    // deserialize SecretsmanagerSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SecretsmanagerSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSecretsmanagerSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SecretsmanagerSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SecretsmanagerSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SecretsmanagerSettingsConfig'", e);
+                    }
+                    // deserialize SecurityGroupsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SecurityGroupsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSecurityGroupsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SecurityGroupsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SecurityGroupsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SecurityGroupsSettingsConfig'", e);
+                    }
+                    // deserialize SemgrepCodeFindingsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SemgrepCodeFindingsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSemgrepCodeFindingsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SemgrepCodeFindingsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepCodeFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SemgrepCodeFindingsSettingsConfig'", e);
+                    }
+                    // deserialize SemgrepDeploymentsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SemgrepDeploymentsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSemgrepDeploymentsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SemgrepDeploymentsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepDeploymentsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SemgrepDeploymentsSettingsConfig'", e);
+                    }
+                    // deserialize SemgrepProjectDetailsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SemgrepProjectDetailsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSemgrepProjectDetailsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SemgrepProjectDetailsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepProjectDetailsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SemgrepProjectDetailsSettingsConfig'", e);
+                    }
+                    // deserialize SemgrepProjectsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SemgrepProjectsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSemgrepProjectsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SemgrepProjectsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepProjectsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SemgrepProjectsSettingsConfig'", e);
+                    }
+                    // deserialize SemgrepSupplyChainFindingsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SemgrepSupplyChainFindingsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSemgrepSupplyChainFindingsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SemgrepSupplyChainFindingsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepSupplyChainFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SemgrepSupplyChainFindingsSettingsConfig'", e);
+                    }
+                    // deserialize SentryOrgAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SentryOrgAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSentryOrgAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SentryOrgAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SentryOrgAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SentryOrgAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize ServalAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ServalAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterServalAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ServalAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ServalAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ServalAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize ServicenowSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ServicenowSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterServicenowSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ServicenowSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ServicenowSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ServicenowSettingsConfig'", e);
+                    }
+                    // deserialize SlackEnterpriseAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SlackEnterpriseAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSlackEnterpriseAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SlackEnterpriseAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackEnterpriseAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SlackEnterpriseAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize SlackUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SlackUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSlackUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SlackUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SlackUsersSettingsConfig'", e);
+                    }
+                    // deserialize SlackgroupsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SlackgroupsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSlackgroupsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SlackgroupsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackgroupsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SlackgroupsSettingsConfig'", e);
+                    }
+                    // deserialize SnowflakeSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnowflakeSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnowflakeSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnowflakeSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnowflakeSettingsConfig'", e);
+                    }
+                    // deserialize SnowflakeAuthenticationLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnowflakeAuthenticationLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnowflakeAuthenticationLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnowflakeAuthenticationLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeAuthenticationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnowflakeAuthenticationLogsSettingsConfig'", e);
+                    }
+                    // deserialize SnowflakeInputSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnowflakeInputSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnowflakeInputSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnowflakeInputSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeInputSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnowflakeInputSettingsConfig'", e);
+                    }
+                    // deserialize SnykIssuesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnykIssuesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnykIssuesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnykIssuesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykIssuesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnykIssuesSettingsConfig'", e);
+                    }
+                    // deserialize SnykOrganizationsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnykOrganizationsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnykOrganizationsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnykOrganizationsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykOrganizationsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnykOrganizationsSettingsConfig'", e);
+                    }
+                    // deserialize SnykProjectsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnykProjectsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnykProjectsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnykProjectsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykProjectsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnykProjectsSettingsConfig'", e);
+                    }
+                    // deserialize SnykTargetsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SnykTargetsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSnykTargetsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SnykTargetsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykTargetsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SnykTargetsSettingsConfig'", e);
+                    }
+                    // deserialize SplunkEnterpriseNotableEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SplunkEnterpriseNotableEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSplunkEnterpriseNotableEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SplunkEnterpriseNotableEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkEnterpriseNotableEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SplunkEnterpriseNotableEventsSettingsConfig'", e);
+                    }
+                    // deserialize SplunkEnterpriseSearchResultsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SplunkEnterpriseSearchResultsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSplunkEnterpriseSearchResultsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SplunkEnterpriseSearchResultsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkEnterpriseSearchResultsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SplunkEnterpriseSearchResultsSettingsConfig'", e);
+                    }
+                    // deserialize SplunkObservabilityIncidentsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SplunkObservabilityIncidentsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSplunkObservabilityIncidentsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SplunkObservabilityIncidentsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkObservabilityIncidentsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SplunkObservabilityIncidentsSettingsConfig'", e);
+                    }
+                    // deserialize SplunkSoarSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SplunkSoarSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSplunkSoarSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SplunkSoarSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkSoarSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SplunkSoarSettingsConfig'", e);
+                    }
+                    // deserialize SprinklrUserWebhooksSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SprinklrUserWebhooksSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSprinklrUserWebhooksSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SprinklrUserWebhooksSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SprinklrUserWebhooksSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SprinklrUserWebhooksSettingsConfig'", e);
+                    }
+                    // deserialize SqsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SqsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSqsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SqsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SqsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SqsSettingsConfig'", e);
+                    }
                     // deserialize SyntheticDataSettingsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -327,6 +5267,186 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SyntheticDataCustomSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'SyntheticDataCustomSettingsConfig'", e);
                     }
+                    // deserialize SyslogSettings
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        SyslogSettings.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSyslogSettings;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'SyslogSettings'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SyslogSettings failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SyslogSettings'", e);
+                    }
+                    // deserialize TailscaleAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TailscaleAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTailscaleAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TailscaleAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TailscaleAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize TailscaleNetworkFlowLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TailscaleNetworkFlowLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTailscaleNetworkFlowLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TailscaleNetworkFlowLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleNetworkFlowLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TailscaleNetworkFlowLogsSettingsConfig'", e);
+                    }
+                    // deserialize TailscaleUsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TailscaleUsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTailscaleUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TailscaleUsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleUsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TailscaleUsersSettingsConfig'", e);
+                    }
+                    // deserialize TaniumSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TaniumSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTaniumSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TaniumSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TaniumSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TaniumSettingsConfig'", e);
+                    }
+                    // deserialize TaniumGraphqlInputSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TaniumGraphqlInputSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTaniumGraphqlInputSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TaniumGraphqlInputSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TaniumGraphqlInputSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TaniumGraphqlInputSettingsConfig'", e);
+                    }
+                    // deserialize TeamAccessLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TeamAccessLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTeamAccessLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TeamAccessLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeamAccessLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TeamAccessLogsSettingsConfig'", e);
+                    }
+                    // deserialize TeamIntegrationLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TeamIntegrationLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTeamIntegrationLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TeamIntegrationLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeamIntegrationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TeamIntegrationLogsSettingsConfig'", e);
+                    }
+                    // deserialize TelephonyLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TelephonyLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTelephonyLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TelephonyLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TelephonyLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TelephonyLogsSettingsConfig'", e);
+                    }
+                    // deserialize TeleportSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TeleportSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTeleportSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TeleportSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeleportSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TeleportSettingsConfig'", e);
+                    }
+                    // deserialize TenableAssetsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TenableAssetsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTenableAssetsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TenableAssetsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableAssetsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TenableAssetsSettingsConfig'", e);
+                    }
+                    // deserialize TenableAssetsCronSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TenableAssetsCronSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTenableAssetsCronSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TenableAssetsCronSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableAssetsCronSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TenableAssetsCronSettingsConfig'", e);
+                    }
+                    // deserialize TenableVulnerabilitiesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TenableVulnerabilitiesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTenableVulnerabilitiesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TenableVulnerabilitiesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableVulnerabilitiesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TenableVulnerabilitiesSettingsConfig'", e);
+                    }
+                    // deserialize TenableVulnerabilitiesCronSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TenableVulnerabilitiesCronSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTenableVulnerabilitiesCronSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TenableVulnerabilitiesCronSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableVulnerabilitiesCronSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TenableVulnerabilitiesCronSettingsConfig'", e);
+                    }
+                    // deserialize TinesAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TinesAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTinesAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TinesAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TinesAuditLogsSettingsConfig'", e);
+                    }
                     // deserialize TinesEventsLogsSettingsConfig
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -338,6 +5458,246 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
                         // deserialization failed, continue
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesEventsLogsSettingsConfig failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'TinesEventsLogsSettingsConfig'", e);
+                    }
+                    // deserialize TwilioEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TwilioEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTwilioEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TwilioEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TwilioEventsSettingsConfig'", e);
+                    }
+                    // deserialize TwilioSendgridEmailActivitySettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        TwilioSendgridEmailActivitySettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterTwilioSendgridEmailActivitySettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'TwilioSendgridEmailActivitySettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioSendgridEmailActivitySettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'TwilioSendgridEmailActivitySettingsConfig'", e);
+                    }
+                    // deserialize UniversalSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        UniversalSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterUniversalSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'UniversalSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UniversalSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'UniversalSettingsConfig'", e);
+                    }
+                    // deserialize UpwindSecurityConfigurationFindingsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        UpwindSecurityConfigurationFindingsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterUpwindSecurityConfigurationFindingsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'UpwindSecurityConfigurationFindingsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UpwindSecurityConfigurationFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'UpwindSecurityConfigurationFindingsSettingsConfig'", e);
+                    }
+                    // deserialize UpwindSecurityInventoryAssetsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        UpwindSecurityInventoryAssetsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterUpwindSecurityInventoryAssetsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'UpwindSecurityInventoryAssetsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UpwindSecurityInventoryAssetsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'UpwindSecurityInventoryAssetsSettingsConfig'", e);
+                    }
+                    // deserialize UpwindSecurityThreatDetectionsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        UpwindSecurityThreatDetectionsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterUpwindSecurityThreatDetectionsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'UpwindSecurityThreatDetectionsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UpwindSecurityThreatDetectionsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'UpwindSecurityThreatDetectionsSettingsConfig'", e);
+                    }
+                    // deserialize UpwindSecurityVulnerabilityFindingsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        UpwindSecurityVulnerabilityFindingsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterUpwindSecurityVulnerabilityFindingsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'UpwindSecurityVulnerabilityFindingsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UpwindSecurityVulnerabilityFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'UpwindSecurityVulnerabilityFindingsSettingsConfig'", e);
+                    }
+                    // deserialize UsersSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        UsersSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterUsersSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'UsersSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UsersSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'UsersSettingsConfig'", e);
+                    }
+                    // deserialize VeracodeApplicationsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VeracodeApplicationsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVeracodeApplicationsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VeracodeApplicationsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VeracodeApplicationsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VeracodeApplicationsSettingsConfig'", e);
+                    }
+                    // deserialize VercelUserEventsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VercelUserEventsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVercelUserEventsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VercelUserEventsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VercelUserEventsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VercelUserEventsSettingsConfig'", e);
+                    }
+                    // deserialize VoltioAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VoltioAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVoltioAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VoltioAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VoltioAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VoltioAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize VulnerabilitiesSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VulnerabilitiesSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVulnerabilitiesSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VulnerabilitiesSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilitiesSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VulnerabilitiesSettingsConfig'", e);
+                    }
+                    // deserialize VulnerabilitiesCronSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VulnerabilitiesCronSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVulnerabilitiesCronSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VulnerabilitiesCronSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilitiesCronSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VulnerabilitiesCronSettingsConfig'", e);
+                    }
+                    // deserialize VulnerabilityFindingsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        VulnerabilityFindingsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterVulnerabilityFindingsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'VulnerabilityFindingsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilityFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'VulnerabilityFindingsSettingsConfig'", e);
+                    }
+                    // deserialize WellsfargoSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        WellsfargoSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterWellsfargoSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'WellsfargoSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WellsfargoSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'WellsfargoSettingsConfig'", e);
+                    }
+                    // deserialize WizAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        WizAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterWizAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'WizAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WizAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'WizAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize WorkatoSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        WorkatoSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterWorkatoSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'WorkatoSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WorkatoSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'WorkatoSettingsConfig'", e);
+                    }
+                    // deserialize WorkivaActivityLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        WorkivaActivityLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterWorkivaActivityLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'WorkivaActivityLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WorkivaActivityLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'WorkivaActivityLogsSettingsConfig'", e);
+                    }
+                    // deserialize ZendeskAuditLogsSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ZendeskAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterZendeskAuditLogsSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ZendeskAuditLogsSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ZendeskAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ZendeskAuditLogsSettingsConfig'", e);
+                    }
+                    // deserialize ZoomSettingsConfig
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ZoomSettingsConfig.validateJsonElement(jsonElement);
+                        actualAdapter = adapterZoomSettingsConfig;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ZoomSettingsConfig'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ZoomSettingsConfig failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ZoomSettingsConfig'", e);
                     }
 
                     if (match == 1) {
@@ -365,18 +5725,284 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     }
 
     static {
+        schemas.put("AbnormalSettingsConfig", AbnormalSettingsConfig.class);
+        schemas.put("AikidoActivityLogSettingsConfig", AikidoActivityLogSettingsConfig.class);
+        schemas.put("AikidoIssuesSettingsConfig", AikidoIssuesSettingsConfig.class);
+        schemas.put("AikidoOauthActivityLogSettingsConfig", AikidoOauthActivityLogSettingsConfig.class);
+        schemas.put("AikidoOauthIssuesSettingsConfig", AikidoOauthIssuesSettingsConfig.class);
+        schemas.put("AivenServiceLogsSettingsConfig", AivenServiceLogsSettingsConfig.class);
         schemas.put("AksAuditLogsSettingsConfig", AksAuditLogsSettingsConfig.class);
+        schemas.put("AlienvaultOtxCommonSettings", AlienvaultOtxCommonSettings.class);
+        schemas.put("AlienvaultOtxIndicatorsSettingsConfig", AlienvaultOtxIndicatorsSettingsConfig.class);
+        schemas.put("AnaplanAuditLogsSettingsConfig", AnaplanAuditLogsSettingsConfig.class);
+        schemas.put("AnthropicChatMessagesSettingsConfig", AnthropicChatMessagesSettingsConfig.class);
+        schemas.put("AnthropicClaudeCodeSettings", AnthropicClaudeCodeSettings.class);
+        schemas.put("AnthropicClaudeCoworkSettings", AnthropicClaudeCoworkSettings.class);
+        schemas.put("AnthropicComplianceActivitiesSettingsConfig", AnthropicComplianceActivitiesSettingsConfig.class);
+        schemas.put("AnthropicGroupsSettingsConfig", AnthropicGroupsSettingsConfig.class);
+        schemas.put("AnthropicOrganizationsSettingsConfig", AnthropicOrganizationsSettingsConfig.class);
+        schemas.put("AnthropicProjectsSettingsConfig", AnthropicProjectsSettingsConfig.class);
+        schemas.put("AnthropicRolesSettingsConfig", AnthropicRolesSettingsConfig.class);
+        schemas.put("AnthropicUsersSettingsConfig", AnthropicUsersSettingsConfig.class);
+        schemas.put("AppleBusinessAuditEventsSettingsConfig", AppleBusinessAuditEventsSettingsConfig.class);
+        schemas.put("ArizeAuditLogsSettingsConfig", ArizeAuditLogsSettingsConfig.class);
+        schemas.put("ArmorcodeAuditLogsSettingsConfig", ArmorcodeAuditLogsSettingsConfig.class);
+        schemas.put("AtlassianCronSettingsConfig", AtlassianCronSettingsConfig.class);
+        schemas.put("AtlassianSettingsConfig", AtlassianSettingsConfig.class);
+        schemas.put("Auth0ConfigSettings", Auth0ConfigSettings.class);
+        schemas.put("AuthLogsSettingsConfig", AuthLogsSettingsConfig.class);
+        schemas.put("AwsConfigInventorySettingsConfig", AwsConfigInventorySettingsConfig.class);
+        schemas.put("AwsGuarddutySettingsConfig", AwsGuarddutySettingsConfig.class);
+        schemas.put("AwsIamAliasesSettingsConfig", AwsIamAliasesSettingsConfig.class);
+        schemas.put("AwsOrganizationsSettingsConfig", AwsOrganizationsSettingsConfig.class);
+        schemas.put("AwsS3SettingsConfig", AwsS3SettingsConfig.class);
+        schemas.put("AwsSqsS3BedrockInvocationLogsSettingsConfig", AwsSqsS3BedrockInvocationLogsSettingsConfig.class);
+        schemas.put("AwsSqsS3CloudtrailSettingsConfig", AwsSqsS3CloudtrailSettingsConfig.class);
+        schemas.put("AwsSqsS3GuarddutySettingsConfig", AwsSqsS3GuarddutySettingsConfig.class);
+        schemas.put("AwssecurityhubSettingsConfig", AwssecurityhubSettingsConfig.class);
+        schemas.put("Awssqss3SettingsConfig", Awssqss3SettingsConfig.class);
+        schemas.put("AzureActivityLogsSettingsConfig", AzureActivityLogsSettingsConfig.class);
         schemas.put("AzureBlobStorageSettingsConfig", AzureBlobStorageSettingsConfig.class);
+        schemas.put("AzureBlobStorageQueueSettingsConfig", AzureBlobStorageQueueSettingsConfig.class);
+        schemas.put("AzureEventHubsSettingsConfig", AzureEventHubsSettingsConfig.class);
+        schemas.put("AzureVirtualMachineSettingsConfig", AzureVirtualMachineSettingsConfig.class);
         schemas.put("AzureVnetFlowLogsSettingsConfig", AzureVnetFlowLogsSettingsConfig.class);
+        schemas.put("BackblazeB2SettingsConfig", BackblazeB2SettingsConfig.class);
+        schemas.put("BedrockInvocationLogsSettingsConfig", BedrockInvocationLogsSettingsConfig.class);
+        schemas.put("BigqueryCronSettingsConfig", BigqueryCronSettingsConfig.class);
+        schemas.put("BigqueryInputSettingsConfig", BigqueryInputSettingsConfig.class);
+        schemas.put("BitwardenEventsSettingsConfig", BitwardenEventsSettingsConfig.class);
+        schemas.put("BitwardenUsersSettingsConfig", BitwardenUsersSettingsConfig.class);
+        schemas.put("BoxEventsSettingsConfig", BoxEventsSettingsConfig.class);
+        schemas.put("BoxUsersSettingsConfig", BoxUsersSettingsConfig.class);
+        schemas.put("BraintrustAuditLogsSettingsConfig", BraintrustAuditLogsSettingsConfig.class);
+        schemas.put("BrinqaAuditLogsSettingsConfig", BrinqaAuditLogsSettingsConfig.class);
+        schemas.put("BugsnagOrgEventsSettingsConfig", BugsnagOrgEventsSettingsConfig.class);
+        schemas.put("BuildkiteAuditLogsSettingsConfig", BuildkiteAuditLogsSettingsConfig.class);
+        schemas.put("BuildkiteGraphqlInputSettingsConfig", BuildkiteGraphqlInputSettingsConfig.class);
+        schemas.put("CaptivateIqAuditLogsSettingsConfig", CaptivateIqAuditLogsSettingsConfig.class);
+        schemas.put("CatoNetworksEventsSettingsConfig", CatoNetworksEventsSettingsConfig.class);
         schemas.put("CisaUserSettingsConfig", CisaUserSettingsConfig.class);
+        schemas.put("CloudAssetInventorySettingsConfig", CloudAssetInventorySettingsConfig.class);
+        schemas.put("CloudConfigurationFindingsSettingsConfig", CloudConfigurationFindingsSettingsConfig.class);
+        schemas.put("CloudLogsSettingsConfig", CloudLogsSettingsConfig.class);
+        schemas.put("CloudResourceInventorySettingsConfig", CloudResourceInventorySettingsConfig.class);
+        schemas.put("CloudflareAccessLoginEventsSettingsConfig", CloudflareAccessLoginEventsSettingsConfig.class);
+        schemas.put("CloudflareAuditLogsSettingsConfig", CloudflareAuditLogsSettingsConfig.class);
+        schemas.put("CloudflareDdosAttackAnalyticsSettingsConfig", CloudflareDdosAttackAnalyticsSettingsConfig.class);
+        schemas.put("CloudflareDnsRecordsSettingsConfig", CloudflareDnsRecordsSettingsConfig.class);
+        schemas.put("CloudflareFirewallEventsSettingsConfig", CloudflareFirewallEventsSettingsConfig.class);
+        schemas.put("CloudflareHttpRequestsSettingsConfig", CloudflareHttpRequestsSettingsConfig.class);
+        schemas.put("CloudflarePageShieldConnectionsSettingsConfig", CloudflarePageShieldConnectionsSettingsConfig.class);
+        schemas.put("CloudflareRulesetsSettingsConfig", CloudflareRulesetsSettingsConfig.class);
+        schemas.put("CloudflareSecurityInsightsSettingsConfig", CloudflareSecurityInsightsSettingsConfig.class);
+        schemas.put("CloudflareUrlScannerSettingsConfig", CloudflareUrlScannerSettingsConfig.class);
+        schemas.put("CloudflareUsersSettingsConfig", CloudflareUsersSettingsConfig.class);
+        schemas.put("CloudflareZeroTrustAccessRequestsSettingsConfig", CloudflareZeroTrustAccessRequestsSettingsConfig.class);
+        schemas.put("CloudflareZonesSettingsConfig", CloudflareZonesSettingsConfig.class);
+        schemas.put("CloudsmithAuditLogsSettingsConfig", CloudsmithAuditLogsSettingsConfig.class);
+        schemas.put("CloudtrailSettingsConfig", CloudtrailSettingsConfig.class);
+        schemas.put("CloudwatchSettingsConfig", CloudwatchSettingsConfig.class);
+        schemas.put("CloudwatchLogsStreamSettings", CloudwatchLogsStreamSettings.class);
+        schemas.put("ClumioAuditLogsSettingsConfig", ClumioAuditLogsSettingsConfig.class);
+        schemas.put("ClumioConsolidatedAlertsSettingsConfig", ClumioConsolidatedAlertsSettingsConfig.class);
+        schemas.put("CodaAuditEventsSettingsConfig", CodaAuditEventsSettingsConfig.class);
+        schemas.put("CognitoUsersSettingsConfig", CognitoUsersSettingsConfig.class);
+        schemas.put("ConfluentAuditLogsSettingsConfig", ConfluentAuditLogsSettingsConfig.class);
+        schemas.put("ConfluentMessagesSettingsConfig", ConfluentMessagesSettingsConfig.class);
+        schemas.put("ContactCenterOperationLogsSettingsConfig", ContactCenterOperationLogsSettingsConfig.class);
+        schemas.put("CortexXsoarManagementLogsSettingsConfig", CortexXsoarManagementLogsSettingsConfig.class);
+        schemas.put("CrowdstrikeEdrActorsInfoSettingsConfig", CrowdstrikeEdrActorsInfoSettingsConfig.class);
+        schemas.put("CrowdstrikeEdrDeviceDetailsSettingsConfig", CrowdstrikeEdrDeviceDetailsSettingsConfig.class);
+        schemas.put("CrowdstrikeEdrLoginSessionsSettingsConfig", CrowdstrikeEdrLoginSessionsSettingsConfig.class);
+        schemas.put("CrowdstrikeEdrRolesInfoSettingsConfig", CrowdstrikeEdrRolesInfoSettingsConfig.class);
+        schemas.put("CrowdstrikeEdrUsersInfoSettingsConfig", CrowdstrikeEdrUsersInfoSettingsConfig.class);
+        schemas.put("CrowdstrikeFdrSettingsConfig", CrowdstrikeFdrSettingsConfig.class);
+        schemas.put("CursorAuditLogsSettingsConfig", CursorAuditLogsSettingsConfig.class);
+        schemas.put("CustomerEventDataSettingsConfig", CustomerEventDataSettingsConfig.class);
+        schemas.put("DatadogLogsSettingsConfig", DatadogLogsSettingsConfig.class);
+        schemas.put("DefenderForEndpointAlertsSettingsConfig", DefenderForEndpointAlertsSettingsConfig.class);
+        schemas.put("DefenderXdrSettingsConfig", DefenderXdrSettingsConfig.class);
+        schemas.put("DefenderforcloudSettingsConfig", DefenderforcloudSettingsConfig.class);
+        schemas.put("DevicesSettingsConfig", DevicesSettingsConfig.class);
+        schemas.put("DialpadChangeLogSettingsConfig", DialpadChangeLogSettingsConfig.class);
+        schemas.put("DtmAlertsSettingsConfig", DtmAlertsSettingsConfig.class);
+        schemas.put("DuoSecurityActivityLogsSettingsConfig", DuoSecurityActivityLogsSettingsConfig.class);
+        schemas.put("EksAuditLogsSettingsConfig", EksAuditLogsSettingsConfig.class);
+        schemas.put("EndorLabsAuditLogsSettingsConfig", EndorLabsAuditLogsSettingsConfig.class);
+        schemas.put("EntraIdSettingsConfig", EntraIdSettingsConfig.class);
+        schemas.put("EventSettingsConfig", EventSettingsConfig.class);
+        schemas.put("ExperianAuditLogsSettingsConfig", ExperianAuditLogsSettingsConfig.class);
+        schemas.put("FinxactSettingsConfig", FinxactSettingsConfig.class);
+        schemas.put("FinxactErrlogSettingsConfig", FinxactErrlogSettingsConfig.class);
+        schemas.put("FinxactLoginEventsSettingsConfig", FinxactLoginEventsSettingsConfig.class);
+        schemas.put("FinxactMsgrqMsgrsSettingsConfig", FinxactMsgrqMsgrsSettingsConfig.class);
+        schemas.put("FinxactRulelogSettingsConfig", FinxactRulelogSettingsConfig.class);
+        schemas.put("FleetdmActivityLogsSettingsConfig", FleetdmActivityLogsSettingsConfig.class);
+        schemas.put("FloqastAuditLogsSettingsConfig", FloqastAuditLogsSettingsConfig.class);
+        schemas.put("FullScansSettingsConfig", FullScansSettingsConfig.class);
+        schemas.put("Object", Object.class);
+        schemas.put("GenesysCloudSettingsConfig", GenesysCloudSettingsConfig.class);
+        schemas.put("GithubActionsWorkflowLogsSettingsConfig", GithubActionsWorkflowLogsSettingsConfig.class);
         schemas.put("GithubActionsWorkflowLogsWebhookSettingsConfig", GithubActionsWorkflowLogsWebhookSettingsConfig.class);
+        schemas.put("GithubAdvisoryDbSettingsConfig", GithubAdvisoryDbSettingsConfig.class);
+        schemas.put("GithubAuditLogsSettingsConfig", GithubAuditLogsSettingsConfig.class);
+        schemas.put("GithubCopilotLogsSettingsConfig", GithubCopilotLogsSettingsConfig.class);
+        schemas.put("GithubDependabotAlertsSettingsConfig", GithubDependabotAlertsSettingsConfig.class);
+        schemas.put("GitlabIssuesSettingsConfig", GitlabIssuesSettingsConfig.class);
+        schemas.put("GkeAuditLogsSettingsConfig", GkeAuditLogsSettingsConfig.class);
+        schemas.put("GleanSettingsConfig", GleanSettingsConfig.class);
+        schemas.put("GoogleCloudStorageSettingsConfig", GoogleCloudStorageSettingsConfig.class);
+        schemas.put("GoogleCloudStoragePubsubSettingsConfig", GoogleCloudStoragePubsubSettingsConfig.class);
+        schemas.put("GooglePubsubSettingsConfig", GooglePubsubSettingsConfig.class);
         schemas.put("GoogleWorkspaceSettingsConfig", GoogleWorkspaceSettingsConfig.class);
+        schemas.put("GreenhouseAuditLogsSettingsConfig", GreenhouseAuditLogsSettingsConfig.class);
+        schemas.put("IamAccessAnalyzerSettingsConfig", IamAccessAnalyzerSettingsConfig.class);
+        schemas.put("IdiraSettingsConfig", IdiraSettingsConfig.class);
+        schemas.put("IdiraDetailedRawEventsSettingsConfig", IdiraDetailedRawEventsSettingsConfig.class);
+        schemas.put("IndividualAlertsSettingsConfig", IndividualAlertsSettingsConfig.class);
+        schemas.put("InspectorSettingsConfig", InspectorSettingsConfig.class);
+        schemas.put("IocSettingsConfig", IocSettingsConfig.class);
+        schemas.put("IslandCompromisedCredentialsSettingsConfig", IslandCompromisedCredentialsSettingsConfig.class);
+        schemas.put("IslandDevicesSettingsConfig", IslandDevicesSettingsConfig.class);
+        schemas.put("IslandSiemEventSettingsConfig", IslandSiemEventSettingsConfig.class);
+        schemas.put("IslandUsersSettingsConfig", IslandUsersSettingsConfig.class);
+        schemas.put("IssuesSettingsConfig", IssuesSettingsConfig.class);
+        schemas.put("JamfComputersInventorySettingsConfig", JamfComputersInventorySettingsConfig.class);
+        schemas.put("JamfMobileDevicesSettingsConfig", JamfMobileDevicesSettingsConfig.class);
+        schemas.put("JamfUsersSettingsConfig", JamfUsersSettingsConfig.class);
+        schemas.put("JiraSettingsConfig", JiraSettingsConfig.class);
+        schemas.put("JobrunrSettingsConfig", JobrunrSettingsConfig.class);
+        schemas.put("JumpcloudEventsSettingsConfig", JumpcloudEventsSettingsConfig.class);
+        schemas.put("KafkaMessagesSettingsConfig", KafkaMessagesSettingsConfig.class);
+        schemas.put("KmsSettingsConfig", KmsSettingsConfig.class);
+        schemas.put("KoiAuditLogsSettingsConfig", KoiAuditLogsSettingsConfig.class);
+        schemas.put("KolideAuditLogsSettingsConfig", KolideAuditLogsSettingsConfig.class);
+        schemas.put("LansweeperVulnerabilitiesSettingsConfig", LansweeperVulnerabilitiesSettingsConfig.class);
         schemas.put("LogAnalyticsQuerySettingsConfig", LogAnalyticsQuerySettingsConfig.class);
+        schemas.put("LogEventsStreamConfigSettings", LogEventsStreamConfigSettings.class);
+        schemas.put("LookerAuditLogsSettingsConfig", LookerAuditLogsSettingsConfig.class);
+        schemas.put("MerakiConfigLogsSettingsConfig", MerakiConfigLogsSettingsConfig.class);
+        schemas.put("MethodFinancialAccountsSettingsConfig", MethodFinancialAccountsSettingsConfig.class);
+        schemas.put("MethodFinancialEventsSettingsConfig", MethodFinancialEventsSettingsConfig.class);
+        schemas.put("MethodFinancialWebhooksSettingsConfig", MethodFinancialWebhooksSettingsConfig.class);
+        schemas.put("Microsoft365GenericSettingsConfig", Microsoft365GenericSettingsConfig.class);
+        schemas.put("MicrosoftAzureQueueStorageSettingsConfig", MicrosoftAzureQueueStorageSettingsConfig.class);
+        schemas.put("MlflowExperimentsSettingsConfig", MlflowExperimentsSettingsConfig.class);
+        schemas.put("MlflowGenaiTracesSettings", MlflowGenaiTracesSettings.class);
         schemas.put("Map<String, Object>", Map.class);
         schemas.put("MonadLogSettingsConfig", MonadLogSettingsConfig.class);
+        schemas.put("MongodbSettingsConfig", MongodbSettingsConfig.class);
+        schemas.put("MulesoftAuditLogsSettingsConfig", MulesoftAuditLogsSettingsConfig.class);
+        schemas.put("NeatPulseAuditLogsSettingsConfig", NeatPulseAuditLogsSettingsConfig.class);
+        schemas.put("NetsuiteSuitebillingAuditLogsSettingsConfig", NetsuiteSuitebillingAuditLogsSettingsConfig.class);
+        schemas.put("NightfallConfigSettings", NightfallConfigSettings.class);
+        schemas.put("NistCveSettingsConfig", NistCveSettingsConfig.class);
+        schemas.put("ObjectStorageInputSettingsConfig", ObjectStorageInputSettingsConfig.class);
+        schemas.put("OktaAppsSettingsConfig", OktaAppsSettingsConfig.class);
+        schemas.put("OktaGroupsSettingsConfig", OktaGroupsSettingsConfig.class);
+        schemas.put("OktaSystemlogSettingsConfig", OktaSystemlogSettingsConfig.class);
+        schemas.put("OktaUsersSettingsConfig", OktaUsersSettingsConfig.class);
+        schemas.put("OneloginEventsSettingsConfig", OneloginEventsSettingsConfig.class);
+        schemas.put("OpalEventsSettingsConfig", OpalEventsSettingsConfig.class);
+        schemas.put("OpenaiAuditLogsSettingsConfig", OpenaiAuditLogsSettingsConfig.class);
+        schemas.put("OpenaiChatCompletionsSettingsConfig", OpenaiChatCompletionsSettingsConfig.class);
+        schemas.put("OpenaiComplianceLogsSettingsConfig", OpenaiComplianceLogsSettingsConfig.class);
+        schemas.put("OpenctiIndicatorsSettingsConfig", OpenctiIndicatorsSettingsConfig.class);
+        schemas.put("OperationLogsSettingsConfig", OperationLogsSettingsConfig.class);
+        schemas.put("OracleLoginEventsSettingsConfig", OracleLoginEventsSettingsConfig.class);
+        schemas.put("OracleOciAuditEventsSettingsConfig", OracleOciAuditEventsSettingsConfig.class);
+        schemas.put("OracleOciLogsSettingsConfig", OracleOciLogsSettingsConfig.class);
+        schemas.put("OrgAuditLogsSettingsConfig", OrgAuditLogsSettingsConfig.class);
+        schemas.put("OwnbackupAccountEventsSettingsConfig", OwnbackupAccountEventsSettingsConfig.class);
+        schemas.put("PagerdutyAuditRecordsSettingsConfig", PagerdutyAuditRecordsSettingsConfig.class);
+        schemas.put("PaloAltoCloudsecuritySettingsConfig", PaloAltoCloudsecuritySettingsConfig.class);
+        schemas.put("PaloAltoDataSecurityAlertsSettingsConfig", PaloAltoDataSecurityAlertsSettingsConfig.class);
+        schemas.put("PasswordSettingsConfig", PasswordSettingsConfig.class);
+        schemas.put("PersonaSettingsConfig", PersonaSettingsConfig.class);
+        schemas.put("PlaidWebhooksSettingsConfig", PlaidWebhooksSettingsConfig.class);
+        schemas.put("PolymerSettingsConfig", PolymerSettingsConfig.class);
+        schemas.put("PostmanAuditLogsSettingsConfig", PostmanAuditLogsSettingsConfig.class);
+        schemas.put("ProofpointSettingsConfig", ProofpointSettingsConfig.class);
+        schemas.put("ProwlerComplianceOverviewSettingsConfig", ProwlerComplianceOverviewSettingsConfig.class);
+        schemas.put("ProwlerFindingsSettingsConfig", ProwlerFindingsSettingsConfig.class);
+        schemas.put("PubsubSettingsConfig", PubsubSettingsConfig.class);
+        schemas.put("Rapid7SettingsConfig", Rapid7SettingsConfig.class);
+        schemas.put("RdsAuditLogsSettingsConfig", RdsAuditLogsSettingsConfig.class);
+        schemas.put("RedshiftAuditLogsSettingsConfig", RedshiftAuditLogsSettingsConfig.class);
+        schemas.put("ResourceEvaluationsSettingsConfig", ResourceEvaluationsSettingsConfig.class);
+        schemas.put("RootlyAuditLogsSettingsConfig", RootlyAuditLogsSettingsConfig.class);
+        schemas.put("RunzeroAssetsSettings", RunzeroAssetsSettings.class);
+        schemas.put("RunzeroFindingsSettings", RunzeroFindingsSettings.class);
+        schemas.put("RunzeroUsersSettings", RunzeroUsersSettings.class);
+        schemas.put("RunzeroVulnerabilitiesSettings", RunzeroVulnerabilitiesSettings.class);
+        schemas.put("SailpointEventsSettingsConfig", SailpointEventsSettingsConfig.class);
+        schemas.put("SalesforceSearchEventsSettingsConfig", SalesforceSearchEventsSettingsConfig.class);
+        schemas.put("SalesforceUsersSettingsConfig", SalesforceUsersSettingsConfig.class);
+        schemas.put("SecretsmanagerSettingsConfig", SecretsmanagerSettingsConfig.class);
+        schemas.put("SecurityGroupsSettingsConfig", SecurityGroupsSettingsConfig.class);
+        schemas.put("SemgrepCodeFindingsSettingsConfig", SemgrepCodeFindingsSettingsConfig.class);
+        schemas.put("SemgrepDeploymentsSettingsConfig", SemgrepDeploymentsSettingsConfig.class);
+        schemas.put("SemgrepProjectDetailsSettingsConfig", SemgrepProjectDetailsSettingsConfig.class);
+        schemas.put("SemgrepProjectsSettingsConfig", SemgrepProjectsSettingsConfig.class);
+        schemas.put("SemgrepSupplyChainFindingsSettingsConfig", SemgrepSupplyChainFindingsSettingsConfig.class);
+        schemas.put("SentryOrgAuditLogsSettingsConfig", SentryOrgAuditLogsSettingsConfig.class);
+        schemas.put("ServalAuditLogsSettingsConfig", ServalAuditLogsSettingsConfig.class);
+        schemas.put("ServicenowSettingsConfig", ServicenowSettingsConfig.class);
+        schemas.put("SlackEnterpriseAuditLogsSettingsConfig", SlackEnterpriseAuditLogsSettingsConfig.class);
+        schemas.put("SlackUsersSettingsConfig", SlackUsersSettingsConfig.class);
+        schemas.put("SlackgroupsSettingsConfig", SlackgroupsSettingsConfig.class);
+        schemas.put("SnowflakeSettingsConfig", SnowflakeSettingsConfig.class);
+        schemas.put("SnowflakeAuthenticationLogsSettingsConfig", SnowflakeAuthenticationLogsSettingsConfig.class);
+        schemas.put("SnowflakeInputSettingsConfig", SnowflakeInputSettingsConfig.class);
+        schemas.put("SnykIssuesSettingsConfig", SnykIssuesSettingsConfig.class);
+        schemas.put("SnykOrganizationsSettingsConfig", SnykOrganizationsSettingsConfig.class);
+        schemas.put("SnykProjectsSettingsConfig", SnykProjectsSettingsConfig.class);
+        schemas.put("SnykTargetsSettingsConfig", SnykTargetsSettingsConfig.class);
+        schemas.put("SplunkEnterpriseNotableEventsSettingsConfig", SplunkEnterpriseNotableEventsSettingsConfig.class);
+        schemas.put("SplunkEnterpriseSearchResultsSettingsConfig", SplunkEnterpriseSearchResultsSettingsConfig.class);
+        schemas.put("SplunkObservabilityIncidentsSettingsConfig", SplunkObservabilityIncidentsSettingsConfig.class);
+        schemas.put("SplunkSoarSettingsConfig", SplunkSoarSettingsConfig.class);
+        schemas.put("SprinklrUserWebhooksSettingsConfig", SprinklrUserWebhooksSettingsConfig.class);
+        schemas.put("SqsSettingsConfig", SqsSettingsConfig.class);
         schemas.put("SyntheticDataSettingsConfig", SyntheticDataSettingsConfig.class);
         schemas.put("SyntheticDataCustomSettingsConfig", SyntheticDataCustomSettingsConfig.class);
+        schemas.put("SyslogSettings", SyslogSettings.class);
+        schemas.put("TailscaleAuditLogsSettingsConfig", TailscaleAuditLogsSettingsConfig.class);
+        schemas.put("TailscaleNetworkFlowLogsSettingsConfig", TailscaleNetworkFlowLogsSettingsConfig.class);
+        schemas.put("TailscaleUsersSettingsConfig", TailscaleUsersSettingsConfig.class);
+        schemas.put("TaniumSettingsConfig", TaniumSettingsConfig.class);
+        schemas.put("TaniumGraphqlInputSettingsConfig", TaniumGraphqlInputSettingsConfig.class);
+        schemas.put("TeamAccessLogsSettingsConfig", TeamAccessLogsSettingsConfig.class);
+        schemas.put("TeamIntegrationLogsSettingsConfig", TeamIntegrationLogsSettingsConfig.class);
+        schemas.put("TelephonyLogsSettingsConfig", TelephonyLogsSettingsConfig.class);
+        schemas.put("TeleportSettingsConfig", TeleportSettingsConfig.class);
+        schemas.put("TenableAssetsSettingsConfig", TenableAssetsSettingsConfig.class);
+        schemas.put("TenableAssetsCronSettingsConfig", TenableAssetsCronSettingsConfig.class);
+        schemas.put("TenableVulnerabilitiesSettingsConfig", TenableVulnerabilitiesSettingsConfig.class);
+        schemas.put("TenableVulnerabilitiesCronSettingsConfig", TenableVulnerabilitiesCronSettingsConfig.class);
+        schemas.put("TinesAuditLogsSettingsConfig", TinesAuditLogsSettingsConfig.class);
         schemas.put("TinesEventsLogsSettingsConfig", TinesEventsLogsSettingsConfig.class);
+        schemas.put("TwilioEventsSettingsConfig", TwilioEventsSettingsConfig.class);
+        schemas.put("TwilioSendgridEmailActivitySettingsConfig", TwilioSendgridEmailActivitySettingsConfig.class);
+        schemas.put("UniversalSettingsConfig", UniversalSettingsConfig.class);
+        schemas.put("UpwindSecurityConfigurationFindingsSettingsConfig", UpwindSecurityConfigurationFindingsSettingsConfig.class);
+        schemas.put("UpwindSecurityInventoryAssetsSettingsConfig", UpwindSecurityInventoryAssetsSettingsConfig.class);
+        schemas.put("UpwindSecurityThreatDetectionsSettingsConfig", UpwindSecurityThreatDetectionsSettingsConfig.class);
+        schemas.put("UpwindSecurityVulnerabilityFindingsSettingsConfig", UpwindSecurityVulnerabilityFindingsSettingsConfig.class);
+        schemas.put("UsersSettingsConfig", UsersSettingsConfig.class);
+        schemas.put("VeracodeApplicationsSettingsConfig", VeracodeApplicationsSettingsConfig.class);
+        schemas.put("VercelUserEventsSettingsConfig", VercelUserEventsSettingsConfig.class);
+        schemas.put("VoltioAuditLogsSettingsConfig", VoltioAuditLogsSettingsConfig.class);
+        schemas.put("VulnerabilitiesSettingsConfig", VulnerabilitiesSettingsConfig.class);
+        schemas.put("VulnerabilitiesCronSettingsConfig", VulnerabilitiesCronSettingsConfig.class);
+        schemas.put("VulnerabilityFindingsSettingsConfig", VulnerabilityFindingsSettingsConfig.class);
+        schemas.put("WellsfargoSettingsConfig", WellsfargoSettingsConfig.class);
+        schemas.put("WizAuditLogsSettingsConfig", WizAuditLogsSettingsConfig.class);
+        schemas.put("WorkatoSettingsConfig", WorkatoSettingsConfig.class);
+        schemas.put("WorkivaActivityLogsSettingsConfig", WorkivaActivityLogsSettingsConfig.class);
+        schemas.put("ZendeskAuditLogsSettingsConfig", ZendeskAuditLogsSettingsConfig.class);
+        schemas.put("ZoomSettingsConfig", ZoomSettingsConfig.class);
     }
 
     @Override
@@ -387,13 +6013,193 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig
+     * AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, Map&lt;String, Object&gt;, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, Object, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
+        if (instance instanceof AbnormalSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AikidoActivityLogSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AikidoIssuesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AikidoOauthActivityLogSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AikidoOauthIssuesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AivenServiceLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof AksAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AlienvaultOtxCommonSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AlienvaultOtxIndicatorsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnaplanAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicChatMessagesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicClaudeCodeSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicClaudeCoworkSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicComplianceActivitiesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicGroupsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicOrganizationsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicProjectsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicRolesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AnthropicUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AppleBusinessAuditEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ArizeAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ArmorcodeAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AtlassianCronSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AtlassianSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof Auth0ConfigSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AuthLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwsConfigInventorySettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwsGuarddutySettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwsIamAliasesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwsOrganizationsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwsS3SettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwsSqsS3BedrockInvocationLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwsSqsS3CloudtrailSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwsSqsS3GuarddutySettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AwssecurityhubSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof Awssqss3SettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AzureActivityLogsSettingsConfig) {
             super.setActualInstance(instance);
             return;
         }
@@ -403,7 +6209,97 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             return;
         }
 
+        if (instance instanceof AzureBlobStorageQueueSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AzureEventHubsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AzureVirtualMachineSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof AzureVnetFlowLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BackblazeB2SettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BedrockInvocationLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BigqueryCronSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BigqueryInputSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BitwardenEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BitwardenUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BoxEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BoxUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BraintrustAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BrinqaAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BugsnagOrgEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BuildkiteAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof BuildkiteGraphqlInputSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CaptivateIqAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CatoNetworksEventsSettingsConfig) {
             super.setActualInstance(instance);
             return;
         }
@@ -413,7 +6309,362 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             return;
         }
 
+        if (instance instanceof CloudAssetInventorySettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudConfigurationFindingsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudResourceInventorySettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareAccessLoginEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareDdosAttackAnalyticsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareDnsRecordsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareFirewallEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareHttpRequestsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflarePageShieldConnectionsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareRulesetsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareSecurityInsightsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareUrlScannerSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareZeroTrustAccessRequestsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudflareZonesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudsmithAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudtrailSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudwatchSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CloudwatchLogsStreamSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ClumioAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ClumioConsolidatedAlertsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CodaAuditEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CognitoUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ConfluentAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ConfluentMessagesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ContactCenterOperationLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CortexXsoarManagementLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeEdrActorsInfoSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeEdrDeviceDetailsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeEdrLoginSessionsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeEdrRolesInfoSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeEdrUsersInfoSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CrowdstrikeFdrSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CursorAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof CustomerEventDataSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DatadogLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DefenderForEndpointAlertsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DefenderXdrSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DefenderforcloudSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DevicesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DialpadChangeLogSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DtmAlertsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof DuoSecurityActivityLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EksAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EndorLabsAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EntraIdSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof EventSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ExperianAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FinxactSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FinxactErrlogSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FinxactLoginEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FinxactMsgrqMsgrsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FinxactRulelogSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FleetdmActivityLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FloqastAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof FullScansSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof Object) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GenesysCloudSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GithubActionsWorkflowLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof GithubActionsWorkflowLogsWebhookSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GithubAdvisoryDbSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GithubAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GithubCopilotLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GithubDependabotAlertsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GitlabIssuesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GkeAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GleanSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GoogleCloudStorageSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GoogleCloudStoragePubsubSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof GooglePubsubSettingsConfig) {
             super.setActualInstance(instance);
             return;
         }
@@ -423,7 +6674,172 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             return;
         }
 
+        if (instance instanceof GreenhouseAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IamAccessAnalyzerSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IdiraSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IdiraDetailedRawEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IndividualAlertsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof InspectorSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IocSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IslandCompromisedCredentialsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IslandDevicesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IslandSiemEventSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IslandUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof IssuesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof JamfComputersInventorySettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof JamfMobileDevicesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof JamfUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof JiraSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof JobrunrSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof JumpcloudEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof KafkaMessagesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof KmsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof KoiAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof KolideAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof LansweeperVulnerabilitiesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof LogAnalyticsQuerySettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof LogEventsStreamConfigSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof LookerAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MerakiConfigLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MethodFinancialAccountsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MethodFinancialEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MethodFinancialWebhooksSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof Microsoft365GenericSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MicrosoftAzureQueueStorageSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MlflowExperimentsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MlflowGenaiTracesSettings) {
             super.setActualInstance(instance);
             return;
         }
@@ -438,6 +6854,371 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             return;
         }
 
+        if (instance instanceof MongodbSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof MulesoftAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof NeatPulseAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof NetsuiteSuitebillingAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof NightfallConfigSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof NistCveSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ObjectStorageInputSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OktaAppsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OktaGroupsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OktaSystemlogSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OktaUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OneloginEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OpalEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OpenaiAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OpenaiChatCompletionsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OpenaiComplianceLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OpenctiIndicatorsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OperationLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OracleLoginEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OracleOciAuditEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OracleOciLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OrgAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof OwnbackupAccountEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PagerdutyAuditRecordsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PaloAltoCloudsecuritySettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PaloAltoDataSecurityAlertsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PasswordSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PersonaSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PlaidWebhooksSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PolymerSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PostmanAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ProofpointSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ProwlerComplianceOverviewSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ProwlerFindingsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof PubsubSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof Rapid7SettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof RdsAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof RedshiftAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ResourceEvaluationsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof RootlyAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof RunzeroAssetsSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof RunzeroFindingsSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof RunzeroUsersSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof RunzeroVulnerabilitiesSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SailpointEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SalesforceSearchEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SalesforceUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SecretsmanagerSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SecurityGroupsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SemgrepCodeFindingsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SemgrepDeploymentsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SemgrepProjectDetailsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SemgrepProjectsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SemgrepSupplyChainFindingsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SentryOrgAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ServalAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ServicenowSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SlackEnterpriseAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SlackUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SlackgroupsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnowflakeSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnowflakeAuthenticationLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnowflakeInputSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnykIssuesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnykOrganizationsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnykProjectsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SnykTargetsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SplunkEnterpriseNotableEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SplunkEnterpriseSearchResultsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SplunkObservabilityIncidentsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SplunkSoarSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SprinklrUserWebhooksSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof SqsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof SyntheticDataSettingsConfig) {
             super.setActualInstance(instance);
             return;
@@ -448,24 +7229,271 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             return;
         }
 
+        if (instance instanceof SyslogSettings) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TailscaleAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TailscaleNetworkFlowLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TailscaleUsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TaniumSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TaniumGraphqlInputSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TeamAccessLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TeamIntegrationLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TelephonyLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TeleportSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TenableAssetsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TenableAssetsCronSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TenableVulnerabilitiesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TenableVulnerabilitiesCronSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TinesAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (instance instanceof TinesEventsLogsSettingsConfig) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig");
+        if (instance instanceof TwilioEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof TwilioSendgridEmailActivitySettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof UniversalSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof UpwindSecurityConfigurationFindingsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof UpwindSecurityInventoryAssetsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof UpwindSecurityThreatDetectionsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof UpwindSecurityVulnerabilityFindingsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof UsersSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VeracodeApplicationsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VercelUserEventsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VoltioAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VulnerabilitiesSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VulnerabilitiesCronSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof VulnerabilityFindingsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof WellsfargoSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof WizAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof WorkatoSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof WorkivaActivityLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ZendeskAuditLogsSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ZoomSettingsConfig) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, Map<String, Object>, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, Object, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig
+     * AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, Map&lt;String, Object&gt;, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, Object, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig
      *
-     * @return The actual instance (AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map&lt;String, Object&gt;, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig)
+     * @return The actual instance (AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, Map&lt;String, Object&gt;, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, Object, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig)
      */
     @SuppressWarnings("unchecked")
     @Override
     public Object getActualInstance() {
         return super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AbnormalSettingsConfig`. If the actual instance is not `AbnormalSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AbnormalSettingsConfig`
+     * @throws ClassCastException if the instance is not `AbnormalSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AbnormalSettingsConfig getAbnormalSettingsConfig() throws ClassCastException {
+        return (AbnormalSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AikidoActivityLogSettingsConfig`. If the actual instance is not `AikidoActivityLogSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AikidoActivityLogSettingsConfig`
+     * @throws ClassCastException if the instance is not `AikidoActivityLogSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AikidoActivityLogSettingsConfig getAikidoActivityLogSettingsConfig() throws ClassCastException {
+        return (AikidoActivityLogSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AikidoIssuesSettingsConfig`. If the actual instance is not `AikidoIssuesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AikidoIssuesSettingsConfig`
+     * @throws ClassCastException if the instance is not `AikidoIssuesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AikidoIssuesSettingsConfig getAikidoIssuesSettingsConfig() throws ClassCastException {
+        return (AikidoIssuesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AikidoOauthActivityLogSettingsConfig`. If the actual instance is not `AikidoOauthActivityLogSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AikidoOauthActivityLogSettingsConfig`
+     * @throws ClassCastException if the instance is not `AikidoOauthActivityLogSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AikidoOauthActivityLogSettingsConfig getAikidoOauthActivityLogSettingsConfig() throws ClassCastException {
+        return (AikidoOauthActivityLogSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AikidoOauthIssuesSettingsConfig`. If the actual instance is not `AikidoOauthIssuesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AikidoOauthIssuesSettingsConfig`
+     * @throws ClassCastException if the instance is not `AikidoOauthIssuesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AikidoOauthIssuesSettingsConfig getAikidoOauthIssuesSettingsConfig() throws ClassCastException {
+        return (AikidoOauthIssuesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AivenServiceLogsSettingsConfig`. If the actual instance is not `AivenServiceLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AivenServiceLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AivenServiceLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AivenServiceLogsSettingsConfig getAivenServiceLogsSettingsConfig() throws ClassCastException {
+        return (AivenServiceLogsSettingsConfig)super.getActualInstance();
     }
 
     /**
@@ -481,6 +7509,366 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     }
 
     /**
+     * Get the actual instance of `AlienvaultOtxCommonSettings`. If the actual instance is not `AlienvaultOtxCommonSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AlienvaultOtxCommonSettings`
+     * @throws ClassCastException if the instance is not `AlienvaultOtxCommonSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public AlienvaultOtxCommonSettings getAlienvaultOtxCommonSettings() throws ClassCastException {
+        return (AlienvaultOtxCommonSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AlienvaultOtxIndicatorsSettingsConfig`. If the actual instance is not `AlienvaultOtxIndicatorsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AlienvaultOtxIndicatorsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AlienvaultOtxIndicatorsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AlienvaultOtxIndicatorsSettingsConfig getAlienvaultOtxIndicatorsSettingsConfig() throws ClassCastException {
+        return (AlienvaultOtxIndicatorsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnaplanAuditLogsSettingsConfig`. If the actual instance is not `AnaplanAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnaplanAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AnaplanAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnaplanAuditLogsSettingsConfig getAnaplanAuditLogsSettingsConfig() throws ClassCastException {
+        return (AnaplanAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicChatMessagesSettingsConfig`. If the actual instance is not `AnthropicChatMessagesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicChatMessagesSettingsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicChatMessagesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicChatMessagesSettingsConfig getAnthropicChatMessagesSettingsConfig() throws ClassCastException {
+        return (AnthropicChatMessagesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicClaudeCodeSettings`. If the actual instance is not `AnthropicClaudeCodeSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicClaudeCodeSettings`
+     * @throws ClassCastException if the instance is not `AnthropicClaudeCodeSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicClaudeCodeSettings getAnthropicClaudeCodeSettings() throws ClassCastException {
+        return (AnthropicClaudeCodeSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicClaudeCoworkSettings`. If the actual instance is not `AnthropicClaudeCoworkSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicClaudeCoworkSettings`
+     * @throws ClassCastException if the instance is not `AnthropicClaudeCoworkSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicClaudeCoworkSettings getAnthropicClaudeCoworkSettings() throws ClassCastException {
+        return (AnthropicClaudeCoworkSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicComplianceActivitiesSettingsConfig`. If the actual instance is not `AnthropicComplianceActivitiesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicComplianceActivitiesSettingsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicComplianceActivitiesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicComplianceActivitiesSettingsConfig getAnthropicComplianceActivitiesSettingsConfig() throws ClassCastException {
+        return (AnthropicComplianceActivitiesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicGroupsSettingsConfig`. If the actual instance is not `AnthropicGroupsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicGroupsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicGroupsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicGroupsSettingsConfig getAnthropicGroupsSettingsConfig() throws ClassCastException {
+        return (AnthropicGroupsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicOrganizationsSettingsConfig`. If the actual instance is not `AnthropicOrganizationsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicOrganizationsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicOrganizationsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicOrganizationsSettingsConfig getAnthropicOrganizationsSettingsConfig() throws ClassCastException {
+        return (AnthropicOrganizationsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicProjectsSettingsConfig`. If the actual instance is not `AnthropicProjectsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicProjectsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicProjectsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicProjectsSettingsConfig getAnthropicProjectsSettingsConfig() throws ClassCastException {
+        return (AnthropicProjectsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicRolesSettingsConfig`. If the actual instance is not `AnthropicRolesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicRolesSettingsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicRolesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicRolesSettingsConfig getAnthropicRolesSettingsConfig() throws ClassCastException {
+        return (AnthropicRolesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AnthropicUsersSettingsConfig`. If the actual instance is not `AnthropicUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AnthropicUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `AnthropicUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AnthropicUsersSettingsConfig getAnthropicUsersSettingsConfig() throws ClassCastException {
+        return (AnthropicUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AppleBusinessAuditEventsSettingsConfig`. If the actual instance is not `AppleBusinessAuditEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AppleBusinessAuditEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AppleBusinessAuditEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AppleBusinessAuditEventsSettingsConfig getAppleBusinessAuditEventsSettingsConfig() throws ClassCastException {
+        return (AppleBusinessAuditEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ArizeAuditLogsSettingsConfig`. If the actual instance is not `ArizeAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ArizeAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ArizeAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ArizeAuditLogsSettingsConfig getArizeAuditLogsSettingsConfig() throws ClassCastException {
+        return (ArizeAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ArmorcodeAuditLogsSettingsConfig`. If the actual instance is not `ArmorcodeAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ArmorcodeAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ArmorcodeAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ArmorcodeAuditLogsSettingsConfig getArmorcodeAuditLogsSettingsConfig() throws ClassCastException {
+        return (ArmorcodeAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AtlassianCronSettingsConfig`. If the actual instance is not `AtlassianCronSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AtlassianCronSettingsConfig`
+     * @throws ClassCastException if the instance is not `AtlassianCronSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AtlassianCronSettingsConfig getAtlassianCronSettingsConfig() throws ClassCastException {
+        return (AtlassianCronSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AtlassianSettingsConfig`. If the actual instance is not `AtlassianSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AtlassianSettingsConfig`
+     * @throws ClassCastException if the instance is not `AtlassianSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AtlassianSettingsConfig getAtlassianSettingsConfig() throws ClassCastException {
+        return (AtlassianSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `Auth0ConfigSettings`. If the actual instance is not `Auth0ConfigSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `Auth0ConfigSettings`
+     * @throws ClassCastException if the instance is not `Auth0ConfigSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public Auth0ConfigSettings getAuth0ConfigSettings() throws ClassCastException {
+        return (Auth0ConfigSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AuthLogsSettingsConfig`. If the actual instance is not `AuthLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AuthLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AuthLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AuthLogsSettingsConfig getAuthLogsSettingsConfig() throws ClassCastException {
+        return (AuthLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwsConfigInventorySettingsConfig`. If the actual instance is not `AwsConfigInventorySettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwsConfigInventorySettingsConfig`
+     * @throws ClassCastException if the instance is not `AwsConfigInventorySettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwsConfigInventorySettingsConfig getAwsConfigInventorySettingsConfig() throws ClassCastException {
+        return (AwsConfigInventorySettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwsGuarddutySettingsConfig`. If the actual instance is not `AwsGuarddutySettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwsGuarddutySettingsConfig`
+     * @throws ClassCastException if the instance is not `AwsGuarddutySettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwsGuarddutySettingsConfig getAwsGuarddutySettingsConfig() throws ClassCastException {
+        return (AwsGuarddutySettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwsIamAliasesSettingsConfig`. If the actual instance is not `AwsIamAliasesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwsIamAliasesSettingsConfig`
+     * @throws ClassCastException if the instance is not `AwsIamAliasesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwsIamAliasesSettingsConfig getAwsIamAliasesSettingsConfig() throws ClassCastException {
+        return (AwsIamAliasesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwsOrganizationsSettingsConfig`. If the actual instance is not `AwsOrganizationsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwsOrganizationsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AwsOrganizationsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwsOrganizationsSettingsConfig getAwsOrganizationsSettingsConfig() throws ClassCastException {
+        return (AwsOrganizationsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwsS3SettingsConfig`. If the actual instance is not `AwsS3SettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwsS3SettingsConfig`
+     * @throws ClassCastException if the instance is not `AwsS3SettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwsS3SettingsConfig getAwsS3SettingsConfig() throws ClassCastException {
+        return (AwsS3SettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwsSqsS3BedrockInvocationLogsSettingsConfig`. If the actual instance is not `AwsSqsS3BedrockInvocationLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwsSqsS3BedrockInvocationLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AwsSqsS3BedrockInvocationLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwsSqsS3BedrockInvocationLogsSettingsConfig getAwsSqsS3BedrockInvocationLogsSettingsConfig() throws ClassCastException {
+        return (AwsSqsS3BedrockInvocationLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwsSqsS3CloudtrailSettingsConfig`. If the actual instance is not `AwsSqsS3CloudtrailSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwsSqsS3CloudtrailSettingsConfig`
+     * @throws ClassCastException if the instance is not `AwsSqsS3CloudtrailSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwsSqsS3CloudtrailSettingsConfig getAwsSqsS3CloudtrailSettingsConfig() throws ClassCastException {
+        return (AwsSqsS3CloudtrailSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwsSqsS3GuarddutySettingsConfig`. If the actual instance is not `AwsSqsS3GuarddutySettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwsSqsS3GuarddutySettingsConfig`
+     * @throws ClassCastException if the instance is not `AwsSqsS3GuarddutySettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwsSqsS3GuarddutySettingsConfig getAwsSqsS3GuarddutySettingsConfig() throws ClassCastException {
+        return (AwsSqsS3GuarddutySettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AwssecurityhubSettingsConfig`. If the actual instance is not `AwssecurityhubSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AwssecurityhubSettingsConfig`
+     * @throws ClassCastException if the instance is not `AwssecurityhubSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AwssecurityhubSettingsConfig getAwssecurityhubSettingsConfig() throws ClassCastException {
+        return (AwssecurityhubSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `Awssqss3SettingsConfig`. If the actual instance is not `Awssqss3SettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `Awssqss3SettingsConfig`
+     * @throws ClassCastException if the instance is not `Awssqss3SettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public Awssqss3SettingsConfig getAwssqss3SettingsConfig() throws ClassCastException {
+        return (Awssqss3SettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AzureActivityLogsSettingsConfig`. If the actual instance is not `AzureActivityLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AzureActivityLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AzureActivityLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AzureActivityLogsSettingsConfig getAzureActivityLogsSettingsConfig() throws ClassCastException {
+        return (AzureActivityLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `AzureBlobStorageSettingsConfig`. If the actual instance is not `AzureBlobStorageSettingsConfig`,
      * the ClassCastException will be thrown.
      *
@@ -490,6 +7878,42 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     @SuppressWarnings("unchecked")
     public AzureBlobStorageSettingsConfig getAzureBlobStorageSettingsConfig() throws ClassCastException {
         return (AzureBlobStorageSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AzureBlobStorageQueueSettingsConfig`. If the actual instance is not `AzureBlobStorageQueueSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AzureBlobStorageQueueSettingsConfig`
+     * @throws ClassCastException if the instance is not `AzureBlobStorageQueueSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AzureBlobStorageQueueSettingsConfig getAzureBlobStorageQueueSettingsConfig() throws ClassCastException {
+        return (AzureBlobStorageQueueSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AzureEventHubsSettingsConfig`. If the actual instance is not `AzureEventHubsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AzureEventHubsSettingsConfig`
+     * @throws ClassCastException if the instance is not `AzureEventHubsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AzureEventHubsSettingsConfig getAzureEventHubsSettingsConfig() throws ClassCastException {
+        return (AzureEventHubsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AzureVirtualMachineSettingsConfig`. If the actual instance is not `AzureVirtualMachineSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AzureVirtualMachineSettingsConfig`
+     * @throws ClassCastException if the instance is not `AzureVirtualMachineSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public AzureVirtualMachineSettingsConfig getAzureVirtualMachineSettingsConfig() throws ClassCastException {
+        return (AzureVirtualMachineSettingsConfig)super.getActualInstance();
     }
 
     /**
@@ -505,6 +7929,186 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     }
 
     /**
+     * Get the actual instance of `BackblazeB2SettingsConfig`. If the actual instance is not `BackblazeB2SettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BackblazeB2SettingsConfig`
+     * @throws ClassCastException if the instance is not `BackblazeB2SettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BackblazeB2SettingsConfig getBackblazeB2SettingsConfig() throws ClassCastException {
+        return (BackblazeB2SettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BedrockInvocationLogsSettingsConfig`. If the actual instance is not `BedrockInvocationLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BedrockInvocationLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `BedrockInvocationLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BedrockInvocationLogsSettingsConfig getBedrockInvocationLogsSettingsConfig() throws ClassCastException {
+        return (BedrockInvocationLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BigqueryCronSettingsConfig`. If the actual instance is not `BigqueryCronSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BigqueryCronSettingsConfig`
+     * @throws ClassCastException if the instance is not `BigqueryCronSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BigqueryCronSettingsConfig getBigqueryCronSettingsConfig() throws ClassCastException {
+        return (BigqueryCronSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BigqueryInputSettingsConfig`. If the actual instance is not `BigqueryInputSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BigqueryInputSettingsConfig`
+     * @throws ClassCastException if the instance is not `BigqueryInputSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BigqueryInputSettingsConfig getBigqueryInputSettingsConfig() throws ClassCastException {
+        return (BigqueryInputSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BitwardenEventsSettingsConfig`. If the actual instance is not `BitwardenEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BitwardenEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `BitwardenEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BitwardenEventsSettingsConfig getBitwardenEventsSettingsConfig() throws ClassCastException {
+        return (BitwardenEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BitwardenUsersSettingsConfig`. If the actual instance is not `BitwardenUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BitwardenUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `BitwardenUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BitwardenUsersSettingsConfig getBitwardenUsersSettingsConfig() throws ClassCastException {
+        return (BitwardenUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BoxEventsSettingsConfig`. If the actual instance is not `BoxEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BoxEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `BoxEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BoxEventsSettingsConfig getBoxEventsSettingsConfig() throws ClassCastException {
+        return (BoxEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BoxUsersSettingsConfig`. If the actual instance is not `BoxUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BoxUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `BoxUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BoxUsersSettingsConfig getBoxUsersSettingsConfig() throws ClassCastException {
+        return (BoxUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BraintrustAuditLogsSettingsConfig`. If the actual instance is not `BraintrustAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BraintrustAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `BraintrustAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BraintrustAuditLogsSettingsConfig getBraintrustAuditLogsSettingsConfig() throws ClassCastException {
+        return (BraintrustAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BrinqaAuditLogsSettingsConfig`. If the actual instance is not `BrinqaAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BrinqaAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `BrinqaAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BrinqaAuditLogsSettingsConfig getBrinqaAuditLogsSettingsConfig() throws ClassCastException {
+        return (BrinqaAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BugsnagOrgEventsSettingsConfig`. If the actual instance is not `BugsnagOrgEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BugsnagOrgEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `BugsnagOrgEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BugsnagOrgEventsSettingsConfig getBugsnagOrgEventsSettingsConfig() throws ClassCastException {
+        return (BugsnagOrgEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BuildkiteAuditLogsSettingsConfig`. If the actual instance is not `BuildkiteAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BuildkiteAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `BuildkiteAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BuildkiteAuditLogsSettingsConfig getBuildkiteAuditLogsSettingsConfig() throws ClassCastException {
+        return (BuildkiteAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `BuildkiteGraphqlInputSettingsConfig`. If the actual instance is not `BuildkiteGraphqlInputSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `BuildkiteGraphqlInputSettingsConfig`
+     * @throws ClassCastException if the instance is not `BuildkiteGraphqlInputSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public BuildkiteGraphqlInputSettingsConfig getBuildkiteGraphqlInputSettingsConfig() throws ClassCastException {
+        return (BuildkiteGraphqlInputSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CaptivateIqAuditLogsSettingsConfig`. If the actual instance is not `CaptivateIqAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CaptivateIqAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CaptivateIqAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CaptivateIqAuditLogsSettingsConfig getCaptivateIqAuditLogsSettingsConfig() throws ClassCastException {
+        return (CaptivateIqAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CatoNetworksEventsSettingsConfig`. If the actual instance is not `CatoNetworksEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CatoNetworksEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CatoNetworksEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CatoNetworksEventsSettingsConfig getCatoNetworksEventsSettingsConfig() throws ClassCastException {
+        return (CatoNetworksEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `CisaUserSettingsConfig`. If the actual instance is not `CisaUserSettingsConfig`,
      * the ClassCastException will be thrown.
      *
@@ -514,6 +8118,738 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     @SuppressWarnings("unchecked")
     public CisaUserSettingsConfig getCisaUserSettingsConfig() throws ClassCastException {
         return (CisaUserSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudAssetInventorySettingsConfig`. If the actual instance is not `CloudAssetInventorySettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudAssetInventorySettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudAssetInventorySettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudAssetInventorySettingsConfig getCloudAssetInventorySettingsConfig() throws ClassCastException {
+        return (CloudAssetInventorySettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudConfigurationFindingsSettingsConfig`. If the actual instance is not `CloudConfigurationFindingsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudConfigurationFindingsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudConfigurationFindingsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudConfigurationFindingsSettingsConfig getCloudConfigurationFindingsSettingsConfig() throws ClassCastException {
+        return (CloudConfigurationFindingsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudLogsSettingsConfig`. If the actual instance is not `CloudLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudLogsSettingsConfig getCloudLogsSettingsConfig() throws ClassCastException {
+        return (CloudLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudResourceInventorySettingsConfig`. If the actual instance is not `CloudResourceInventorySettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudResourceInventorySettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudResourceInventorySettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudResourceInventorySettingsConfig getCloudResourceInventorySettingsConfig() throws ClassCastException {
+        return (CloudResourceInventorySettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareAccessLoginEventsSettingsConfig`. If the actual instance is not `CloudflareAccessLoginEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareAccessLoginEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareAccessLoginEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareAccessLoginEventsSettingsConfig getCloudflareAccessLoginEventsSettingsConfig() throws ClassCastException {
+        return (CloudflareAccessLoginEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareAuditLogsSettingsConfig`. If the actual instance is not `CloudflareAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareAuditLogsSettingsConfig getCloudflareAuditLogsSettingsConfig() throws ClassCastException {
+        return (CloudflareAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareDdosAttackAnalyticsSettingsConfig`. If the actual instance is not `CloudflareDdosAttackAnalyticsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareDdosAttackAnalyticsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareDdosAttackAnalyticsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareDdosAttackAnalyticsSettingsConfig getCloudflareDdosAttackAnalyticsSettingsConfig() throws ClassCastException {
+        return (CloudflareDdosAttackAnalyticsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareDnsRecordsSettingsConfig`. If the actual instance is not `CloudflareDnsRecordsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareDnsRecordsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareDnsRecordsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareDnsRecordsSettingsConfig getCloudflareDnsRecordsSettingsConfig() throws ClassCastException {
+        return (CloudflareDnsRecordsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareFirewallEventsSettingsConfig`. If the actual instance is not `CloudflareFirewallEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareFirewallEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareFirewallEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareFirewallEventsSettingsConfig getCloudflareFirewallEventsSettingsConfig() throws ClassCastException {
+        return (CloudflareFirewallEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareHttpRequestsSettingsConfig`. If the actual instance is not `CloudflareHttpRequestsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareHttpRequestsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareHttpRequestsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareHttpRequestsSettingsConfig getCloudflareHttpRequestsSettingsConfig() throws ClassCastException {
+        return (CloudflareHttpRequestsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflarePageShieldConnectionsSettingsConfig`. If the actual instance is not `CloudflarePageShieldConnectionsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflarePageShieldConnectionsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflarePageShieldConnectionsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflarePageShieldConnectionsSettingsConfig getCloudflarePageShieldConnectionsSettingsConfig() throws ClassCastException {
+        return (CloudflarePageShieldConnectionsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareRulesetsSettingsConfig`. If the actual instance is not `CloudflareRulesetsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareRulesetsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareRulesetsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareRulesetsSettingsConfig getCloudflareRulesetsSettingsConfig() throws ClassCastException {
+        return (CloudflareRulesetsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareSecurityInsightsSettingsConfig`. If the actual instance is not `CloudflareSecurityInsightsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareSecurityInsightsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareSecurityInsightsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareSecurityInsightsSettingsConfig getCloudflareSecurityInsightsSettingsConfig() throws ClassCastException {
+        return (CloudflareSecurityInsightsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareUrlScannerSettingsConfig`. If the actual instance is not `CloudflareUrlScannerSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareUrlScannerSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareUrlScannerSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareUrlScannerSettingsConfig getCloudflareUrlScannerSettingsConfig() throws ClassCastException {
+        return (CloudflareUrlScannerSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareUsersSettingsConfig`. If the actual instance is not `CloudflareUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareUsersSettingsConfig getCloudflareUsersSettingsConfig() throws ClassCastException {
+        return (CloudflareUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareZeroTrustAccessRequestsSettingsConfig`. If the actual instance is not `CloudflareZeroTrustAccessRequestsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareZeroTrustAccessRequestsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareZeroTrustAccessRequestsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareZeroTrustAccessRequestsSettingsConfig getCloudflareZeroTrustAccessRequestsSettingsConfig() throws ClassCastException {
+        return (CloudflareZeroTrustAccessRequestsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudflareZonesSettingsConfig`. If the actual instance is not `CloudflareZonesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudflareZonesSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudflareZonesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudflareZonesSettingsConfig getCloudflareZonesSettingsConfig() throws ClassCastException {
+        return (CloudflareZonesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudsmithAuditLogsSettingsConfig`. If the actual instance is not `CloudsmithAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudsmithAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudsmithAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudsmithAuditLogsSettingsConfig getCloudsmithAuditLogsSettingsConfig() throws ClassCastException {
+        return (CloudsmithAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudtrailSettingsConfig`. If the actual instance is not `CloudtrailSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudtrailSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudtrailSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudtrailSettingsConfig getCloudtrailSettingsConfig() throws ClassCastException {
+        return (CloudtrailSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudwatchSettingsConfig`. If the actual instance is not `CloudwatchSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudwatchSettingsConfig`
+     * @throws ClassCastException if the instance is not `CloudwatchSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudwatchSettingsConfig getCloudwatchSettingsConfig() throws ClassCastException {
+        return (CloudwatchSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CloudwatchLogsStreamSettings`. If the actual instance is not `CloudwatchLogsStreamSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CloudwatchLogsStreamSettings`
+     * @throws ClassCastException if the instance is not `CloudwatchLogsStreamSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public CloudwatchLogsStreamSettings getCloudwatchLogsStreamSettings() throws ClassCastException {
+        return (CloudwatchLogsStreamSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ClumioAuditLogsSettingsConfig`. If the actual instance is not `ClumioAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ClumioAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ClumioAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ClumioAuditLogsSettingsConfig getClumioAuditLogsSettingsConfig() throws ClassCastException {
+        return (ClumioAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ClumioConsolidatedAlertsSettingsConfig`. If the actual instance is not `ClumioConsolidatedAlertsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ClumioConsolidatedAlertsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ClumioConsolidatedAlertsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ClumioConsolidatedAlertsSettingsConfig getClumioConsolidatedAlertsSettingsConfig() throws ClassCastException {
+        return (ClumioConsolidatedAlertsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CodaAuditEventsSettingsConfig`. If the actual instance is not `CodaAuditEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CodaAuditEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CodaAuditEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CodaAuditEventsSettingsConfig getCodaAuditEventsSettingsConfig() throws ClassCastException {
+        return (CodaAuditEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CognitoUsersSettingsConfig`. If the actual instance is not `CognitoUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CognitoUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `CognitoUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CognitoUsersSettingsConfig getCognitoUsersSettingsConfig() throws ClassCastException {
+        return (CognitoUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ConfluentAuditLogsSettingsConfig`. If the actual instance is not `ConfluentAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ConfluentAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ConfluentAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ConfluentAuditLogsSettingsConfig getConfluentAuditLogsSettingsConfig() throws ClassCastException {
+        return (ConfluentAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ConfluentMessagesSettingsConfig`. If the actual instance is not `ConfluentMessagesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ConfluentMessagesSettingsConfig`
+     * @throws ClassCastException if the instance is not `ConfluentMessagesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ConfluentMessagesSettingsConfig getConfluentMessagesSettingsConfig() throws ClassCastException {
+        return (ConfluentMessagesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ContactCenterOperationLogsSettingsConfig`. If the actual instance is not `ContactCenterOperationLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ContactCenterOperationLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ContactCenterOperationLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ContactCenterOperationLogsSettingsConfig getContactCenterOperationLogsSettingsConfig() throws ClassCastException {
+        return (ContactCenterOperationLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CortexXsoarManagementLogsSettingsConfig`. If the actual instance is not `CortexXsoarManagementLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CortexXsoarManagementLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CortexXsoarManagementLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CortexXsoarManagementLogsSettingsConfig getCortexXsoarManagementLogsSettingsConfig() throws ClassCastException {
+        return (CortexXsoarManagementLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeEdrActorsInfoSettingsConfig`. If the actual instance is not `CrowdstrikeEdrActorsInfoSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeEdrActorsInfoSettingsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeEdrActorsInfoSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeEdrActorsInfoSettingsConfig getCrowdstrikeEdrActorsInfoSettingsConfig() throws ClassCastException {
+        return (CrowdstrikeEdrActorsInfoSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeEdrDeviceDetailsSettingsConfig`. If the actual instance is not `CrowdstrikeEdrDeviceDetailsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeEdrDeviceDetailsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeEdrDeviceDetailsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeEdrDeviceDetailsSettingsConfig getCrowdstrikeEdrDeviceDetailsSettingsConfig() throws ClassCastException {
+        return (CrowdstrikeEdrDeviceDetailsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeEdrLoginSessionsSettingsConfig`. If the actual instance is not `CrowdstrikeEdrLoginSessionsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeEdrLoginSessionsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeEdrLoginSessionsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeEdrLoginSessionsSettingsConfig getCrowdstrikeEdrLoginSessionsSettingsConfig() throws ClassCastException {
+        return (CrowdstrikeEdrLoginSessionsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeEdrRolesInfoSettingsConfig`. If the actual instance is not `CrowdstrikeEdrRolesInfoSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeEdrRolesInfoSettingsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeEdrRolesInfoSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeEdrRolesInfoSettingsConfig getCrowdstrikeEdrRolesInfoSettingsConfig() throws ClassCastException {
+        return (CrowdstrikeEdrRolesInfoSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeEdrUsersInfoSettingsConfig`. If the actual instance is not `CrowdstrikeEdrUsersInfoSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeEdrUsersInfoSettingsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeEdrUsersInfoSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeEdrUsersInfoSettingsConfig getCrowdstrikeEdrUsersInfoSettingsConfig() throws ClassCastException {
+        return (CrowdstrikeEdrUsersInfoSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CrowdstrikeFdrSettingsConfig`. If the actual instance is not `CrowdstrikeFdrSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CrowdstrikeFdrSettingsConfig`
+     * @throws ClassCastException if the instance is not `CrowdstrikeFdrSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CrowdstrikeFdrSettingsConfig getCrowdstrikeFdrSettingsConfig() throws ClassCastException {
+        return (CrowdstrikeFdrSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CursorAuditLogsSettingsConfig`. If the actual instance is not `CursorAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CursorAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `CursorAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CursorAuditLogsSettingsConfig getCursorAuditLogsSettingsConfig() throws ClassCastException {
+        return (CursorAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CustomerEventDataSettingsConfig`. If the actual instance is not `CustomerEventDataSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CustomerEventDataSettingsConfig`
+     * @throws ClassCastException if the instance is not `CustomerEventDataSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public CustomerEventDataSettingsConfig getCustomerEventDataSettingsConfig() throws ClassCastException {
+        return (CustomerEventDataSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DatadogLogsSettingsConfig`. If the actual instance is not `DatadogLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DatadogLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `DatadogLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DatadogLogsSettingsConfig getDatadogLogsSettingsConfig() throws ClassCastException {
+        return (DatadogLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DefenderForEndpointAlertsSettingsConfig`. If the actual instance is not `DefenderForEndpointAlertsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DefenderForEndpointAlertsSettingsConfig`
+     * @throws ClassCastException if the instance is not `DefenderForEndpointAlertsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DefenderForEndpointAlertsSettingsConfig getDefenderForEndpointAlertsSettingsConfig() throws ClassCastException {
+        return (DefenderForEndpointAlertsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DefenderXdrSettingsConfig`. If the actual instance is not `DefenderXdrSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DefenderXdrSettingsConfig`
+     * @throws ClassCastException if the instance is not `DefenderXdrSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DefenderXdrSettingsConfig getDefenderXdrSettingsConfig() throws ClassCastException {
+        return (DefenderXdrSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DefenderforcloudSettingsConfig`. If the actual instance is not `DefenderforcloudSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DefenderforcloudSettingsConfig`
+     * @throws ClassCastException if the instance is not `DefenderforcloudSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DefenderforcloudSettingsConfig getDefenderforcloudSettingsConfig() throws ClassCastException {
+        return (DefenderforcloudSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DevicesSettingsConfig`. If the actual instance is not `DevicesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DevicesSettingsConfig`
+     * @throws ClassCastException if the instance is not `DevicesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DevicesSettingsConfig getDevicesSettingsConfig() throws ClassCastException {
+        return (DevicesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DialpadChangeLogSettingsConfig`. If the actual instance is not `DialpadChangeLogSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DialpadChangeLogSettingsConfig`
+     * @throws ClassCastException if the instance is not `DialpadChangeLogSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DialpadChangeLogSettingsConfig getDialpadChangeLogSettingsConfig() throws ClassCastException {
+        return (DialpadChangeLogSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DtmAlertsSettingsConfig`. If the actual instance is not `DtmAlertsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DtmAlertsSettingsConfig`
+     * @throws ClassCastException if the instance is not `DtmAlertsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DtmAlertsSettingsConfig getDtmAlertsSettingsConfig() throws ClassCastException {
+        return (DtmAlertsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DuoSecurityActivityLogsSettingsConfig`. If the actual instance is not `DuoSecurityActivityLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DuoSecurityActivityLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `DuoSecurityActivityLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public DuoSecurityActivityLogsSettingsConfig getDuoSecurityActivityLogsSettingsConfig() throws ClassCastException {
+        return (DuoSecurityActivityLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EksAuditLogsSettingsConfig`. If the actual instance is not `EksAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EksAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `EksAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public EksAuditLogsSettingsConfig getEksAuditLogsSettingsConfig() throws ClassCastException {
+        return (EksAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EndorLabsAuditLogsSettingsConfig`. If the actual instance is not `EndorLabsAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EndorLabsAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `EndorLabsAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public EndorLabsAuditLogsSettingsConfig getEndorLabsAuditLogsSettingsConfig() throws ClassCastException {
+        return (EndorLabsAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EntraIdSettingsConfig`. If the actual instance is not `EntraIdSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EntraIdSettingsConfig`
+     * @throws ClassCastException if the instance is not `EntraIdSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public EntraIdSettingsConfig getEntraIdSettingsConfig() throws ClassCastException {
+        return (EntraIdSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `EventSettingsConfig`. If the actual instance is not `EventSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `EventSettingsConfig`
+     * @throws ClassCastException if the instance is not `EventSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public EventSettingsConfig getEventSettingsConfig() throws ClassCastException {
+        return (EventSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ExperianAuditLogsSettingsConfig`. If the actual instance is not `ExperianAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ExperianAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ExperianAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ExperianAuditLogsSettingsConfig getExperianAuditLogsSettingsConfig() throws ClassCastException {
+        return (ExperianAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FinxactSettingsConfig`. If the actual instance is not `FinxactSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FinxactSettingsConfig`
+     * @throws ClassCastException if the instance is not `FinxactSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FinxactSettingsConfig getFinxactSettingsConfig() throws ClassCastException {
+        return (FinxactSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FinxactErrlogSettingsConfig`. If the actual instance is not `FinxactErrlogSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FinxactErrlogSettingsConfig`
+     * @throws ClassCastException if the instance is not `FinxactErrlogSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FinxactErrlogSettingsConfig getFinxactErrlogSettingsConfig() throws ClassCastException {
+        return (FinxactErrlogSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FinxactLoginEventsSettingsConfig`. If the actual instance is not `FinxactLoginEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FinxactLoginEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `FinxactLoginEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FinxactLoginEventsSettingsConfig getFinxactLoginEventsSettingsConfig() throws ClassCastException {
+        return (FinxactLoginEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FinxactMsgrqMsgrsSettingsConfig`. If the actual instance is not `FinxactMsgrqMsgrsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FinxactMsgrqMsgrsSettingsConfig`
+     * @throws ClassCastException if the instance is not `FinxactMsgrqMsgrsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FinxactMsgrqMsgrsSettingsConfig getFinxactMsgrqMsgrsSettingsConfig() throws ClassCastException {
+        return (FinxactMsgrqMsgrsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FinxactRulelogSettingsConfig`. If the actual instance is not `FinxactRulelogSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FinxactRulelogSettingsConfig`
+     * @throws ClassCastException if the instance is not `FinxactRulelogSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FinxactRulelogSettingsConfig getFinxactRulelogSettingsConfig() throws ClassCastException {
+        return (FinxactRulelogSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FleetdmActivityLogsSettingsConfig`. If the actual instance is not `FleetdmActivityLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FleetdmActivityLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `FleetdmActivityLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FleetdmActivityLogsSettingsConfig getFleetdmActivityLogsSettingsConfig() throws ClassCastException {
+        return (FleetdmActivityLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FloqastAuditLogsSettingsConfig`. If the actual instance is not `FloqastAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FloqastAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `FloqastAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FloqastAuditLogsSettingsConfig getFloqastAuditLogsSettingsConfig() throws ClassCastException {
+        return (FloqastAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FullScansSettingsConfig`. If the actual instance is not `FullScansSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FullScansSettingsConfig`
+     * @throws ClassCastException if the instance is not `FullScansSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public FullScansSettingsConfig getFullScansSettingsConfig() throws ClassCastException {
+        return (FullScansSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `Object`. If the actual instance is not `Object`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `Object`
+     * @throws ClassCastException if the instance is not `Object`
+     */
+    @SuppressWarnings("unchecked")
+    public Object getObject() throws ClassCastException {
+        return (Object)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GenesysCloudSettingsConfig`. If the actual instance is not `GenesysCloudSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GenesysCloudSettingsConfig`
+     * @throws ClassCastException if the instance is not `GenesysCloudSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GenesysCloudSettingsConfig getGenesysCloudSettingsConfig() throws ClassCastException {
+        return (GenesysCloudSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GithubActionsWorkflowLogsSettingsConfig`. If the actual instance is not `GithubActionsWorkflowLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GithubActionsWorkflowLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `GithubActionsWorkflowLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GithubActionsWorkflowLogsSettingsConfig getGithubActionsWorkflowLogsSettingsConfig() throws ClassCastException {
+        return (GithubActionsWorkflowLogsSettingsConfig)super.getActualInstance();
     }
 
     /**
@@ -529,6 +8865,126 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     }
 
     /**
+     * Get the actual instance of `GithubAdvisoryDbSettingsConfig`. If the actual instance is not `GithubAdvisoryDbSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GithubAdvisoryDbSettingsConfig`
+     * @throws ClassCastException if the instance is not `GithubAdvisoryDbSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GithubAdvisoryDbSettingsConfig getGithubAdvisoryDbSettingsConfig() throws ClassCastException {
+        return (GithubAdvisoryDbSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GithubAuditLogsSettingsConfig`. If the actual instance is not `GithubAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GithubAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `GithubAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GithubAuditLogsSettingsConfig getGithubAuditLogsSettingsConfig() throws ClassCastException {
+        return (GithubAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GithubCopilotLogsSettingsConfig`. If the actual instance is not `GithubCopilotLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GithubCopilotLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `GithubCopilotLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GithubCopilotLogsSettingsConfig getGithubCopilotLogsSettingsConfig() throws ClassCastException {
+        return (GithubCopilotLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GithubDependabotAlertsSettingsConfig`. If the actual instance is not `GithubDependabotAlertsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GithubDependabotAlertsSettingsConfig`
+     * @throws ClassCastException if the instance is not `GithubDependabotAlertsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GithubDependabotAlertsSettingsConfig getGithubDependabotAlertsSettingsConfig() throws ClassCastException {
+        return (GithubDependabotAlertsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GitlabIssuesSettingsConfig`. If the actual instance is not `GitlabIssuesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GitlabIssuesSettingsConfig`
+     * @throws ClassCastException if the instance is not `GitlabIssuesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GitlabIssuesSettingsConfig getGitlabIssuesSettingsConfig() throws ClassCastException {
+        return (GitlabIssuesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GkeAuditLogsSettingsConfig`. If the actual instance is not `GkeAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GkeAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `GkeAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GkeAuditLogsSettingsConfig getGkeAuditLogsSettingsConfig() throws ClassCastException {
+        return (GkeAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GleanSettingsConfig`. If the actual instance is not `GleanSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GleanSettingsConfig`
+     * @throws ClassCastException if the instance is not `GleanSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GleanSettingsConfig getGleanSettingsConfig() throws ClassCastException {
+        return (GleanSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GoogleCloudStorageSettingsConfig`. If the actual instance is not `GoogleCloudStorageSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GoogleCloudStorageSettingsConfig`
+     * @throws ClassCastException if the instance is not `GoogleCloudStorageSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GoogleCloudStorageSettingsConfig getGoogleCloudStorageSettingsConfig() throws ClassCastException {
+        return (GoogleCloudStorageSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GoogleCloudStoragePubsubSettingsConfig`. If the actual instance is not `GoogleCloudStoragePubsubSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GoogleCloudStoragePubsubSettingsConfig`
+     * @throws ClassCastException if the instance is not `GoogleCloudStoragePubsubSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GoogleCloudStoragePubsubSettingsConfig getGoogleCloudStoragePubsubSettingsConfig() throws ClassCastException {
+        return (GoogleCloudStoragePubsubSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `GooglePubsubSettingsConfig`. If the actual instance is not `GooglePubsubSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GooglePubsubSettingsConfig`
+     * @throws ClassCastException if the instance is not `GooglePubsubSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GooglePubsubSettingsConfig getGooglePubsubSettingsConfig() throws ClassCastException {
+        return (GooglePubsubSettingsConfig)super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `GoogleWorkspaceSettingsConfig`. If the actual instance is not `GoogleWorkspaceSettingsConfig`,
      * the ClassCastException will be thrown.
      *
@@ -541,6 +8997,282 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     }
 
     /**
+     * Get the actual instance of `GreenhouseAuditLogsSettingsConfig`. If the actual instance is not `GreenhouseAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `GreenhouseAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `GreenhouseAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public GreenhouseAuditLogsSettingsConfig getGreenhouseAuditLogsSettingsConfig() throws ClassCastException {
+        return (GreenhouseAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IamAccessAnalyzerSettingsConfig`. If the actual instance is not `IamAccessAnalyzerSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IamAccessAnalyzerSettingsConfig`
+     * @throws ClassCastException if the instance is not `IamAccessAnalyzerSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IamAccessAnalyzerSettingsConfig getIamAccessAnalyzerSettingsConfig() throws ClassCastException {
+        return (IamAccessAnalyzerSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IdiraSettingsConfig`. If the actual instance is not `IdiraSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IdiraSettingsConfig`
+     * @throws ClassCastException if the instance is not `IdiraSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IdiraSettingsConfig getIdiraSettingsConfig() throws ClassCastException {
+        return (IdiraSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IdiraDetailedRawEventsSettingsConfig`. If the actual instance is not `IdiraDetailedRawEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IdiraDetailedRawEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `IdiraDetailedRawEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IdiraDetailedRawEventsSettingsConfig getIdiraDetailedRawEventsSettingsConfig() throws ClassCastException {
+        return (IdiraDetailedRawEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IndividualAlertsSettingsConfig`. If the actual instance is not `IndividualAlertsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IndividualAlertsSettingsConfig`
+     * @throws ClassCastException if the instance is not `IndividualAlertsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IndividualAlertsSettingsConfig getIndividualAlertsSettingsConfig() throws ClassCastException {
+        return (IndividualAlertsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `InspectorSettingsConfig`. If the actual instance is not `InspectorSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `InspectorSettingsConfig`
+     * @throws ClassCastException if the instance is not `InspectorSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public InspectorSettingsConfig getInspectorSettingsConfig() throws ClassCastException {
+        return (InspectorSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IocSettingsConfig`. If the actual instance is not `IocSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IocSettingsConfig`
+     * @throws ClassCastException if the instance is not `IocSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IocSettingsConfig getIocSettingsConfig() throws ClassCastException {
+        return (IocSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IslandCompromisedCredentialsSettingsConfig`. If the actual instance is not `IslandCompromisedCredentialsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IslandCompromisedCredentialsSettingsConfig`
+     * @throws ClassCastException if the instance is not `IslandCompromisedCredentialsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IslandCompromisedCredentialsSettingsConfig getIslandCompromisedCredentialsSettingsConfig() throws ClassCastException {
+        return (IslandCompromisedCredentialsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IslandDevicesSettingsConfig`. If the actual instance is not `IslandDevicesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IslandDevicesSettingsConfig`
+     * @throws ClassCastException if the instance is not `IslandDevicesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IslandDevicesSettingsConfig getIslandDevicesSettingsConfig() throws ClassCastException {
+        return (IslandDevicesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IslandSiemEventSettingsConfig`. If the actual instance is not `IslandSiemEventSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IslandSiemEventSettingsConfig`
+     * @throws ClassCastException if the instance is not `IslandSiemEventSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IslandSiemEventSettingsConfig getIslandSiemEventSettingsConfig() throws ClassCastException {
+        return (IslandSiemEventSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IslandUsersSettingsConfig`. If the actual instance is not `IslandUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IslandUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `IslandUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IslandUsersSettingsConfig getIslandUsersSettingsConfig() throws ClassCastException {
+        return (IslandUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `IssuesSettingsConfig`. If the actual instance is not `IssuesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `IssuesSettingsConfig`
+     * @throws ClassCastException if the instance is not `IssuesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public IssuesSettingsConfig getIssuesSettingsConfig() throws ClassCastException {
+        return (IssuesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `JamfComputersInventorySettingsConfig`. If the actual instance is not `JamfComputersInventorySettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `JamfComputersInventorySettingsConfig`
+     * @throws ClassCastException if the instance is not `JamfComputersInventorySettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public JamfComputersInventorySettingsConfig getJamfComputersInventorySettingsConfig() throws ClassCastException {
+        return (JamfComputersInventorySettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `JamfMobileDevicesSettingsConfig`. If the actual instance is not `JamfMobileDevicesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `JamfMobileDevicesSettingsConfig`
+     * @throws ClassCastException if the instance is not `JamfMobileDevicesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public JamfMobileDevicesSettingsConfig getJamfMobileDevicesSettingsConfig() throws ClassCastException {
+        return (JamfMobileDevicesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `JamfUsersSettingsConfig`. If the actual instance is not `JamfUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `JamfUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `JamfUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public JamfUsersSettingsConfig getJamfUsersSettingsConfig() throws ClassCastException {
+        return (JamfUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `JiraSettingsConfig`. If the actual instance is not `JiraSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `JiraSettingsConfig`
+     * @throws ClassCastException if the instance is not `JiraSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public JiraSettingsConfig getJiraSettingsConfig() throws ClassCastException {
+        return (JiraSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `JobrunrSettingsConfig`. If the actual instance is not `JobrunrSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `JobrunrSettingsConfig`
+     * @throws ClassCastException if the instance is not `JobrunrSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public JobrunrSettingsConfig getJobrunrSettingsConfig() throws ClassCastException {
+        return (JobrunrSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `JumpcloudEventsSettingsConfig`. If the actual instance is not `JumpcloudEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `JumpcloudEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `JumpcloudEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public JumpcloudEventsSettingsConfig getJumpcloudEventsSettingsConfig() throws ClassCastException {
+        return (JumpcloudEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `KafkaMessagesSettingsConfig`. If the actual instance is not `KafkaMessagesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `KafkaMessagesSettingsConfig`
+     * @throws ClassCastException if the instance is not `KafkaMessagesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public KafkaMessagesSettingsConfig getKafkaMessagesSettingsConfig() throws ClassCastException {
+        return (KafkaMessagesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `KmsSettingsConfig`. If the actual instance is not `KmsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `KmsSettingsConfig`
+     * @throws ClassCastException if the instance is not `KmsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public KmsSettingsConfig getKmsSettingsConfig() throws ClassCastException {
+        return (KmsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `KoiAuditLogsSettingsConfig`. If the actual instance is not `KoiAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `KoiAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `KoiAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public KoiAuditLogsSettingsConfig getKoiAuditLogsSettingsConfig() throws ClassCastException {
+        return (KoiAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `KolideAuditLogsSettingsConfig`. If the actual instance is not `KolideAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `KolideAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `KolideAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public KolideAuditLogsSettingsConfig getKolideAuditLogsSettingsConfig() throws ClassCastException {
+        return (KolideAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `LansweeperVulnerabilitiesSettingsConfig`. If the actual instance is not `LansweeperVulnerabilitiesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `LansweeperVulnerabilitiesSettingsConfig`
+     * @throws ClassCastException if the instance is not `LansweeperVulnerabilitiesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public LansweeperVulnerabilitiesSettingsConfig getLansweeperVulnerabilitiesSettingsConfig() throws ClassCastException {
+        return (LansweeperVulnerabilitiesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `LogAnalyticsQuerySettingsConfig`. If the actual instance is not `LogAnalyticsQuerySettingsConfig`,
      * the ClassCastException will be thrown.
      *
@@ -550,6 +9282,126 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     @SuppressWarnings("unchecked")
     public LogAnalyticsQuerySettingsConfig getLogAnalyticsQuerySettingsConfig() throws ClassCastException {
         return (LogAnalyticsQuerySettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `LogEventsStreamConfigSettings`. If the actual instance is not `LogEventsStreamConfigSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `LogEventsStreamConfigSettings`
+     * @throws ClassCastException if the instance is not `LogEventsStreamConfigSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public LogEventsStreamConfigSettings getLogEventsStreamConfigSettings() throws ClassCastException {
+        return (LogEventsStreamConfigSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `LookerAuditLogsSettingsConfig`. If the actual instance is not `LookerAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `LookerAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `LookerAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public LookerAuditLogsSettingsConfig getLookerAuditLogsSettingsConfig() throws ClassCastException {
+        return (LookerAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MerakiConfigLogsSettingsConfig`. If the actual instance is not `MerakiConfigLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MerakiConfigLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `MerakiConfigLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MerakiConfigLogsSettingsConfig getMerakiConfigLogsSettingsConfig() throws ClassCastException {
+        return (MerakiConfigLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MethodFinancialAccountsSettingsConfig`. If the actual instance is not `MethodFinancialAccountsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MethodFinancialAccountsSettingsConfig`
+     * @throws ClassCastException if the instance is not `MethodFinancialAccountsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MethodFinancialAccountsSettingsConfig getMethodFinancialAccountsSettingsConfig() throws ClassCastException {
+        return (MethodFinancialAccountsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MethodFinancialEventsSettingsConfig`. If the actual instance is not `MethodFinancialEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MethodFinancialEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `MethodFinancialEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MethodFinancialEventsSettingsConfig getMethodFinancialEventsSettingsConfig() throws ClassCastException {
+        return (MethodFinancialEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MethodFinancialWebhooksSettingsConfig`. If the actual instance is not `MethodFinancialWebhooksSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MethodFinancialWebhooksSettingsConfig`
+     * @throws ClassCastException if the instance is not `MethodFinancialWebhooksSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MethodFinancialWebhooksSettingsConfig getMethodFinancialWebhooksSettingsConfig() throws ClassCastException {
+        return (MethodFinancialWebhooksSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `Microsoft365GenericSettingsConfig`. If the actual instance is not `Microsoft365GenericSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `Microsoft365GenericSettingsConfig`
+     * @throws ClassCastException if the instance is not `Microsoft365GenericSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public Microsoft365GenericSettingsConfig getMicrosoft365GenericSettingsConfig() throws ClassCastException {
+        return (Microsoft365GenericSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MicrosoftAzureQueueStorageSettingsConfig`. If the actual instance is not `MicrosoftAzureQueueStorageSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MicrosoftAzureQueueStorageSettingsConfig`
+     * @throws ClassCastException if the instance is not `MicrosoftAzureQueueStorageSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MicrosoftAzureQueueStorageSettingsConfig getMicrosoftAzureQueueStorageSettingsConfig() throws ClassCastException {
+        return (MicrosoftAzureQueueStorageSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MlflowExperimentsSettingsConfig`. If the actual instance is not `MlflowExperimentsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MlflowExperimentsSettingsConfig`
+     * @throws ClassCastException if the instance is not `MlflowExperimentsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MlflowExperimentsSettingsConfig getMlflowExperimentsSettingsConfig() throws ClassCastException {
+        return (MlflowExperimentsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MlflowGenaiTracesSettings`. If the actual instance is not `MlflowGenaiTracesSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MlflowGenaiTracesSettings`
+     * @throws ClassCastException if the instance is not `MlflowGenaiTracesSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public MlflowGenaiTracesSettings getMlflowGenaiTracesSettings() throws ClassCastException {
+        return (MlflowGenaiTracesSettings)super.getActualInstance();
     }
 
     /**
@@ -577,6 +9429,882 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     }
 
     /**
+     * Get the actual instance of `MongodbSettingsConfig`. If the actual instance is not `MongodbSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MongodbSettingsConfig`
+     * @throws ClassCastException if the instance is not `MongodbSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MongodbSettingsConfig getMongodbSettingsConfig() throws ClassCastException {
+        return (MongodbSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MulesoftAuditLogsSettingsConfig`. If the actual instance is not `MulesoftAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MulesoftAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `MulesoftAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public MulesoftAuditLogsSettingsConfig getMulesoftAuditLogsSettingsConfig() throws ClassCastException {
+        return (MulesoftAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `NeatPulseAuditLogsSettingsConfig`. If the actual instance is not `NeatPulseAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `NeatPulseAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `NeatPulseAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public NeatPulseAuditLogsSettingsConfig getNeatPulseAuditLogsSettingsConfig() throws ClassCastException {
+        return (NeatPulseAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `NetsuiteSuitebillingAuditLogsSettingsConfig`. If the actual instance is not `NetsuiteSuitebillingAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `NetsuiteSuitebillingAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `NetsuiteSuitebillingAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public NetsuiteSuitebillingAuditLogsSettingsConfig getNetsuiteSuitebillingAuditLogsSettingsConfig() throws ClassCastException {
+        return (NetsuiteSuitebillingAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `NightfallConfigSettings`. If the actual instance is not `NightfallConfigSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `NightfallConfigSettings`
+     * @throws ClassCastException if the instance is not `NightfallConfigSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public NightfallConfigSettings getNightfallConfigSettings() throws ClassCastException {
+        return (NightfallConfigSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `NistCveSettingsConfig`. If the actual instance is not `NistCveSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `NistCveSettingsConfig`
+     * @throws ClassCastException if the instance is not `NistCveSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public NistCveSettingsConfig getNistCveSettingsConfig() throws ClassCastException {
+        return (NistCveSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ObjectStorageInputSettingsConfig`. If the actual instance is not `ObjectStorageInputSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ObjectStorageInputSettingsConfig`
+     * @throws ClassCastException if the instance is not `ObjectStorageInputSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ObjectStorageInputSettingsConfig getObjectStorageInputSettingsConfig() throws ClassCastException {
+        return (ObjectStorageInputSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OktaAppsSettingsConfig`. If the actual instance is not `OktaAppsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OktaAppsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OktaAppsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OktaAppsSettingsConfig getOktaAppsSettingsConfig() throws ClassCastException {
+        return (OktaAppsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OktaGroupsSettingsConfig`. If the actual instance is not `OktaGroupsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OktaGroupsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OktaGroupsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OktaGroupsSettingsConfig getOktaGroupsSettingsConfig() throws ClassCastException {
+        return (OktaGroupsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OktaSystemlogSettingsConfig`. If the actual instance is not `OktaSystemlogSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OktaSystemlogSettingsConfig`
+     * @throws ClassCastException if the instance is not `OktaSystemlogSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OktaSystemlogSettingsConfig getOktaSystemlogSettingsConfig() throws ClassCastException {
+        return (OktaSystemlogSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OktaUsersSettingsConfig`. If the actual instance is not `OktaUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OktaUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `OktaUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OktaUsersSettingsConfig getOktaUsersSettingsConfig() throws ClassCastException {
+        return (OktaUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OneloginEventsSettingsConfig`. If the actual instance is not `OneloginEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OneloginEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OneloginEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OneloginEventsSettingsConfig getOneloginEventsSettingsConfig() throws ClassCastException {
+        return (OneloginEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OpalEventsSettingsConfig`. If the actual instance is not `OpalEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OpalEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OpalEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OpalEventsSettingsConfig getOpalEventsSettingsConfig() throws ClassCastException {
+        return (OpalEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OpenaiAuditLogsSettingsConfig`. If the actual instance is not `OpenaiAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OpenaiAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OpenaiAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OpenaiAuditLogsSettingsConfig getOpenaiAuditLogsSettingsConfig() throws ClassCastException {
+        return (OpenaiAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OpenaiChatCompletionsSettingsConfig`. If the actual instance is not `OpenaiChatCompletionsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OpenaiChatCompletionsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OpenaiChatCompletionsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OpenaiChatCompletionsSettingsConfig getOpenaiChatCompletionsSettingsConfig() throws ClassCastException {
+        return (OpenaiChatCompletionsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OpenaiComplianceLogsSettingsConfig`. If the actual instance is not `OpenaiComplianceLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OpenaiComplianceLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OpenaiComplianceLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OpenaiComplianceLogsSettingsConfig getOpenaiComplianceLogsSettingsConfig() throws ClassCastException {
+        return (OpenaiComplianceLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OpenctiIndicatorsSettingsConfig`. If the actual instance is not `OpenctiIndicatorsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OpenctiIndicatorsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OpenctiIndicatorsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OpenctiIndicatorsSettingsConfig getOpenctiIndicatorsSettingsConfig() throws ClassCastException {
+        return (OpenctiIndicatorsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OperationLogsSettingsConfig`. If the actual instance is not `OperationLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OperationLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OperationLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OperationLogsSettingsConfig getOperationLogsSettingsConfig() throws ClassCastException {
+        return (OperationLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OracleLoginEventsSettingsConfig`. If the actual instance is not `OracleLoginEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OracleLoginEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OracleLoginEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OracleLoginEventsSettingsConfig getOracleLoginEventsSettingsConfig() throws ClassCastException {
+        return (OracleLoginEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OracleOciAuditEventsSettingsConfig`. If the actual instance is not `OracleOciAuditEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OracleOciAuditEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OracleOciAuditEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OracleOciAuditEventsSettingsConfig getOracleOciAuditEventsSettingsConfig() throws ClassCastException {
+        return (OracleOciAuditEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OracleOciLogsSettingsConfig`. If the actual instance is not `OracleOciLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OracleOciLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OracleOciLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OracleOciLogsSettingsConfig getOracleOciLogsSettingsConfig() throws ClassCastException {
+        return (OracleOciLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OrgAuditLogsSettingsConfig`. If the actual instance is not `OrgAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OrgAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OrgAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OrgAuditLogsSettingsConfig getOrgAuditLogsSettingsConfig() throws ClassCastException {
+        return (OrgAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `OwnbackupAccountEventsSettingsConfig`. If the actual instance is not `OwnbackupAccountEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OwnbackupAccountEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `OwnbackupAccountEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public OwnbackupAccountEventsSettingsConfig getOwnbackupAccountEventsSettingsConfig() throws ClassCastException {
+        return (OwnbackupAccountEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PagerdutyAuditRecordsSettingsConfig`. If the actual instance is not `PagerdutyAuditRecordsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PagerdutyAuditRecordsSettingsConfig`
+     * @throws ClassCastException if the instance is not `PagerdutyAuditRecordsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PagerdutyAuditRecordsSettingsConfig getPagerdutyAuditRecordsSettingsConfig() throws ClassCastException {
+        return (PagerdutyAuditRecordsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PaloAltoCloudsecuritySettingsConfig`. If the actual instance is not `PaloAltoCloudsecuritySettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PaloAltoCloudsecuritySettingsConfig`
+     * @throws ClassCastException if the instance is not `PaloAltoCloudsecuritySettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PaloAltoCloudsecuritySettingsConfig getPaloAltoCloudsecuritySettingsConfig() throws ClassCastException {
+        return (PaloAltoCloudsecuritySettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PaloAltoDataSecurityAlertsSettingsConfig`. If the actual instance is not `PaloAltoDataSecurityAlertsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PaloAltoDataSecurityAlertsSettingsConfig`
+     * @throws ClassCastException if the instance is not `PaloAltoDataSecurityAlertsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PaloAltoDataSecurityAlertsSettingsConfig getPaloAltoDataSecurityAlertsSettingsConfig() throws ClassCastException {
+        return (PaloAltoDataSecurityAlertsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PasswordSettingsConfig`. If the actual instance is not `PasswordSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PasswordSettingsConfig`
+     * @throws ClassCastException if the instance is not `PasswordSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PasswordSettingsConfig getPasswordSettingsConfig() throws ClassCastException {
+        return (PasswordSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PersonaSettingsConfig`. If the actual instance is not `PersonaSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PersonaSettingsConfig`
+     * @throws ClassCastException if the instance is not `PersonaSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PersonaSettingsConfig getPersonaSettingsConfig() throws ClassCastException {
+        return (PersonaSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PlaidWebhooksSettingsConfig`. If the actual instance is not `PlaidWebhooksSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PlaidWebhooksSettingsConfig`
+     * @throws ClassCastException if the instance is not `PlaidWebhooksSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PlaidWebhooksSettingsConfig getPlaidWebhooksSettingsConfig() throws ClassCastException {
+        return (PlaidWebhooksSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PolymerSettingsConfig`. If the actual instance is not `PolymerSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PolymerSettingsConfig`
+     * @throws ClassCastException if the instance is not `PolymerSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PolymerSettingsConfig getPolymerSettingsConfig() throws ClassCastException {
+        return (PolymerSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PostmanAuditLogsSettingsConfig`. If the actual instance is not `PostmanAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PostmanAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `PostmanAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PostmanAuditLogsSettingsConfig getPostmanAuditLogsSettingsConfig() throws ClassCastException {
+        return (PostmanAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ProofpointSettingsConfig`. If the actual instance is not `ProofpointSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ProofpointSettingsConfig`
+     * @throws ClassCastException if the instance is not `ProofpointSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ProofpointSettingsConfig getProofpointSettingsConfig() throws ClassCastException {
+        return (ProofpointSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ProwlerComplianceOverviewSettingsConfig`. If the actual instance is not `ProwlerComplianceOverviewSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ProwlerComplianceOverviewSettingsConfig`
+     * @throws ClassCastException if the instance is not `ProwlerComplianceOverviewSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ProwlerComplianceOverviewSettingsConfig getProwlerComplianceOverviewSettingsConfig() throws ClassCastException {
+        return (ProwlerComplianceOverviewSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ProwlerFindingsSettingsConfig`. If the actual instance is not `ProwlerFindingsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ProwlerFindingsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ProwlerFindingsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ProwlerFindingsSettingsConfig getProwlerFindingsSettingsConfig() throws ClassCastException {
+        return (ProwlerFindingsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PubsubSettingsConfig`. If the actual instance is not `PubsubSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PubsubSettingsConfig`
+     * @throws ClassCastException if the instance is not `PubsubSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public PubsubSettingsConfig getPubsubSettingsConfig() throws ClassCastException {
+        return (PubsubSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `Rapid7SettingsConfig`. If the actual instance is not `Rapid7SettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `Rapid7SettingsConfig`
+     * @throws ClassCastException if the instance is not `Rapid7SettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public Rapid7SettingsConfig getRapid7SettingsConfig() throws ClassCastException {
+        return (Rapid7SettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `RdsAuditLogsSettingsConfig`. If the actual instance is not `RdsAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `RdsAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `RdsAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public RdsAuditLogsSettingsConfig getRdsAuditLogsSettingsConfig() throws ClassCastException {
+        return (RdsAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `RedshiftAuditLogsSettingsConfig`. If the actual instance is not `RedshiftAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `RedshiftAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `RedshiftAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public RedshiftAuditLogsSettingsConfig getRedshiftAuditLogsSettingsConfig() throws ClassCastException {
+        return (RedshiftAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ResourceEvaluationsSettingsConfig`. If the actual instance is not `ResourceEvaluationsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ResourceEvaluationsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ResourceEvaluationsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ResourceEvaluationsSettingsConfig getResourceEvaluationsSettingsConfig() throws ClassCastException {
+        return (ResourceEvaluationsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `RootlyAuditLogsSettingsConfig`. If the actual instance is not `RootlyAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `RootlyAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `RootlyAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public RootlyAuditLogsSettingsConfig getRootlyAuditLogsSettingsConfig() throws ClassCastException {
+        return (RootlyAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `RunzeroAssetsSettings`. If the actual instance is not `RunzeroAssetsSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `RunzeroAssetsSettings`
+     * @throws ClassCastException if the instance is not `RunzeroAssetsSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public RunzeroAssetsSettings getRunzeroAssetsSettings() throws ClassCastException {
+        return (RunzeroAssetsSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `RunzeroFindingsSettings`. If the actual instance is not `RunzeroFindingsSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `RunzeroFindingsSettings`
+     * @throws ClassCastException if the instance is not `RunzeroFindingsSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public RunzeroFindingsSettings getRunzeroFindingsSettings() throws ClassCastException {
+        return (RunzeroFindingsSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `RunzeroUsersSettings`. If the actual instance is not `RunzeroUsersSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `RunzeroUsersSettings`
+     * @throws ClassCastException if the instance is not `RunzeroUsersSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public RunzeroUsersSettings getRunzeroUsersSettings() throws ClassCastException {
+        return (RunzeroUsersSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `RunzeroVulnerabilitiesSettings`. If the actual instance is not `RunzeroVulnerabilitiesSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `RunzeroVulnerabilitiesSettings`
+     * @throws ClassCastException if the instance is not `RunzeroVulnerabilitiesSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public RunzeroVulnerabilitiesSettings getRunzeroVulnerabilitiesSettings() throws ClassCastException {
+        return (RunzeroVulnerabilitiesSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SailpointEventsSettingsConfig`. If the actual instance is not `SailpointEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SailpointEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SailpointEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SailpointEventsSettingsConfig getSailpointEventsSettingsConfig() throws ClassCastException {
+        return (SailpointEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SalesforceSearchEventsSettingsConfig`. If the actual instance is not `SalesforceSearchEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SalesforceSearchEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SalesforceSearchEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SalesforceSearchEventsSettingsConfig getSalesforceSearchEventsSettingsConfig() throws ClassCastException {
+        return (SalesforceSearchEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SalesforceUsersSettingsConfig`. If the actual instance is not `SalesforceUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SalesforceUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `SalesforceUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SalesforceUsersSettingsConfig getSalesforceUsersSettingsConfig() throws ClassCastException {
+        return (SalesforceUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SecretsmanagerSettingsConfig`. If the actual instance is not `SecretsmanagerSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SecretsmanagerSettingsConfig`
+     * @throws ClassCastException if the instance is not `SecretsmanagerSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SecretsmanagerSettingsConfig getSecretsmanagerSettingsConfig() throws ClassCastException {
+        return (SecretsmanagerSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SecurityGroupsSettingsConfig`. If the actual instance is not `SecurityGroupsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SecurityGroupsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SecurityGroupsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SecurityGroupsSettingsConfig getSecurityGroupsSettingsConfig() throws ClassCastException {
+        return (SecurityGroupsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SemgrepCodeFindingsSettingsConfig`. If the actual instance is not `SemgrepCodeFindingsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SemgrepCodeFindingsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SemgrepCodeFindingsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SemgrepCodeFindingsSettingsConfig getSemgrepCodeFindingsSettingsConfig() throws ClassCastException {
+        return (SemgrepCodeFindingsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SemgrepDeploymentsSettingsConfig`. If the actual instance is not `SemgrepDeploymentsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SemgrepDeploymentsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SemgrepDeploymentsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SemgrepDeploymentsSettingsConfig getSemgrepDeploymentsSettingsConfig() throws ClassCastException {
+        return (SemgrepDeploymentsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SemgrepProjectDetailsSettingsConfig`. If the actual instance is not `SemgrepProjectDetailsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SemgrepProjectDetailsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SemgrepProjectDetailsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SemgrepProjectDetailsSettingsConfig getSemgrepProjectDetailsSettingsConfig() throws ClassCastException {
+        return (SemgrepProjectDetailsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SemgrepProjectsSettingsConfig`. If the actual instance is not `SemgrepProjectsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SemgrepProjectsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SemgrepProjectsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SemgrepProjectsSettingsConfig getSemgrepProjectsSettingsConfig() throws ClassCastException {
+        return (SemgrepProjectsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SemgrepSupplyChainFindingsSettingsConfig`. If the actual instance is not `SemgrepSupplyChainFindingsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SemgrepSupplyChainFindingsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SemgrepSupplyChainFindingsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SemgrepSupplyChainFindingsSettingsConfig getSemgrepSupplyChainFindingsSettingsConfig() throws ClassCastException {
+        return (SemgrepSupplyChainFindingsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SentryOrgAuditLogsSettingsConfig`. If the actual instance is not `SentryOrgAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SentryOrgAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SentryOrgAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SentryOrgAuditLogsSettingsConfig getSentryOrgAuditLogsSettingsConfig() throws ClassCastException {
+        return (SentryOrgAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ServalAuditLogsSettingsConfig`. If the actual instance is not `ServalAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ServalAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ServalAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ServalAuditLogsSettingsConfig getServalAuditLogsSettingsConfig() throws ClassCastException {
+        return (ServalAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ServicenowSettingsConfig`. If the actual instance is not `ServicenowSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ServicenowSettingsConfig`
+     * @throws ClassCastException if the instance is not `ServicenowSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ServicenowSettingsConfig getServicenowSettingsConfig() throws ClassCastException {
+        return (ServicenowSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SlackEnterpriseAuditLogsSettingsConfig`. If the actual instance is not `SlackEnterpriseAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SlackEnterpriseAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SlackEnterpriseAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SlackEnterpriseAuditLogsSettingsConfig getSlackEnterpriseAuditLogsSettingsConfig() throws ClassCastException {
+        return (SlackEnterpriseAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SlackUsersSettingsConfig`. If the actual instance is not `SlackUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SlackUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `SlackUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SlackUsersSettingsConfig getSlackUsersSettingsConfig() throws ClassCastException {
+        return (SlackUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SlackgroupsSettingsConfig`. If the actual instance is not `SlackgroupsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SlackgroupsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SlackgroupsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SlackgroupsSettingsConfig getSlackgroupsSettingsConfig() throws ClassCastException {
+        return (SlackgroupsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnowflakeSettingsConfig`. If the actual instance is not `SnowflakeSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnowflakeSettingsConfig`
+     * @throws ClassCastException if the instance is not `SnowflakeSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnowflakeSettingsConfig getSnowflakeSettingsConfig() throws ClassCastException {
+        return (SnowflakeSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnowflakeAuthenticationLogsSettingsConfig`. If the actual instance is not `SnowflakeAuthenticationLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnowflakeAuthenticationLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SnowflakeAuthenticationLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnowflakeAuthenticationLogsSettingsConfig getSnowflakeAuthenticationLogsSettingsConfig() throws ClassCastException {
+        return (SnowflakeAuthenticationLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnowflakeInputSettingsConfig`. If the actual instance is not `SnowflakeInputSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnowflakeInputSettingsConfig`
+     * @throws ClassCastException if the instance is not `SnowflakeInputSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnowflakeInputSettingsConfig getSnowflakeInputSettingsConfig() throws ClassCastException {
+        return (SnowflakeInputSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnykIssuesSettingsConfig`. If the actual instance is not `SnykIssuesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnykIssuesSettingsConfig`
+     * @throws ClassCastException if the instance is not `SnykIssuesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnykIssuesSettingsConfig getSnykIssuesSettingsConfig() throws ClassCastException {
+        return (SnykIssuesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnykOrganizationsSettingsConfig`. If the actual instance is not `SnykOrganizationsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnykOrganizationsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SnykOrganizationsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnykOrganizationsSettingsConfig getSnykOrganizationsSettingsConfig() throws ClassCastException {
+        return (SnykOrganizationsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnykProjectsSettingsConfig`. If the actual instance is not `SnykProjectsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnykProjectsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SnykProjectsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnykProjectsSettingsConfig getSnykProjectsSettingsConfig() throws ClassCastException {
+        return (SnykProjectsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SnykTargetsSettingsConfig`. If the actual instance is not `SnykTargetsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SnykTargetsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SnykTargetsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SnykTargetsSettingsConfig getSnykTargetsSettingsConfig() throws ClassCastException {
+        return (SnykTargetsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SplunkEnterpriseNotableEventsSettingsConfig`. If the actual instance is not `SplunkEnterpriseNotableEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SplunkEnterpriseNotableEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SplunkEnterpriseNotableEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SplunkEnterpriseNotableEventsSettingsConfig getSplunkEnterpriseNotableEventsSettingsConfig() throws ClassCastException {
+        return (SplunkEnterpriseNotableEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SplunkEnterpriseSearchResultsSettingsConfig`. If the actual instance is not `SplunkEnterpriseSearchResultsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SplunkEnterpriseSearchResultsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SplunkEnterpriseSearchResultsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SplunkEnterpriseSearchResultsSettingsConfig getSplunkEnterpriseSearchResultsSettingsConfig() throws ClassCastException {
+        return (SplunkEnterpriseSearchResultsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SplunkObservabilityIncidentsSettingsConfig`. If the actual instance is not `SplunkObservabilityIncidentsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SplunkObservabilityIncidentsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SplunkObservabilityIncidentsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SplunkObservabilityIncidentsSettingsConfig getSplunkObservabilityIncidentsSettingsConfig() throws ClassCastException {
+        return (SplunkObservabilityIncidentsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SplunkSoarSettingsConfig`. If the actual instance is not `SplunkSoarSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SplunkSoarSettingsConfig`
+     * @throws ClassCastException if the instance is not `SplunkSoarSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SplunkSoarSettingsConfig getSplunkSoarSettingsConfig() throws ClassCastException {
+        return (SplunkSoarSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SprinklrUserWebhooksSettingsConfig`. If the actual instance is not `SprinklrUserWebhooksSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SprinklrUserWebhooksSettingsConfig`
+     * @throws ClassCastException if the instance is not `SprinklrUserWebhooksSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SprinklrUserWebhooksSettingsConfig getSprinklrUserWebhooksSettingsConfig() throws ClassCastException {
+        return (SprinklrUserWebhooksSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SqsSettingsConfig`. If the actual instance is not `SqsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SqsSettingsConfig`
+     * @throws ClassCastException if the instance is not `SqsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public SqsSettingsConfig getSqsSettingsConfig() throws ClassCastException {
+        return (SqsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `SyntheticDataSettingsConfig`. If the actual instance is not `SyntheticDataSettingsConfig`,
      * the ClassCastException will be thrown.
      *
@@ -601,6 +10329,186 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     }
 
     /**
+     * Get the actual instance of `SyslogSettings`. If the actual instance is not `SyslogSettings`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SyslogSettings`
+     * @throws ClassCastException if the instance is not `SyslogSettings`
+     */
+    @SuppressWarnings("unchecked")
+    public SyslogSettings getSyslogSettings() throws ClassCastException {
+        return (SyslogSettings)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TailscaleAuditLogsSettingsConfig`. If the actual instance is not `TailscaleAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TailscaleAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `TailscaleAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TailscaleAuditLogsSettingsConfig getTailscaleAuditLogsSettingsConfig() throws ClassCastException {
+        return (TailscaleAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TailscaleNetworkFlowLogsSettingsConfig`. If the actual instance is not `TailscaleNetworkFlowLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TailscaleNetworkFlowLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `TailscaleNetworkFlowLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TailscaleNetworkFlowLogsSettingsConfig getTailscaleNetworkFlowLogsSettingsConfig() throws ClassCastException {
+        return (TailscaleNetworkFlowLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TailscaleUsersSettingsConfig`. If the actual instance is not `TailscaleUsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TailscaleUsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `TailscaleUsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TailscaleUsersSettingsConfig getTailscaleUsersSettingsConfig() throws ClassCastException {
+        return (TailscaleUsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TaniumSettingsConfig`. If the actual instance is not `TaniumSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TaniumSettingsConfig`
+     * @throws ClassCastException if the instance is not `TaniumSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TaniumSettingsConfig getTaniumSettingsConfig() throws ClassCastException {
+        return (TaniumSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TaniumGraphqlInputSettingsConfig`. If the actual instance is not `TaniumGraphqlInputSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TaniumGraphqlInputSettingsConfig`
+     * @throws ClassCastException if the instance is not `TaniumGraphqlInputSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TaniumGraphqlInputSettingsConfig getTaniumGraphqlInputSettingsConfig() throws ClassCastException {
+        return (TaniumGraphqlInputSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TeamAccessLogsSettingsConfig`. If the actual instance is not `TeamAccessLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TeamAccessLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `TeamAccessLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TeamAccessLogsSettingsConfig getTeamAccessLogsSettingsConfig() throws ClassCastException {
+        return (TeamAccessLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TeamIntegrationLogsSettingsConfig`. If the actual instance is not `TeamIntegrationLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TeamIntegrationLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `TeamIntegrationLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TeamIntegrationLogsSettingsConfig getTeamIntegrationLogsSettingsConfig() throws ClassCastException {
+        return (TeamIntegrationLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TelephonyLogsSettingsConfig`. If the actual instance is not `TelephonyLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TelephonyLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `TelephonyLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TelephonyLogsSettingsConfig getTelephonyLogsSettingsConfig() throws ClassCastException {
+        return (TelephonyLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TeleportSettingsConfig`. If the actual instance is not `TeleportSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TeleportSettingsConfig`
+     * @throws ClassCastException if the instance is not `TeleportSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TeleportSettingsConfig getTeleportSettingsConfig() throws ClassCastException {
+        return (TeleportSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TenableAssetsSettingsConfig`. If the actual instance is not `TenableAssetsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TenableAssetsSettingsConfig`
+     * @throws ClassCastException if the instance is not `TenableAssetsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TenableAssetsSettingsConfig getTenableAssetsSettingsConfig() throws ClassCastException {
+        return (TenableAssetsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TenableAssetsCronSettingsConfig`. If the actual instance is not `TenableAssetsCronSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TenableAssetsCronSettingsConfig`
+     * @throws ClassCastException if the instance is not `TenableAssetsCronSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TenableAssetsCronSettingsConfig getTenableAssetsCronSettingsConfig() throws ClassCastException {
+        return (TenableAssetsCronSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TenableVulnerabilitiesSettingsConfig`. If the actual instance is not `TenableVulnerabilitiesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TenableVulnerabilitiesSettingsConfig`
+     * @throws ClassCastException if the instance is not `TenableVulnerabilitiesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TenableVulnerabilitiesSettingsConfig getTenableVulnerabilitiesSettingsConfig() throws ClassCastException {
+        return (TenableVulnerabilitiesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TenableVulnerabilitiesCronSettingsConfig`. If the actual instance is not `TenableVulnerabilitiesCronSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TenableVulnerabilitiesCronSettingsConfig`
+     * @throws ClassCastException if the instance is not `TenableVulnerabilitiesCronSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TenableVulnerabilitiesCronSettingsConfig getTenableVulnerabilitiesCronSettingsConfig() throws ClassCastException {
+        return (TenableVulnerabilitiesCronSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TinesAuditLogsSettingsConfig`. If the actual instance is not `TinesAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TinesAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `TinesAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TinesAuditLogsSettingsConfig getTinesAuditLogsSettingsConfig() throws ClassCastException {
+        return (TinesAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `TinesEventsLogsSettingsConfig`. If the actual instance is not `TinesEventsLogsSettingsConfig`,
      * the ClassCastException will be thrown.
      *
@@ -613,6 +10521,246 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
     }
 
     /**
+     * Get the actual instance of `TwilioEventsSettingsConfig`. If the actual instance is not `TwilioEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TwilioEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `TwilioEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TwilioEventsSettingsConfig getTwilioEventsSettingsConfig() throws ClassCastException {
+        return (TwilioEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TwilioSendgridEmailActivitySettingsConfig`. If the actual instance is not `TwilioSendgridEmailActivitySettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TwilioSendgridEmailActivitySettingsConfig`
+     * @throws ClassCastException if the instance is not `TwilioSendgridEmailActivitySettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public TwilioSendgridEmailActivitySettingsConfig getTwilioSendgridEmailActivitySettingsConfig() throws ClassCastException {
+        return (TwilioSendgridEmailActivitySettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `UniversalSettingsConfig`. If the actual instance is not `UniversalSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `UniversalSettingsConfig`
+     * @throws ClassCastException if the instance is not `UniversalSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public UniversalSettingsConfig getUniversalSettingsConfig() throws ClassCastException {
+        return (UniversalSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `UpwindSecurityConfigurationFindingsSettingsConfig`. If the actual instance is not `UpwindSecurityConfigurationFindingsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `UpwindSecurityConfigurationFindingsSettingsConfig`
+     * @throws ClassCastException if the instance is not `UpwindSecurityConfigurationFindingsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public UpwindSecurityConfigurationFindingsSettingsConfig getUpwindSecurityConfigurationFindingsSettingsConfig() throws ClassCastException {
+        return (UpwindSecurityConfigurationFindingsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `UpwindSecurityInventoryAssetsSettingsConfig`. If the actual instance is not `UpwindSecurityInventoryAssetsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `UpwindSecurityInventoryAssetsSettingsConfig`
+     * @throws ClassCastException if the instance is not `UpwindSecurityInventoryAssetsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public UpwindSecurityInventoryAssetsSettingsConfig getUpwindSecurityInventoryAssetsSettingsConfig() throws ClassCastException {
+        return (UpwindSecurityInventoryAssetsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `UpwindSecurityThreatDetectionsSettingsConfig`. If the actual instance is not `UpwindSecurityThreatDetectionsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `UpwindSecurityThreatDetectionsSettingsConfig`
+     * @throws ClassCastException if the instance is not `UpwindSecurityThreatDetectionsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public UpwindSecurityThreatDetectionsSettingsConfig getUpwindSecurityThreatDetectionsSettingsConfig() throws ClassCastException {
+        return (UpwindSecurityThreatDetectionsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `UpwindSecurityVulnerabilityFindingsSettingsConfig`. If the actual instance is not `UpwindSecurityVulnerabilityFindingsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `UpwindSecurityVulnerabilityFindingsSettingsConfig`
+     * @throws ClassCastException if the instance is not `UpwindSecurityVulnerabilityFindingsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public UpwindSecurityVulnerabilityFindingsSettingsConfig getUpwindSecurityVulnerabilityFindingsSettingsConfig() throws ClassCastException {
+        return (UpwindSecurityVulnerabilityFindingsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `UsersSettingsConfig`. If the actual instance is not `UsersSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `UsersSettingsConfig`
+     * @throws ClassCastException if the instance is not `UsersSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public UsersSettingsConfig getUsersSettingsConfig() throws ClassCastException {
+        return (UsersSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VeracodeApplicationsSettingsConfig`. If the actual instance is not `VeracodeApplicationsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VeracodeApplicationsSettingsConfig`
+     * @throws ClassCastException if the instance is not `VeracodeApplicationsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VeracodeApplicationsSettingsConfig getVeracodeApplicationsSettingsConfig() throws ClassCastException {
+        return (VeracodeApplicationsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VercelUserEventsSettingsConfig`. If the actual instance is not `VercelUserEventsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VercelUserEventsSettingsConfig`
+     * @throws ClassCastException if the instance is not `VercelUserEventsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VercelUserEventsSettingsConfig getVercelUserEventsSettingsConfig() throws ClassCastException {
+        return (VercelUserEventsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VoltioAuditLogsSettingsConfig`. If the actual instance is not `VoltioAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VoltioAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `VoltioAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VoltioAuditLogsSettingsConfig getVoltioAuditLogsSettingsConfig() throws ClassCastException {
+        return (VoltioAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VulnerabilitiesSettingsConfig`. If the actual instance is not `VulnerabilitiesSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VulnerabilitiesSettingsConfig`
+     * @throws ClassCastException if the instance is not `VulnerabilitiesSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VulnerabilitiesSettingsConfig getVulnerabilitiesSettingsConfig() throws ClassCastException {
+        return (VulnerabilitiesSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VulnerabilitiesCronSettingsConfig`. If the actual instance is not `VulnerabilitiesCronSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VulnerabilitiesCronSettingsConfig`
+     * @throws ClassCastException if the instance is not `VulnerabilitiesCronSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VulnerabilitiesCronSettingsConfig getVulnerabilitiesCronSettingsConfig() throws ClassCastException {
+        return (VulnerabilitiesCronSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `VulnerabilityFindingsSettingsConfig`. If the actual instance is not `VulnerabilityFindingsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `VulnerabilityFindingsSettingsConfig`
+     * @throws ClassCastException if the instance is not `VulnerabilityFindingsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public VulnerabilityFindingsSettingsConfig getVulnerabilityFindingsSettingsConfig() throws ClassCastException {
+        return (VulnerabilityFindingsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `WellsfargoSettingsConfig`. If the actual instance is not `WellsfargoSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `WellsfargoSettingsConfig`
+     * @throws ClassCastException if the instance is not `WellsfargoSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public WellsfargoSettingsConfig getWellsfargoSettingsConfig() throws ClassCastException {
+        return (WellsfargoSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `WizAuditLogsSettingsConfig`. If the actual instance is not `WizAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `WizAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `WizAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public WizAuditLogsSettingsConfig getWizAuditLogsSettingsConfig() throws ClassCastException {
+        return (WizAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `WorkatoSettingsConfig`. If the actual instance is not `WorkatoSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `WorkatoSettingsConfig`
+     * @throws ClassCastException if the instance is not `WorkatoSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public WorkatoSettingsConfig getWorkatoSettingsConfig() throws ClassCastException {
+        return (WorkatoSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `WorkivaActivityLogsSettingsConfig`. If the actual instance is not `WorkivaActivityLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `WorkivaActivityLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `WorkivaActivityLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public WorkivaActivityLogsSettingsConfig getWorkivaActivityLogsSettingsConfig() throws ClassCastException {
+        return (WorkivaActivityLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ZendeskAuditLogsSettingsConfig`. If the actual instance is not `ZendeskAuditLogsSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ZendeskAuditLogsSettingsConfig`
+     * @throws ClassCastException if the instance is not `ZendeskAuditLogsSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ZendeskAuditLogsSettingsConfig getZendeskAuditLogsSettingsConfig() throws ClassCastException {
+        return (ZendeskAuditLogsSettingsConfig)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ZoomSettingsConfig`. If the actual instance is not `ZoomSettingsConfig`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ZoomSettingsConfig`
+     * @throws ClassCastException if the instance is not `ZoomSettingsConfig`
+     */
+    @SuppressWarnings("unchecked")
+    public ZoomSettingsConfig getZoomSettingsConfig() throws ClassCastException {
+        return (ZoomSettingsConfig)super.getActualInstance();
+    }
+
+    /**
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
@@ -622,12 +10770,300 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
+        // validate the json string with AbnormalSettingsConfig
+        try {
+            AbnormalSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AbnormalSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AikidoActivityLogSettingsConfig
+        try {
+            AikidoActivityLogSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoActivityLogSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AikidoIssuesSettingsConfig
+        try {
+            AikidoIssuesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoIssuesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AikidoOauthActivityLogSettingsConfig
+        try {
+            AikidoOauthActivityLogSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoOauthActivityLogSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AikidoOauthIssuesSettingsConfig
+        try {
+            AikidoOauthIssuesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AikidoOauthIssuesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AivenServiceLogsSettingsConfig
+        try {
+            AivenServiceLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AivenServiceLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with AksAuditLogsSettingsConfig
         try {
             AksAuditLogsSettingsConfig.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AksAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AlienvaultOtxCommonSettings
+        try {
+            AlienvaultOtxCommonSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AlienvaultOtxCommonSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AlienvaultOtxIndicatorsSettingsConfig
+        try {
+            AlienvaultOtxIndicatorsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AlienvaultOtxIndicatorsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnaplanAuditLogsSettingsConfig
+        try {
+            AnaplanAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnaplanAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicChatMessagesSettingsConfig
+        try {
+            AnthropicChatMessagesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicChatMessagesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicClaudeCodeSettings
+        try {
+            AnthropicClaudeCodeSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicClaudeCodeSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicClaudeCoworkSettings
+        try {
+            AnthropicClaudeCoworkSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicClaudeCoworkSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicComplianceActivitiesSettingsConfig
+        try {
+            AnthropicComplianceActivitiesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicComplianceActivitiesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicGroupsSettingsConfig
+        try {
+            AnthropicGroupsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicGroupsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicOrganizationsSettingsConfig
+        try {
+            AnthropicOrganizationsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicOrganizationsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicProjectsSettingsConfig
+        try {
+            AnthropicProjectsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicProjectsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicRolesSettingsConfig
+        try {
+            AnthropicRolesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicRolesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AnthropicUsersSettingsConfig
+        try {
+            AnthropicUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AnthropicUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AppleBusinessAuditEventsSettingsConfig
+        try {
+            AppleBusinessAuditEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AppleBusinessAuditEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ArizeAuditLogsSettingsConfig
+        try {
+            ArizeAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ArizeAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ArmorcodeAuditLogsSettingsConfig
+        try {
+            ArmorcodeAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ArmorcodeAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AtlassianCronSettingsConfig
+        try {
+            AtlassianCronSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AtlassianCronSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AtlassianSettingsConfig
+        try {
+            AtlassianSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AtlassianSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with Auth0ConfigSettings
+        try {
+            Auth0ConfigSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Auth0ConfigSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AuthLogsSettingsConfig
+        try {
+            AuthLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AuthLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwsConfigInventorySettingsConfig
+        try {
+            AwsConfigInventorySettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsConfigInventorySettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwsGuarddutySettingsConfig
+        try {
+            AwsGuarddutySettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsGuarddutySettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwsIamAliasesSettingsConfig
+        try {
+            AwsIamAliasesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsIamAliasesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwsOrganizationsSettingsConfig
+        try {
+            AwsOrganizationsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsOrganizationsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwsS3SettingsConfig
+        try {
+            AwsS3SettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsS3SettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwsSqsS3BedrockInvocationLogsSettingsConfig
+        try {
+            AwsSqsS3BedrockInvocationLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsSqsS3BedrockInvocationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwsSqsS3CloudtrailSettingsConfig
+        try {
+            AwsSqsS3CloudtrailSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsSqsS3CloudtrailSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwsSqsS3GuarddutySettingsConfig
+        try {
+            AwsSqsS3GuarddutySettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwsSqsS3GuarddutySettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AwssecurityhubSettingsConfig
+        try {
+            AwssecurityhubSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AwssecurityhubSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with Awssqss3SettingsConfig
+        try {
+            Awssqss3SettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Awssqss3SettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AzureActivityLogsSettingsConfig
+        try {
+            AzureActivityLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureActivityLogsSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         // validate the json string with AzureBlobStorageSettingsConfig
@@ -638,12 +11074,156 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureBlobStorageSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with AzureBlobStorageQueueSettingsConfig
+        try {
+            AzureBlobStorageQueueSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureBlobStorageQueueSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AzureEventHubsSettingsConfig
+        try {
+            AzureEventHubsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureEventHubsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with AzureVirtualMachineSettingsConfig
+        try {
+            AzureVirtualMachineSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureVirtualMachineSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with AzureVnetFlowLogsSettingsConfig
         try {
             AzureVnetFlowLogsSettingsConfig.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for AzureVnetFlowLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BackblazeB2SettingsConfig
+        try {
+            BackblazeB2SettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BackblazeB2SettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BedrockInvocationLogsSettingsConfig
+        try {
+            BedrockInvocationLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BedrockInvocationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BigqueryCronSettingsConfig
+        try {
+            BigqueryCronSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BigqueryCronSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BigqueryInputSettingsConfig
+        try {
+            BigqueryInputSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BigqueryInputSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BitwardenEventsSettingsConfig
+        try {
+            BitwardenEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BitwardenEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BitwardenUsersSettingsConfig
+        try {
+            BitwardenUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BitwardenUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BoxEventsSettingsConfig
+        try {
+            BoxEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BoxEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BoxUsersSettingsConfig
+        try {
+            BoxUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BoxUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BraintrustAuditLogsSettingsConfig
+        try {
+            BraintrustAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BraintrustAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BrinqaAuditLogsSettingsConfig
+        try {
+            BrinqaAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BrinqaAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BugsnagOrgEventsSettingsConfig
+        try {
+            BugsnagOrgEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BugsnagOrgEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BuildkiteAuditLogsSettingsConfig
+        try {
+            BuildkiteAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BuildkiteAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with BuildkiteGraphqlInputSettingsConfig
+        try {
+            BuildkiteGraphqlInputSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BuildkiteGraphqlInputSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CaptivateIqAuditLogsSettingsConfig
+        try {
+            CaptivateIqAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CaptivateIqAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CatoNetworksEventsSettingsConfig
+        try {
+            CatoNetworksEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CatoNetworksEventsSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         // validate the json string with CisaUserSettingsConfig
@@ -654,12 +11234,582 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CisaUserSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with CloudAssetInventorySettingsConfig
+        try {
+            CloudAssetInventorySettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudAssetInventorySettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudConfigurationFindingsSettingsConfig
+        try {
+            CloudConfigurationFindingsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudConfigurationFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudLogsSettingsConfig
+        try {
+            CloudLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudResourceInventorySettingsConfig
+        try {
+            CloudResourceInventorySettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudResourceInventorySettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareAccessLoginEventsSettingsConfig
+        try {
+            CloudflareAccessLoginEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareAccessLoginEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareAuditLogsSettingsConfig
+        try {
+            CloudflareAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareDdosAttackAnalyticsSettingsConfig
+        try {
+            CloudflareDdosAttackAnalyticsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareDdosAttackAnalyticsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareDnsRecordsSettingsConfig
+        try {
+            CloudflareDnsRecordsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareDnsRecordsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareFirewallEventsSettingsConfig
+        try {
+            CloudflareFirewallEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareFirewallEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareHttpRequestsSettingsConfig
+        try {
+            CloudflareHttpRequestsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareHttpRequestsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflarePageShieldConnectionsSettingsConfig
+        try {
+            CloudflarePageShieldConnectionsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflarePageShieldConnectionsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareRulesetsSettingsConfig
+        try {
+            CloudflareRulesetsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareRulesetsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareSecurityInsightsSettingsConfig
+        try {
+            CloudflareSecurityInsightsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareSecurityInsightsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareUrlScannerSettingsConfig
+        try {
+            CloudflareUrlScannerSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareUrlScannerSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareUsersSettingsConfig
+        try {
+            CloudflareUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareZeroTrustAccessRequestsSettingsConfig
+        try {
+            CloudflareZeroTrustAccessRequestsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareZeroTrustAccessRequestsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudflareZonesSettingsConfig
+        try {
+            CloudflareZonesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudflareZonesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudsmithAuditLogsSettingsConfig
+        try {
+            CloudsmithAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudsmithAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudtrailSettingsConfig
+        try {
+            CloudtrailSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudtrailSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudwatchSettingsConfig
+        try {
+            CloudwatchSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudwatchSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CloudwatchLogsStreamSettings
+        try {
+            CloudwatchLogsStreamSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CloudwatchLogsStreamSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ClumioAuditLogsSettingsConfig
+        try {
+            ClumioAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ClumioAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ClumioConsolidatedAlertsSettingsConfig
+        try {
+            ClumioConsolidatedAlertsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ClumioConsolidatedAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CodaAuditEventsSettingsConfig
+        try {
+            CodaAuditEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CodaAuditEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CognitoUsersSettingsConfig
+        try {
+            CognitoUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CognitoUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ConfluentAuditLogsSettingsConfig
+        try {
+            ConfluentAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ConfluentAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ConfluentMessagesSettingsConfig
+        try {
+            ConfluentMessagesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ConfluentMessagesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ContactCenterOperationLogsSettingsConfig
+        try {
+            ContactCenterOperationLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ContactCenterOperationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CortexXsoarManagementLogsSettingsConfig
+        try {
+            CortexXsoarManagementLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CortexXsoarManagementLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeEdrActorsInfoSettingsConfig
+        try {
+            CrowdstrikeEdrActorsInfoSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrActorsInfoSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeEdrDeviceDetailsSettingsConfig
+        try {
+            CrowdstrikeEdrDeviceDetailsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrDeviceDetailsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeEdrLoginSessionsSettingsConfig
+        try {
+            CrowdstrikeEdrLoginSessionsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrLoginSessionsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeEdrRolesInfoSettingsConfig
+        try {
+            CrowdstrikeEdrRolesInfoSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrRolesInfoSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeEdrUsersInfoSettingsConfig
+        try {
+            CrowdstrikeEdrUsersInfoSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeEdrUsersInfoSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CrowdstrikeFdrSettingsConfig
+        try {
+            CrowdstrikeFdrSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CrowdstrikeFdrSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CursorAuditLogsSettingsConfig
+        try {
+            CursorAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CursorAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with CustomerEventDataSettingsConfig
+        try {
+            CustomerEventDataSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CustomerEventDataSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DatadogLogsSettingsConfig
+        try {
+            DatadogLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DatadogLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DefenderForEndpointAlertsSettingsConfig
+        try {
+            DefenderForEndpointAlertsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderForEndpointAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DefenderXdrSettingsConfig
+        try {
+            DefenderXdrSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderXdrSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DefenderforcloudSettingsConfig
+        try {
+            DefenderforcloudSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DefenderforcloudSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DevicesSettingsConfig
+        try {
+            DevicesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DevicesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DialpadChangeLogSettingsConfig
+        try {
+            DialpadChangeLogSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DialpadChangeLogSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DtmAlertsSettingsConfig
+        try {
+            DtmAlertsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DtmAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with DuoSecurityActivityLogsSettingsConfig
+        try {
+            DuoSecurityActivityLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for DuoSecurityActivityLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EksAuditLogsSettingsConfig
+        try {
+            EksAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EksAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EndorLabsAuditLogsSettingsConfig
+        try {
+            EndorLabsAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EndorLabsAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EntraIdSettingsConfig
+        try {
+            EntraIdSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EntraIdSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with EventSettingsConfig
+        try {
+            EventSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for EventSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ExperianAuditLogsSettingsConfig
+        try {
+            ExperianAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ExperianAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FinxactSettingsConfig
+        try {
+            FinxactSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FinxactSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FinxactErrlogSettingsConfig
+        try {
+            FinxactErrlogSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FinxactErrlogSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FinxactLoginEventsSettingsConfig
+        try {
+            FinxactLoginEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FinxactLoginEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FinxactMsgrqMsgrsSettingsConfig
+        try {
+            FinxactMsgrqMsgrsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FinxactMsgrqMsgrsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FinxactRulelogSettingsConfig
+        try {
+            FinxactRulelogSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FinxactRulelogSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FleetdmActivityLogsSettingsConfig
+        try {
+            FleetdmActivityLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FleetdmActivityLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FloqastAuditLogsSettingsConfig
+        try {
+            FloqastAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FloqastAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with FullScansSettingsConfig
+        try {
+            FullScansSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for FullScansSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with Object
+        try {
+            if (!jsonElement.getAsJsonPrimitive().isNumber()) {
+                throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected json element to be of type Number in the JSON string but got `%s`", jsonElement.toString()));
+            }
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Object failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GenesysCloudSettingsConfig
+        try {
+            GenesysCloudSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GenesysCloudSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GithubActionsWorkflowLogsSettingsConfig
+        try {
+            GithubActionsWorkflowLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubActionsWorkflowLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with GithubActionsWorkflowLogsWebhookSettingsConfig
         try {
             GithubActionsWorkflowLogsWebhookSettingsConfig.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubActionsWorkflowLogsWebhookSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GithubAdvisoryDbSettingsConfig
+        try {
+            GithubAdvisoryDbSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubAdvisoryDbSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GithubAuditLogsSettingsConfig
+        try {
+            GithubAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GithubCopilotLogsSettingsConfig
+        try {
+            GithubCopilotLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubCopilotLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GithubDependabotAlertsSettingsConfig
+        try {
+            GithubDependabotAlertsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GithubDependabotAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GitlabIssuesSettingsConfig
+        try {
+            GitlabIssuesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GitlabIssuesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GkeAuditLogsSettingsConfig
+        try {
+            GkeAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GkeAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GleanSettingsConfig
+        try {
+            GleanSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GleanSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GoogleCloudStorageSettingsConfig
+        try {
+            GoogleCloudStorageSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GoogleCloudStorageSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GoogleCloudStoragePubsubSettingsConfig
+        try {
+            GoogleCloudStoragePubsubSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GoogleCloudStoragePubsubSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with GooglePubsubSettingsConfig
+        try {
+            GooglePubsubSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GooglePubsubSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         // validate the json string with GoogleWorkspaceSettingsConfig
@@ -670,12 +11820,276 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GoogleWorkspaceSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with GreenhouseAuditLogsSettingsConfig
+        try {
+            GreenhouseAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for GreenhouseAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IamAccessAnalyzerSettingsConfig
+        try {
+            IamAccessAnalyzerSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IamAccessAnalyzerSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IdiraSettingsConfig
+        try {
+            IdiraSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IdiraSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IdiraDetailedRawEventsSettingsConfig
+        try {
+            IdiraDetailedRawEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IdiraDetailedRawEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IndividualAlertsSettingsConfig
+        try {
+            IndividualAlertsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IndividualAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with InspectorSettingsConfig
+        try {
+            InspectorSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for InspectorSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IocSettingsConfig
+        try {
+            IocSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IocSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IslandCompromisedCredentialsSettingsConfig
+        try {
+            IslandCompromisedCredentialsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IslandCompromisedCredentialsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IslandDevicesSettingsConfig
+        try {
+            IslandDevicesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IslandDevicesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IslandSiemEventSettingsConfig
+        try {
+            IslandSiemEventSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IslandSiemEventSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IslandUsersSettingsConfig
+        try {
+            IslandUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IslandUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with IssuesSettingsConfig
+        try {
+            IssuesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for IssuesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with JamfComputersInventorySettingsConfig
+        try {
+            JamfComputersInventorySettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JamfComputersInventorySettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with JamfMobileDevicesSettingsConfig
+        try {
+            JamfMobileDevicesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JamfMobileDevicesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with JamfUsersSettingsConfig
+        try {
+            JamfUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JamfUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with JiraSettingsConfig
+        try {
+            JiraSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JiraSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with JobrunrSettingsConfig
+        try {
+            JobrunrSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JobrunrSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with JumpcloudEventsSettingsConfig
+        try {
+            JumpcloudEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for JumpcloudEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with KafkaMessagesSettingsConfig
+        try {
+            KafkaMessagesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KafkaMessagesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with KmsSettingsConfig
+        try {
+            KmsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KmsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with KoiAuditLogsSettingsConfig
+        try {
+            KoiAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KoiAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with KolideAuditLogsSettingsConfig
+        try {
+            KolideAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for KolideAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with LansweeperVulnerabilitiesSettingsConfig
+        try {
+            LansweeperVulnerabilitiesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LansweeperVulnerabilitiesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with LogAnalyticsQuerySettingsConfig
         try {
             LogAnalyticsQuerySettingsConfig.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LogAnalyticsQuerySettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with LogEventsStreamConfigSettings
+        try {
+            LogEventsStreamConfigSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LogEventsStreamConfigSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with LookerAuditLogsSettingsConfig
+        try {
+            LookerAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for LookerAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MerakiConfigLogsSettingsConfig
+        try {
+            MerakiConfigLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MerakiConfigLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MethodFinancialAccountsSettingsConfig
+        try {
+            MethodFinancialAccountsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MethodFinancialAccountsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MethodFinancialEventsSettingsConfig
+        try {
+            MethodFinancialEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MethodFinancialEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MethodFinancialWebhooksSettingsConfig
+        try {
+            MethodFinancialWebhooksSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MethodFinancialWebhooksSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with Microsoft365GenericSettingsConfig
+        try {
+            Microsoft365GenericSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Microsoft365GenericSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MicrosoftAzureQueueStorageSettingsConfig
+        try {
+            MicrosoftAzureQueueStorageSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MicrosoftAzureQueueStorageSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MlflowExperimentsSettingsConfig
+        try {
+            MlflowExperimentsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MlflowExperimentsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MlflowGenaiTracesSettings
+        try {
+            MlflowGenaiTracesSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MlflowGenaiTracesSettings failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         // validate the json string with Map<String, Object>
@@ -697,6 +12111,590 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MonadLogSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with MongodbSettingsConfig
+        try {
+            MongodbSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MongodbSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with MulesoftAuditLogsSettingsConfig
+        try {
+            MulesoftAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MulesoftAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with NeatPulseAuditLogsSettingsConfig
+        try {
+            NeatPulseAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NeatPulseAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with NetsuiteSuitebillingAuditLogsSettingsConfig
+        try {
+            NetsuiteSuitebillingAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetsuiteSuitebillingAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with NightfallConfigSettings
+        try {
+            NightfallConfigSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NightfallConfigSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with NistCveSettingsConfig
+        try {
+            NistCveSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NistCveSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ObjectStorageInputSettingsConfig
+        try {
+            ObjectStorageInputSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ObjectStorageInputSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OktaAppsSettingsConfig
+        try {
+            OktaAppsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OktaAppsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OktaGroupsSettingsConfig
+        try {
+            OktaGroupsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OktaGroupsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OktaSystemlogSettingsConfig
+        try {
+            OktaSystemlogSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OktaSystemlogSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OktaUsersSettingsConfig
+        try {
+            OktaUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OktaUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OneloginEventsSettingsConfig
+        try {
+            OneloginEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OneloginEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OpalEventsSettingsConfig
+        try {
+            OpalEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpalEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OpenaiAuditLogsSettingsConfig
+        try {
+            OpenaiAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenaiAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OpenaiChatCompletionsSettingsConfig
+        try {
+            OpenaiChatCompletionsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenaiChatCompletionsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OpenaiComplianceLogsSettingsConfig
+        try {
+            OpenaiComplianceLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenaiComplianceLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OpenctiIndicatorsSettingsConfig
+        try {
+            OpenctiIndicatorsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OpenctiIndicatorsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OperationLogsSettingsConfig
+        try {
+            OperationLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OperationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OracleLoginEventsSettingsConfig
+        try {
+            OracleLoginEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OracleLoginEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OracleOciAuditEventsSettingsConfig
+        try {
+            OracleOciAuditEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OracleOciAuditEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OracleOciLogsSettingsConfig
+        try {
+            OracleOciLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OracleOciLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OrgAuditLogsSettingsConfig
+        try {
+            OrgAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OrgAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with OwnbackupAccountEventsSettingsConfig
+        try {
+            OwnbackupAccountEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OwnbackupAccountEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PagerdutyAuditRecordsSettingsConfig
+        try {
+            PagerdutyAuditRecordsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PagerdutyAuditRecordsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PaloAltoCloudsecuritySettingsConfig
+        try {
+            PaloAltoCloudsecuritySettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PaloAltoCloudsecuritySettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PaloAltoDataSecurityAlertsSettingsConfig
+        try {
+            PaloAltoDataSecurityAlertsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PaloAltoDataSecurityAlertsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PasswordSettingsConfig
+        try {
+            PasswordSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PasswordSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PersonaSettingsConfig
+        try {
+            PersonaSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PersonaSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PlaidWebhooksSettingsConfig
+        try {
+            PlaidWebhooksSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PlaidWebhooksSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PolymerSettingsConfig
+        try {
+            PolymerSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PolymerSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PostmanAuditLogsSettingsConfig
+        try {
+            PostmanAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PostmanAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ProofpointSettingsConfig
+        try {
+            ProofpointSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ProofpointSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ProwlerComplianceOverviewSettingsConfig
+        try {
+            ProwlerComplianceOverviewSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ProwlerComplianceOverviewSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ProwlerFindingsSettingsConfig
+        try {
+            ProwlerFindingsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ProwlerFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with PubsubSettingsConfig
+        try {
+            PubsubSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for PubsubSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with Rapid7SettingsConfig
+        try {
+            Rapid7SettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for Rapid7SettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with RdsAuditLogsSettingsConfig
+        try {
+            RdsAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RdsAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with RedshiftAuditLogsSettingsConfig
+        try {
+            RedshiftAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RedshiftAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ResourceEvaluationsSettingsConfig
+        try {
+            ResourceEvaluationsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ResourceEvaluationsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with RootlyAuditLogsSettingsConfig
+        try {
+            RootlyAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RootlyAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with RunzeroAssetsSettings
+        try {
+            RunzeroAssetsSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RunzeroAssetsSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with RunzeroFindingsSettings
+        try {
+            RunzeroFindingsSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RunzeroFindingsSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with RunzeroUsersSettings
+        try {
+            RunzeroUsersSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RunzeroUsersSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with RunzeroVulnerabilitiesSettings
+        try {
+            RunzeroVulnerabilitiesSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RunzeroVulnerabilitiesSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SailpointEventsSettingsConfig
+        try {
+            SailpointEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SailpointEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SalesforceSearchEventsSettingsConfig
+        try {
+            SalesforceSearchEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SalesforceSearchEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SalesforceUsersSettingsConfig
+        try {
+            SalesforceUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SalesforceUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SecretsmanagerSettingsConfig
+        try {
+            SecretsmanagerSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SecretsmanagerSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SecurityGroupsSettingsConfig
+        try {
+            SecurityGroupsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SecurityGroupsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SemgrepCodeFindingsSettingsConfig
+        try {
+            SemgrepCodeFindingsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepCodeFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SemgrepDeploymentsSettingsConfig
+        try {
+            SemgrepDeploymentsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepDeploymentsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SemgrepProjectDetailsSettingsConfig
+        try {
+            SemgrepProjectDetailsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepProjectDetailsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SemgrepProjectsSettingsConfig
+        try {
+            SemgrepProjectsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepProjectsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SemgrepSupplyChainFindingsSettingsConfig
+        try {
+            SemgrepSupplyChainFindingsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SemgrepSupplyChainFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SentryOrgAuditLogsSettingsConfig
+        try {
+            SentryOrgAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SentryOrgAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ServalAuditLogsSettingsConfig
+        try {
+            ServalAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ServalAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ServicenowSettingsConfig
+        try {
+            ServicenowSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ServicenowSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SlackEnterpriseAuditLogsSettingsConfig
+        try {
+            SlackEnterpriseAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackEnterpriseAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SlackUsersSettingsConfig
+        try {
+            SlackUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SlackgroupsSettingsConfig
+        try {
+            SlackgroupsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SlackgroupsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnowflakeSettingsConfig
+        try {
+            SnowflakeSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnowflakeAuthenticationLogsSettingsConfig
+        try {
+            SnowflakeAuthenticationLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeAuthenticationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnowflakeInputSettingsConfig
+        try {
+            SnowflakeInputSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnowflakeInputSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnykIssuesSettingsConfig
+        try {
+            SnykIssuesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykIssuesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnykOrganizationsSettingsConfig
+        try {
+            SnykOrganizationsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykOrganizationsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnykProjectsSettingsConfig
+        try {
+            SnykProjectsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykProjectsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SnykTargetsSettingsConfig
+        try {
+            SnykTargetsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SnykTargetsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SplunkEnterpriseNotableEventsSettingsConfig
+        try {
+            SplunkEnterpriseNotableEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkEnterpriseNotableEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SplunkEnterpriseSearchResultsSettingsConfig
+        try {
+            SplunkEnterpriseSearchResultsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkEnterpriseSearchResultsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SplunkObservabilityIncidentsSettingsConfig
+        try {
+            SplunkObservabilityIncidentsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkObservabilityIncidentsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SplunkSoarSettingsConfig
+        try {
+            SplunkSoarSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SplunkSoarSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SprinklrUserWebhooksSettingsConfig
+        try {
+            SprinklrUserWebhooksSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SprinklrUserWebhooksSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with SqsSettingsConfig
+        try {
+            SqsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SqsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with SyntheticDataSettingsConfig
         try {
             SyntheticDataSettingsConfig.validateJsonElement(jsonElement);
@@ -713,6 +12711,126 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SyntheticDataCustomSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with SyslogSettings
+        try {
+            SyslogSettings.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SyslogSettings failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TailscaleAuditLogsSettingsConfig
+        try {
+            TailscaleAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TailscaleNetworkFlowLogsSettingsConfig
+        try {
+            TailscaleNetworkFlowLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleNetworkFlowLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TailscaleUsersSettingsConfig
+        try {
+            TailscaleUsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TailscaleUsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TaniumSettingsConfig
+        try {
+            TaniumSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TaniumSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TaniumGraphqlInputSettingsConfig
+        try {
+            TaniumGraphqlInputSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TaniumGraphqlInputSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TeamAccessLogsSettingsConfig
+        try {
+            TeamAccessLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeamAccessLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TeamIntegrationLogsSettingsConfig
+        try {
+            TeamIntegrationLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeamIntegrationLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TelephonyLogsSettingsConfig
+        try {
+            TelephonyLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TelephonyLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TeleportSettingsConfig
+        try {
+            TeleportSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TeleportSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TenableAssetsSettingsConfig
+        try {
+            TenableAssetsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableAssetsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TenableAssetsCronSettingsConfig
+        try {
+            TenableAssetsCronSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableAssetsCronSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TenableVulnerabilitiesSettingsConfig
+        try {
+            TenableVulnerabilitiesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableVulnerabilitiesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TenableVulnerabilitiesCronSettingsConfig
+        try {
+            TenableVulnerabilitiesCronSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TenableVulnerabilitiesCronSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TinesAuditLogsSettingsConfig
+        try {
+            TinesAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with TinesEventsLogsSettingsConfig
         try {
             TinesEventsLogsSettingsConfig.validateJsonElement(jsonElement);
@@ -721,8 +12839,168 @@ public class SecretProcessesorInputConfigSettings extends AbstractOpenApiSchema 
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TinesEventsLogsSettingsConfig failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with TwilioEventsSettingsConfig
+        try {
+            TwilioEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with TwilioSendgridEmailActivitySettingsConfig
+        try {
+            TwilioSendgridEmailActivitySettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for TwilioSendgridEmailActivitySettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with UniversalSettingsConfig
+        try {
+            UniversalSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UniversalSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with UpwindSecurityConfigurationFindingsSettingsConfig
+        try {
+            UpwindSecurityConfigurationFindingsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UpwindSecurityConfigurationFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with UpwindSecurityInventoryAssetsSettingsConfig
+        try {
+            UpwindSecurityInventoryAssetsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UpwindSecurityInventoryAssetsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with UpwindSecurityThreatDetectionsSettingsConfig
+        try {
+            UpwindSecurityThreatDetectionsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UpwindSecurityThreatDetectionsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with UpwindSecurityVulnerabilityFindingsSettingsConfig
+        try {
+            UpwindSecurityVulnerabilityFindingsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UpwindSecurityVulnerabilityFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with UsersSettingsConfig
+        try {
+            UsersSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UsersSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VeracodeApplicationsSettingsConfig
+        try {
+            VeracodeApplicationsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VeracodeApplicationsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VercelUserEventsSettingsConfig
+        try {
+            VercelUserEventsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VercelUserEventsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VoltioAuditLogsSettingsConfig
+        try {
+            VoltioAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VoltioAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VulnerabilitiesSettingsConfig
+        try {
+            VulnerabilitiesSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilitiesSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VulnerabilitiesCronSettingsConfig
+        try {
+            VulnerabilitiesCronSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilitiesCronSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with VulnerabilityFindingsSettingsConfig
+        try {
+            VulnerabilityFindingsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for VulnerabilityFindingsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with WellsfargoSettingsConfig
+        try {
+            WellsfargoSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WellsfargoSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with WizAuditLogsSettingsConfig
+        try {
+            WizAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WizAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with WorkatoSettingsConfig
+        try {
+            WorkatoSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WorkatoSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with WorkivaActivityLogsSettingsConfig
+        try {
+            WorkivaActivityLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for WorkivaActivityLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ZendeskAuditLogsSettingsConfig
+        try {
+            ZendeskAuditLogsSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ZendeskAuditLogsSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ZoomSettingsConfig
+        try {
+            ZoomSettingsConfig.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ZoomSettingsConfig failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, Map<String, Object>, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SecretProcessesorInputConfigSettings with oneOf schemas: AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, Map<String, Object>, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, Object, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

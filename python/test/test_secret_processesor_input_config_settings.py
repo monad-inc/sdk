@@ -36,8 +36,7 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
         model = SecretProcessesorInputConfigSettings()
         if include_optional:
             return SecretProcessesorInputConfigSettings(
-                backfill_start_time = '',
-                client_id = monad.models.models/secret.models.Secret(
+                api_key = monad.models.models/secret.models.Secret(
                     created_at = '', 
                     description = '', 
                     id = '', 
@@ -50,6 +49,27 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                         shared_with_me = True, ), 
                     updated_at = '', 
                     value = '', ),
+                backfill_start_time = '',
+                base_url = '',
+                use_synthetic_data = True,
+                action_filter = '',
+                client_id = '',
+                cloud_id = '',
+                rate_limit = monad.models.models/input_rate_limit.models.InputRateLimit(
+                    rate = 1.337, 
+                    unit = 'per_second', ),
+                repository_id = '',
+                search = '',
+                user_type_filter = '',
+                cron = '',
+                filter_code_repo_id = '',
+                filter_container_repo_id = '',
+                filter_issue_type = '',
+                filter_language = '',
+                filter_severity = '',
+                filter_status = '',
+                project = '',
+                service = '',
                 client_secret = monad.models.models/secret.models.Secret(
                     created_at = '', 
                     description = '', 
@@ -65,35 +85,15 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     value = '', ),
                 cluster_resource_id = '',
                 log_category = 'kube-audit-admin',
-                source = monad.models.aks_audit_logs/source_config.aks_audit_logs.SourceConfig(
-                    event_hubs = monad.models.aks_audit_logs/event_hubs_source.aks_audit_logs.EventHubsSource(
-                        consumer_group = '', 
-                        event_hub_name = '', 
-                        namespace = '', ), 
-                    log_analytics = monad.models.aks_audit_logs/log_analytics_source.aks_audit_logs.LogAnalyticsSource(
-                        ingestion_delay = 0, 
-                        workspace_id = '', ), 
-                    type = 'log_analytics', ),
+                source = 'account_usage',
                 tenant_id = '',
-                use_synthetic_data = True,
-                account_url = '',
-                compression = '',
-                container = '',
-                format = '',
-                partition_format = '',
-                partition_format_template = '',
-                prefix = '',
-                record_location = '',
-                region = '',
-                resource_group_name = '',
-                storage_account_url = '',
-                subscription_id = '',
-                virtual_network_name = '',
-                auth_config = monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common/auth_config.github_com_monad-inc_inputs_pkg_inputs_github_common.AuthConfig(
-                    github_app = monad.models.common/git_hub_app_variant.common.GitHubAppVariant(
-                        client_id = '', 
-                        installation_id = '', 
-                        private_key = monad.models.models/secret.models.Secret(
+                types = [
+                    ''
+                    ],
+                auth = monad.models.zendesk_audit_logs/auth_config.zendesk_audit_logs.AuthConfig(
+                    api_auth = monad.models.zendesk_audit_logs/api_auth_config.zendesk_audit_logs.APIAuthConfig(
+                        email_address = '', 
+                        token = monad.models.models/secret.models.Secret(
                             created_at = '', 
                             description = '', 
                             id = '', 
@@ -106,8 +106,10 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                                 shared_with_me = True, ), 
                             updated_at = '', 
                             value = '', ), ), 
-                    personal_access_token = monad.models.common/personal_access_token_variant.common.PersonalAccessTokenVariant(
-                        token = monad.models.models/secret.models.Secret(
+                    auth_type = 'api_auth', 
+                    client_credentials = monad.models.zendesk_audit_logs/client_credentials_auth_config.zendesk_audit_logs.ClientCredentialsAuthConfig(
+                        client_id = '', 
+                        client_secret = monad.models.models/secret.models.Secret(
                             created_at = '', 
                             description = '', 
                             id = '', 
@@ -115,7 +117,261 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                             organization_id = '', 
                             updated_at = '', 
                             value = '', ), ), 
-                    type = 'personal_access_token', ),
+                    oauth = monad.models.common/personal_access_token_variant.common.PersonalAccessTokenVariant(
+                        token = , ), ),
+                auth_url = '',
+                event_type = '',
+                organization_ids = [
+                    ''
+                    ],
+                interval_seconds = 56,
+                audit_log_level = 'ALL',
+                email = '',
+                audience = '',
+                auth_type = '',
+                host = '',
+                auth_config = monad.models.runzero/auth_config.runzero.AuthConfig(
+                    api_token = monad.models.runzero/api_token_auth_config.runzero.APITokenAuthConfig(
+                        api_token = monad.models.models/secret.models.Secret(
+                            created_at = '', 
+                            description = '', 
+                            id = '', 
+                            name = '', 
+                            organization_id = '', 
+                            share_details = monad.models.models/share_details.models.ShareDetails(
+                                owner_organization_id = '', 
+                                owner_organization_name = '', 
+                                shared_with_children = True, 
+                                shared_with_me = True, ), 
+                            updated_at = '', 
+                            value = '', ), ), 
+                    auth_type = 'api_token', 
+                    oauth2 = monad.models.runzero/o_auth2_auth_config.runzero.OAuth2AuthConfig(
+                        client_id = monad.models.models/secret.models.Secret(
+                            created_at = '', 
+                            description = '', 
+                            id = '', 
+                            name = '', 
+                            organization_id = '', 
+                            updated_at = '', 
+                            value = '', ), 
+                        client_secret = , ), ),
+                region = '',
+                resource_types = [
+                    ''
+                    ],
+                role_arn = '',
+                severity = 'CRITICAL',
+                accounts = [
+                    monad.models.aws_iam_aliases/account.aws_iam_aliases.Account(
+                        account_id = '', 
+                        role_name = '', )
+                    ],
+                child_type = 'ACCOUNT',
+                parent_id = '',
+                bucket = '',
+                compression = 'auto',
+                format = 'json',
+                key_filter = monad.models.sqs_s3_base/key_filter.sqs_s3_base.KeyFilter(
+                    filter = monad.models.key_filter/filter_variant.key_filter.FilterVariant(
+                        mode = 'include', 
+                        operator = 'contains', 
+                        value = '', ), 
+                    type = 'none', ),
+                partition_format = 'flat hive compliant',
+                prefix = '',
+                record_location = '',
+                var_schema = '',
+                disable_body_inlining = True,
+                max_inline_body_bytes = 0,
+                queue_url = '',
+                use_fips = True,
+                uses_sns = True,
+                with_metadata = True,
+                chunking_mode = 'by_size',
+                exclude_digest_files = True,
+                correlation_id = '',
+                resource_group_name = '',
+                resource_provider = '',
+                resource_uri = '',
+                subscription_id = '',
+                account_url = '',
+                container = '',
+                partition_format_template = '',
+                consumer_group = '',
+                event_hub_name = '',
+                event_hub_namespace = '',
+                lookback_duration = '',
+                storage_account_url = '',
+                virtual_network_name = '',
+                ingestion_lag_seconds = 5,
+                log_group_name = '',
+                dataset = '',
+                query = '',
+                table = '',
+                timestamp_column = '',
+                import_historical_data = True,
+                filter_term = '',
+                organization_id = '',
+                hostname = '',
+                org_slug = '',
+                enable_pagination = True,
+                graphql_query = '',
+                has_next_page_path = '',
+                pagination_cursor_path = '',
+                variables = [
+                    monad.models.monad_graphql_input/variable.monad_graphql_input.Variable(
+                        name = '', 
+                        value = '', )
+                    ],
+                account_id = '',
+                asset_types = [
+                    'SERVERLESS'
+                    ],
+                resource_names = [
+                    ''
+                    ],
+                endpoint_url = '',
+                result = [
+                    'PASS'
+                    ],
+                status = [
+                    'OPEN'
+                    ],
+                enable_proto_payload_parsing = True,
+                filter = monad.models.cognito_users/filter.cognito_users.Filter(
+                    attribute = '', 
+                    operator = '', 
+                    value = '', ),
+                cloud_platform = [
+                    'Alibaba'
+                    ],
+                entity_type = [
+                    'ACCESS_ROLE'
+                    ],
+                full_snapshot = True,
+                interval = 56,
+                identity_providers = [
+                    ''
+                    ],
+                zone_ids = [
+                    ''
+                    ],
+                include_bot_fields = True,
+                zone_id = '',
+                fields = [
+                    ''
+                    ],
+                exclude_cdn_cgi = True,
+                exclude_issue_type = [
+                    ''
+                    ],
+                exclude_severity = [
+                    ''
+                    ],
+                issue_type = '',
+                filter_my_scans = True,
+                organization = '',
+                backfill_end_time = '',
+                log_group_name_prefix = '',
+                alert_status = 'active',
+                parent_entity_id = '',
+                parent_entity_type = '',
+                org_id = '',
+                user_pool_id = '',
+                bootstrap_servers = [
+                    ''
+                    ],
+                start_offset = 'earliest',
+                topic = '',
+                api_key_id = '',
+                domain_name = '',
+                actor_type = '',
+                cloud_type = '',
+                sort = '',
+                target_industries = '',
+                aws_queue_url = '',
+                aws_region_name = '',
+                aws_s3_url = '',
+                visibility_timeout = 1,
+                environment = 'production',
+                user_id = '',
+                application_key = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                indexes = [
+                    ''
+                    ],
+                site = 'datadoghq.com',
+                category = 'AuditLogs',
+                field_option = 'default',
+                secret = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                alert_types = [
+                    ''
+                    ],
+                include_documents = True,
+                mscore_gte = 0,
+                severities = [
+                    'INFORMATIONAL'
+                    ],
+                statuses = [
+                    ''
+                    ],
+                truncate = 1,
+                cluster_name = '',
+                namespace = '',
+                ingestion_delay = 0,
+                workspace_id = '',
+                app_name = '',
+                cloud = '',
+                member_cid = '',
+                password = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                username = '',
+                pool = '',
+                tenant = '',
+                user_roles = [
+                    ''
+                    ],
+                fetch_responses = True,
+                record_type = '',
+                fleet_url = '',
+                repo = '',
+                max_job_execution_hours = 1,
+                owner = '',
                 scope = monad.models.github_actions_workflow_logs_webhook/scope_config.github_actions_workflow_logs_webhook.ScopeConfig(
                     organization = monad.models.github_actions_workflow_logs_webhook/organization_scope.github_actions_workflow_logs_webhook.OrganizationScope(
                         owner = '', ), 
@@ -136,25 +392,18 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                         shared_with_me = True, ), 
                     updated_at = '', 
                     value = '', ),
-                auth_type = '',
-                email = '',
-                ingestion_delay = 56,
-                query = '',
-                rate_limit = monad.models.models/input_rate_limit.models.InputRateLimit(
-                    rate = 1.337, 
-                    unit = 'per_second', ),
-                workspace_id = '',
-                log_type = '',
-                rate = 56,
-                record_type = '',
-                custom_template = '',
-                story_id = '',
-                team_id = '',
-                tenant_url = ''
-            )
-        else:
-            return SecretProcessesorInputConfigSettings(
-                client_id = monad.models.models/secret.models.Secret(
+                repo_path = '',
+                actions = [
+                    ''
+                    ],
+                actor = '',
+                country = '',
+                enterprise = '',
+                include = '',
+                repository = '',
+                user = '',
+                bot_actions_only = True,
+                personal_access_token = monad.models.models/secret.models.Secret(
                     created_at = '', 
                     description = '', 
                     id = '', 
@@ -167,6 +416,351 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                         shared_with_me = True, ), 
                     updated_at = '', 
                     value = '', ),
+                state = '',
+                confidential = True,
+                gitlab_url = '',
+                project_id = '',
+                with_label_details = True,
+                location = '',
+                disable_per_user_insight = True,
+                instance = '',
+                bucket_name = '',
+                credentials_json = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                subscription = '',
+                analyzer_arn = '',
+                filters = [
+                    monad.models.security_groups/filter.security_groups.Filter(
+                        name = '', 
+                        values = [
+                            ''
+                            ], )
+                    ],
+                epm_host = '',
+                identity_host = '',
+                oauth_app_id = '',
+                set_ids = [
+                    ''
+                    ],
+                event_types = [
+                    ''
+                    ],
+                alert_type = '',
+                embed = '',
+                primary_entity_type = '',
+                primary_entity_value = '',
+                gti_score = 0,
+                audit_id = '',
+                siem_key = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                control_ids = [
+                    ''
+                    ],
+                has_note = 'has_note',
+                has_remediation = 'has_remediation',
+                has_service_ticket = 'has_service_ticket',
+                issue_ids = [
+                    ''
+                    ],
+                issue_types = [
+                    'TOXIC_COMBINATION'
+                    ],
+                project_ids = [
+                    ''
+                    ],
+                related_entity_id = '',
+                resolution_reasons = [
+                    'CONTROL_CHANGED'
+                    ],
+                risk_equals_all = [
+                    'wct-id-1861'
+                    ],
+                risk_equals_any = [
+                    'wct-id-1861'
+                    ],
+                search_query = '',
+                security_scan = '',
+                stack_layers = [
+                    'APPLICATION_AND_DATA'
+                    ],
+                tenant_data_center = '',
+                sections = [
+                    ''
+                    ],
+                domain = '',
+                security_config = monad.models.kafkabase/security_config.kafkabase.SecurityConfig(
+                    sasl_plaintext = monad.models.kafkabase/sasl_plaintext_variant.kafkabase.SASLPlaintextVariant(
+                        password = monad.models.models/secret.models.Secret(
+                            created_at = '', 
+                            description = '', 
+                            id = '', 
+                            name = '', 
+                            organization_id = '', 
+                            share_details = monad.models.models/share_details.models.ShareDetails(
+                                owner_organization_id = '', 
+                                owner_organization_name = '', 
+                                shared_with_children = True, 
+                                shared_with_me = True, ), 
+                            updated_at = '', 
+                            value = '', ), 
+                        sasl_mechanism = 'PLAIN', 
+                        username = '', ), 
+                    sasl_ssl = monad.models.kafkabase/saslssl_variant.kafkabase.SASLSSLVariant(
+                        ca_certificate = monad.models.models/secret.models.Secret(
+                            created_at = '', 
+                            description = '', 
+                            id = '', 
+                            name = '', 
+                            organization_id = '', 
+                            updated_at = '', 
+                            value = '', ), 
+                        password = , 
+                        sasl_mechanism = 'PLAIN', 
+                        username = '', ), 
+                    sasl_ssl_mtls = monad.models.kafkabase/saslsslmtls_variant.kafkabase.SASLSSLMTLSVariant(
+                        ca_certificate = , 
+                        client_certificate = , 
+                        client_key = , 
+                        password = , 
+                        sasl_mechanism = , 
+                        username = '', ), 
+                    ssl = monad.models.kafkabase/ssl_variant.kafkabase.SSLVariant(
+                        ca_certificate = , ), 
+                    ssl_mtls = monad.models.kafkabase/sslmtls_variant.kafkabase.SSLMTLSVariant(
+                        ca_certificate = , 
+                        client_certificate = , 
+                        client_key = , ), 
+                    type = 'none', ),
+                kms_type = 'KEYS',
+                audit_log_types = [
+                    ''
+                    ],
+                input_mode = 'manual',
+                log_categories = [
+                    ''
+                    ],
+                account_type = 'all',
+                resource_type = 'all',
+                account_name = '',
+                decode_base64_messages = True,
+                queue_name = '',
+                visibility_timeout_seconds = 56,
+                log_type = 'connectionlog',
+                certificate_id = '',
+                record_type_ids = [
+                    ''
+                    ],
+                event_states = [
+                    ''
+                    ],
+                cvss_v3_severity = 'LOW',
+                no_rejected = True,
+                endpoint = '',
+                skip_ssl_verification = True,
+                use_path_style = True,
+                org_url = '',
+                subdomain = '',
+                model = '',
+                confidence = 56,
+                filter_mode = '',
+                pattern_type = '',
+                category_type = '',
+                compartment_ocid = '',
+                fingerprint = '',
+                private_key = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                private_key_passphrase = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                tenancy_ocid = '',
+                user_ocid = '',
+                log_group_ocid = '',
+                log_ocid = '',
+                query_filter = '',
+                github_app_installation_id = '',
+                github_client_id = '',
+                url = '',
+                webhook_types = [
+                    ''
+                    ],
+                api_token = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                provider_alias = '',
+                provider_type = [
+                    ''
+                    ],
+                domain_url = '',
+                insecure_skip_verify = True,
+                db_instance_identifier = '',
+                evaluation_context_identifier = '',
+                authentication = monad.models.sailpoint_events/auth_config.sailpoint_events.AuthConfig(
+                    client_id = '', 
+                    client_secret = monad.models.models/secret.models.Secret(
+                        created_at = '', 
+                        description = '', 
+                        id = '', 
+                        name = '', 
+                        organization_id = '', 
+                        share_details = monad.models.models/share_details.models.ShareDetails(
+                            owner_organization_id = '', 
+                            owner_organization_name = '', 
+                            shared_with_children = True, 
+                            shared_with_me = True, ), 
+                        updated_at = '', 
+                        value = '', ), ),
+                search_delay_minutes = 0,
+                include_inactive = True,
+                include_planned_deletion = True,
+                host_name = '',
+                instance_name = '',
+                team_id = '',
+                account = '',
+                role = '',
+                warehouse = '',
+                database = '',
+                port = 56,
+                saved_search_names = [
+                    ''
+                    ],
+                realm = '',
+                pre_shared_key = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                rate = 56,
+                custom_template = '',
+                cert_fingerprints = [
+                    monad.models.syslog/cert_fingerprint.syslog.CertFingerprint(
+                        hash = '', 
+                        name = '', )
+                    ],
+                tailnet_id = '',
+                user_role_option = 'owner',
+                user_type_option = 'member',
+                states = [
+                    ''
+                    ],
+                operation_names = [
+                    ''
+                    ],
+                tenant_domain = '',
+                user_ids = [
+                    ''
+                    ],
+                story_id = '',
+                tenant_url = '',
+                actor_sid = '',
+                replication_start_time = '',
+                resource_sid = '',
+                streams = [
+                    ''
+                    ],
+                severity_filter = [
+                    ''
+                    ],
+                status_filter = [
+                    ''
+                    ],
+                cloud_provider = '',
+                enrich_details = True,
+                with_payload = True,
+                customer_id = '',
+                asset_status = [
+                    'Active'
+                    ],
+                detection_method = [
+                    'PACKAGE'
+                    ],
+                vendor_severity = [
+                    'NONE'
+                    ],
+                account_info = '',
+                gateway_entity_id = '',
+                sub_domain = ''
+            )
+        else:
+            return SecretProcessesorInputConfigSettings(
+                api_key = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                base_url = '',
+                client_id = '',
+                cron = '',
+                project = '',
+                service = '',
                 client_secret = monad.models.models/secret.models.Secret(
                     created_at = '', 
                     description = '', 
@@ -181,7 +775,131 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                     updated_at = '', 
                     value = '', ),
                 log_category = 'kube-audit-admin',
+                source = 'account_usage',
                 tenant_id = '',
+                auth = monad.models.zendesk_audit_logs/auth_config.zendesk_audit_logs.AuthConfig(
+                    api_auth = monad.models.zendesk_audit_logs/api_auth_config.zendesk_audit_logs.APIAuthConfig(
+                        email_address = '', 
+                        token = monad.models.models/secret.models.Secret(
+                            created_at = '', 
+                            description = '', 
+                            id = '', 
+                            name = '', 
+                            organization_id = '', 
+                            share_details = monad.models.models/share_details.models.ShareDetails(
+                                owner_organization_id = '', 
+                                owner_organization_name = '', 
+                                shared_with_children = True, 
+                                shared_with_me = True, ), 
+                            updated_at = '', 
+                            value = '', ), ), 
+                    auth_type = 'api_auth', 
+                    client_credentials = monad.models.zendesk_audit_logs/client_credentials_auth_config.zendesk_audit_logs.ClientCredentialsAuthConfig(
+                        client_id = '', 
+                        client_secret = monad.models.models/secret.models.Secret(
+                            created_at = '', 
+                            description = '', 
+                            id = '', 
+                            name = '', 
+                            organization_id = '', 
+                            updated_at = '', 
+                            value = '', ), ), 
+                    oauth = monad.models.common/personal_access_token_variant.common.PersonalAccessTokenVariant(
+                        token = , ), ),
+                audit_log_level = 'ALL',
+                email = '',
+                audience = '',
+                auth_type = '',
+                host = '',
+                region = '',
+                resource_types = [
+                    ''
+                    ],
+                bucket = '',
+                compression = 'auto',
+                format = 'json',
+                partition_format = 'flat hive compliant',
+                var_schema = '',
+                queue_url = '',
+                consumer_group = '',
+                query = '',
+                timestamp_column = '',
+                organization_id = '',
+                org_slug = '',
+                account_id = '',
+                asset_types = [
+                    'SERVERLESS'
+                    ],
+                endpoint_url = '',
+                entity_type = [
+                    'ACCESS_ROLE'
+                    ],
+                org_id = '',
+                bootstrap_servers = [
+                    ''
+                    ],
+                topic = '',
+                api_key_id = '',
+                domain_name = '',
+                aws_queue_url = '',
+                aws_region_name = '',
+                aws_s3_url = '',
+                environment = 'production',
+                user_id = '',
+                application_key = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                site = 'datadoghq.com',
+                category = 'AuditLogs',
+                field_option = 'default',
+                secret = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                cluster_name = '',
+                namespace = '',
+                workspace_id = '',
+                password = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                username = '',
+                tenant = '',
+                user_roles = [
+                    ''
+                    ],
+                record_type = '',
+                fleet_url = '',
+                repo = '',
+                owner = '',
                 webhook_secret = monad.models.models/secret.models.Secret(
                     created_at = '', 
                     description = '', 
@@ -195,9 +913,147 @@ class TestSecretProcessesorInputConfigSettings(unittest.TestCase):
                         shared_with_me = True, ), 
                     updated_at = '', 
                     value = '', ),
-                query = '',
-                workspace_id = '',
+                user = '',
+                personal_access_token = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                gitlab_url = '',
+                project_id = '',
+                location = '',
+                bucket_name = '',
+                credentials_json = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                subscription = '',
+                epm_host = '',
+                identity_host = '',
+                oauth_app_id = '',
+                event_types = [
+                    ''
+                    ],
+                audit_id = '',
+                siem_key = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                project_ids = [
+                    ''
+                    ],
+                tenant_data_center = '',
+                domain = '',
+                input_mode = 'manual',
+                log_categories = [
+                    ''
+                    ],
+                log_type = 'connectionlog',
+                certificate_id = '',
+                record_type_ids = [
+                    ''
+                    ],
+                endpoint = '',
+                subdomain = '',
+                compartment_ocid = '',
+                fingerprint = '',
+                private_key = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                tenancy_ocid = '',
+                user_ocid = '',
+                url = '',
+                api_token = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                provider_alias = '',
+                db_instance_identifier = '',
+                authentication = monad.models.sailpoint_events/auth_config.sailpoint_events.AuthConfig(
+                    client_id = '', 
+                    client_secret = monad.models.models/secret.models.Secret(
+                        created_at = '', 
+                        description = '', 
+                        id = '', 
+                        name = '', 
+                        organization_id = '', 
+                        share_details = monad.models.models/share_details.models.ShareDetails(
+                            owner_organization_id = '', 
+                            owner_organization_name = '', 
+                            shared_with_children = True, 
+                            shared_with_me = True, ), 
+                        updated_at = '', 
+                        value = '', ), ),
+                host_name = '',
+                instance_name = '',
+                account = '',
+                role = '',
+                warehouse = '',
+                database = '',
+                pre_shared_key = monad.models.models/secret.models.Secret(
+                    created_at = '', 
+                    description = '', 
+                    id = '', 
+                    name = '', 
+                    organization_id = '', 
+                    share_details = monad.models.models/share_details.models.ShareDetails(
+                        owner_organization_id = '', 
+                        owner_organization_name = '', 
+                        shared_with_children = True, 
+                        shared_with_me = True, ), 
+                    updated_at = '', 
+                    value = '', ),
+                tailnet_id = '',
+                tenant_domain = '',
                 tenant_url = '',
+                cloud_provider = '',
+                account_info = '',
+                sub_domain = '',
         )
         """
 

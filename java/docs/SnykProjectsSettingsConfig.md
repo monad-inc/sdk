@@ -1,0 +1,16 @@
+
+
+# SnykProjectsSettingsConfig
+
+Snyk projects settings
+
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+|**cron** | **String** | Cron string for scheduling the ingest of your input. |  |
+|**rateLimit** | [**ModelsInputRateLimit**](ModelsInputRateLimit.md) |  |  [optional] |
+|**useSyntheticData** | **Boolean** | Generate synthetic demo data instead of connecting to the real data source. |  [optional] |
+
+
+

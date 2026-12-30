@@ -19,24 +19,328 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import org.openapitools.client.model.AbnormalSettingsConfig;
+import org.openapitools.client.model.AikidoActivityLogSettingsConfig;
+import org.openapitools.client.model.AikidoIssuesSettingsConfig;
+import org.openapitools.client.model.AikidoOauthActivityLogSettingsConfig;
+import org.openapitools.client.model.AikidoOauthIssuesSettingsConfig;
+import org.openapitools.client.model.AivenServiceLogsSettingsConfig;
 import org.openapitools.client.model.AksAuditLogsSettingsConfig;
-import org.openapitools.client.model.AksAuditLogsSourceConfig;
+import org.openapitools.client.model.AlienvaultOtxCommonSettings;
+import org.openapitools.client.model.AlienvaultOtxIndicatorsSettingsConfig;
+import org.openapitools.client.model.AnaplanAuditLogsSettingsConfig;
+import org.openapitools.client.model.AnthropicChatMessagesSettingsConfig;
+import org.openapitools.client.model.AnthropicClaudeCodeSettings;
+import org.openapitools.client.model.AnthropicClaudeCoworkSettings;
+import org.openapitools.client.model.AnthropicComplianceActivitiesSettingsConfig;
+import org.openapitools.client.model.AnthropicGroupsSettingsConfig;
+import org.openapitools.client.model.AnthropicOrganizationsSettingsConfig;
+import org.openapitools.client.model.AnthropicProjectsSettingsConfig;
+import org.openapitools.client.model.AnthropicRolesSettingsConfig;
+import org.openapitools.client.model.AnthropicUsersSettingsConfig;
+import org.openapitools.client.model.AppleBusinessAuditEventsSettingsConfig;
+import org.openapitools.client.model.ArizeAuditLogsSettingsConfig;
+import org.openapitools.client.model.ArmorcodeAuditLogsAuditLogLevel;
+import org.openapitools.client.model.ArmorcodeAuditLogsSettingsConfig;
+import org.openapitools.client.model.AtlassianCronSettingsConfig;
+import org.openapitools.client.model.AtlassianSettingsConfig;
+import org.openapitools.client.model.Auth0ConfigSettings;
+import org.openapitools.client.model.AuthLogsSettingsConfig;
+import org.openapitools.client.model.AwsConfigInventorySettingsConfig;
+import org.openapitools.client.model.AwsGuarddutySettingsConfig;
+import org.openapitools.client.model.AwsIamAliasesAccount;
+import org.openapitools.client.model.AwsIamAliasesSettingsConfig;
+import org.openapitools.client.model.AwsOrganizationsSettingsConfig;
+import org.openapitools.client.model.AwsS3SettingsConfig;
+import org.openapitools.client.model.AwsSqsS3BedrockInvocationLogsSettingsConfig;
+import org.openapitools.client.model.AwsSqsS3CloudtrailChunkingMode;
+import org.openapitools.client.model.AwsSqsS3CloudtrailSettingsConfig;
+import org.openapitools.client.model.AwsSqsS3GuarddutySettingsConfig;
+import org.openapitools.client.model.AwssecurityhubSettingsConfig;
+import org.openapitools.client.model.Awssqss3SettingsConfig;
+import org.openapitools.client.model.AzureActivityLogsSettingsConfig;
+import org.openapitools.client.model.AzureBlobStorageQueueSettingsConfig;
 import org.openapitools.client.model.AzureBlobStorageSettingsConfig;
+import org.openapitools.client.model.AzureEventHubsSettingsConfig;
+import org.openapitools.client.model.AzureVirtualMachineSettingsConfig;
 import org.openapitools.client.model.AzureVnetFlowLogsSettingsConfig;
+import org.openapitools.client.model.BackblazeB2SettingsConfig;
+import org.openapitools.client.model.BedrockInvocationLogsSettingsConfig;
+import org.openapitools.client.model.BigqueryCronSettingsConfig;
+import org.openapitools.client.model.BigqueryInputSettingsConfig;
+import org.openapitools.client.model.BitwardenEventsSettingsConfig;
+import org.openapitools.client.model.BitwardenUsersSettingsConfig;
+import org.openapitools.client.model.BoxEventsSettingsConfig;
+import org.openapitools.client.model.BoxUsersSettingsConfig;
+import org.openapitools.client.model.BraintrustAuditLogsSettingsConfig;
+import org.openapitools.client.model.BrinqaAuditLogsSettingsConfig;
+import org.openapitools.client.model.BugsnagOrgEventsSettingsConfig;
+import org.openapitools.client.model.BuildkiteAuditLogsSettingsConfig;
+import org.openapitools.client.model.BuildkiteGraphqlInputSettingsConfig;
+import org.openapitools.client.model.CaptivateIqAuditLogsSettingsConfig;
+import org.openapitools.client.model.CatoNetworksEventsSettingsConfig;
 import org.openapitools.client.model.CisaUserSettingsConfig;
+import org.openapitools.client.model.CloudAssetInventorySettingsConfig;
+import org.openapitools.client.model.CloudConfigurationFindingsSettingsConfig;
+import org.openapitools.client.model.CloudLogsSettingsConfig;
+import org.openapitools.client.model.CloudResourceInventorySettingsConfig;
+import org.openapitools.client.model.CloudflareAccessLoginEventsSettingsConfig;
+import org.openapitools.client.model.CloudflareAuditLogsSettingsConfig;
+import org.openapitools.client.model.CloudflareDdosAttackAnalyticsSettingsConfig;
+import org.openapitools.client.model.CloudflareDnsRecordsSettingsConfig;
+import org.openapitools.client.model.CloudflareFirewallEventsSettingsConfig;
+import org.openapitools.client.model.CloudflareHttpRequestsSettingsConfig;
+import org.openapitools.client.model.CloudflarePageShieldConnectionsSettingsConfig;
+import org.openapitools.client.model.CloudflareRulesetsSettingsConfig;
+import org.openapitools.client.model.CloudflareSecurityInsightsSettingsConfig;
+import org.openapitools.client.model.CloudflareUrlScannerSettingsConfig;
+import org.openapitools.client.model.CloudflareUsersSettingsConfig;
+import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSettingsConfig;
+import org.openapitools.client.model.CloudflareZonesSettingsConfig;
+import org.openapitools.client.model.CloudsmithAuditLogsSettingsConfig;
+import org.openapitools.client.model.CloudtrailSettingsConfig;
+import org.openapitools.client.model.CloudwatchLogsStreamSettings;
+import org.openapitools.client.model.CloudwatchSettingsConfig;
+import org.openapitools.client.model.ClumioAuditLogsSettingsConfig;
+import org.openapitools.client.model.ClumioConsolidatedAlertsSettingsConfig;
+import org.openapitools.client.model.CodaAuditEventsSettingsConfig;
+import org.openapitools.client.model.CognitoUsersFilter;
+import org.openapitools.client.model.CognitoUsersSettingsConfig;
+import org.openapitools.client.model.ConfluentAuditLogsSettingsConfig;
+import org.openapitools.client.model.ConfluentMessagesSettingsConfig;
+import org.openapitools.client.model.ContactCenterOperationLogsSettingsConfig;
+import org.openapitools.client.model.CortexXsoarManagementLogsSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrActorsInfoSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrDeviceDetailsSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrLoginSessionsSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrRolesInfoSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrUsersInfoSettingsConfig;
+import org.openapitools.client.model.CrowdstrikeFdrSettingsConfig;
+import org.openapitools.client.model.CursorAuditLogsSettingsConfig;
+import org.openapitools.client.model.CustomerEventDataSettingsConfig;
+import org.openapitools.client.model.DatadogLogsSettingsConfig;
+import org.openapitools.client.model.DefenderForEndpointAlertsSettingsConfig;
+import org.openapitools.client.model.DefenderXdrSettingsConfig;
+import org.openapitools.client.model.DefenderforcloudSettingsConfig;
+import org.openapitools.client.model.DevicesSettingsConfig;
+import org.openapitools.client.model.DialpadChangeLogSettingsConfig;
+import org.openapitools.client.model.DtmAlertsSettingsConfig;
+import org.openapitools.client.model.DuoSecurityActivityLogsSettingsConfig;
+import org.openapitools.client.model.EksAuditLogsSettingsConfig;
+import org.openapitools.client.model.EndorLabsAuditLogsSettingsConfig;
+import org.openapitools.client.model.EntraIdSettingsConfig;
+import org.openapitools.client.model.EventSettingsConfig;
+import org.openapitools.client.model.ExperianAuditLogsSettingsConfig;
+import org.openapitools.client.model.FinxactErrlogSettingsConfig;
+import org.openapitools.client.model.FinxactLoginEventsSettingsConfig;
+import org.openapitools.client.model.FinxactMsgrqMsgrsSettingsConfig;
+import org.openapitools.client.model.FinxactRulelogSettingsConfig;
+import org.openapitools.client.model.FinxactSettingsConfig;
+import org.openapitools.client.model.FleetdmActivityLogsSettingsConfig;
+import org.openapitools.client.model.FloqastAuditLogsSettingsConfig;
+import org.openapitools.client.model.FullScansSettingsConfig;
+import org.openapitools.client.model.GenesysCloudSettingsConfig;
+import org.openapitools.client.model.GithubActionsWorkflowLogsSettingsConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookScopeConfig;
 import org.openapitools.client.model.GithubActionsWorkflowLogsWebhookSettingsConfig;
-import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig;
+import org.openapitools.client.model.GithubAdvisoryDbSettingsConfig;
+import org.openapitools.client.model.GithubAuditLogsSettingsConfig;
+import org.openapitools.client.model.GithubCopilotLogsSettingsConfig;
+import org.openapitools.client.model.GithubDependabotAlertsSettingsConfig;
+import org.openapitools.client.model.GitlabIssuesSettingsConfig;
+import org.openapitools.client.model.GkeAuditLogsSettingsConfig;
+import org.openapitools.client.model.GleanSettingsConfig;
+import org.openapitools.client.model.GoogleCloudStoragePubsubSettingsConfig;
+import org.openapitools.client.model.GoogleCloudStorageSettingsConfig;
+import org.openapitools.client.model.GooglePubsubSettingsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSettingsConfig;
+import org.openapitools.client.model.GreenhouseAuditLogsSettingsConfig;
+import org.openapitools.client.model.IamAccessAnalyzerSettingsConfig;
+import org.openapitools.client.model.IdiraDetailedRawEventsSettingsConfig;
+import org.openapitools.client.model.IdiraSettingsConfig;
+import org.openapitools.client.model.IndividualAlertsSettingsConfig;
+import org.openapitools.client.model.InspectorSettingsConfig;
+import org.openapitools.client.model.IocSettingsConfig;
+import org.openapitools.client.model.IslandCompromisedCredentialsSettingsConfig;
+import org.openapitools.client.model.IslandDevicesSettingsConfig;
+import org.openapitools.client.model.IslandSiemEventSettingsConfig;
+import org.openapitools.client.model.IslandUsersSettingsConfig;
+import org.openapitools.client.model.IssuesSettingsConfig;
+import org.openapitools.client.model.JamfComputersInventorySettingsConfig;
+import org.openapitools.client.model.JamfMobileDevicesSettingsConfig;
+import org.openapitools.client.model.JamfUsersSettingsConfig;
+import org.openapitools.client.model.JiraSettingsConfig;
+import org.openapitools.client.model.JobrunrSettingsConfig;
+import org.openapitools.client.model.JumpcloudEventsSettingsConfig;
+import org.openapitools.client.model.KafkaMessagesSettingsConfig;
+import org.openapitools.client.model.KafkabaseSecurityConfig;
+import org.openapitools.client.model.KafkabaseStartOffset;
+import org.openapitools.client.model.KeyFilterKeyFilter;
+import org.openapitools.client.model.KmsKMSTtype;
+import org.openapitools.client.model.KmsSettingsConfig;
+import org.openapitools.client.model.KoiAuditLogsSettingsConfig;
+import org.openapitools.client.model.KolideAuditLogsSettingsConfig;
+import org.openapitools.client.model.LansweeperVulnerabilitiesSettingsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySettingsConfig;
+import org.openapitools.client.model.LogEventsStreamConfigSettings;
+import org.openapitools.client.model.LogEventsStreamInputMode;
+import org.openapitools.client.model.LookerAuditLogsSettingsConfig;
+import org.openapitools.client.model.MerakiConfigLogsSettingsConfig;
+import org.openapitools.client.model.MethodFinancialAccountsSettingsConfig;
+import org.openapitools.client.model.MethodFinancialEventsSettingsConfig;
+import org.openapitools.client.model.MethodFinancialWebhooksSettingsConfig;
+import org.openapitools.client.model.Microsoft365GenericSettingsConfig;
+import org.openapitools.client.model.MicrosoftAzureQueueStorageSettingsConfig;
+import org.openapitools.client.model.MlflowExperimentsSettingsConfig;
+import org.openapitools.client.model.MlflowGenaiTracesSettings;
 import org.openapitools.client.model.ModelsInputRateLimit;
 import org.openapitools.client.model.ModelsSecret;
+import org.openapitools.client.model.MonadGraphqlInputVariable;
 import org.openapitools.client.model.MonadLogSettingsConfig;
+import org.openapitools.client.model.MongodbSettingsConfig;
+import org.openapitools.client.model.MulesoftAuditLogsSettingsConfig;
+import org.openapitools.client.model.NeatPulseAuditLogsSettingsConfig;
+import org.openapitools.client.model.NetsuiteSuitebillingAuditLogsSettingsConfig;
+import org.openapitools.client.model.NightfallConfigSettings;
+import org.openapitools.client.model.NistCVSSV3Severity;
+import org.openapitools.client.model.NistCveSettingsConfig;
+import org.openapitools.client.model.ObjectStorageInputSettingsConfig;
+import org.openapitools.client.model.OktaAppsSettingsConfig;
+import org.openapitools.client.model.OktaGroupsSettingsConfig;
+import org.openapitools.client.model.OktaSystemlogSettingsConfig;
+import org.openapitools.client.model.OktaUsersSettingsConfig;
+import org.openapitools.client.model.OneloginEventsSettingsConfig;
+import org.openapitools.client.model.OpalEventsSettingsConfig;
+import org.openapitools.client.model.OpenaiAuditLogsSettingsConfig;
+import org.openapitools.client.model.OpenaiChatCompletionsSettingsConfig;
+import org.openapitools.client.model.OpenaiComplianceLogsSettingsConfig;
+import org.openapitools.client.model.OpenctiIndicatorsSettingsConfig;
+import org.openapitools.client.model.OperationLogsSettingsConfig;
+import org.openapitools.client.model.OracleLoginEventsSettingsConfig;
+import org.openapitools.client.model.OracleOciAuditEventsSettingsConfig;
+import org.openapitools.client.model.OracleOciLogsSettingsConfig;
+import org.openapitools.client.model.OrgAuditLogsSettingsConfig;
+import org.openapitools.client.model.OwnbackupAccountEventsSettingsConfig;
+import org.openapitools.client.model.PagerdutyAuditRecordsSettingsConfig;
+import org.openapitools.client.model.PaloAltoCloudsecuritySettingsConfig;
+import org.openapitools.client.model.PaloAltoDataSecurityAlertsSettingsConfig;
+import org.openapitools.client.model.PasswordSettingsConfig;
+import org.openapitools.client.model.PersonaSettingsConfig;
+import org.openapitools.client.model.PlaidWebhooksSettingsConfig;
+import org.openapitools.client.model.PolymerSettingsConfig;
+import org.openapitools.client.model.PostmanAuditLogsSettingsConfig;
+import org.openapitools.client.model.ProofpointSettingsConfig;
+import org.openapitools.client.model.ProwlerComplianceOverviewSettingsConfig;
+import org.openapitools.client.model.ProwlerFindingsSettingsConfig;
+import org.openapitools.client.model.PubsubSettingsConfig;
+import org.openapitools.client.model.Rapid7SettingsConfig;
+import org.openapitools.client.model.RdsAuditLogsSettingsConfig;
+import org.openapitools.client.model.RedshiftAuditLogsSettingsConfig;
+import org.openapitools.client.model.ResourceEvaluationsSettingsConfig;
+import org.openapitools.client.model.RootlyAuditLogsSettingsConfig;
+import org.openapitools.client.model.RunzeroAssetsSettings;
+import org.openapitools.client.model.RunzeroAuthConfig;
+import org.openapitools.client.model.RunzeroFindingsSettings;
+import org.openapitools.client.model.RunzeroUsersSettings;
+import org.openapitools.client.model.RunzeroVulnerabilitiesSettings;
+import org.openapitools.client.model.SailpointEventsAuthConfig;
+import org.openapitools.client.model.SailpointEventsSettingsConfig;
+import org.openapitools.client.model.SalesforceSearchEventsSettingsConfig;
+import org.openapitools.client.model.SalesforceUsersSettingsConfig;
+import org.openapitools.client.model.SecretsmanagerSettingsConfig;
+import org.openapitools.client.model.SecurityGroupsFilter;
+import org.openapitools.client.model.SecurityGroupsSettingsConfig;
+import org.openapitools.client.model.SemgrepCodeFindingsSettingsConfig;
+import org.openapitools.client.model.SemgrepDeploymentsSettingsConfig;
+import org.openapitools.client.model.SemgrepProjectDetailsSettingsConfig;
+import org.openapitools.client.model.SemgrepProjectsSettingsConfig;
+import org.openapitools.client.model.SemgrepSupplyChainFindingsSettingsConfig;
+import org.openapitools.client.model.SentryOrgAuditLogsSettingsConfig;
+import org.openapitools.client.model.ServalAuditLogsSettingsConfig;
+import org.openapitools.client.model.ServicenowSettingsConfig;
+import org.openapitools.client.model.SlackEnterpriseAuditLogsSettingsConfig;
+import org.openapitools.client.model.SlackUsersSettingsConfig;
+import org.openapitools.client.model.SlackgroupsSettingsConfig;
+import org.openapitools.client.model.SnowflakeAuthenticationLogsSettingsConfig;
+import org.openapitools.client.model.SnowflakeAuthenticationLogsSource;
+import org.openapitools.client.model.SnowflakeInputSettingsConfig;
+import org.openapitools.client.model.SnowflakeSettingsConfig;
+import org.openapitools.client.model.SnykIssuesSettingsConfig;
+import org.openapitools.client.model.SnykOrganizationsSettingsConfig;
+import org.openapitools.client.model.SnykProjectsSettingsConfig;
+import org.openapitools.client.model.SnykTargetsSettingsConfig;
+import org.openapitools.client.model.SplunkEnterpriseNotableEventsSettingsConfig;
+import org.openapitools.client.model.SplunkEnterpriseSearchResultsSettingsConfig;
+import org.openapitools.client.model.SplunkObservabilityIncidentsSettingsConfig;
+import org.openapitools.client.model.SplunkSoarSettingsConfig;
+import org.openapitools.client.model.SprinklrUserWebhooksSettingsConfig;
+import org.openapitools.client.model.SqsSettingsConfig;
 import org.openapitools.client.model.SyntheticDataCustomSettingsConfig;
 import org.openapitools.client.model.SyntheticDataSettingsConfig;
+import org.openapitools.client.model.SyslogCertFingerprint;
+import org.openapitools.client.model.SyslogSettings;
+import org.openapitools.client.model.TailscaleAuditLogsSettingsConfig;
+import org.openapitools.client.model.TailscaleDeviceFields;
+import org.openapitools.client.model.TailscaleNetworkFlowLogsSettingsConfig;
+import org.openapitools.client.model.TailscaleUserRole;
+import org.openapitools.client.model.TailscaleUserType;
+import org.openapitools.client.model.TailscaleUsersSettingsConfig;
+import org.openapitools.client.model.TaniumGraphqlInputSettingsConfig;
+import org.openapitools.client.model.TaniumSettingsConfig;
+import org.openapitools.client.model.TeamAccessLogsSettingsConfig;
+import org.openapitools.client.model.TeamIntegrationLogsSettingsConfig;
+import org.openapitools.client.model.TelephonyLogsSettingsConfig;
+import org.openapitools.client.model.TeleportSettingsConfig;
+import org.openapitools.client.model.TenableAssetsCronSettingsConfig;
+import org.openapitools.client.model.TenableAssetsSettingsConfig;
+import org.openapitools.client.model.TenableVulnerabilitiesCronSettingsConfig;
+import org.openapitools.client.model.TenableVulnerabilitiesSettingsConfig;
+import org.openapitools.client.model.TinesAuditLogsSettingsConfig;
 import org.openapitools.client.model.TinesEventsLogsSettingsConfig;
+import org.openapitools.client.model.TwilioEventsSettingsConfig;
+import org.openapitools.client.model.TwilioSendgridEmailActivitySettingsConfig;
+import org.openapitools.client.model.TypesChildType;
+import org.openapitools.client.model.UniversalSettingsConfig;
+import org.openapitools.client.model.UpwindSecurityConfigurationFindingsSettingsConfig;
+import org.openapitools.client.model.UpwindSecurityInventoryAssetsSettingsConfig;
+import org.openapitools.client.model.UpwindSecurityThreatDetectionsSettingsConfig;
+import org.openapitools.client.model.UpwindSecurityVulnerabilityFindingsSettingsConfig;
+import org.openapitools.client.model.UsersSettingsConfig;
+import org.openapitools.client.model.VeracodeApplicationsSettingsConfig;
+import org.openapitools.client.model.VercelUserEventsSettingsConfig;
+import org.openapitools.client.model.VoltioAuditLogsSettingsConfig;
+import org.openapitools.client.model.VulnerabilitiesCronSettingsConfig;
+import org.openapitools.client.model.VulnerabilitiesSettingsConfig;
+import org.openapitools.client.model.VulnerabilityFindingsSettingsConfig;
+import org.openapitools.client.model.WellsfargoSettingsConfig;
+import org.openapitools.client.model.WizAssetStatus;
+import org.openapitools.client.model.WizAssetType;
+import org.openapitools.client.model.WizAuditLogsSettingsConfig;
+import org.openapitools.client.model.WizCloudPlatform;
+import org.openapitools.client.model.WizDetectionMethod;
+import org.openapitools.client.model.WizEntityType;
+import org.openapitools.client.model.WizIssueSeverity;
+import org.openapitools.client.model.WizIssueType;
+import org.openapitools.client.model.WizNoteFilter;
+import org.openapitools.client.model.WizRemediationFilter;
+import org.openapitools.client.model.WizResolutionReason;
+import org.openapitools.client.model.WizResult;
+import org.openapitools.client.model.WizRiskType;
+import org.openapitools.client.model.WizServiceTicketFilter;
+import org.openapitools.client.model.WizStackLayer;
+import org.openapitools.client.model.WizStatus;
+import org.openapitools.client.model.WizVendorSeverity;
+import org.openapitools.client.model.WorkatoSettingsConfig;
+import org.openapitools.client.model.WorkivaActivityLogsSettingsConfig;
+import org.openapitools.client.model.ZendeskAuditLogsAuthConfig;
+import org.openapitools.client.model.ZendeskAuditLogsSettingsConfig;
+import org.openapitools.client.model.ZoomSettingsConfig;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -55,6 +359,14 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'apiKey'
+     */
+    @Test
+    public void apiKeyTest() {
+        // TODO: test apiKey
+    }
+
+    /**
      * Test the property 'backfillStartTime'
      */
     @Test
@@ -63,11 +375,147 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'baseUrl'
+     */
+    @Test
+    public void baseUrlTest() {
+        // TODO: test baseUrl
+    }
+
+    /**
+     * Test the property 'useSyntheticData'
+     */
+    @Test
+    public void useSyntheticDataTest() {
+        // TODO: test useSyntheticData
+    }
+
+    /**
+     * Test the property 'actionFilter'
+     */
+    @Test
+    public void actionFilterTest() {
+        // TODO: test actionFilter
+    }
+
+    /**
      * Test the property 'clientId'
      */
     @Test
     public void clientIdTest() {
         // TODO: test clientId
+    }
+
+    /**
+     * Test the property 'cloudId'
+     */
+    @Test
+    public void cloudIdTest() {
+        // TODO: test cloudId
+    }
+
+    /**
+     * Test the property 'rateLimit'
+     */
+    @Test
+    public void rateLimitTest() {
+        // TODO: test rateLimit
+    }
+
+    /**
+     * Test the property 'repositoryId'
+     */
+    @Test
+    public void repositoryIdTest() {
+        // TODO: test repositoryId
+    }
+
+    /**
+     * Test the property 'search'
+     */
+    @Test
+    public void searchTest() {
+        // TODO: test search
+    }
+
+    /**
+     * Test the property 'userTypeFilter'
+     */
+    @Test
+    public void userTypeFilterTest() {
+        // TODO: test userTypeFilter
+    }
+
+    /**
+     * Test the property 'cron'
+     */
+    @Test
+    public void cronTest() {
+        // TODO: test cron
+    }
+
+    /**
+     * Test the property 'filterCodeRepoId'
+     */
+    @Test
+    public void filterCodeRepoIdTest() {
+        // TODO: test filterCodeRepoId
+    }
+
+    /**
+     * Test the property 'filterContainerRepoId'
+     */
+    @Test
+    public void filterContainerRepoIdTest() {
+        // TODO: test filterContainerRepoId
+    }
+
+    /**
+     * Test the property 'filterIssueType'
+     */
+    @Test
+    public void filterIssueTypeTest() {
+        // TODO: test filterIssueType
+    }
+
+    /**
+     * Test the property 'filterLanguage'
+     */
+    @Test
+    public void filterLanguageTest() {
+        // TODO: test filterLanguage
+    }
+
+    /**
+     * Test the property 'filterSeverity'
+     */
+    @Test
+    public void filterSeverityTest() {
+        // TODO: test filterSeverity
+    }
+
+    /**
+     * Test the property 'filterStatus'
+     */
+    @Test
+    public void filterStatusTest() {
+        // TODO: test filterStatus
+    }
+
+    /**
+     * Test the property 'project'
+     */
+    @Test
+    public void projectTest() {
+        // TODO: test project
+    }
+
+    /**
+     * Test the property 'service'
+     */
+    @Test
+    public void serviceTest() {
+        // TODO: test service
     }
 
     /**
@@ -111,19 +559,163 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'useSyntheticData'
+     * Test the property 'types'
      */
     @Test
-    public void useSyntheticDataTest() {
-        // TODO: test useSyntheticData
+    public void typesTest() {
+        // TODO: test types
     }
 
     /**
-     * Test the property 'accountUrl'
+     * Test the property 'auth'
      */
     @Test
-    public void accountUrlTest() {
-        // TODO: test accountUrl
+    public void authTest() {
+        // TODO: test auth
+    }
+
+    /**
+     * Test the property 'authUrl'
+     */
+    @Test
+    public void authUrlTest() {
+        // TODO: test authUrl
+    }
+
+    /**
+     * Test the property 'eventType'
+     */
+    @Test
+    public void eventTypeTest() {
+        // TODO: test eventType
+    }
+
+    /**
+     * Test the property 'organizationIds'
+     */
+    @Test
+    public void organizationIdsTest() {
+        // TODO: test organizationIds
+    }
+
+    /**
+     * Test the property 'intervalSeconds'
+     */
+    @Test
+    public void intervalSecondsTest() {
+        // TODO: test intervalSeconds
+    }
+
+    /**
+     * Test the property 'auditLogLevel'
+     */
+    @Test
+    public void auditLogLevelTest() {
+        // TODO: test auditLogLevel
+    }
+
+    /**
+     * Test the property 'email'
+     */
+    @Test
+    public void emailTest() {
+        // TODO: test email
+    }
+
+    /**
+     * Test the property 'audience'
+     */
+    @Test
+    public void audienceTest() {
+        // TODO: test audience
+    }
+
+    /**
+     * Test the property 'authType'
+     */
+    @Test
+    public void authTypeTest() {
+        // TODO: test authType
+    }
+
+    /**
+     * Test the property 'host'
+     */
+    @Test
+    public void hostTest() {
+        // TODO: test host
+    }
+
+    /**
+     * Test the property 'authConfig'
+     */
+    @Test
+    public void authConfigTest() {
+        // TODO: test authConfig
+    }
+
+    /**
+     * Test the property 'region'
+     */
+    @Test
+    public void regionTest() {
+        // TODO: test region
+    }
+
+    /**
+     * Test the property 'resourceTypes'
+     */
+    @Test
+    public void resourceTypesTest() {
+        // TODO: test resourceTypes
+    }
+
+    /**
+     * Test the property 'roleArn'
+     */
+    @Test
+    public void roleArnTest() {
+        // TODO: test roleArn
+    }
+
+    /**
+     * Test the property 'severity'
+     */
+    @Test
+    public void severityTest() {
+        // TODO: test severity
+    }
+
+    /**
+     * Test the property 'accounts'
+     */
+    @Test
+    public void accountsTest() {
+        // TODO: test accounts
+    }
+
+    /**
+     * Test the property 'childType'
+     */
+    @Test
+    public void childTypeTest() {
+        // TODO: test childType
+    }
+
+    /**
+     * Test the property 'parentId'
+     */
+    @Test
+    public void parentIdTest() {
+        // TODO: test parentId
+    }
+
+    /**
+     * Test the property 'bucket'
+     */
+    @Test
+    public void bucketTest() {
+        // TODO: test bucket
     }
 
     /**
@@ -135,14 +727,6 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'container'
-     */
-    @Test
-    public void containerTest() {
-        // TODO: test container
-    }
-
-    /**
      * Test the property 'format'
      */
     @Test
@@ -151,19 +735,19 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'keyFilter'
+     */
+    @Test
+    public void keyFilterTest() {
+        // TODO: test keyFilter
+    }
+
+    /**
      * Test the property 'partitionFormat'
      */
     @Test
     public void partitionFormatTest() {
         // TODO: test partitionFormat
-    }
-
-    /**
-     * Test the property 'partitionFormatTemplate'
-     */
-    @Test
-    public void partitionFormatTemplateTest() {
-        // TODO: test partitionFormatTemplate
     }
 
     /**
@@ -183,11 +767,83 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'region'
+     * Test the property 'schema'
      */
     @Test
-    public void regionTest() {
-        // TODO: test region
+    public void schemaTest() {
+        // TODO: test schema
+    }
+
+    /**
+     * Test the property 'disableBodyInlining'
+     */
+    @Test
+    public void disableBodyInliningTest() {
+        // TODO: test disableBodyInlining
+    }
+
+    /**
+     * Test the property 'maxInlineBodyBytes'
+     */
+    @Test
+    public void maxInlineBodyBytesTest() {
+        // TODO: test maxInlineBodyBytes
+    }
+
+    /**
+     * Test the property 'queueUrl'
+     */
+    @Test
+    public void queueUrlTest() {
+        // TODO: test queueUrl
+    }
+
+    /**
+     * Test the property 'useFips'
+     */
+    @Test
+    public void useFipsTest() {
+        // TODO: test useFips
+    }
+
+    /**
+     * Test the property 'usesSns'
+     */
+    @Test
+    public void usesSnsTest() {
+        // TODO: test usesSns
+    }
+
+    /**
+     * Test the property 'withMetadata'
+     */
+    @Test
+    public void withMetadataTest() {
+        // TODO: test withMetadata
+    }
+
+    /**
+     * Test the property 'chunkingMode'
+     */
+    @Test
+    public void chunkingModeTest() {
+        // TODO: test chunkingMode
+    }
+
+    /**
+     * Test the property 'excludeDigestFiles'
+     */
+    @Test
+    public void excludeDigestFilesTest() {
+        // TODO: test excludeDigestFiles
+    }
+
+    /**
+     * Test the property 'correlationId'
+     */
+    @Test
+    public void correlationIdTest() {
+        // TODO: test correlationId
     }
 
     /**
@@ -199,11 +855,19 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'storageAccountUrl'
+     * Test the property 'resourceProvider'
      */
     @Test
-    public void storageAccountUrlTest() {
-        // TODO: test storageAccountUrl
+    public void resourceProviderTest() {
+        // TODO: test resourceProvider
+    }
+
+    /**
+     * Test the property 'resourceUri'
+     */
+    @Test
+    public void resourceUriTest() {
+        // TODO: test resourceUri
     }
 
     /**
@@ -215,6 +879,70 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'accountUrl'
+     */
+    @Test
+    public void accountUrlTest() {
+        // TODO: test accountUrl
+    }
+
+    /**
+     * Test the property 'container'
+     */
+    @Test
+    public void containerTest() {
+        // TODO: test container
+    }
+
+    /**
+     * Test the property 'partitionFormatTemplate'
+     */
+    @Test
+    public void partitionFormatTemplateTest() {
+        // TODO: test partitionFormatTemplate
+    }
+
+    /**
+     * Test the property 'consumerGroup'
+     */
+    @Test
+    public void consumerGroupTest() {
+        // TODO: test consumerGroup
+    }
+
+    /**
+     * Test the property 'eventHubName'
+     */
+    @Test
+    public void eventHubNameTest() {
+        // TODO: test eventHubName
+    }
+
+    /**
+     * Test the property 'eventHubNamespace'
+     */
+    @Test
+    public void eventHubNamespaceTest() {
+        // TODO: test eventHubNamespace
+    }
+
+    /**
+     * Test the property 'lookbackDuration'
+     */
+    @Test
+    public void lookbackDurationTest() {
+        // TODO: test lookbackDuration
+    }
+
+    /**
+     * Test the property 'storageAccountUrl'
+     */
+    @Test
+    public void storageAccountUrlTest() {
+        // TODO: test storageAccountUrl
+    }
+
+    /**
      * Test the property 'virtualNetworkName'
      */
     @Test
@@ -223,11 +951,731 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'authConfig'
+     * Test the property 'ingestionLagSeconds'
      */
     @Test
-    public void authConfigTest() {
-        // TODO: test authConfig
+    public void ingestionLagSecondsTest() {
+        // TODO: test ingestionLagSeconds
+    }
+
+    /**
+     * Test the property 'logGroupName'
+     */
+    @Test
+    public void logGroupNameTest() {
+        // TODO: test logGroupName
+    }
+
+    /**
+     * Test the property 'dataset'
+     */
+    @Test
+    public void datasetTest() {
+        // TODO: test dataset
+    }
+
+    /**
+     * Test the property 'query'
+     */
+    @Test
+    public void queryTest() {
+        // TODO: test query
+    }
+
+    /**
+     * Test the property 'table'
+     */
+    @Test
+    public void tableTest() {
+        // TODO: test table
+    }
+
+    /**
+     * Test the property 'timestampColumn'
+     */
+    @Test
+    public void timestampColumnTest() {
+        // TODO: test timestampColumn
+    }
+
+    /**
+     * Test the property 'importHistoricalData'
+     */
+    @Test
+    public void importHistoricalDataTest() {
+        // TODO: test importHistoricalData
+    }
+
+    /**
+     * Test the property 'filterTerm'
+     */
+    @Test
+    public void filterTermTest() {
+        // TODO: test filterTerm
+    }
+
+    /**
+     * Test the property 'organizationId'
+     */
+    @Test
+    public void organizationIdTest() {
+        // TODO: test organizationId
+    }
+
+    /**
+     * Test the property 'hostname'
+     */
+    @Test
+    public void hostnameTest() {
+        // TODO: test hostname
+    }
+
+    /**
+     * Test the property 'orgSlug'
+     */
+    @Test
+    public void orgSlugTest() {
+        // TODO: test orgSlug
+    }
+
+    /**
+     * Test the property 'enablePagination'
+     */
+    @Test
+    public void enablePaginationTest() {
+        // TODO: test enablePagination
+    }
+
+    /**
+     * Test the property 'graphqlQuery'
+     */
+    @Test
+    public void graphqlQueryTest() {
+        // TODO: test graphqlQuery
+    }
+
+    /**
+     * Test the property 'hasNextPagePath'
+     */
+    @Test
+    public void hasNextPagePathTest() {
+        // TODO: test hasNextPagePath
+    }
+
+    /**
+     * Test the property 'paginationCursorPath'
+     */
+    @Test
+    public void paginationCursorPathTest() {
+        // TODO: test paginationCursorPath
+    }
+
+    /**
+     * Test the property 'variables'
+     */
+    @Test
+    public void variablesTest() {
+        // TODO: test variables
+    }
+
+    /**
+     * Test the property 'accountId'
+     */
+    @Test
+    public void accountIdTest() {
+        // TODO: test accountId
+    }
+
+    /**
+     * Test the property 'assetTypes'
+     */
+    @Test
+    public void assetTypesTest() {
+        // TODO: test assetTypes
+    }
+
+    /**
+     * Test the property 'resourceNames'
+     */
+    @Test
+    public void resourceNamesTest() {
+        // TODO: test resourceNames
+    }
+
+    /**
+     * Test the property 'endpointUrl'
+     */
+    @Test
+    public void endpointUrlTest() {
+        // TODO: test endpointUrl
+    }
+
+    /**
+     * Test the property 'result'
+     */
+    @Test
+    public void resultTest() {
+        // TODO: test result
+    }
+
+    /**
+     * Test the property 'status'
+     */
+    @Test
+    public void statusTest() {
+        // TODO: test status
+    }
+
+    /**
+     * Test the property 'enableProtoPayloadParsing'
+     */
+    @Test
+    public void enableProtoPayloadParsingTest() {
+        // TODO: test enableProtoPayloadParsing
+    }
+
+    /**
+     * Test the property 'filter'
+     */
+    @Test
+    public void filterTest() {
+        // TODO: test filter
+    }
+
+    /**
+     * Test the property 'cloudPlatform'
+     */
+    @Test
+    public void cloudPlatformTest() {
+        // TODO: test cloudPlatform
+    }
+
+    /**
+     * Test the property 'entityType'
+     */
+    @Test
+    public void entityTypeTest() {
+        // TODO: test entityType
+    }
+
+    /**
+     * Test the property 'fullSnapshot'
+     */
+    @Test
+    public void fullSnapshotTest() {
+        // TODO: test fullSnapshot
+    }
+
+    /**
+     * Test the property 'interval'
+     */
+    @Test
+    public void intervalTest() {
+        // TODO: test interval
+    }
+
+    /**
+     * Test the property 'identityProviders'
+     */
+    @Test
+    public void identityProvidersTest() {
+        // TODO: test identityProviders
+    }
+
+    /**
+     * Test the property 'zoneIds'
+     */
+    @Test
+    public void zoneIdsTest() {
+        // TODO: test zoneIds
+    }
+
+    /**
+     * Test the property 'includeBotFields'
+     */
+    @Test
+    public void includeBotFieldsTest() {
+        // TODO: test includeBotFields
+    }
+
+    /**
+     * Test the property 'zoneId'
+     */
+    @Test
+    public void zoneIdTest() {
+        // TODO: test zoneId
+    }
+
+    /**
+     * Test the property 'fields'
+     */
+    @Test
+    public void fieldsTest() {
+        // TODO: test fields
+    }
+
+    /**
+     * Test the property 'excludeCdnCgi'
+     */
+    @Test
+    public void excludeCdnCgiTest() {
+        // TODO: test excludeCdnCgi
+    }
+
+    /**
+     * Test the property 'excludeIssueType'
+     */
+    @Test
+    public void excludeIssueTypeTest() {
+        // TODO: test excludeIssueType
+    }
+
+    /**
+     * Test the property 'excludeSeverity'
+     */
+    @Test
+    public void excludeSeverityTest() {
+        // TODO: test excludeSeverity
+    }
+
+    /**
+     * Test the property 'issueType'
+     */
+    @Test
+    public void issueTypeTest() {
+        // TODO: test issueType
+    }
+
+    /**
+     * Test the property 'filterMyScans'
+     */
+    @Test
+    public void filterMyScansTest() {
+        // TODO: test filterMyScans
+    }
+
+    /**
+     * Test the property 'organization'
+     */
+    @Test
+    public void organizationTest() {
+        // TODO: test organization
+    }
+
+    /**
+     * Test the property 'backfillEndTime'
+     */
+    @Test
+    public void backfillEndTimeTest() {
+        // TODO: test backfillEndTime
+    }
+
+    /**
+     * Test the property 'logGroupNamePrefix'
+     */
+    @Test
+    public void logGroupNamePrefixTest() {
+        // TODO: test logGroupNamePrefix
+    }
+
+    /**
+     * Test the property 'alertStatus'
+     */
+    @Test
+    public void alertStatusTest() {
+        // TODO: test alertStatus
+    }
+
+    /**
+     * Test the property 'parentEntityId'
+     */
+    @Test
+    public void parentEntityIdTest() {
+        // TODO: test parentEntityId
+    }
+
+    /**
+     * Test the property 'parentEntityType'
+     */
+    @Test
+    public void parentEntityTypeTest() {
+        // TODO: test parentEntityType
+    }
+
+    /**
+     * Test the property 'orgId'
+     */
+    @Test
+    public void orgIdTest() {
+        // TODO: test orgId
+    }
+
+    /**
+     * Test the property 'userPoolId'
+     */
+    @Test
+    public void userPoolIdTest() {
+        // TODO: test userPoolId
+    }
+
+    /**
+     * Test the property 'bootstrapServers'
+     */
+    @Test
+    public void bootstrapServersTest() {
+        // TODO: test bootstrapServers
+    }
+
+    /**
+     * Test the property 'startOffset'
+     */
+    @Test
+    public void startOffsetTest() {
+        // TODO: test startOffset
+    }
+
+    /**
+     * Test the property 'topic'
+     */
+    @Test
+    public void topicTest() {
+        // TODO: test topic
+    }
+
+    /**
+     * Test the property 'apiKeyId'
+     */
+    @Test
+    public void apiKeyIdTest() {
+        // TODO: test apiKeyId
+    }
+
+    /**
+     * Test the property 'domainName'
+     */
+    @Test
+    public void domainNameTest() {
+        // TODO: test domainName
+    }
+
+    /**
+     * Test the property 'actorType'
+     */
+    @Test
+    public void actorTypeTest() {
+        // TODO: test actorType
+    }
+
+    /**
+     * Test the property 'cloudType'
+     */
+    @Test
+    public void cloudTypeTest() {
+        // TODO: test cloudType
+    }
+
+    /**
+     * Test the property 'sort'
+     */
+    @Test
+    public void sortTest() {
+        // TODO: test sort
+    }
+
+    /**
+     * Test the property 'targetIndustries'
+     */
+    @Test
+    public void targetIndustriesTest() {
+        // TODO: test targetIndustries
+    }
+
+    /**
+     * Test the property 'awsQueueUrl'
+     */
+    @Test
+    public void awsQueueUrlTest() {
+        // TODO: test awsQueueUrl
+    }
+
+    /**
+     * Test the property 'awsRegionName'
+     */
+    @Test
+    public void awsRegionNameTest() {
+        // TODO: test awsRegionName
+    }
+
+    /**
+     * Test the property 'awsS3Url'
+     */
+    @Test
+    public void awsS3UrlTest() {
+        // TODO: test awsS3Url
+    }
+
+    /**
+     * Test the property 'visibilityTimeout'
+     */
+    @Test
+    public void visibilityTimeoutTest() {
+        // TODO: test visibilityTimeout
+    }
+
+    /**
+     * Test the property 'environment'
+     */
+    @Test
+    public void environmentTest() {
+        // TODO: test environment
+    }
+
+    /**
+     * Test the property 'userId'
+     */
+    @Test
+    public void userIdTest() {
+        // TODO: test userId
+    }
+
+    /**
+     * Test the property 'applicationKey'
+     */
+    @Test
+    public void applicationKeyTest() {
+        // TODO: test applicationKey
+    }
+
+    /**
+     * Test the property 'indexes'
+     */
+    @Test
+    public void indexesTest() {
+        // TODO: test indexes
+    }
+
+    /**
+     * Test the property 'site'
+     */
+    @Test
+    public void siteTest() {
+        // TODO: test site
+    }
+
+    /**
+     * Test the property 'category'
+     */
+    @Test
+    public void categoryTest() {
+        // TODO: test category
+    }
+
+    /**
+     * Test the property 'fieldOption'
+     */
+    @Test
+    public void fieldOptionTest() {
+        // TODO: test fieldOption
+    }
+
+    /**
+     * Test the property 'secret'
+     */
+    @Test
+    public void secretTest() {
+        // TODO: test secret
+    }
+
+    /**
+     * Test the property 'alertTypes'
+     */
+    @Test
+    public void alertTypesTest() {
+        // TODO: test alertTypes
+    }
+
+    /**
+     * Test the property 'includeDocuments'
+     */
+    @Test
+    public void includeDocumentsTest() {
+        // TODO: test includeDocuments
+    }
+
+    /**
+     * Test the property 'mscoreGte'
+     */
+    @Test
+    public void mscoreGteTest() {
+        // TODO: test mscoreGte
+    }
+
+    /**
+     * Test the property 'severities'
+     */
+    @Test
+    public void severitiesTest() {
+        // TODO: test severities
+    }
+
+    /**
+     * Test the property 'statuses'
+     */
+    @Test
+    public void statusesTest() {
+        // TODO: test statuses
+    }
+
+    /**
+     * Test the property 'truncate'
+     */
+    @Test
+    public void truncateTest() {
+        // TODO: test truncate
+    }
+
+    /**
+     * Test the property 'clusterName'
+     */
+    @Test
+    public void clusterNameTest() {
+        // TODO: test clusterName
+    }
+
+    /**
+     * Test the property 'namespace'
+     */
+    @Test
+    public void namespaceTest() {
+        // TODO: test namespace
+    }
+
+    /**
+     * Test the property 'ingestionDelay'
+     */
+    @Test
+    public void ingestionDelayTest() {
+        // TODO: test ingestionDelay
+    }
+
+    /**
+     * Test the property 'workspaceId'
+     */
+    @Test
+    public void workspaceIdTest() {
+        // TODO: test workspaceId
+    }
+
+    /**
+     * Test the property 'appName'
+     */
+    @Test
+    public void appNameTest() {
+        // TODO: test appName
+    }
+
+    /**
+     * Test the property 'cloud'
+     */
+    @Test
+    public void cloudTest() {
+        // TODO: test cloud
+    }
+
+    /**
+     * Test the property 'memberCid'
+     */
+    @Test
+    public void memberCidTest() {
+        // TODO: test memberCid
+    }
+
+    /**
+     * Test the property 'password'
+     */
+    @Test
+    public void passwordTest() {
+        // TODO: test password
+    }
+
+    /**
+     * Test the property 'username'
+     */
+    @Test
+    public void usernameTest() {
+        // TODO: test username
+    }
+
+    /**
+     * Test the property 'pool'
+     */
+    @Test
+    public void poolTest() {
+        // TODO: test pool
+    }
+
+    /**
+     * Test the property 'tenant'
+     */
+    @Test
+    public void tenantTest() {
+        // TODO: test tenant
+    }
+
+    /**
+     * Test the property 'userRoles'
+     */
+    @Test
+    public void userRolesTest() {
+        // TODO: test userRoles
+    }
+
+    /**
+     * Test the property 'fetchResponses'
+     */
+    @Test
+    public void fetchResponsesTest() {
+        // TODO: test fetchResponses
+    }
+
+    /**
+     * Test the property 'recordType'
+     */
+    @Test
+    public void recordTypeTest() {
+        // TODO: test recordType
+    }
+
+    /**
+     * Test the property 'fleetUrl'
+     */
+    @Test
+    public void fleetUrlTest() {
+        // TODO: test fleetUrl
+    }
+
+    /**
+     * Test the property 'repo'
+     */
+    @Test
+    public void repoTest() {
+        // TODO: test repo
+    }
+
+    /**
+     * Test the property 'maxJobExecutionHours'
+     */
+    @Test
+    public void maxJobExecutionHoursTest() {
+        // TODO: test maxJobExecutionHours
+    }
+
+    /**
+     * Test the property 'owner'
+     */
+    @Test
+    public void ownerTest() {
+        // TODO: test owner
     }
 
     /**
@@ -247,51 +1695,507 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'authType'
+     * Test the property 'repoPath'
      */
     @Test
-    public void authTypeTest() {
-        // TODO: test authType
+    public void repoPathTest() {
+        // TODO: test repoPath
     }
 
     /**
-     * Test the property 'email'
+     * Test the property 'actions'
      */
     @Test
-    public void emailTest() {
-        // TODO: test email
+    public void actionsTest() {
+        // TODO: test actions
     }
 
     /**
-     * Test the property 'ingestionDelay'
+     * Test the property 'actor'
      */
     @Test
-    public void ingestionDelayTest() {
-        // TODO: test ingestionDelay
+    public void actorTest() {
+        // TODO: test actor
     }
 
     /**
-     * Test the property 'query'
+     * Test the property 'country'
      */
     @Test
-    public void queryTest() {
-        // TODO: test query
+    public void countryTest() {
+        // TODO: test country
     }
 
     /**
-     * Test the property 'rateLimit'
+     * Test the property 'enterprise'
      */
     @Test
-    public void rateLimitTest() {
-        // TODO: test rateLimit
+    public void enterpriseTest() {
+        // TODO: test enterprise
     }
 
     /**
-     * Test the property 'workspaceId'
+     * Test the property 'include'
      */
     @Test
-    public void workspaceIdTest() {
-        // TODO: test workspaceId
+    public void includeTest() {
+        // TODO: test include
+    }
+
+    /**
+     * Test the property 'repository'
+     */
+    @Test
+    public void repositoryTest() {
+        // TODO: test repository
+    }
+
+    /**
+     * Test the property 'user'
+     */
+    @Test
+    public void userTest() {
+        // TODO: test user
+    }
+
+    /**
+     * Test the property 'botActionsOnly'
+     */
+    @Test
+    public void botActionsOnlyTest() {
+        // TODO: test botActionsOnly
+    }
+
+    /**
+     * Test the property 'personalAccessToken'
+     */
+    @Test
+    public void personalAccessTokenTest() {
+        // TODO: test personalAccessToken
+    }
+
+    /**
+     * Test the property 'state'
+     */
+    @Test
+    public void stateTest() {
+        // TODO: test state
+    }
+
+    /**
+     * Test the property 'confidential'
+     */
+    @Test
+    public void confidentialTest() {
+        // TODO: test confidential
+    }
+
+    /**
+     * Test the property 'gitlabUrl'
+     */
+    @Test
+    public void gitlabUrlTest() {
+        // TODO: test gitlabUrl
+    }
+
+    /**
+     * Test the property 'projectId'
+     */
+    @Test
+    public void projectIdTest() {
+        // TODO: test projectId
+    }
+
+    /**
+     * Test the property 'withLabelDetails'
+     */
+    @Test
+    public void withLabelDetailsTest() {
+        // TODO: test withLabelDetails
+    }
+
+    /**
+     * Test the property 'location'
+     */
+    @Test
+    public void locationTest() {
+        // TODO: test location
+    }
+
+    /**
+     * Test the property 'disablePerUserInsight'
+     */
+    @Test
+    public void disablePerUserInsightTest() {
+        // TODO: test disablePerUserInsight
+    }
+
+    /**
+     * Test the property 'instance'
+     */
+    @Test
+    public void instanceTest() {
+        // TODO: test instance
+    }
+
+    /**
+     * Test the property 'bucketName'
+     */
+    @Test
+    public void bucketNameTest() {
+        // TODO: test bucketName
+    }
+
+    /**
+     * Test the property 'credentialsJson'
+     */
+    @Test
+    public void credentialsJsonTest() {
+        // TODO: test credentialsJson
+    }
+
+    /**
+     * Test the property 'subscription'
+     */
+    @Test
+    public void subscriptionTest() {
+        // TODO: test subscription
+    }
+
+    /**
+     * Test the property 'analyzerArn'
+     */
+    @Test
+    public void analyzerArnTest() {
+        // TODO: test analyzerArn
+    }
+
+    /**
+     * Test the property 'filters'
+     */
+    @Test
+    public void filtersTest() {
+        // TODO: test filters
+    }
+
+    /**
+     * Test the property 'epmHost'
+     */
+    @Test
+    public void epmHostTest() {
+        // TODO: test epmHost
+    }
+
+    /**
+     * Test the property 'identityHost'
+     */
+    @Test
+    public void identityHostTest() {
+        // TODO: test identityHost
+    }
+
+    /**
+     * Test the property 'oauthAppId'
+     */
+    @Test
+    public void oauthAppIdTest() {
+        // TODO: test oauthAppId
+    }
+
+    /**
+     * Test the property 'setIds'
+     */
+    @Test
+    public void setIdsTest() {
+        // TODO: test setIds
+    }
+
+    /**
+     * Test the property 'eventTypes'
+     */
+    @Test
+    public void eventTypesTest() {
+        // TODO: test eventTypes
+    }
+
+    /**
+     * Test the property 'alertType'
+     */
+    @Test
+    public void alertTypeTest() {
+        // TODO: test alertType
+    }
+
+    /**
+     * Test the property 'embed'
+     */
+    @Test
+    public void embedTest() {
+        // TODO: test embed
+    }
+
+    /**
+     * Test the property 'primaryEntityType'
+     */
+    @Test
+    public void primaryEntityTypeTest() {
+        // TODO: test primaryEntityType
+    }
+
+    /**
+     * Test the property 'primaryEntityValue'
+     */
+    @Test
+    public void primaryEntityValueTest() {
+        // TODO: test primaryEntityValue
+    }
+
+    /**
+     * Test the property 'gtiScore'
+     */
+    @Test
+    public void gtiScoreTest() {
+        // TODO: test gtiScore
+    }
+
+    /**
+     * Test the property 'auditId'
+     */
+    @Test
+    public void auditIdTest() {
+        // TODO: test auditId
+    }
+
+    /**
+     * Test the property 'siemKey'
+     */
+    @Test
+    public void siemKeyTest() {
+        // TODO: test siemKey
+    }
+
+    /**
+     * Test the property 'controlIds'
+     */
+    @Test
+    public void controlIdsTest() {
+        // TODO: test controlIds
+    }
+
+    /**
+     * Test the property 'hasNote'
+     */
+    @Test
+    public void hasNoteTest() {
+        // TODO: test hasNote
+    }
+
+    /**
+     * Test the property 'hasRemediation'
+     */
+    @Test
+    public void hasRemediationTest() {
+        // TODO: test hasRemediation
+    }
+
+    /**
+     * Test the property 'hasServiceTicket'
+     */
+    @Test
+    public void hasServiceTicketTest() {
+        // TODO: test hasServiceTicket
+    }
+
+    /**
+     * Test the property 'issueIds'
+     */
+    @Test
+    public void issueIdsTest() {
+        // TODO: test issueIds
+    }
+
+    /**
+     * Test the property 'issueTypes'
+     */
+    @Test
+    public void issueTypesTest() {
+        // TODO: test issueTypes
+    }
+
+    /**
+     * Test the property 'projectIds'
+     */
+    @Test
+    public void projectIdsTest() {
+        // TODO: test projectIds
+    }
+
+    /**
+     * Test the property 'relatedEntityId'
+     */
+    @Test
+    public void relatedEntityIdTest() {
+        // TODO: test relatedEntityId
+    }
+
+    /**
+     * Test the property 'resolutionReasons'
+     */
+    @Test
+    public void resolutionReasonsTest() {
+        // TODO: test resolutionReasons
+    }
+
+    /**
+     * Test the property 'riskEqualsAll'
+     */
+    @Test
+    public void riskEqualsAllTest() {
+        // TODO: test riskEqualsAll
+    }
+
+    /**
+     * Test the property 'riskEqualsAny'
+     */
+    @Test
+    public void riskEqualsAnyTest() {
+        // TODO: test riskEqualsAny
+    }
+
+    /**
+     * Test the property 'searchQuery'
+     */
+    @Test
+    public void searchQueryTest() {
+        // TODO: test searchQuery
+    }
+
+    /**
+     * Test the property 'securityScan'
+     */
+    @Test
+    public void securityScanTest() {
+        // TODO: test securityScan
+    }
+
+    /**
+     * Test the property 'stackLayers'
+     */
+    @Test
+    public void stackLayersTest() {
+        // TODO: test stackLayers
+    }
+
+    /**
+     * Test the property 'tenantDataCenter'
+     */
+    @Test
+    public void tenantDataCenterTest() {
+        // TODO: test tenantDataCenter
+    }
+
+    /**
+     * Test the property 'sections'
+     */
+    @Test
+    public void sectionsTest() {
+        // TODO: test sections
+    }
+
+    /**
+     * Test the property 'domain'
+     */
+    @Test
+    public void domainTest() {
+        // TODO: test domain
+    }
+
+    /**
+     * Test the property 'securityConfig'
+     */
+    @Test
+    public void securityConfigTest() {
+        // TODO: test securityConfig
+    }
+
+    /**
+     * Test the property 'kmsType'
+     */
+    @Test
+    public void kmsTypeTest() {
+        // TODO: test kmsType
+    }
+
+    /**
+     * Test the property 'auditLogTypes'
+     */
+    @Test
+    public void auditLogTypesTest() {
+        // TODO: test auditLogTypes
+    }
+
+    /**
+     * Test the property 'inputMode'
+     */
+    @Test
+    public void inputModeTest() {
+        // TODO: test inputMode
+    }
+
+    /**
+     * Test the property 'logCategories'
+     */
+    @Test
+    public void logCategoriesTest() {
+        // TODO: test logCategories
+    }
+
+    /**
+     * Test the property 'accountType'
+     */
+    @Test
+    public void accountTypeTest() {
+        // TODO: test accountType
+    }
+
+    /**
+     * Test the property 'resourceType'
+     */
+    @Test
+    public void resourceTypeTest() {
+        // TODO: test resourceType
+    }
+
+    /**
+     * Test the property 'accountName'
+     */
+    @Test
+    public void accountNameTest() {
+        // TODO: test accountName
+    }
+
+    /**
+     * Test the property 'decodeBase64Messages'
+     */
+    @Test
+    public void decodeBase64MessagesTest() {
+        // TODO: test decodeBase64Messages
+    }
+
+    /**
+     * Test the property 'queueName'
+     */
+    @Test
+    public void queueNameTest() {
+        // TODO: test queueName
+    }
+
+    /**
+     * Test the property 'visibilityTimeoutSeconds'
+     */
+    @Test
+    public void visibilityTimeoutSecondsTest() {
+        // TODO: test visibilityTimeoutSeconds
     }
 
     /**
@@ -303,35 +2207,331 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
-     * Test the property 'rate'
+     * Test the property 'certificateId'
      */
     @Test
-    public void rateTest() {
-        // TODO: test rate
+    public void certificateIdTest() {
+        // TODO: test certificateId
     }
 
     /**
-     * Test the property 'recordType'
+     * Test the property 'recordTypeIds'
      */
     @Test
-    public void recordTypeTest() {
-        // TODO: test recordType
+    public void recordTypeIdsTest() {
+        // TODO: test recordTypeIds
     }
 
     /**
-     * Test the property 'customTemplate'
+     * Test the property 'eventStates'
      */
     @Test
-    public void customTemplateTest() {
-        // TODO: test customTemplate
+    public void eventStatesTest() {
+        // TODO: test eventStates
     }
 
     /**
-     * Test the property 'storyId'
+     * Test the property 'cvssV3Severity'
      */
     @Test
-    public void storyIdTest() {
-        // TODO: test storyId
+    public void cvssV3SeverityTest() {
+        // TODO: test cvssV3Severity
+    }
+
+    /**
+     * Test the property 'noRejected'
+     */
+    @Test
+    public void noRejectedTest() {
+        // TODO: test noRejected
+    }
+
+    /**
+     * Test the property 'endpoint'
+     */
+    @Test
+    public void endpointTest() {
+        // TODO: test endpoint
+    }
+
+    /**
+     * Test the property 'skipSslVerification'
+     */
+    @Test
+    public void skipSslVerificationTest() {
+        // TODO: test skipSslVerification
+    }
+
+    /**
+     * Test the property 'usePathStyle'
+     */
+    @Test
+    public void usePathStyleTest() {
+        // TODO: test usePathStyle
+    }
+
+    /**
+     * Test the property 'orgUrl'
+     */
+    @Test
+    public void orgUrlTest() {
+        // TODO: test orgUrl
+    }
+
+    /**
+     * Test the property 'subdomain'
+     */
+    @Test
+    public void subdomainTest() {
+        // TODO: test subdomain
+    }
+
+    /**
+     * Test the property 'model'
+     */
+    @Test
+    public void modelTest() {
+        // TODO: test model
+    }
+
+    /**
+     * Test the property 'confidence'
+     */
+    @Test
+    public void confidenceTest() {
+        // TODO: test confidence
+    }
+
+    /**
+     * Test the property 'filterMode'
+     */
+    @Test
+    public void filterModeTest() {
+        // TODO: test filterMode
+    }
+
+    /**
+     * Test the property 'patternType'
+     */
+    @Test
+    public void patternTypeTest() {
+        // TODO: test patternType
+    }
+
+    /**
+     * Test the property 'categoryType'
+     */
+    @Test
+    public void categoryTypeTest() {
+        // TODO: test categoryType
+    }
+
+    /**
+     * Test the property 'compartmentOcid'
+     */
+    @Test
+    public void compartmentOcidTest() {
+        // TODO: test compartmentOcid
+    }
+
+    /**
+     * Test the property 'fingerprint'
+     */
+    @Test
+    public void fingerprintTest() {
+        // TODO: test fingerprint
+    }
+
+    /**
+     * Test the property 'privateKey'
+     */
+    @Test
+    public void privateKeyTest() {
+        // TODO: test privateKey
+    }
+
+    /**
+     * Test the property 'privateKeyPassphrase'
+     */
+    @Test
+    public void privateKeyPassphraseTest() {
+        // TODO: test privateKeyPassphrase
+    }
+
+    /**
+     * Test the property 'tenancyOcid'
+     */
+    @Test
+    public void tenancyOcidTest() {
+        // TODO: test tenancyOcid
+    }
+
+    /**
+     * Test the property 'userOcid'
+     */
+    @Test
+    public void userOcidTest() {
+        // TODO: test userOcid
+    }
+
+    /**
+     * Test the property 'logGroupOcid'
+     */
+    @Test
+    public void logGroupOcidTest() {
+        // TODO: test logGroupOcid
+    }
+
+    /**
+     * Test the property 'logOcid'
+     */
+    @Test
+    public void logOcidTest() {
+        // TODO: test logOcid
+    }
+
+    /**
+     * Test the property 'queryFilter'
+     */
+    @Test
+    public void queryFilterTest() {
+        // TODO: test queryFilter
+    }
+
+    /**
+     * Test the property 'githubAppInstallationId'
+     */
+    @Test
+    public void githubAppInstallationIdTest() {
+        // TODO: test githubAppInstallationId
+    }
+
+    /**
+     * Test the property 'githubClientId'
+     */
+    @Test
+    public void githubClientIdTest() {
+        // TODO: test githubClientId
+    }
+
+    /**
+     * Test the property 'url'
+     */
+    @Test
+    public void urlTest() {
+        // TODO: test url
+    }
+
+    /**
+     * Test the property 'webhookTypes'
+     */
+    @Test
+    public void webhookTypesTest() {
+        // TODO: test webhookTypes
+    }
+
+    /**
+     * Test the property 'apiToken'
+     */
+    @Test
+    public void apiTokenTest() {
+        // TODO: test apiToken
+    }
+
+    /**
+     * Test the property 'providerAlias'
+     */
+    @Test
+    public void providerAliasTest() {
+        // TODO: test providerAlias
+    }
+
+    /**
+     * Test the property 'providerType'
+     */
+    @Test
+    public void providerTypeTest() {
+        // TODO: test providerType
+    }
+
+    /**
+     * Test the property 'domainUrl'
+     */
+    @Test
+    public void domainUrlTest() {
+        // TODO: test domainUrl
+    }
+
+    /**
+     * Test the property 'insecureSkipVerify'
+     */
+    @Test
+    public void insecureSkipVerifyTest() {
+        // TODO: test insecureSkipVerify
+    }
+
+    /**
+     * Test the property 'dbInstanceIdentifier'
+     */
+    @Test
+    public void dbInstanceIdentifierTest() {
+        // TODO: test dbInstanceIdentifier
+    }
+
+    /**
+     * Test the property 'evaluationContextIdentifier'
+     */
+    @Test
+    public void evaluationContextIdentifierTest() {
+        // TODO: test evaluationContextIdentifier
+    }
+
+    /**
+     * Test the property 'authentication'
+     */
+    @Test
+    public void authenticationTest() {
+        // TODO: test authentication
+    }
+
+    /**
+     * Test the property 'searchDelayMinutes'
+     */
+    @Test
+    public void searchDelayMinutesTest() {
+        // TODO: test searchDelayMinutes
+    }
+
+    /**
+     * Test the property 'includeInactive'
+     */
+    @Test
+    public void includeInactiveTest() {
+        // TODO: test includeInactive
+    }
+
+    /**
+     * Test the property 'includePlannedDeletion'
+     */
+    @Test
+    public void includePlannedDeletionTest() {
+        // TODO: test includePlannedDeletion
+    }
+
+    /**
+     * Test the property 'hostName'
+     */
+    @Test
+    public void hostNameTest() {
+        // TODO: test hostName
+    }
+
+    /**
+     * Test the property 'instanceName'
+     */
+    @Test
+    public void instanceNameTest() {
+        // TODO: test instanceName
     }
 
     /**
@@ -343,11 +2543,291 @@ public class SecretProcessesorInputConfigSettingsTest {
     }
 
     /**
+     * Test the property 'account'
+     */
+    @Test
+    public void accountTest() {
+        // TODO: test account
+    }
+
+    /**
+     * Test the property 'role'
+     */
+    @Test
+    public void roleTest() {
+        // TODO: test role
+    }
+
+    /**
+     * Test the property 'warehouse'
+     */
+    @Test
+    public void warehouseTest() {
+        // TODO: test warehouse
+    }
+
+    /**
+     * Test the property 'database'
+     */
+    @Test
+    public void databaseTest() {
+        // TODO: test database
+    }
+
+    /**
+     * Test the property 'port'
+     */
+    @Test
+    public void portTest() {
+        // TODO: test port
+    }
+
+    /**
+     * Test the property 'savedSearchNames'
+     */
+    @Test
+    public void savedSearchNamesTest() {
+        // TODO: test savedSearchNames
+    }
+
+    /**
+     * Test the property 'realm'
+     */
+    @Test
+    public void realmTest() {
+        // TODO: test realm
+    }
+
+    /**
+     * Test the property 'preSharedKey'
+     */
+    @Test
+    public void preSharedKeyTest() {
+        // TODO: test preSharedKey
+    }
+
+    /**
+     * Test the property 'rate'
+     */
+    @Test
+    public void rateTest() {
+        // TODO: test rate
+    }
+
+    /**
+     * Test the property 'customTemplate'
+     */
+    @Test
+    public void customTemplateTest() {
+        // TODO: test customTemplate
+    }
+
+    /**
+     * Test the property 'certFingerprints'
+     */
+    @Test
+    public void certFingerprintsTest() {
+        // TODO: test certFingerprints
+    }
+
+    /**
+     * Test the property 'tailnetId'
+     */
+    @Test
+    public void tailnetIdTest() {
+        // TODO: test tailnetId
+    }
+
+    /**
+     * Test the property 'userRoleOption'
+     */
+    @Test
+    public void userRoleOptionTest() {
+        // TODO: test userRoleOption
+    }
+
+    /**
+     * Test the property 'userTypeOption'
+     */
+    @Test
+    public void userTypeOptionTest() {
+        // TODO: test userTypeOption
+    }
+
+    /**
+     * Test the property 'states'
+     */
+    @Test
+    public void statesTest() {
+        // TODO: test states
+    }
+
+    /**
+     * Test the property 'operationNames'
+     */
+    @Test
+    public void operationNamesTest() {
+        // TODO: test operationNames
+    }
+
+    /**
+     * Test the property 'tenantDomain'
+     */
+    @Test
+    public void tenantDomainTest() {
+        // TODO: test tenantDomain
+    }
+
+    /**
+     * Test the property 'userIds'
+     */
+    @Test
+    public void userIdsTest() {
+        // TODO: test userIds
+    }
+
+    /**
+     * Test the property 'storyId'
+     */
+    @Test
+    public void storyIdTest() {
+        // TODO: test storyId
+    }
+
+    /**
      * Test the property 'tenantUrl'
      */
     @Test
     public void tenantUrlTest() {
         // TODO: test tenantUrl
+    }
+
+    /**
+     * Test the property 'actorSid'
+     */
+    @Test
+    public void actorSidTest() {
+        // TODO: test actorSid
+    }
+
+    /**
+     * Test the property 'replicationStartTime'
+     */
+    @Test
+    public void replicationStartTimeTest() {
+        // TODO: test replicationStartTime
+    }
+
+    /**
+     * Test the property 'resourceSid'
+     */
+    @Test
+    public void resourceSidTest() {
+        // TODO: test resourceSid
+    }
+
+    /**
+     * Test the property 'streams'
+     */
+    @Test
+    public void streamsTest() {
+        // TODO: test streams
+    }
+
+    /**
+     * Test the property 'severityFilter'
+     */
+    @Test
+    public void severityFilterTest() {
+        // TODO: test severityFilter
+    }
+
+    /**
+     * Test the property 'statusFilter'
+     */
+    @Test
+    public void statusFilterTest() {
+        // TODO: test statusFilter
+    }
+
+    /**
+     * Test the property 'cloudProvider'
+     */
+    @Test
+    public void cloudProviderTest() {
+        // TODO: test cloudProvider
+    }
+
+    /**
+     * Test the property 'enrichDetails'
+     */
+    @Test
+    public void enrichDetailsTest() {
+        // TODO: test enrichDetails
+    }
+
+    /**
+     * Test the property 'withPayload'
+     */
+    @Test
+    public void withPayloadTest() {
+        // TODO: test withPayload
+    }
+
+    /**
+     * Test the property 'customerId'
+     */
+    @Test
+    public void customerIdTest() {
+        // TODO: test customerId
+    }
+
+    /**
+     * Test the property 'assetStatus'
+     */
+    @Test
+    public void assetStatusTest() {
+        // TODO: test assetStatus
+    }
+
+    /**
+     * Test the property 'detectionMethod'
+     */
+    @Test
+    public void detectionMethodTest() {
+        // TODO: test detectionMethod
+    }
+
+    /**
+     * Test the property 'vendorSeverity'
+     */
+    @Test
+    public void vendorSeverityTest() {
+        // TODO: test vendorSeverity
+    }
+
+    /**
+     * Test the property 'accountInfo'
+     */
+    @Test
+    public void accountInfoTest() {
+        // TODO: test accountInfo
+    }
+
+    /**
+     * Test the property 'gatewayEntityId'
+     */
+    @Test
+    public void gatewayEntityIdTest() {
+        // TODO: test gatewayEntityId
+    }
+
+    /**
+     * Test the property 'subDomain'
+     */
+    @Test
+    public void subDomainTest() {
+        // TODO: test subDomain
     }
 
 }

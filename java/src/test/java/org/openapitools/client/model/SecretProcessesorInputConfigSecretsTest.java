@@ -21,12 +21,192 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Map;
+import org.openapitools.client.model.AikidoActivityLogSecretsConfig;
+import org.openapitools.client.model.AikidoIssuesSecretsConfig;
+import org.openapitools.client.model.AikidoOauthActivityLogSecretsConfig;
+import org.openapitools.client.model.AikidoOauthIssuesSecretsConfig;
+import org.openapitools.client.model.AivenServiceLogsSecretsConfig;
+import org.openapitools.client.model.AlienvaultOtxCredentials;
+import org.openapitools.client.model.AlienvaultOtxIndicatorsSecretsConfig;
+import org.openapitools.client.model.AnthropicChatMessagesSecretsConfig;
+import org.openapitools.client.model.AnthropicComplianceActivitiesSecretsConfig;
+import org.openapitools.client.model.AnthropicGroupsSecretsConfig;
+import org.openapitools.client.model.AnthropicOrganizationsSecretsConfig;
+import org.openapitools.client.model.AnthropicProjectsSecretsConfig;
+import org.openapitools.client.model.AnthropicRolesSecretsConfig;
+import org.openapitools.client.model.AnthropicUsersSecretsConfig;
+import org.openapitools.client.model.AppleBusinessAuditEventsSecretsConfig;
+import org.openapitools.client.model.ArizeAuditLogsSecretsConfig;
+import org.openapitools.client.model.AtlassianSecretsConfig;
+import org.openapitools.client.model.Auth0ConfigSecrets;
+import org.openapitools.client.model.AuthLogsSecretsConfig;
+import org.openapitools.client.model.AwsGuarddutySecretsConfig;
+import org.openapitools.client.model.AwssecurityhubSecretsConfig;
+import org.openapitools.client.model.AzureActivityLogsSecretsConfig;
 import org.openapitools.client.model.AzureBlobStorageSecretsConfig;
+import org.openapitools.client.model.AzureEventHubsSecretsConfig;
+import org.openapitools.client.model.AzureVirtualMachineSettingsSecret;
 import org.openapitools.client.model.AzureVnetFlowLogsSecretsConfig;
+import org.openapitools.client.model.BackblazeB2SecretsConfig;
+import org.openapitools.client.model.BedrockInvocationLogsSecretsConfig;
+import org.openapitools.client.model.BigqueryCronSecretsConfig;
+import org.openapitools.client.model.BigqueryInputSecretsConfig;
+import org.openapitools.client.model.BitwardenSecretsConfig;
+import org.openapitools.client.model.BoxEventsSecretsConfig;
+import org.openapitools.client.model.BoxUsersSecretsConfig;
+import org.openapitools.client.model.BrinqaAuditLogsSecretsConfig;
+import org.openapitools.client.model.BugsnagOrgEventsSecretsConfig;
+import org.openapitools.client.model.BuildkiteAuditLogsSecretsConfig;
+import org.openapitools.client.model.BuildkiteGraphqlInputSecretsConfig;
+import org.openapitools.client.model.CaptivateIqAuditLogsSecretsConfig;
+import org.openapitools.client.model.CatoNetworksEventsSecretsConfig;
+import org.openapitools.client.model.CloudAssetInventorySecretsConfig;
+import org.openapitools.client.model.CloudConfigurationFindingsSecretsConfig;
+import org.openapitools.client.model.CloudLogsSecretsConfig;
+import org.openapitools.client.model.CloudResourceInventorySecretsConfig;
+import org.openapitools.client.model.CloudflareAccessLoginEventsSecretsConfig;
+import org.openapitools.client.model.CloudflareAuditLogsSecretsConfig;
+import org.openapitools.client.model.CloudflareDdosAttackAnalyticsSecretsConfig;
+import org.openapitools.client.model.CloudflareDnsRecordsSecretsConfig;
+import org.openapitools.client.model.CloudflareFirewallEventsSecretsConfig;
+import org.openapitools.client.model.CloudflareHttpRequestsSecretsConfig;
+import org.openapitools.client.model.CloudflarePageShieldConnectionsSecretsConfig;
+import org.openapitools.client.model.CloudflareRulesetsSecretsConfig;
+import org.openapitools.client.model.CloudflareSecurityInsightsSecretsConfig;
+import org.openapitools.client.model.CloudflareUrlScannerSecretsConfig;
+import org.openapitools.client.model.CloudflareUsersSecretsConfig;
+import org.openapitools.client.model.CloudflareZeroTrustAccessRequestsSecretsConfig;
+import org.openapitools.client.model.CloudflareZonesSecretsConfig;
+import org.openapitools.client.model.CloudsmithAuditLogsSecretsConfig;
+import org.openapitools.client.model.CloudwatchSecretsConfig;
+import org.openapitools.client.model.ClumioAuditLogsSecretsConfig;
+import org.openapitools.client.model.ClumioConsolidatedAlertsSecretsConfig;
+import org.openapitools.client.model.CodaAuditEventsSecretsConfig;
+import org.openapitools.client.model.CortexXsoarManagementLogsSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrActorsInfoSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrDeviceDetailsSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrLoginSessionsSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrRolesInfoSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeEdrUsersInfoSecretsConfig;
+import org.openapitools.client.model.CrowdstrikeFdrSecretsConfig;
+import org.openapitools.client.model.CustomerEventDataSecretsConfig;
+import org.openapitools.client.model.DefenderForEndpointAlertsSecretsConfig;
+import org.openapitools.client.model.DefenderXdrSecretsConfig;
+import org.openapitools.client.model.DefenderforcloudSecretsConfig;
+import org.openapitools.client.model.DevicesSecretsConfig;
+import org.openapitools.client.model.DuoSecurityActivityLogsSecretsConfig;
+import org.openapitools.client.model.EksAuditLogsSecretsConfig;
+import org.openapitools.client.model.EndorLabsAuditLogsSecretsConfig;
+import org.openapitools.client.model.EntraIdSecretsConfig;
+import org.openapitools.client.model.EventSecretsConfig;
+import org.openapitools.client.model.FleetdmActivityLogsSecretsConfig;
+import org.openapitools.client.model.FloqastAuditLogsSecretsConfig;
+import org.openapitools.client.model.FullScansSecretsConfig;
+import org.openapitools.client.model.GenesysCloudSecretsConfig;
+import org.openapitools.client.model.GithubAuditLogsSecretsConfig;
+import org.openapitools.client.model.GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig;
+import org.openapitools.client.model.GitlabIssuesSecretsConfig;
+import org.openapitools.client.model.GkeAuditLogsSecretsConfig;
+import org.openapitools.client.model.GleanSecretsConfig;
+import org.openapitools.client.model.GoogleCloudStorageSecretsConfig;
+import org.openapitools.client.model.GooglePubsubSecretsConfig;
 import org.openapitools.client.model.GoogleWorkspaceSecretsConfig;
+import org.openapitools.client.model.GreenhouseAuditLogsSecretsConfig;
+import org.openapitools.client.model.IndividualAlertsSecretsConfig;
+import org.openapitools.client.model.InspectorSecretsConfig;
+import org.openapitools.client.model.IssuesSecretsConfig;
+import org.openapitools.client.model.JiraSecretsConfig;
+import org.openapitools.client.model.JumpcloudEventsSecretsConfig;
+import org.openapitools.client.model.KoiAuditLogsSecretsConfig;
+import org.openapitools.client.model.KolideAuditLogsSecretsConfig;
 import org.openapitools.client.model.LogAnalyticsQuerySecretsConfig;
+import org.openapitools.client.model.LogEventsStreamConfigSecrets;
+import org.openapitools.client.model.LookerAuditLogsSecretsConfig;
+import org.openapitools.client.model.MerakiConfigLogsSecretsConfig;
+import org.openapitools.client.model.Microsoft365GenericSecretsConfig;
+import org.openapitools.client.model.MicrosoftAzureQueueStorageSecretsConfig;
 import org.openapitools.client.model.ModelsSecret;
+import org.openapitools.client.model.MongodbSecretsConfig;
+import org.openapitools.client.model.MulesoftAuditLogsSecretsConfig;
+import org.openapitools.client.model.NetsuiteSuitebillingAuditLogsSecretsConfig;
+import org.openapitools.client.model.NightfallConfigSecrets;
+import org.openapitools.client.model.ObjectStorageInputSecretsConfig;
+import org.openapitools.client.model.OktaSecretsConfig;
+import org.openapitools.client.model.OneloginEventsSecretsConfig;
+import org.openapitools.client.model.OpalEventsSecretsConfig;
+import org.openapitools.client.model.OpenaiAuditLogsSecretConfig;
+import org.openapitools.client.model.OpenctiIndicatorsSecretsConfig;
+import org.openapitools.client.model.OperationLogsSecretsConfig;
+import org.openapitools.client.model.OracleLoginEventsSecretConfig;
+import org.openapitools.client.model.OrgAuditLogsSecretsConfig;
+import org.openapitools.client.model.OwnbackupAccountEventsSecretsConfig;
+import org.openapitools.client.model.PagerdutyAuditRecordsSecretsConfig;
+import org.openapitools.client.model.PaloAltoCloudsecuritySecretsConfig;
+import org.openapitools.client.model.PaloAltoDataSecurityAlertsSecretsConfig;
+import org.openapitools.client.model.PasswordSecretsConfig;
+import org.openapitools.client.model.PersonaSecretConfig;
+import org.openapitools.client.model.PolymerSecretsConfig;
+import org.openapitools.client.model.PostmanAuditLogsSecretsConfig;
+import org.openapitools.client.model.ProwlerComplianceOverviewSecretsConfig;
+import org.openapitools.client.model.ProwlerFindingsSecretsConfig;
+import org.openapitools.client.model.PubsubSecretsConfig;
+import org.openapitools.client.model.Rapid7SecretsConfig;
+import org.openapitools.client.model.RdsAuditLogsSecretsConfig;
+import org.openapitools.client.model.RootlyAuditLogsSecretsConfig;
+import org.openapitools.client.model.SalesforceSearchEventsSecretsConfig;
+import org.openapitools.client.model.SalesforceUsersSecretsConfig;
+import org.openapitools.client.model.SemgrepCodeFindingsSecretsConfig;
+import org.openapitools.client.model.SemgrepDeploymentsSecretsConfig;
+import org.openapitools.client.model.SemgrepProjectDetailsSecretsConfig;
+import org.openapitools.client.model.SemgrepProjectsSecretsConfig;
+import org.openapitools.client.model.SemgrepSupplyChainFindingsSecretsConfig;
+import org.openapitools.client.model.SentryOrgAuditLogsSecretsConfig;
+import org.openapitools.client.model.ServicenowSecretsConfig;
+import org.openapitools.client.model.SlackEnterpriseAuditLogsSecretsConfig;
+import org.openapitools.client.model.SlackUsersSecretsConfig;
+import org.openapitools.client.model.SlackgroupsSecretsConfig;
+import org.openapitools.client.model.SnowflakeAuthenticationLogsSecretsConfig;
+import org.openapitools.client.model.SnowflakeInputSecretsConfig;
+import org.openapitools.client.model.SnowflakeSecretsConfig;
+import org.openapitools.client.model.SnykIssuesSecretsConfig;
+import org.openapitools.client.model.SnykOrganizationsSecretsConfig;
+import org.openapitools.client.model.SnykProjectsSecretsConfig;
+import org.openapitools.client.model.SnykTargetsSecretsConfig;
+import org.openapitools.client.model.SplunkEnterpriseNotableEventsSecretsConfig;
+import org.openapitools.client.model.SplunkEnterpriseSearchResultsSecretsConfig;
+import org.openapitools.client.model.SplunkObservabilityIncidentsSecretsConfig;
+import org.openapitools.client.model.SplunkSoarSecretsConfig;
+import org.openapitools.client.model.TailscaleAuditLogsSecretsConfig;
+import org.openapitools.client.model.TailscaleNetworkFlowLogsSecretsConfig;
+import org.openapitools.client.model.TailscaleUsersSecretsConfig;
+import org.openapitools.client.model.TaniumGraphqlInputSecretsConfig;
+import org.openapitools.client.model.TaniumSecretsConfig;
+import org.openapitools.client.model.TeamAccessLogsSecretsConfig;
+import org.openapitools.client.model.TeamIntegrationLogsSecretsConfig;
+import org.openapitools.client.model.TelephonyLogsSecretsConfig;
+import org.openapitools.client.model.TeleportSecretConfig;
+import org.openapitools.client.model.TenableAssetsCronSecretsConfig;
+import org.openapitools.client.model.TenableAssetsSecretsConfig;
+import org.openapitools.client.model.TenableVulnerabilitiesCronSecretsConfig;
+import org.openapitools.client.model.TenableVulnerabilitiesSecretsConfig;
+import org.openapitools.client.model.TinesAuditLogsSecretsConfig;
 import org.openapitools.client.model.TinesEventsLogsSecretsConfig;
+import org.openapitools.client.model.TwilioEventsSecretsConfig;
+import org.openapitools.client.model.TwilioSendgridEmailActivitySecretsConfig;
+import org.openapitools.client.model.TwilioSendgridEventWebhookSecretsConfig;
+import org.openapitools.client.model.UniversalSecretsConfig;
+import org.openapitools.client.model.UsersSecretsConfig;
+import org.openapitools.client.model.VeracodeApplicationsSecretsConfig;
+import org.openapitools.client.model.VercelUserEventsSecretsConfig;
+import org.openapitools.client.model.VoltioAuditLogsSecretsConfig;
+import org.openapitools.client.model.VulnerabilitiesCronSecretsConfig;
+import org.openapitools.client.model.VulnerabilitiesSecretsConfig;
+import org.openapitools.client.model.VulnerabilityFindingsSecretsConfig;
+import org.openapitools.client.model.WellsfargoSecretsConfig;
+import org.openapitools.client.model.WizAuditLogsSecretsConfig;
+import org.openapitools.client.model.WorkatoSecretsConfig;
+import org.openapitools.client.model.WorkivaActivityLogsSecretsConfig;
+import org.openapitools.client.model.ZoomSecretsConfig;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -45,14 +225,6 @@ public class SecretProcessesorInputConfigSecretsTest {
     }
 
     /**
-     * Test the property 'clientId'
-     */
-    @Test
-    public void clientIdTest() {
-        // TODO: test clientId
-    }
-
-    /**
      * Test the property 'clientSecret'
      */
     @Test
@@ -61,19 +233,11 @@ public class SecretProcessesorInputConfigSecretsTest {
     }
 
     /**
-     * Test the property 'tenantId'
+     * Test the property 'clientId'
      */
     @Test
-    public void tenantIdTest() {
-        // TODO: test tenantId
-    }
-
-    /**
-     * Test the property 'credentialsJson'
-     */
-    @Test
-    public void credentialsJsonTest() {
-        // TODO: test credentialsJson
+    public void clientIdTest() {
+        // TODO: test clientId
     }
 
     /**
@@ -85,11 +249,331 @@ public class SecretProcessesorInputConfigSecretsTest {
     }
 
     /**
+     * Test the property 'authToken'
+     */
+    @Test
+    public void authTokenTest() {
+        // TODO: test authToken
+    }
+
+    /**
      * Test the property 'apiKey'
      */
     @Test
     public void apiKeyTest() {
         // TODO: test apiKey
+    }
+
+    /**
+     * Test the property 'complianceAccessKey'
+     */
+    @Test
+    public void complianceAccessKeyTest() {
+        // TODO: test complianceAccessKey
+    }
+
+    /**
+     * Test the property 'keyId'
+     */
+    @Test
+    public void keyIdTest() {
+        // TODO: test keyId
+    }
+
+    /**
+     * Test the property 'privateKey'
+     */
+    @Test
+    public void privateKeyTest() {
+        // TODO: test privateKey
+    }
+
+    /**
+     * Test the property 'apiToken'
+     */
+    @Test
+    public void apiTokenTest() {
+        // TODO: test apiToken
+    }
+
+    /**
+     * Test the property 'accessToken'
+     */
+    @Test
+    public void accessTokenTest() {
+        // TODO: test accessToken
+    }
+
+    /**
+     * Test the property 'integrationKey'
+     */
+    @Test
+    public void integrationKeyTest() {
+        // TODO: test integrationKey
+    }
+
+    /**
+     * Test the property 'secretKey'
+     */
+    @Test
+    public void secretKeyTest() {
+        // TODO: test secretKey
+    }
+
+    /**
+     * Test the property 'accessKey'
+     */
+    @Test
+    public void accessKeyTest() {
+        // TODO: test accessKey
+    }
+
+    /**
+     * Test the property 'tenantId'
+     */
+    @Test
+    public void tenantIdTest() {
+        // TODO: test tenantId
+    }
+
+    /**
+     * Test the property 'applicationKey'
+     */
+    @Test
+    public void applicationKeyTest() {
+        // TODO: test applicationKey
+    }
+
+    /**
+     * Test the property 'applicationKeyId'
+     */
+    @Test
+    public void applicationKeyIdTest() {
+        // TODO: test applicationKeyId
+    }
+
+    /**
+     * Test the property 'credentialsJson'
+     */
+    @Test
+    public void credentialsJsonTest() {
+        // TODO: test credentialsJson
+    }
+
+    /**
+     * Test the property 'enterpriseId'
+     */
+    @Test
+    public void enterpriseIdTest() {
+        // TODO: test enterpriseId
+    }
+
+    /**
+     * Test the property 'password'
+     */
+    @Test
+    public void passwordTest() {
+        // TODO: test password
+    }
+
+    /**
+     * Test the property 'username'
+     */
+    @Test
+    public void usernameTest() {
+        // TODO: test username
+    }
+
+    /**
+     * Test the property 'personalAuthToken'
+     */
+    @Test
+    public void personalAuthTokenTest() {
+        // TODO: test personalAuthToken
+    }
+
+    /**
+     * Test the property 'awsAccessKey'
+     */
+    @Test
+    public void awsAccessKeyTest() {
+        // TODO: test awsAccessKey
+    }
+
+    /**
+     * Test the property 'awsSecretKey'
+     */
+    @Test
+    public void awsSecretKeyTest() {
+        // TODO: test awsSecretKey
+    }
+
+    /**
+     * Test the property 'rsaPrivateKey'
+     */
+    @Test
+    public void rsaPrivateKeyTest() {
+        // TODO: test rsaPrivateKey
+    }
+
+    /**
+     * Test the property 'apiSecret'
+     */
+    @Test
+    public void apiSecretTest() {
+        // TODO: test apiSecret
+    }
+
+    /**
+     * Test the property 'personalAccessToken'
+     */
+    @Test
+    public void personalAccessTokenTest() {
+        // TODO: test personalAccessToken
+    }
+
+    /**
+     * Test the property 'harvestApiKey'
+     */
+    @Test
+    public void harvestApiKeyTest() {
+        // TODO: test harvestApiKey
+    }
+
+    /**
+     * Test the property 'monadApiKey'
+     */
+    @Test
+    public void monadApiKeyTest() {
+        // TODO: test monadApiKey
+    }
+
+    /**
+     * Test the property 'publicKey'
+     */
+    @Test
+    public void publicKeyTest() {
+        // TODO: test publicKey
+    }
+
+    /**
+     * Test the property 'githubAppPrivateKey'
+     */
+    @Test
+    public void githubAppPrivateKeyTest() {
+        // TODO: test githubAppPrivateKey
+    }
+
+    /**
+     * Test the property 'refreshToken'
+     */
+    @Test
+    public void refreshTokenTest() {
+        // TODO: test refreshToken
+    }
+
+    /**
+     * Test the property 'bearerToken'
+     */
+    @Test
+    public void bearerTokenTest() {
+        // TODO: test bearerToken
+    }
+
+    /**
+     * Test the property 'userOauthToken'
+     */
+    @Test
+    public void userOauthTokenTest() {
+        // TODO: test userOauthToken
+    }
+
+    /**
+     * Test the property 'token'
+     */
+    @Test
+    public void tokenTest() {
+        // TODO: test token
+    }
+
+    /**
+     * Test the property 'identitySecret'
+     */
+    @Test
+    public void identitySecretTest() {
+        // TODO: test identitySecret
+    }
+
+    /**
+     * Test the property 'twilioAccountSid'
+     */
+    @Test
+    public void twilioAccountSidTest() {
+        // TODO: test twilioAccountSid
+    }
+
+    /**
+     * Test the property 'twilioAuthToken'
+     */
+    @Test
+    public void twilioAuthTokenTest() {
+        // TODO: test twilioAuthToken
+    }
+
+    /**
+     * Test the property 'verificationKey'
+     */
+    @Test
+    public void verificationKeyTest() {
+        // TODO: test verificationKey
+    }
+
+    /**
+     * Test the property 'customerId'
+     */
+    @Test
+    public void customerIdTest() {
+        // TODO: test customerId
+    }
+
+    /**
+     * Test the property 'domain'
+     */
+    @Test
+    public void domainTest() {
+        // TODO: test domain
+    }
+
+    /**
+     * Test the property 'apiKeyId'
+     */
+    @Test
+    public void apiKeyIdTest() {
+        // TODO: test apiKeyId
+    }
+
+    /**
+     * Test the property 'apiKeySecret'
+     */
+    @Test
+    public void apiKeySecretTest() {
+        // TODO: test apiKeySecret
+    }
+
+    /**
+     * Test the property 'consumerKey'
+     */
+    @Test
+    public void consumerKeyTest() {
+        // TODO: test consumerKey
+    }
+
+    /**
+     * Test the property 'consumerSecret'
+     */
+    @Test
+    public void consumerSecretTest() {
+        // TODO: test consumerSecret
     }
 
 }

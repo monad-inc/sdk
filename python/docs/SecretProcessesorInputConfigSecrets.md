@@ -5,12 +5,50 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**client_id** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **client_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
-**tenant_id** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
-**credentials_json** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**client_id** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **oauth_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**auth_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
 **api_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**compliance_access_key** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**key_id** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**private_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**api_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**access_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**integration_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**secret_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**access_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**tenant_id** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**application_key** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**application_key_id** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**credentials_json** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**enterprise_id** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**password** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**username** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**personal_auth_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**aws_access_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**aws_secret_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**rsa_private_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**api_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**personal_access_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**harvest_api_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**monad_api_key** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**public_key** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**github_app_private_key** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**refresh_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**bearer_token** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**user_oauth_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**token** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**identity_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**twilio_account_sid** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**twilio_auth_token** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**verification_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**customer_id** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**domain** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**api_key_id** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**api_key_secret** | [**ModelsSecret**](ModelsSecret.md) |  | [optional] 
+**consumer_key** | [**ModelsSecret**](ModelsSecret.md) |  | 
+**consumer_secret** | [**ModelsSecret**](ModelsSecret.md) |  | 
 
 ## Example
 

@@ -72,10 +72,21 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "AbnormalSettingsConfig",
     "AbsSecretsConfig",
     "AbsSettingsConfig",
     "AddArgumentsConfig",
     "AddIdArgumentsConfig",
+    "AikidoActivityLogSecretsConfig",
+    "AikidoActivityLogSettingsConfig",
+    "AikidoIssuesSecretsConfig",
+    "AikidoIssuesSettingsConfig",
+    "AikidoOauthActivityLogSecretsConfig",
+    "AikidoOauthActivityLogSettingsConfig",
+    "AikidoOauthIssuesSecretsConfig",
+    "AikidoOauthIssuesSettingsConfig",
+    "AivenServiceLogsSecretsConfig",
+    "AivenServiceLogsSettingsConfig",
     "AksAuditLogsEventHubsSource",
     "AksAuditLogsLogAnalyticsSource",
     "AksAuditLogsSettingsConfig",
@@ -84,29 +95,168 @@ __all__ = [
     "AlertsAlertGranularity",
     "AlertsAlertHouse",
     "AlertsAlertMeta",
+    "AlienvaultOtxCommonSettings",
+    "AlienvaultOtxCredentials",
+    "AlienvaultOtxIndicatorsSecretsConfig",
+    "AlienvaultOtxIndicatorsSettingsConfig",
+    "AnaplanAuditLogsSettingsConfig",
+    "AnaplanAuthConfig",
+    "AnaplanBasicAuthConfig",
+    "AnaplanCertificateAuthConfig",
+    "AnthropicChatMessagesSecretsConfig",
+    "AnthropicChatMessagesSettingsConfig",
+    "AnthropicClaudeCodeSettings",
+    "AnthropicClaudeCoworkSettings",
+    "AnthropicComplianceActivitiesSecretsConfig",
+    "AnthropicComplianceActivitiesSettingsConfig",
+    "AnthropicGroupsSecretsConfig",
+    "AnthropicGroupsSettingsConfig",
+    "AnthropicOrganizationsSecretsConfig",
+    "AnthropicOrganizationsSettingsConfig",
+    "AnthropicProjectsSecretsConfig",
+    "AnthropicProjectsSettingsConfig",
+    "AnthropicRolesSecretsConfig",
+    "AnthropicRolesSettingsConfig",
+    "AnthropicUsersSecretsConfig",
+    "AnthropicUsersSettingsConfig",
+    "AppleBusinessAuditEventsSecretsConfig",
+    "AppleBusinessAuditEventsSettingsConfig",
     "ApplyConditionV2Request",
     "ApplyTransformationV2Request",
+    "ArizeAuditLogsSecretsConfig",
+    "ArizeAuditLogsSettingsConfig",
+    "ArmorcodeAuditLogsAuditLogLevel",
+    "ArmorcodeAuditLogsSettingsConfig",
+    "AtlassianCronSettingsConfig",
+    "AtlassianSecretsConfig",
+    "AtlassianSettingsConfig",
+    "Auth0AuthType",
+    "Auth0ConfigSecrets",
+    "Auth0ConfigSettings",
+    "AuthLogsSecretsConfig",
+    "AuthLogsSettingsConfig",
     "AuthenticationtypesAuthenticationMethod",
     "AuthenticationtypesMFAEnrollmentTicket",
     "AuthenticationtypesTokenResponse",
+    "AwsConfigInventoryAuthConfig",
+    "AwsConfigInventoryIAMRoleVariant",
+    "AwsConfigInventorySettingsConfig",
+    "AwsConfigInventoryStaticCredentialsVariant",
+    "AwsGuarddutySecretsConfig",
+    "AwsGuarddutySettingsConfig",
+    "AwsIamAliasesAccount",
+    "AwsIamAliasesSettingsConfig",
+    "AwsOrganizationsSettingsConfig",
+    "AwsS3SettingsConfig",
+    "AwsSqsS3BedrockInvocationLogsSettingsConfig",
+    "AwsSqsS3CloudtrailChunkingMode",
+    "AwsSqsS3CloudtrailSettingsConfig",
+    "AwsSqsS3GuarddutySettingsConfig",
+    "AwssecurityhubSecretsConfig",
+    "AwssecurityhubSettingsConfig",
     "AwssqsoutputQueueType",
     "AwssqsoutputSettingsConfig",
+    "Awssqss3SettingsConfig",
     "AxiomSecretsConfig",
     "AxiomSettingsConfig",
+    "AzureActivityLogsSecretsConfig",
+    "AzureActivityLogsSettingsConfig",
+    "AzureBlobStorageQueueSettingsConfig",
     "AzureBlobStorageSecretsConfig",
     "AzureBlobStorageSettingsConfig",
+    "AzureEventHubsSecretsConfig",
+    "AzureEventHubsSettingsConfig",
+    "AzureVirtualMachineSettingsConfig",
+    "AzureVirtualMachineSettingsSecret",
     "AzureVnetFlowLogsSecretsConfig",
     "AzureVnetFlowLogsSettingsConfig",
+    "BackblazeB2SecretsConfig",
+    "BackblazeB2SettingsConfig",
     "BackblazeSecretsConfig",
     "BackblazeSettingsConfig",
     "BatchConfigBatchConfig",
+    "BedrockInvocationLogsSecretsConfig",
+    "BedrockInvocationLogsSettingsConfig",
+    "BigqueryCronSecretsConfig",
+    "BigqueryCronSettingsConfig",
+    "BigqueryInputSecretsConfig",
+    "BigqueryInputSettingsConfig",
     "BigquerySecretsConfig",
     "BigquerySettingsConfig",
+    "BitwardenEventsSettingsConfig",
+    "BitwardenSecretsConfig",
+    "BitwardenUsersSettingsConfig",
     "BlastradiusBlastRadius",
     "BlastradiusFinding",
     "BlastradiusInstanceImpact",
     "BlastradiusSeverity",
+    "BoxEventsSecretsConfig",
+    "BoxEventsSettingsConfig",
+    "BoxUsersSecretsConfig",
+    "BoxUsersSettingsConfig",
+    "BraintrustAuditLogsSettingsConfig",
+    "BrinqaAuditLogsSecretsConfig",
+    "BrinqaAuditLogsSettingsConfig",
+    "BugsnagOrgEventsSecretsConfig",
+    "BugsnagOrgEventsSettingsConfig",
+    "BuildkiteAuditLogsSecretsConfig",
+    "BuildkiteAuditLogsSettingsConfig",
+    "BuildkiteGraphqlInputSecretsConfig",
+    "BuildkiteGraphqlInputSettingsConfig",
+    "CaptivateIqAuditLogsSecretsConfig",
+    "CaptivateIqAuditLogsSettingsConfig",
+    "CatoNetworksEventsSecretsConfig",
+    "CatoNetworksEventsSettingsConfig",
     "CisaUserSettingsConfig",
+    "CloudAssetInventorySecretsConfig",
+    "CloudAssetInventorySettingsConfig",
+    "CloudConfigurationFindingsSecretsConfig",
+    "CloudConfigurationFindingsSettingsConfig",
+    "CloudLogsSecretsConfig",
+    "CloudLogsSettingsConfig",
+    "CloudResourceInventorySecretsConfig",
+    "CloudResourceInventorySettingsConfig",
+    "CloudflareAccessLoginEventsSecretsConfig",
+    "CloudflareAccessLoginEventsSettingsConfig",
+    "CloudflareAuditLogsSecretsConfig",
+    "CloudflareAuditLogsSettingsConfig",
+    "CloudflareDdosAttackAnalyticsSecretsConfig",
+    "CloudflareDdosAttackAnalyticsSettingsConfig",
+    "CloudflareDnsRecordsSecretsConfig",
+    "CloudflareDnsRecordsSettingsConfig",
+    "CloudflareFirewallEventsSecretsConfig",
+    "CloudflareFirewallEventsSettingsConfig",
+    "CloudflareHttpRequestsSecretsConfig",
+    "CloudflareHttpRequestsSettingsConfig",
+    "CloudflarePageShieldConnectionsSecretsConfig",
+    "CloudflarePageShieldConnectionsSettingsConfig",
+    "CloudflareRulesetsSecretsConfig",
+    "CloudflareRulesetsSettingsConfig",
+    "CloudflareSecurityInsightsSecretsConfig",
+    "CloudflareSecurityInsightsSettingsConfig",
+    "CloudflareUrlScannerSecretsConfig",
+    "CloudflareUrlScannerSettingsConfig",
+    "CloudflareUsersSecretsConfig",
+    "CloudflareUsersSettingsConfig",
+    "CloudflareZeroTrustAccessRequestsSecretsConfig",
+    "CloudflareZeroTrustAccessRequestsSettingsConfig",
+    "CloudflareZonesSecretsConfig",
+    "CloudflareZonesSettingsConfig",
+    "CloudsmithAuditLogsSecretsConfig",
+    "CloudsmithAuditLogsSettingsConfig",
+    "CloudtrailSettingsConfig",
+    "CloudwatchLogsStreamSettings",
+    "CloudwatchSecretsConfig",
+    "CloudwatchSettingsConfig",
+    "ClumioAuditLogsSecretsConfig",
+    "ClumioAuditLogsSettingsConfig",
+    "ClumioConsolidatedAlertsSecretsConfig",
+    "ClumioConsolidatedAlertsSettingsConfig",
+    "CodaAuditEventsSecretsConfig",
+    "CodaAuditEventsSettingsConfig",
+    "CognitoUsersFilter",
+    "CognitoUsersSettingsConfig",
+    "CommonAuthType",
     "CommonGitHubAppVariant",
     "CommonPersonalAccessTokenVariant",
     "CommunityEditionSecretsConfig",
@@ -115,7 +265,13 @@ __all__ = [
     "CommunityTransformsInternalTransformMetadata",
     "CommunityTransformsInternalTransformsIndex",
     "ComponentpreviewResponse",
+    "ConfluentAPIKeyVariant",
+    "ConfluentAuditLogsAuthConfig",
+    "ConfluentAuditLogsSettingsConfig",
+    "ConfluentMessagesAuthConfig",
+    "ConfluentMessagesSettingsConfig",
     "ConnectormetaResourceMetadata",
+    "ContactCenterOperationLogsSettingsConfig",
     "ConvertCefArgumentsConfig",
     "ConvertTimestampArgumentsConfig",
     "ConvertTimestampParseErrorMode",
@@ -123,6 +279,8 @@ __all__ = [
     "CoralogixCommunicationConfig",
     "CoralogixRESTVariant",
     "CoralogixSettingsConfig",
+    "CortexXsoarManagementLogsSecretsConfig",
+    "CortexXsoarManagementLogsSettingsConfig",
     "CreateAPIKeyRequest",
     "CreateAlertRuleRequest",
     "CreateBillingAccountRequest",
@@ -145,6 +303,21 @@ __all__ = [
     "CreateTransformRequest",
     "CriblHttpSecretsConfig",
     "CriblHttpSettingsConfig",
+    "CrowdstrikeEdrActorsInfoSecretsConfig",
+    "CrowdstrikeEdrActorsInfoSettingsConfig",
+    "CrowdstrikeEdrDeviceDetailsSecretsConfig",
+    "CrowdstrikeEdrDeviceDetailsSettingsConfig",
+    "CrowdstrikeEdrLoginSessionsSecretsConfig",
+    "CrowdstrikeEdrLoginSessionsSettingsConfig",
+    "CrowdstrikeEdrRolesInfoSecretsConfig",
+    "CrowdstrikeEdrRolesInfoSettingsConfig",
+    "CrowdstrikeEdrUsersInfoSecretsConfig",
+    "CrowdstrikeEdrUsersInfoSettingsConfig",
+    "CrowdstrikeFdrSecretsConfig",
+    "CrowdstrikeFdrSettingsConfig",
+    "CursorAuditLogsSettingsConfig",
+    "CustomerEventDataSecretsConfig",
+    "CustomerEventDataSettingsConfig",
     "DatabricksDeltaTableAutoLoaderWriteMode",
     "DatabricksDeltaTableCopyIntoWriteMode",
     "DatabricksDeltaTableSecretsConfig",
@@ -157,17 +330,32 @@ __all__ = [
     "DatabricksLakehouseSettingsConfig",
     "DatabricksLakehouseWriteMode",
     "DatabricksLakehouseZeroBusWriteMode",
+    "DatadogLogsSettingsConfig",
     "DatadogSecretsConfig",
     "DatadogSettingsConfig",
     "DatastoreDeadLetterSinkStatus",
     "DatastoreResourceKind",
     "DatastoreTaggedResource",
     "DedupArgumentsConfig",
+    "DefenderForEndpointAlertsSecretsConfig",
+    "DefenderForEndpointAlertsSettingsConfig",
+    "DefenderXdrSecretsConfig",
+    "DefenderXdrSettingsConfig",
+    "DefenderforcloudSecretsConfig",
+    "DefenderforcloudSettingsConfig",
     "DelimitedDelimiterFormatter",
+    "DevicesSecretsConfig",
+    "DevicesSettingsConfig",
+    "DialpadChangeLogSettingsConfig",
     "DropKeyArgumentsConfig",
     "DropKeyWhereValueEqArgumentsConfig",
     "DropRecordWhereValueEqArgumentsConfig",
+    "DtmAlertsSettingsConfig",
+    "DuoSecurityActivityLogsSecretsConfig",
+    "DuoSecurityActivityLogsSettingsConfig",
     "DuplicateKeyValueToKeyArgumentsConfig",
+    "EksAuditLogsSecretsConfig",
+    "EksAuditLogsSettingsConfig",
     "ElasticsearchAuthConfig",
     "ElasticsearchCloudIdVariant",
     "ElasticsearchConnectionConfig",
@@ -179,26 +367,72 @@ __all__ = [
     "EncryptAgeVariant",
     "EncryptAlgorithmConfig",
     "EncryptArgumentsConfig",
+    "EndorLabsAuditLogsSecretsConfig",
+    "EndorLabsAuditLogsSettingsConfig",
     "EnrichmentConnectorMeta",
     "EnrichmentSandboxRequest",
+    "EntraIdSecretsConfig",
+    "EntraIdSettingsConfig",
+    "EventSecretsConfig",
+    "EventSettingsConfig",
+    "ExperianAuditLogsSettingsConfig",
     "ExportTransformRequest",
+    "FinxactErrlogSettingsConfig",
+    "FinxactLoginEventsSettingsConfig",
+    "FinxactMsgrqMsgrsSettingsConfig",
+    "FinxactRulelogSettingsConfig",
+    "FinxactSettingsConfig",
     "FlattenArgumentsConfig",
     "FlattenallArgumentsConfig",
+    "FleetdmActivityLogsSecretsConfig",
+    "FleetdmActivityLogsSettingsConfig",
+    "FloqastAuditLogsSecretsConfig",
+    "FloqastAuditLogsSettingsConfig",
     "FormatterFormatConfig",
     "FormatterType",
+    "FullScansSecretsConfig",
+    "FullScansSettingsConfig",
     "GenerateRecordRequest",
+    "GenesysCloudSecretsConfig",
+    "GenesysCloudSettingsConfig",
     "GeolocusSettingsConfig",
     "GetTokenRequest",
+    "GithubActionsWorkflowLogsAuthConfig",
+    "GithubActionsWorkflowLogsSettingsConfig",
     "GithubActionsWorkflowLogsWebhookOrganizationScope",
     "GithubActionsWorkflowLogsWebhookRepositoryScope",
     "GithubActionsWorkflowLogsWebhookScopeConfig",
     "GithubActionsWorkflowLogsWebhookSettingsConfig",
+    "GithubAdvisoryDbSettingsConfig",
+    "GithubAuditLogsSecretsConfig",
+    "GithubAuditLogsSettingsConfig",
+    "GithubComAwsAwsSdkGoV2ServiceSecretsmanagerTypesFilter",
+    "GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig",
     "GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig",
+    "GithubCopilotLogsSettingsConfig",
+    "GithubDependabotAlertsSettingsConfig",
+    "GithubDependabotAlertsSourceConfig",
+    "GithubDependabotAlertsSourceEnterprise",
+    "GithubDependabotAlertsSourceOrg",
+    "GithubDependabotAlertsSourceRepo",
+    "GitlabIssuesSecretsConfig",
+    "GitlabIssuesSettingsConfig",
+    "GkeAuditLogsSecretsConfig",
+    "GkeAuditLogsSettingsConfig",
+    "GleanSecretsConfig",
+    "GleanSettingsConfig",
     "GoogleCloudStorageOutputSecretsConfig",
     "GoogleCloudStorageOutputSettingsConfig",
+    "GoogleCloudStoragePubsubSettingsConfig",
+    "GoogleCloudStorageSecretsConfig",
+    "GoogleCloudStorageSettingsConfig",
+    "GooglePubsubSecretsConfig",
+    "GooglePubsubSettingsConfig",
     "GoogleSecopsSettingsConfig",
     "GoogleWorkspaceSecretsConfig",
     "GoogleWorkspaceSettingsConfig",
+    "GreenhouseAuditLogsSecretsConfig",
+    "GreenhouseAuditLogsSettingsConfig",
     "HashArgumentsConfig",
     "HttpHeaders",
     "HttpPayloadStructure",
@@ -208,6 +442,9 @@ __all__ = [
     "HydrolixPasswordAuth",
     "HydrolixServiceAccountAuth",
     "HydrolixSettingsConfig",
+    "IamAccessAnalyzerCriterion",
+    "IamAccessAnalyzerFilter",
+    "IamAccessAnalyzerSettingsConfig",
     "IbmQradarAuthConfig",
     "IbmQradarBasicAuthVariant",
     "IbmQradarCommunicationConfig",
@@ -216,28 +453,95 @@ __all__ = [
     "IbmQradarHTTPSVariant",
     "IbmQradarHeaderAuthVariant",
     "IbmQradarSettingsConfig",
+    "IdiraDetailedRawEventsEventType",
+    "IdiraDetailedRawEventsSettingsConfig",
+    "IdiraSettingsConfig",
+    "IndividualAlertsSecretsConfig",
+    "IndividualAlertsSettingsConfig",
     "InputsConnectorMeta",
+    "InspectorSecretsConfig",
+    "InspectorSettingsConfig",
+    "IocListSelection",
+    "IocSettingsConfig",
+    "IocThreatListSource",
+    "IslandBrowserRegion",
+    "IslandCompromisedCredentialsSettingsConfig",
+    "IslandDevicesSettingsConfig",
+    "IslandSiemEventSettingsConfig",
+    "IslandUsersSettingsConfig",
+    "IssuesSecretsConfig",
+    "IssuesSettingsConfig",
+    "JamfComputersInventorySettingsConfig",
+    "JamfMobileDevicesSettingsConfig",
+    "JamfUsersSettingsConfig",
+    "JiraSecretsConfig",
+    "JiraSettingsConfig",
+    "JobrunrSettingsConfig",
     "JqArgumentsConfig",
     "JsonFormatType",
     "JsonJsonFormatter",
+    "JumpcloudEventsSecretsConfig",
+    "JumpcloudEventsSettingsConfig",
     "KafkaAcks",
     "KafkaCompressionType",
     "KafkaKafkaHeader",
+    "KafkaMessagesSettingsConfig",
     "KafkaPayloadFormat",
     "KafkaSaslMechanism",
     "KafkaSecretsConfig",
     "KafkaSecurityProtocol",
     "KafkaSettingsConfig",
+    "KafkabaseMessageFormat",
+    "KafkabaseSASLMechanism",
+    "KafkabaseSASLPlaintextVariant",
+    "KafkabaseSASLSSLMTLSVariant",
+    "KafkabaseSASLSSLVariant",
+    "KafkabaseSSLMTLSVariant",
+    "KafkabaseSSLVariant",
+    "KafkabaseSecurityConfig",
+    "KafkabaseSecurityProtocol",
+    "KafkabaseStartOffset",
+    "KeyFilterFilterVariant",
+    "KeyFilterKeyFilter",
+    "KeyFilterKeyFilterMode",
+    "KeyFilterKeyFilterOperator",
+    "KeyFilterKeyFilterType",
+    "KmsKMSTtype",
+    "KmsSettingsConfig",
+    "KoiAuditLogsSecretsConfig",
+    "KoiAuditLogsSettingsConfig",
+    "KolideAuditLogsSecretsConfig",
+    "KolideAuditLogsSettingsConfig",
     "KvLookupOutputSettingsConfig",
     "KvLookupSettingsConfig",
     "KvlookupGetMetadataResponse",
+    "LansweeperVulnerabilitiesSettingsConfig",
     "LeafconditionsInfo",
     "LogAnalyticsQuerySecretsConfig",
     "LogAnalyticsQuerySettingsConfig",
+    "LogEventsStreamConfigSecrets",
+    "LogEventsStreamConfigSettings",
+    "LogEventsStreamInputMode",
+    "LookerAuditLogsSecretsConfig",
+    "LookerAuditLogsSettingsConfig",
     "MaskArgumentsConfig",
     "MaskDeterministicVariant",
     "MaskModeConfig",
     "MathMultiplyWithValueArgumentsConfig",
+    "MerakiConfigLogsSecretsConfig",
+    "MerakiConfigLogsSettingsConfig",
+    "MethodFinancialAccountsSettingsConfig",
+    "MethodFinancialEventsSettingsConfig",
+    "MethodFinancialWebhooksSettingsConfig",
+    "Microsoft365GenericSecretsConfig",
+    "Microsoft365GenericSettingsConfig",
+    "MicrosoftAzureQueueStorageSecretsConfig",
+    "MicrosoftAzureQueueStorageSettingsConfig",
+    "MlflowExperimentsAuthBasicVariant",
+    "MlflowExperimentsAuthBearerVariant",
+    "MlflowExperimentsAuthConfig",
+    "MlflowExperimentsSettingsConfig",
+    "MlflowGenaiTracesSettings",
     "ModelsAPIKey",
     "ModelsAPIKeyList",
     "ModelsAPIKeyWithToken",
@@ -362,30 +666,87 @@ __all__ = [
     "ModelsUserOrganization",
     "ModelsUserOrganizationList",
     "ModelsUserRoleWithPermissions",
+    "MonadGraphqlInputVariable",
     "MonadLogSettingsConfig",
+    "MongodbSecretsConfig",
+    "MongodbSettingsConfig",
+    "MulesoftAuditLogsSecretsConfig",
+    "MulesoftAuditLogsSettingsConfig",
     "MutateTypeArgumentsConfig",
     "MutateValueWhereKeyEqAndValueEqArgumentsConfig",
     "MutateValueWhereKeyEqArgumentsConfig",
+    "NeatPulseAuditLogsSettingsConfig",
+    "NetsuiteSuitebillingAuditLogsSecretsConfig",
+    "NetsuiteSuitebillingAuditLogsSettingsConfig",
     "NextGenSiemSecretsConfig",
     "NextGenSiemSettingsConfig",
+    "NightfallConfigSecrets",
+    "NightfallConfigSettings",
+    "NistCVSSV3Severity",
+    "NistCveSettingsConfig",
+    "ObjectStorageInputSecretsConfig",
+    "ObjectStorageInputSettingsConfig",
     "ObjectStorageSecretsConfig",
     "ObjectStorageSettingsConfig",
+    "OktaAppsSettingsConfig",
+    "OktaGroupsSettingsConfig",
+    "OktaSecretsConfig",
+    "OktaSystemlogSettingsConfig",
+    "OktaUsersSettingsConfig",
+    "OneloginEventsSecretsConfig",
+    "OneloginEventsSettingsConfig",
+    "OpalEventsSecretsConfig",
+    "OpalEventsSettingsConfig",
+    "OpenaiAuditLogsSecretConfig",
+    "OpenaiAuditLogsSettingsConfig",
+    "OpenaiChatCompletionsSettingsConfig",
+    "OpenaiComplianceLogsSettingsConfig",
+    "OpenaiComplianceLogsSourceConfig",
+    "OpenaiComplianceLogsSourceOrganization",
+    "OpenaiComplianceLogsSourceWorkspace",
+    "OpenctiIndicatorsSecretsConfig",
+    "OpenctiIndicatorsSettingsConfig",
     "OpensearchAuthMode",
     "OpensearchSecretsConfig",
     "OpensearchSettingsConfig",
     "OperationInformation",
+    "OperationLogsSecretsConfig",
+    "OperationLogsSettingsConfig",
+    "OracleLoginEventsSecretConfig",
+    "OracleLoginEventsSettingsConfig",
+    "OracleOciAuditEventsSettingsConfig",
+    "OracleOciLogsSettingsConfig",
+    "OrgAuditLogsSecretsConfig",
+    "OrgAuditLogsSettingsConfig",
     "OutputsConnectorMeta",
+    "OwnbackupAccountEventsSecretsConfig",
+    "OwnbackupAccountEventsSettingsConfig",
     "PagerdutyAlertsConfig",
+    "PagerdutyAuditRecordsSecretsConfig",
+    "PagerdutyAuditRecordsSettingsConfig",
     "PagerdutyEventType",
     "PagerdutySecretsConfig",
     "PagerdutySettingsConfig",
     "PagerdutySummaryConfig",
+    "PaloAltoCloudsecuritySecretsConfig",
+    "PaloAltoCloudsecuritySettingsConfig",
+    "PaloAltoDataSecurityAlertsSecretsConfig",
+    "PaloAltoDataSecurityAlertsSettingsConfig",
     "PantherSecretsConfig",
     "PantherSettingsConfig",
     "ParquetParquetFormatter",
+    "PasswordSecretsConfig",
+    "PasswordSettingsConfig",
+    "PersonaSecretConfig",
+    "PersonaSettingsConfig",
     "PipelinesStatus",
+    "PlaidWebhooksSettingsConfig",
+    "PolymerSecretsConfig",
+    "PolymerSettingsConfig",
     "PostgresqlSecretsConfig",
     "PostgresqlSettingsConfig",
+    "PostmanAuditLogsSecretsConfig",
+    "PostmanAuditLogsSettingsConfig",
     "PreviewInputRequest",
     "PreviewOutputRequest",
     "PrometheusAuthConfig",
@@ -395,14 +756,29 @@ __all__ = [
     "PrometheusMetricNameConfig",
     "PrometheusSettingsConfig",
     "PrometheusStaticMetricVariant",
+    "ProofpointSettingsConfig",
+    "ProwlerComplianceOverviewSecretsConfig",
+    "ProwlerComplianceOverviewSettingsConfig",
+    "ProwlerFindingsSecretsConfig",
+    "ProwlerFindingsSettingsConfig",
+    "PubsubSecretsConfig",
+    "PubsubSettingsConfig",
     "Rapid7InsightidrSettingsConfig",
+    "Rapid7SecretsConfig",
+    "Rapid7SettingsConfig",
+    "RdsAuditLogsSecretsConfig",
+    "RdsAuditLogsSettingsConfig",
+    "RedshiftAuditLogsSettingsConfig",
     "RegenerateAPIKeyRequest",
     "RenameKeyArgumentsConfig",
     "RenameKeyWhereValueEqArgumentsConfig",
     "ReplaceEnrichmentRequest",
     "ReplaceInputRequest",
     "ReplaceOutputRequest",
+    "ResourceEvaluationsSettingsConfig",
     "ResponderErrorResponse",
+    "RootlyAuditLogsSecretsConfig",
+    "RootlyAuditLogsSettingsConfig",
     "RoutesAddUserToOrganizationRequest",
     "RoutesCreateOrganizationRequest",
     "RoutesCreateTransformRequest",
@@ -526,8 +902,21 @@ __all__ = [
     "RoutesV3UpdateEnrichmentRequest",
     "RoutesV3UpdateTagRequest",
     "RunrevealSettingsConfig",
+    "RunzeroAPITokenAuthConfig",
+    "RunzeroAssetsSettings",
+    "RunzeroAuthConfig",
+    "RunzeroFindingsSettings",
+    "RunzeroOAuth2AuthConfig",
+    "RunzeroUsersSettings",
+    "RunzeroVulnerabilitiesSettings",
     "S3SecretsConfig",
     "S3SettingsConfig",
+    "SailpointEventsAuthConfig",
+    "SailpointEventsSettingsConfig",
+    "SalesforceSearchEventsSecretsConfig",
+    "SalesforceSearchEventsSettingsConfig",
+    "SalesforceUsersSecretsConfig",
+    "SalesforceUsersSettingsConfig",
     "ScannerAuthConfig",
     "ScannerDelimitedVariant",
     "ScannerFormatConfig",
@@ -545,38 +934,131 @@ __all__ = [
     "SecretProcessesorOutputConfig",
     "SecretProcessesorOutputConfigSecrets",
     "SecretProcessesorOutputConfigSettings",
+    "SecretsmanagerSettingsConfig",
+    "SecurityGroupsFilter",
+    "SecurityGroupsSettingsConfig",
     "SecurityLakeSettingsConfig",
     "SecurityLakeSourceAccountDetails",
+    "SemgrepCodeFindingsSecretsConfig",
+    "SemgrepCodeFindingsSettingsConfig",
+    "SemgrepDeploymentsSecretsConfig",
+    "SemgrepDeploymentsSettingsConfig",
+    "SemgrepProjectDetailsSecretsConfig",
+    "SemgrepProjectDetailsSettingsConfig",
+    "SemgrepProjectsSecretsConfig",
+    "SemgrepProjectsSettingsConfig",
+    "SemgrepSupplyChainFindingsSecretsConfig",
+    "SemgrepSupplyChainFindingsSettingsConfig",
     "SentinelThreatIntelligenceSettingsConfig",
     "Sentinelv2DCRConfig",
     "Sentinelv2ManagedDCRVariant",
     "Sentinelv2ManualDCRVariant",
     "Sentinelv2SecretsConfig",
     "Sentinelv2SettingsConfig",
+    "SentryOrgAuditLogsSecretsConfig",
+    "SentryOrgAuditLogsSettingsConfig",
+    "ServalAuditLogsSettingsConfig",
+    "ServicenowSecretsConfig",
+    "ServicenowSettingsConfig",
     "SetStorageTypeCostRequest",
     "SlackAuthConfig",
     "SlackBotTokenVariant",
+    "SlackEnterpriseAuditLogsSecretsConfig",
+    "SlackEnterpriseAuditLogsSettingsConfig",
     "SlackSettingsConfig",
+    "SlackUsersSecretsConfig",
+    "SlackUsersSettingsConfig",
     "SlackWebhookVariant",
+    "SlackgroupsSecretsConfig",
+    "SlackgroupsSettingsConfig",
+    "SnowflakeAuthType",
+    "SnowflakeAuthenticationLogsSecretsConfig",
+    "SnowflakeAuthenticationLogsSettingsConfig",
+    "SnowflakeAuthenticationLogsSource",
+    "SnowflakeInputSecretsConfig",
+    "SnowflakeInputSettingsConfig",
     "SnowflakeOutputSecretsConfig",
     "SnowflakeOutputSettingsConfig",
+    "SnowflakeSecretsConfig",
+    "SnowflakeSettingsConfig",
     "SnowflakeSnowpipeStreamingSettingsConfig",
+    "SnykIssuesSecretsConfig",
+    "SnykIssuesSettingsConfig",
+    "SnykOrganizationsSecretsConfig",
+    "SnykOrganizationsSettingsConfig",
+    "SnykProjectsSecretsConfig",
+    "SnykProjectsSettingsConfig",
+    "SnykTargetsSecretsConfig",
+    "SnykTargetsSettingsConfig",
+    "SplunkEnterpriseNotableEventsSecretsConfig",
+    "SplunkEnterpriseNotableEventsSettingsConfig",
+    "SplunkEnterpriseSearchResultsSecretsConfig",
+    "SplunkEnterpriseSearchResultsSettingsConfig",
+    "SplunkObservabilityIncidentsSecretsConfig",
+    "SplunkObservabilityIncidentsSettingsConfig",
     "SplunkSecretsConfig",
     "SplunkSettingsConfig",
+    "SplunkSoarSecretsConfig",
+    "SplunkSoarSettingsConfig",
+    "SprinklrUserWebhooksSettingsConfig",
+    "SqsS3BaseKeyFilter",
+    "SqsSettingsConfig",
     "SumologicSecretsConfig",
     "SumologicSettingsConfig",
     "SumologicSourceMetadata",
     "SumologicSumoField",
     "SyntheticDataCustomSettingsConfig",
     "SyntheticDataSettingsConfig",
+    "SyslogCertFingerprint",
+    "SyslogSettings",
+    "TailscaleAuditLogsSecretsConfig",
+    "TailscaleAuditLogsSettingsConfig",
+    "TailscaleDeviceFields",
+    "TailscaleNetworkFlowLogsSecretsConfig",
+    "TailscaleNetworkFlowLogsSettingsConfig",
+    "TailscaleUserRole",
+    "TailscaleUserType",
+    "TailscaleUsersSecretsConfig",
+    "TailscaleUsersSettingsConfig",
+    "TaniumGraphqlInputSecretsConfig",
+    "TaniumGraphqlInputSettingsConfig",
+    "TaniumSecretsConfig",
+    "TaniumSettingsConfig",
+    "TeamAccessLogsSecretsConfig",
+    "TeamAccessLogsSettingsConfig",
+    "TeamIntegrationLogsSecretsConfig",
+    "TeamIntegrationLogsSettingsConfig",
+    "TelephonyLogsSecretsConfig",
+    "TelephonyLogsSettingsConfig",
+    "TeleportSecretConfig",
+    "TeleportSettingsConfig",
+    "TenableAssetsCronSecretsConfig",
+    "TenableAssetsCronSettingsConfig",
+    "TenableAssetsSecretsConfig",
+    "TenableAssetsSettingsConfig",
+    "TenableVulnerabilitiesCronSecretsConfig",
+    "TenableVulnerabilitiesCronSettingsConfig",
+    "TenableVulnerabilitiesSecretsConfig",
+    "TenableVulnerabilitiesSettingsConfig",
     "TestEnrichmentConnectionRequest",
     "TestInputConnectionRequest",
     "TestOutputConnectionRequest",
     "TestPipelineNodeConnectionRequest",
+    "TinesAuditLogsSecretsConfig",
+    "TinesAuditLogsSettingsConfig",
     "TinesEventsLogsSecretsConfig",
     "TinesEventsLogsSettingsConfig",
     "TsugaSecretsConfig",
     "TsugaSettingsConfig",
+    "TwilioEventsSecretsConfig",
+    "TwilioEventsSettingsConfig",
+    "TwilioSendgridEmailActivitySecretsConfig",
+    "TwilioSendgridEmailActivitySettingsConfig",
+    "TwilioSendgridEventWebhookSecretsConfig",
+    "TypesChildType",
+    "TypesFilterNameStringType",
+    "UniversalSecretsConfig",
+    "UniversalSettingsConfig",
     "UpdateAPIKeyRequest",
     "UpdateAlertRuleRequest",
     "UpdateBillingAccountRequest",
@@ -591,11 +1073,63 @@ __all__ = [
     "UpdatePipelineV1Request",
     "UpdateRoleRequest",
     "UpdateTagRequest",
+    "UpwindRegion",
+    "UpwindSecurityConfigurationFindingsSettingsConfig",
+    "UpwindSecurityInventoryAssetsSettingsConfig",
+    "UpwindSecurityThreatDetectionsSettingsConfig",
+    "UpwindSecurityVulnerabilityFindingsSettingsConfig",
+    "UsersSecretsConfig",
+    "UsersSettingsConfig",
     "UtcTimestampArgumentsConfig",
     "UtcTimestampTimestampFormat",
+    "VeracodeApplicationsSecretsConfig",
+    "VeracodeApplicationsSettingsConfig",
+    "VercelUserEventsSecretsConfig",
+    "VercelUserEventsSettingsConfig",
+    "VoltioAuditLogsSecretsConfig",
+    "VoltioAuditLogsSettingsConfig",
+    "VulnerabilitiesCronSecretsConfig",
+    "VulnerabilitiesCronSettingsConfig",
+    "VulnerabilitiesSecretsConfig",
+    "VulnerabilitiesSettingsConfig",
+    "VulnerabilityFindingsSecretsConfig",
+    "VulnerabilityFindingsSettingsConfig",
     "WazuhSecretsConfig",
     "WazuhSettingsConfig",
+    "WellsfargoSecretsConfig",
+    "WellsfargoSettingsConfig",
+    "WizAssetStatus",
+    "WizAssetType",
+    "WizAuditLogsSecretsConfig",
+    "WizAuditLogsSettingsConfig",
+    "WizCloudPlatform",
+    "WizDetectionMethod",
+    "WizEntityType",
+    "WizIssueSeverity",
+    "WizIssueStatus",
+    "WizIssueType",
+    "WizNoteFilter",
+    "WizRemediationFilter",
+    "WizResolutionReason",
+    "WizResult",
+    "WizRiskType",
+    "WizServiceTicketFilter",
+    "WizStackLayer",
+    "WizStatus",
+    "WizVendorSeverity",
+    "WorkatoSecretsConfig",
+    "WorkatoSettingsConfig",
+    "WorkivaActivityLogsSecretsConfig",
+    "WorkivaActivityLogsSettingsConfig",
     "XsiamSettingsConfig",
+    "ZendeskAuditLogsAPIAuthConfig",
+    "ZendeskAuditLogsAuthConfig",
+    "ZendeskAuditLogsAuthType",
+    "ZendeskAuditLogsClientCredentialsAuthConfig",
+    "ZendeskAuditLogsOAuthConfig",
+    "ZendeskAuditLogsSettingsConfig",
+    "ZoomSecretsConfig",
+    "ZoomSettingsConfig",
 ]
 
 # import apis into sdk package
@@ -656,10 +1190,21 @@ from monad.exceptions import ApiAttributeError as ApiAttributeError
 from monad.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from monad.models.abnormal_settings_config import AbnormalSettingsConfig as AbnormalSettingsConfig
 from monad.models.abs_secrets_config import AbsSecretsConfig as AbsSecretsConfig
 from monad.models.abs_settings_config import AbsSettingsConfig as AbsSettingsConfig
 from monad.models.add_arguments_config import AddArgumentsConfig as AddArgumentsConfig
 from monad.models.add_id_arguments_config import AddIdArgumentsConfig as AddIdArgumentsConfig
+from monad.models.aikido_activity_log_secrets_config import AikidoActivityLogSecretsConfig as AikidoActivityLogSecretsConfig
+from monad.models.aikido_activity_log_settings_config import AikidoActivityLogSettingsConfig as AikidoActivityLogSettingsConfig
+from monad.models.aikido_issues_secrets_config import AikidoIssuesSecretsConfig as AikidoIssuesSecretsConfig
+from monad.models.aikido_issues_settings_config import AikidoIssuesSettingsConfig as AikidoIssuesSettingsConfig
+from monad.models.aikido_oauth_activity_log_secrets_config import AikidoOauthActivityLogSecretsConfig as AikidoOauthActivityLogSecretsConfig
+from monad.models.aikido_oauth_activity_log_settings_config import AikidoOauthActivityLogSettingsConfig as AikidoOauthActivityLogSettingsConfig
+from monad.models.aikido_oauth_issues_secrets_config import AikidoOauthIssuesSecretsConfig as AikidoOauthIssuesSecretsConfig
+from monad.models.aikido_oauth_issues_settings_config import AikidoOauthIssuesSettingsConfig as AikidoOauthIssuesSettingsConfig
+from monad.models.aiven_service_logs_secrets_config import AivenServiceLogsSecretsConfig as AivenServiceLogsSecretsConfig
+from monad.models.aiven_service_logs_settings_config import AivenServiceLogsSettingsConfig as AivenServiceLogsSettingsConfig
 from monad.models.aks_audit_logs_event_hubs_source import AksAuditLogsEventHubsSource as AksAuditLogsEventHubsSource
 from monad.models.aks_audit_logs_log_analytics_source import AksAuditLogsLogAnalyticsSource as AksAuditLogsLogAnalyticsSource
 from monad.models.aks_audit_logs_settings_config import AksAuditLogsSettingsConfig as AksAuditLogsSettingsConfig
@@ -668,29 +1213,168 @@ from monad.models.alerts_alert_category import AlertsAlertCategory as AlertsAler
 from monad.models.alerts_alert_granularity import AlertsAlertGranularity as AlertsAlertGranularity
 from monad.models.alerts_alert_house import AlertsAlertHouse as AlertsAlertHouse
 from monad.models.alerts_alert_meta import AlertsAlertMeta as AlertsAlertMeta
+from monad.models.alienvault_otx_common_settings import AlienvaultOtxCommonSettings as AlienvaultOtxCommonSettings
+from monad.models.alienvault_otx_credentials import AlienvaultOtxCredentials as AlienvaultOtxCredentials
+from monad.models.alienvault_otx_indicators_secrets_config import AlienvaultOtxIndicatorsSecretsConfig as AlienvaultOtxIndicatorsSecretsConfig
+from monad.models.alienvault_otx_indicators_settings_config import AlienvaultOtxIndicatorsSettingsConfig as AlienvaultOtxIndicatorsSettingsConfig
+from monad.models.anaplan_audit_logs_settings_config import AnaplanAuditLogsSettingsConfig as AnaplanAuditLogsSettingsConfig
+from monad.models.anaplan_auth_config import AnaplanAuthConfig as AnaplanAuthConfig
+from monad.models.anaplan_basic_auth_config import AnaplanBasicAuthConfig as AnaplanBasicAuthConfig
+from monad.models.anaplan_certificate_auth_config import AnaplanCertificateAuthConfig as AnaplanCertificateAuthConfig
+from monad.models.anthropic_chat_messages_secrets_config import AnthropicChatMessagesSecretsConfig as AnthropicChatMessagesSecretsConfig
+from monad.models.anthropic_chat_messages_settings_config import AnthropicChatMessagesSettingsConfig as AnthropicChatMessagesSettingsConfig
+from monad.models.anthropic_claude_code_settings import AnthropicClaudeCodeSettings as AnthropicClaudeCodeSettings
+from monad.models.anthropic_claude_cowork_settings import AnthropicClaudeCoworkSettings as AnthropicClaudeCoworkSettings
+from monad.models.anthropic_compliance_activities_secrets_config import AnthropicComplianceActivitiesSecretsConfig as AnthropicComplianceActivitiesSecretsConfig
+from monad.models.anthropic_compliance_activities_settings_config import AnthropicComplianceActivitiesSettingsConfig as AnthropicComplianceActivitiesSettingsConfig
+from monad.models.anthropic_groups_secrets_config import AnthropicGroupsSecretsConfig as AnthropicGroupsSecretsConfig
+from monad.models.anthropic_groups_settings_config import AnthropicGroupsSettingsConfig as AnthropicGroupsSettingsConfig
+from monad.models.anthropic_organizations_secrets_config import AnthropicOrganizationsSecretsConfig as AnthropicOrganizationsSecretsConfig
+from monad.models.anthropic_organizations_settings_config import AnthropicOrganizationsSettingsConfig as AnthropicOrganizationsSettingsConfig
+from monad.models.anthropic_projects_secrets_config import AnthropicProjectsSecretsConfig as AnthropicProjectsSecretsConfig
+from monad.models.anthropic_projects_settings_config import AnthropicProjectsSettingsConfig as AnthropicProjectsSettingsConfig
+from monad.models.anthropic_roles_secrets_config import AnthropicRolesSecretsConfig as AnthropicRolesSecretsConfig
+from monad.models.anthropic_roles_settings_config import AnthropicRolesSettingsConfig as AnthropicRolesSettingsConfig
+from monad.models.anthropic_users_secrets_config import AnthropicUsersSecretsConfig as AnthropicUsersSecretsConfig
+from monad.models.anthropic_users_settings_config import AnthropicUsersSettingsConfig as AnthropicUsersSettingsConfig
+from monad.models.apple_business_audit_events_secrets_config import AppleBusinessAuditEventsSecretsConfig as AppleBusinessAuditEventsSecretsConfig
+from monad.models.apple_business_audit_events_settings_config import AppleBusinessAuditEventsSettingsConfig as AppleBusinessAuditEventsSettingsConfig
 from monad.models.apply_condition_v2_request import ApplyConditionV2Request as ApplyConditionV2Request
 from monad.models.apply_transformation_v2_request import ApplyTransformationV2Request as ApplyTransformationV2Request
+from monad.models.arize_audit_logs_secrets_config import ArizeAuditLogsSecretsConfig as ArizeAuditLogsSecretsConfig
+from monad.models.arize_audit_logs_settings_config import ArizeAuditLogsSettingsConfig as ArizeAuditLogsSettingsConfig
+from monad.models.armorcode_audit_logs_audit_log_level import ArmorcodeAuditLogsAuditLogLevel as ArmorcodeAuditLogsAuditLogLevel
+from monad.models.armorcode_audit_logs_settings_config import ArmorcodeAuditLogsSettingsConfig as ArmorcodeAuditLogsSettingsConfig
+from monad.models.atlassian_cron_settings_config import AtlassianCronSettingsConfig as AtlassianCronSettingsConfig
+from monad.models.atlassian_secrets_config import AtlassianSecretsConfig as AtlassianSecretsConfig
+from monad.models.atlassian_settings_config import AtlassianSettingsConfig as AtlassianSettingsConfig
+from monad.models.auth0_auth_type import Auth0AuthType as Auth0AuthType
+from monad.models.auth0_config_secrets import Auth0ConfigSecrets as Auth0ConfigSecrets
+from monad.models.auth0_config_settings import Auth0ConfigSettings as Auth0ConfigSettings
+from monad.models.auth_logs_secrets_config import AuthLogsSecretsConfig as AuthLogsSecretsConfig
+from monad.models.auth_logs_settings_config import AuthLogsSettingsConfig as AuthLogsSettingsConfig
 from monad.models.authenticationtypes_authentication_method import AuthenticationtypesAuthenticationMethod as AuthenticationtypesAuthenticationMethod
 from monad.models.authenticationtypes_mfa_enrollment_ticket import AuthenticationtypesMFAEnrollmentTicket as AuthenticationtypesMFAEnrollmentTicket
 from monad.models.authenticationtypes_token_response import AuthenticationtypesTokenResponse as AuthenticationtypesTokenResponse
+from monad.models.aws_config_inventory_auth_config import AwsConfigInventoryAuthConfig as AwsConfigInventoryAuthConfig
+from monad.models.aws_config_inventory_iam_role_variant import AwsConfigInventoryIAMRoleVariant as AwsConfigInventoryIAMRoleVariant
+from monad.models.aws_config_inventory_settings_config import AwsConfigInventorySettingsConfig as AwsConfigInventorySettingsConfig
+from monad.models.aws_config_inventory_static_credentials_variant import AwsConfigInventoryStaticCredentialsVariant as AwsConfigInventoryStaticCredentialsVariant
+from monad.models.aws_guardduty_secrets_config import AwsGuarddutySecretsConfig as AwsGuarddutySecretsConfig
+from monad.models.aws_guardduty_settings_config import AwsGuarddutySettingsConfig as AwsGuarddutySettingsConfig
+from monad.models.aws_iam_aliases_account import AwsIamAliasesAccount as AwsIamAliasesAccount
+from monad.models.aws_iam_aliases_settings_config import AwsIamAliasesSettingsConfig as AwsIamAliasesSettingsConfig
+from monad.models.aws_organizations_settings_config import AwsOrganizationsSettingsConfig as AwsOrganizationsSettingsConfig
+from monad.models.aws_s3_settings_config import AwsS3SettingsConfig as AwsS3SettingsConfig
+from monad.models.aws_sqs_s3_bedrock_invocation_logs_settings_config import AwsSqsS3BedrockInvocationLogsSettingsConfig as AwsSqsS3BedrockInvocationLogsSettingsConfig
+from monad.models.aws_sqs_s3_cloudtrail_chunking_mode import AwsSqsS3CloudtrailChunkingMode as AwsSqsS3CloudtrailChunkingMode
+from monad.models.aws_sqs_s3_cloudtrail_settings_config import AwsSqsS3CloudtrailSettingsConfig as AwsSqsS3CloudtrailSettingsConfig
+from monad.models.aws_sqs_s3_guardduty_settings_config import AwsSqsS3GuarddutySettingsConfig as AwsSqsS3GuarddutySettingsConfig
+from monad.models.awssecurityhub_secrets_config import AwssecurityhubSecretsConfig as AwssecurityhubSecretsConfig
+from monad.models.awssecurityhub_settings_config import AwssecurityhubSettingsConfig as AwssecurityhubSettingsConfig
 from monad.models.awssqsoutput_queue_type import AwssqsoutputQueueType as AwssqsoutputQueueType
 from monad.models.awssqsoutput_settings_config import AwssqsoutputSettingsConfig as AwssqsoutputSettingsConfig
+from monad.models.awssqss3_settings_config import Awssqss3SettingsConfig as Awssqss3SettingsConfig
 from monad.models.axiom_secrets_config import AxiomSecretsConfig as AxiomSecretsConfig
 from monad.models.axiom_settings_config import AxiomSettingsConfig as AxiomSettingsConfig
+from monad.models.azure_activity_logs_secrets_config import AzureActivityLogsSecretsConfig as AzureActivityLogsSecretsConfig
+from monad.models.azure_activity_logs_settings_config import AzureActivityLogsSettingsConfig as AzureActivityLogsSettingsConfig
+from monad.models.azure_blob_storage_queue_settings_config import AzureBlobStorageQueueSettingsConfig as AzureBlobStorageQueueSettingsConfig
 from monad.models.azure_blob_storage_secrets_config import AzureBlobStorageSecretsConfig as AzureBlobStorageSecretsConfig
 from monad.models.azure_blob_storage_settings_config import AzureBlobStorageSettingsConfig as AzureBlobStorageSettingsConfig
+from monad.models.azure_event_hubs_secrets_config import AzureEventHubsSecretsConfig as AzureEventHubsSecretsConfig
+from monad.models.azure_event_hubs_settings_config import AzureEventHubsSettingsConfig as AzureEventHubsSettingsConfig
+from monad.models.azure_virtual_machine_settings_config import AzureVirtualMachineSettingsConfig as AzureVirtualMachineSettingsConfig
+from monad.models.azure_virtual_machine_settings_secret import AzureVirtualMachineSettingsSecret as AzureVirtualMachineSettingsSecret
 from monad.models.azure_vnet_flow_logs_secrets_config import AzureVnetFlowLogsSecretsConfig as AzureVnetFlowLogsSecretsConfig
 from monad.models.azure_vnet_flow_logs_settings_config import AzureVnetFlowLogsSettingsConfig as AzureVnetFlowLogsSettingsConfig
+from monad.models.backblaze_b2_secrets_config import BackblazeB2SecretsConfig as BackblazeB2SecretsConfig
+from monad.models.backblaze_b2_settings_config import BackblazeB2SettingsConfig as BackblazeB2SettingsConfig
 from monad.models.backblaze_secrets_config import BackblazeSecretsConfig as BackblazeSecretsConfig
 from monad.models.backblaze_settings_config import BackblazeSettingsConfig as BackblazeSettingsConfig
 from monad.models.batch_config_batch_config import BatchConfigBatchConfig as BatchConfigBatchConfig
+from monad.models.bedrock_invocation_logs_secrets_config import BedrockInvocationLogsSecretsConfig as BedrockInvocationLogsSecretsConfig
+from monad.models.bedrock_invocation_logs_settings_config import BedrockInvocationLogsSettingsConfig as BedrockInvocationLogsSettingsConfig
+from monad.models.bigquery_cron_secrets_config import BigqueryCronSecretsConfig as BigqueryCronSecretsConfig
+from monad.models.bigquery_cron_settings_config import BigqueryCronSettingsConfig as BigqueryCronSettingsConfig
+from monad.models.bigquery_input_secrets_config import BigqueryInputSecretsConfig as BigqueryInputSecretsConfig
+from monad.models.bigquery_input_settings_config import BigqueryInputSettingsConfig as BigqueryInputSettingsConfig
 from monad.models.bigquery_secrets_config import BigquerySecretsConfig as BigquerySecretsConfig
 from monad.models.bigquery_settings_config import BigquerySettingsConfig as BigquerySettingsConfig
+from monad.models.bitwarden_events_settings_config import BitwardenEventsSettingsConfig as BitwardenEventsSettingsConfig
+from monad.models.bitwarden_secrets_config import BitwardenSecretsConfig as BitwardenSecretsConfig
+from monad.models.bitwarden_users_settings_config import BitwardenUsersSettingsConfig as BitwardenUsersSettingsConfig
 from monad.models.blastradius_blast_radius import BlastradiusBlastRadius as BlastradiusBlastRadius
 from monad.models.blastradius_finding import BlastradiusFinding as BlastradiusFinding
 from monad.models.blastradius_instance_impact import BlastradiusInstanceImpact as BlastradiusInstanceImpact
 from monad.models.blastradius_severity import BlastradiusSeverity as BlastradiusSeverity
+from monad.models.box_events_secrets_config import BoxEventsSecretsConfig as BoxEventsSecretsConfig
+from monad.models.box_events_settings_config import BoxEventsSettingsConfig as BoxEventsSettingsConfig
+from monad.models.box_users_secrets_config import BoxUsersSecretsConfig as BoxUsersSecretsConfig
+from monad.models.box_users_settings_config import BoxUsersSettingsConfig as BoxUsersSettingsConfig
+from monad.models.braintrust_audit_logs_settings_config import BraintrustAuditLogsSettingsConfig as BraintrustAuditLogsSettingsConfig
+from monad.models.brinqa_audit_logs_secrets_config import BrinqaAuditLogsSecretsConfig as BrinqaAuditLogsSecretsConfig
+from monad.models.brinqa_audit_logs_settings_config import BrinqaAuditLogsSettingsConfig as BrinqaAuditLogsSettingsConfig
+from monad.models.bugsnag_org_events_secrets_config import BugsnagOrgEventsSecretsConfig as BugsnagOrgEventsSecretsConfig
+from monad.models.bugsnag_org_events_settings_config import BugsnagOrgEventsSettingsConfig as BugsnagOrgEventsSettingsConfig
+from monad.models.buildkite_audit_logs_secrets_config import BuildkiteAuditLogsSecretsConfig as BuildkiteAuditLogsSecretsConfig
+from monad.models.buildkite_audit_logs_settings_config import BuildkiteAuditLogsSettingsConfig as BuildkiteAuditLogsSettingsConfig
+from monad.models.buildkite_graphql_input_secrets_config import BuildkiteGraphqlInputSecretsConfig as BuildkiteGraphqlInputSecretsConfig
+from monad.models.buildkite_graphql_input_settings_config import BuildkiteGraphqlInputSettingsConfig as BuildkiteGraphqlInputSettingsConfig
+from monad.models.captivate_iq_audit_logs_secrets_config import CaptivateIqAuditLogsSecretsConfig as CaptivateIqAuditLogsSecretsConfig
+from monad.models.captivate_iq_audit_logs_settings_config import CaptivateIqAuditLogsSettingsConfig as CaptivateIqAuditLogsSettingsConfig
+from monad.models.cato_networks_events_secrets_config import CatoNetworksEventsSecretsConfig as CatoNetworksEventsSecretsConfig
+from monad.models.cato_networks_events_settings_config import CatoNetworksEventsSettingsConfig as CatoNetworksEventsSettingsConfig
 from monad.models.cisa_user_settings_config import CisaUserSettingsConfig as CisaUserSettingsConfig
+from monad.models.cloud_asset_inventory_secrets_config import CloudAssetInventorySecretsConfig as CloudAssetInventorySecretsConfig
+from monad.models.cloud_asset_inventory_settings_config import CloudAssetInventorySettingsConfig as CloudAssetInventorySettingsConfig
+from monad.models.cloud_configuration_findings_secrets_config import CloudConfigurationFindingsSecretsConfig as CloudConfigurationFindingsSecretsConfig
+from monad.models.cloud_configuration_findings_settings_config import CloudConfigurationFindingsSettingsConfig as CloudConfigurationFindingsSettingsConfig
+from monad.models.cloud_logs_secrets_config import CloudLogsSecretsConfig as CloudLogsSecretsConfig
+from monad.models.cloud_logs_settings_config import CloudLogsSettingsConfig as CloudLogsSettingsConfig
+from monad.models.cloud_resource_inventory_secrets_config import CloudResourceInventorySecretsConfig as CloudResourceInventorySecretsConfig
+from monad.models.cloud_resource_inventory_settings_config import CloudResourceInventorySettingsConfig as CloudResourceInventorySettingsConfig
+from monad.models.cloudflare_access_login_events_secrets_config import CloudflareAccessLoginEventsSecretsConfig as CloudflareAccessLoginEventsSecretsConfig
+from monad.models.cloudflare_access_login_events_settings_config import CloudflareAccessLoginEventsSettingsConfig as CloudflareAccessLoginEventsSettingsConfig
+from monad.models.cloudflare_audit_logs_secrets_config import CloudflareAuditLogsSecretsConfig as CloudflareAuditLogsSecretsConfig
+from monad.models.cloudflare_audit_logs_settings_config import CloudflareAuditLogsSettingsConfig as CloudflareAuditLogsSettingsConfig
+from monad.models.cloudflare_ddos_attack_analytics_secrets_config import CloudflareDdosAttackAnalyticsSecretsConfig as CloudflareDdosAttackAnalyticsSecretsConfig
+from monad.models.cloudflare_ddos_attack_analytics_settings_config import CloudflareDdosAttackAnalyticsSettingsConfig as CloudflareDdosAttackAnalyticsSettingsConfig
+from monad.models.cloudflare_dns_records_secrets_config import CloudflareDnsRecordsSecretsConfig as CloudflareDnsRecordsSecretsConfig
+from monad.models.cloudflare_dns_records_settings_config import CloudflareDnsRecordsSettingsConfig as CloudflareDnsRecordsSettingsConfig
+from monad.models.cloudflare_firewall_events_secrets_config import CloudflareFirewallEventsSecretsConfig as CloudflareFirewallEventsSecretsConfig
+from monad.models.cloudflare_firewall_events_settings_config import CloudflareFirewallEventsSettingsConfig as CloudflareFirewallEventsSettingsConfig
+from monad.models.cloudflare_http_requests_secrets_config import CloudflareHttpRequestsSecretsConfig as CloudflareHttpRequestsSecretsConfig
+from monad.models.cloudflare_http_requests_settings_config import CloudflareHttpRequestsSettingsConfig as CloudflareHttpRequestsSettingsConfig
+from monad.models.cloudflare_page_shield_connections_secrets_config import CloudflarePageShieldConnectionsSecretsConfig as CloudflarePageShieldConnectionsSecretsConfig
+from monad.models.cloudflare_page_shield_connections_settings_config import CloudflarePageShieldConnectionsSettingsConfig as CloudflarePageShieldConnectionsSettingsConfig
+from monad.models.cloudflare_rulesets_secrets_config import CloudflareRulesetsSecretsConfig as CloudflareRulesetsSecretsConfig
+from monad.models.cloudflare_rulesets_settings_config import CloudflareRulesetsSettingsConfig as CloudflareRulesetsSettingsConfig
+from monad.models.cloudflare_security_insights_secrets_config import CloudflareSecurityInsightsSecretsConfig as CloudflareSecurityInsightsSecretsConfig
+from monad.models.cloudflare_security_insights_settings_config import CloudflareSecurityInsightsSettingsConfig as CloudflareSecurityInsightsSettingsConfig
+from monad.models.cloudflare_url_scanner_secrets_config import CloudflareUrlScannerSecretsConfig as CloudflareUrlScannerSecretsConfig
+from monad.models.cloudflare_url_scanner_settings_config import CloudflareUrlScannerSettingsConfig as CloudflareUrlScannerSettingsConfig
+from monad.models.cloudflare_users_secrets_config import CloudflareUsersSecretsConfig as CloudflareUsersSecretsConfig
+from monad.models.cloudflare_users_settings_config import CloudflareUsersSettingsConfig as CloudflareUsersSettingsConfig
+from monad.models.cloudflare_zero_trust_access_requests_secrets_config import CloudflareZeroTrustAccessRequestsSecretsConfig as CloudflareZeroTrustAccessRequestsSecretsConfig
+from monad.models.cloudflare_zero_trust_access_requests_settings_config import CloudflareZeroTrustAccessRequestsSettingsConfig as CloudflareZeroTrustAccessRequestsSettingsConfig
+from monad.models.cloudflare_zones_secrets_config import CloudflareZonesSecretsConfig as CloudflareZonesSecretsConfig
+from monad.models.cloudflare_zones_settings_config import CloudflareZonesSettingsConfig as CloudflareZonesSettingsConfig
+from monad.models.cloudsmith_audit_logs_secrets_config import CloudsmithAuditLogsSecretsConfig as CloudsmithAuditLogsSecretsConfig
+from monad.models.cloudsmith_audit_logs_settings_config import CloudsmithAuditLogsSettingsConfig as CloudsmithAuditLogsSettingsConfig
+from monad.models.cloudtrail_settings_config import CloudtrailSettingsConfig as CloudtrailSettingsConfig
+from monad.models.cloudwatch_logs_stream_settings import CloudwatchLogsStreamSettings as CloudwatchLogsStreamSettings
+from monad.models.cloudwatch_secrets_config import CloudwatchSecretsConfig as CloudwatchSecretsConfig
+from monad.models.cloudwatch_settings_config import CloudwatchSettingsConfig as CloudwatchSettingsConfig
+from monad.models.clumio_audit_logs_secrets_config import ClumioAuditLogsSecretsConfig as ClumioAuditLogsSecretsConfig
+from monad.models.clumio_audit_logs_settings_config import ClumioAuditLogsSettingsConfig as ClumioAuditLogsSettingsConfig
+from monad.models.clumio_consolidated_alerts_secrets_config import ClumioConsolidatedAlertsSecretsConfig as ClumioConsolidatedAlertsSecretsConfig
+from monad.models.clumio_consolidated_alerts_settings_config import ClumioConsolidatedAlertsSettingsConfig as ClumioConsolidatedAlertsSettingsConfig
+from monad.models.coda_audit_events_secrets_config import CodaAuditEventsSecretsConfig as CodaAuditEventsSecretsConfig
+from monad.models.coda_audit_events_settings_config import CodaAuditEventsSettingsConfig as CodaAuditEventsSettingsConfig
+from monad.models.cognito_users_filter import CognitoUsersFilter as CognitoUsersFilter
+from monad.models.cognito_users_settings_config import CognitoUsersSettingsConfig as CognitoUsersSettingsConfig
+from monad.models.common_auth_type import CommonAuthType as CommonAuthType
 from monad.models.common_git_hub_app_variant import CommonGitHubAppVariant as CommonGitHubAppVariant
 from monad.models.common_personal_access_token_variant import CommonPersonalAccessTokenVariant as CommonPersonalAccessTokenVariant
 from monad.models.community_edition_secrets_config import CommunityEditionSecretsConfig as CommunityEditionSecretsConfig
@@ -699,7 +1383,13 @@ from monad.models.community_transforms_internal_transform_config import Communit
 from monad.models.community_transforms_internal_transform_metadata import CommunityTransformsInternalTransformMetadata as CommunityTransformsInternalTransformMetadata
 from monad.models.community_transforms_internal_transforms_index import CommunityTransformsInternalTransformsIndex as CommunityTransformsInternalTransformsIndex
 from monad.models.componentpreview_response import ComponentpreviewResponse as ComponentpreviewResponse
+from monad.models.confluent_api_key_variant import ConfluentAPIKeyVariant as ConfluentAPIKeyVariant
+from monad.models.confluent_audit_logs_auth_config import ConfluentAuditLogsAuthConfig as ConfluentAuditLogsAuthConfig
+from monad.models.confluent_audit_logs_settings_config import ConfluentAuditLogsSettingsConfig as ConfluentAuditLogsSettingsConfig
+from monad.models.confluent_messages_auth_config import ConfluentMessagesAuthConfig as ConfluentMessagesAuthConfig
+from monad.models.confluent_messages_settings_config import ConfluentMessagesSettingsConfig as ConfluentMessagesSettingsConfig
 from monad.models.connectormeta_resource_metadata import ConnectormetaResourceMetadata as ConnectormetaResourceMetadata
+from monad.models.contact_center_operation_logs_settings_config import ContactCenterOperationLogsSettingsConfig as ContactCenterOperationLogsSettingsConfig
 from monad.models.convert_cef_arguments_config import ConvertCefArgumentsConfig as ConvertCefArgumentsConfig
 from monad.models.convert_timestamp_arguments_config import ConvertTimestampArgumentsConfig as ConvertTimestampArgumentsConfig
 from monad.models.convert_timestamp_parse_error_mode import ConvertTimestampParseErrorMode as ConvertTimestampParseErrorMode
@@ -707,6 +1397,8 @@ from monad.models.convert_timestamp_timestamp_format import ConvertTimestampTime
 from monad.models.coralogix_communication_config import CoralogixCommunicationConfig as CoralogixCommunicationConfig
 from monad.models.coralogix_rest_variant import CoralogixRESTVariant as CoralogixRESTVariant
 from monad.models.coralogix_settings_config import CoralogixSettingsConfig as CoralogixSettingsConfig
+from monad.models.cortex_xsoar_management_logs_secrets_config import CortexXsoarManagementLogsSecretsConfig as CortexXsoarManagementLogsSecretsConfig
+from monad.models.cortex_xsoar_management_logs_settings_config import CortexXsoarManagementLogsSettingsConfig as CortexXsoarManagementLogsSettingsConfig
 from monad.models.create_api_key_request import CreateAPIKeyRequest as CreateAPIKeyRequest
 from monad.models.create_alert_rule_request import CreateAlertRuleRequest as CreateAlertRuleRequest
 from monad.models.create_billing_account_request import CreateBillingAccountRequest as CreateBillingAccountRequest
@@ -729,6 +1421,21 @@ from monad.models.create_transform_recommendation_request import CreateTransform
 from monad.models.create_transform_request import CreateTransformRequest as CreateTransformRequest
 from monad.models.cribl_http_secrets_config import CriblHttpSecretsConfig as CriblHttpSecretsConfig
 from monad.models.cribl_http_settings_config import CriblHttpSettingsConfig as CriblHttpSettingsConfig
+from monad.models.crowdstrike_edr_actors_info_secrets_config import CrowdstrikeEdrActorsInfoSecretsConfig as CrowdstrikeEdrActorsInfoSecretsConfig
+from monad.models.crowdstrike_edr_actors_info_settings_config import CrowdstrikeEdrActorsInfoSettingsConfig as CrowdstrikeEdrActorsInfoSettingsConfig
+from monad.models.crowdstrike_edr_device_details_secrets_config import CrowdstrikeEdrDeviceDetailsSecretsConfig as CrowdstrikeEdrDeviceDetailsSecretsConfig
+from monad.models.crowdstrike_edr_device_details_settings_config import CrowdstrikeEdrDeviceDetailsSettingsConfig as CrowdstrikeEdrDeviceDetailsSettingsConfig
+from monad.models.crowdstrike_edr_login_sessions_secrets_config import CrowdstrikeEdrLoginSessionsSecretsConfig as CrowdstrikeEdrLoginSessionsSecretsConfig
+from monad.models.crowdstrike_edr_login_sessions_settings_config import CrowdstrikeEdrLoginSessionsSettingsConfig as CrowdstrikeEdrLoginSessionsSettingsConfig
+from monad.models.crowdstrike_edr_roles_info_secrets_config import CrowdstrikeEdrRolesInfoSecretsConfig as CrowdstrikeEdrRolesInfoSecretsConfig
+from monad.models.crowdstrike_edr_roles_info_settings_config import CrowdstrikeEdrRolesInfoSettingsConfig as CrowdstrikeEdrRolesInfoSettingsConfig
+from monad.models.crowdstrike_edr_users_info_secrets_config import CrowdstrikeEdrUsersInfoSecretsConfig as CrowdstrikeEdrUsersInfoSecretsConfig
+from monad.models.crowdstrike_edr_users_info_settings_config import CrowdstrikeEdrUsersInfoSettingsConfig as CrowdstrikeEdrUsersInfoSettingsConfig
+from monad.models.crowdstrike_fdr_secrets_config import CrowdstrikeFdrSecretsConfig as CrowdstrikeFdrSecretsConfig
+from monad.models.crowdstrike_fdr_settings_config import CrowdstrikeFdrSettingsConfig as CrowdstrikeFdrSettingsConfig
+from monad.models.cursor_audit_logs_settings_config import CursorAuditLogsSettingsConfig as CursorAuditLogsSettingsConfig
+from monad.models.customer_event_data_secrets_config import CustomerEventDataSecretsConfig as CustomerEventDataSecretsConfig
+from monad.models.customer_event_data_settings_config import CustomerEventDataSettingsConfig as CustomerEventDataSettingsConfig
 from monad.models.databricks_delta_table_auto_loader_write_mode import DatabricksDeltaTableAutoLoaderWriteMode as DatabricksDeltaTableAutoLoaderWriteMode
 from monad.models.databricks_delta_table_copy_into_write_mode import DatabricksDeltaTableCopyIntoWriteMode as DatabricksDeltaTableCopyIntoWriteMode
 from monad.models.databricks_delta_table_secrets_config import DatabricksDeltaTableSecretsConfig as DatabricksDeltaTableSecretsConfig
@@ -741,17 +1448,32 @@ from monad.models.databricks_lakehouse_pipeline_config import DatabricksLakehous
 from monad.models.databricks_lakehouse_settings_config import DatabricksLakehouseSettingsConfig as DatabricksLakehouseSettingsConfig
 from monad.models.databricks_lakehouse_write_mode import DatabricksLakehouseWriteMode as DatabricksLakehouseWriteMode
 from monad.models.databricks_lakehouse_zero_bus_write_mode import DatabricksLakehouseZeroBusWriteMode as DatabricksLakehouseZeroBusWriteMode
+from monad.models.datadog_logs_settings_config import DatadogLogsSettingsConfig as DatadogLogsSettingsConfig
 from monad.models.datadog_secrets_config import DatadogSecretsConfig as DatadogSecretsConfig
 from monad.models.datadog_settings_config import DatadogSettingsConfig as DatadogSettingsConfig
 from monad.models.datastore_dead_letter_sink_status import DatastoreDeadLetterSinkStatus as DatastoreDeadLetterSinkStatus
 from monad.models.datastore_resource_kind import DatastoreResourceKind as DatastoreResourceKind
 from monad.models.datastore_tagged_resource import DatastoreTaggedResource as DatastoreTaggedResource
 from monad.models.dedup_arguments_config import DedupArgumentsConfig as DedupArgumentsConfig
+from monad.models.defender_for_endpoint_alerts_secrets_config import DefenderForEndpointAlertsSecretsConfig as DefenderForEndpointAlertsSecretsConfig
+from monad.models.defender_for_endpoint_alerts_settings_config import DefenderForEndpointAlertsSettingsConfig as DefenderForEndpointAlertsSettingsConfig
+from monad.models.defender_xdr_secrets_config import DefenderXdrSecretsConfig as DefenderXdrSecretsConfig
+from monad.models.defender_xdr_settings_config import DefenderXdrSettingsConfig as DefenderXdrSettingsConfig
+from monad.models.defenderforcloud_secrets_config import DefenderforcloudSecretsConfig as DefenderforcloudSecretsConfig
+from monad.models.defenderforcloud_settings_config import DefenderforcloudSettingsConfig as DefenderforcloudSettingsConfig
 from monad.models.delimited_delimiter_formatter import DelimitedDelimiterFormatter as DelimitedDelimiterFormatter
+from monad.models.devices_secrets_config import DevicesSecretsConfig as DevicesSecretsConfig
+from monad.models.devices_settings_config import DevicesSettingsConfig as DevicesSettingsConfig
+from monad.models.dialpad_change_log_settings_config import DialpadChangeLogSettingsConfig as DialpadChangeLogSettingsConfig
 from monad.models.drop_key_arguments_config import DropKeyArgumentsConfig as DropKeyArgumentsConfig
 from monad.models.drop_key_where_value_eq_arguments_config import DropKeyWhereValueEqArgumentsConfig as DropKeyWhereValueEqArgumentsConfig
 from monad.models.drop_record_where_value_eq_arguments_config import DropRecordWhereValueEqArgumentsConfig as DropRecordWhereValueEqArgumentsConfig
+from monad.models.dtm_alerts_settings_config import DtmAlertsSettingsConfig as DtmAlertsSettingsConfig
+from monad.models.duo_security_activity_logs_secrets_config import DuoSecurityActivityLogsSecretsConfig as DuoSecurityActivityLogsSecretsConfig
+from monad.models.duo_security_activity_logs_settings_config import DuoSecurityActivityLogsSettingsConfig as DuoSecurityActivityLogsSettingsConfig
 from monad.models.duplicate_key_value_to_key_arguments_config import DuplicateKeyValueToKeyArgumentsConfig as DuplicateKeyValueToKeyArgumentsConfig
+from monad.models.eks_audit_logs_secrets_config import EksAuditLogsSecretsConfig as EksAuditLogsSecretsConfig
+from monad.models.eks_audit_logs_settings_config import EksAuditLogsSettingsConfig as EksAuditLogsSettingsConfig
 from monad.models.elasticsearch_auth_config import ElasticsearchAuthConfig as ElasticsearchAuthConfig
 from monad.models.elasticsearch_cloud_id_variant import ElasticsearchCloudIdVariant as ElasticsearchCloudIdVariant
 from monad.models.elasticsearch_connection_config import ElasticsearchConnectionConfig as ElasticsearchConnectionConfig
@@ -763,26 +1485,72 @@ from monad.models.encrypt_aes_variant import EncryptAESVariant as EncryptAESVari
 from monad.models.encrypt_age_variant import EncryptAgeVariant as EncryptAgeVariant
 from monad.models.encrypt_algorithm_config import EncryptAlgorithmConfig as EncryptAlgorithmConfig
 from monad.models.encrypt_arguments_config import EncryptArgumentsConfig as EncryptArgumentsConfig
+from monad.models.endor_labs_audit_logs_secrets_config import EndorLabsAuditLogsSecretsConfig as EndorLabsAuditLogsSecretsConfig
+from monad.models.endor_labs_audit_logs_settings_config import EndorLabsAuditLogsSettingsConfig as EndorLabsAuditLogsSettingsConfig
 from monad.models.enrichment_connector_meta import EnrichmentConnectorMeta as EnrichmentConnectorMeta
 from monad.models.enrichment_sandbox_request import EnrichmentSandboxRequest as EnrichmentSandboxRequest
+from monad.models.entra_id_secrets_config import EntraIdSecretsConfig as EntraIdSecretsConfig
+from monad.models.entra_id_settings_config import EntraIdSettingsConfig as EntraIdSettingsConfig
+from monad.models.event_secrets_config import EventSecretsConfig as EventSecretsConfig
+from monad.models.event_settings_config import EventSettingsConfig as EventSettingsConfig
+from monad.models.experian_audit_logs_settings_config import ExperianAuditLogsSettingsConfig as ExperianAuditLogsSettingsConfig
 from monad.models.export_transform_request import ExportTransformRequest as ExportTransformRequest
+from monad.models.finxact_errlog_settings_config import FinxactErrlogSettingsConfig as FinxactErrlogSettingsConfig
+from monad.models.finxact_login_events_settings_config import FinxactLoginEventsSettingsConfig as FinxactLoginEventsSettingsConfig
+from monad.models.finxact_msgrq_msgrs_settings_config import FinxactMsgrqMsgrsSettingsConfig as FinxactMsgrqMsgrsSettingsConfig
+from monad.models.finxact_rulelog_settings_config import FinxactRulelogSettingsConfig as FinxactRulelogSettingsConfig
+from monad.models.finxact_settings_config import FinxactSettingsConfig as FinxactSettingsConfig
 from monad.models.flatten_arguments_config import FlattenArgumentsConfig as FlattenArgumentsConfig
 from monad.models.flattenall_arguments_config import FlattenallArgumentsConfig as FlattenallArgumentsConfig
+from monad.models.fleetdm_activity_logs_secrets_config import FleetdmActivityLogsSecretsConfig as FleetdmActivityLogsSecretsConfig
+from monad.models.fleetdm_activity_logs_settings_config import FleetdmActivityLogsSettingsConfig as FleetdmActivityLogsSettingsConfig
+from monad.models.floqast_audit_logs_secrets_config import FloqastAuditLogsSecretsConfig as FloqastAuditLogsSecretsConfig
+from monad.models.floqast_audit_logs_settings_config import FloqastAuditLogsSettingsConfig as FloqastAuditLogsSettingsConfig
 from monad.models.formatter_format_config import FormatterFormatConfig as FormatterFormatConfig
 from monad.models.formatter_type import FormatterType as FormatterType
+from monad.models.full_scans_secrets_config import FullScansSecretsConfig as FullScansSecretsConfig
+from monad.models.full_scans_settings_config import FullScansSettingsConfig as FullScansSettingsConfig
 from monad.models.generate_record_request import GenerateRecordRequest as GenerateRecordRequest
+from monad.models.genesys_cloud_secrets_config import GenesysCloudSecretsConfig as GenesysCloudSecretsConfig
+from monad.models.genesys_cloud_settings_config import GenesysCloudSettingsConfig as GenesysCloudSettingsConfig
 from monad.models.geolocus_settings_config import GeolocusSettingsConfig as GeolocusSettingsConfig
 from monad.models.get_token_request import GetTokenRequest as GetTokenRequest
+from monad.models.github_actions_workflow_logs_auth_config import GithubActionsWorkflowLogsAuthConfig as GithubActionsWorkflowLogsAuthConfig
+from monad.models.github_actions_workflow_logs_settings_config import GithubActionsWorkflowLogsSettingsConfig as GithubActionsWorkflowLogsSettingsConfig
 from monad.models.github_actions_workflow_logs_webhook_organization_scope import GithubActionsWorkflowLogsWebhookOrganizationScope as GithubActionsWorkflowLogsWebhookOrganizationScope
 from monad.models.github_actions_workflow_logs_webhook_repository_scope import GithubActionsWorkflowLogsWebhookRepositoryScope as GithubActionsWorkflowLogsWebhookRepositoryScope
 from monad.models.github_actions_workflow_logs_webhook_scope_config import GithubActionsWorkflowLogsWebhookScopeConfig as GithubActionsWorkflowLogsWebhookScopeConfig
 from monad.models.github_actions_workflow_logs_webhook_settings_config import GithubActionsWorkflowLogsWebhookSettingsConfig as GithubActionsWorkflowLogsWebhookSettingsConfig
+from monad.models.github_advisory_db_settings_config import GithubAdvisoryDbSettingsConfig as GithubAdvisoryDbSettingsConfig
+from monad.models.github_audit_logs_secrets_config import GithubAuditLogsSecretsConfig as GithubAuditLogsSecretsConfig
+from monad.models.github_audit_logs_settings_config import GithubAuditLogsSettingsConfig as GithubAuditLogsSettingsConfig
+from monad.models.github_com_aws_aws_sdk_go_v2_service_secretsmanager_types_filter import GithubComAwsAwsSdkGoV2ServiceSecretsmanagerTypesFilter as GithubComAwsAwsSdkGoV2ServiceSecretsmanagerTypesFilter
+from monad.models.github_com_monad_inc_inputs_pkg_inputs_aws_common_secrets_config import GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig as GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig
 from monad.models.github_com_monad_inc_inputs_pkg_inputs_github_common_auth_config import GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig as GithubComMonadIncInputsPkgInputsGithubCommonAuthConfig
+from monad.models.github_copilot_logs_settings_config import GithubCopilotLogsSettingsConfig as GithubCopilotLogsSettingsConfig
+from monad.models.github_dependabot_alerts_settings_config import GithubDependabotAlertsSettingsConfig as GithubDependabotAlertsSettingsConfig
+from monad.models.github_dependabot_alerts_source_config import GithubDependabotAlertsSourceConfig as GithubDependabotAlertsSourceConfig
+from monad.models.github_dependabot_alerts_source_enterprise import GithubDependabotAlertsSourceEnterprise as GithubDependabotAlertsSourceEnterprise
+from monad.models.github_dependabot_alerts_source_org import GithubDependabotAlertsSourceOrg as GithubDependabotAlertsSourceOrg
+from monad.models.github_dependabot_alerts_source_repo import GithubDependabotAlertsSourceRepo as GithubDependabotAlertsSourceRepo
+from monad.models.gitlab_issues_secrets_config import GitlabIssuesSecretsConfig as GitlabIssuesSecretsConfig
+from monad.models.gitlab_issues_settings_config import GitlabIssuesSettingsConfig as GitlabIssuesSettingsConfig
+from monad.models.gke_audit_logs_secrets_config import GkeAuditLogsSecretsConfig as GkeAuditLogsSecretsConfig
+from monad.models.gke_audit_logs_settings_config import GkeAuditLogsSettingsConfig as GkeAuditLogsSettingsConfig
+from monad.models.glean_secrets_config import GleanSecretsConfig as GleanSecretsConfig
+from monad.models.glean_settings_config import GleanSettingsConfig as GleanSettingsConfig
 from monad.models.google_cloud_storage_output_secrets_config import GoogleCloudStorageOutputSecretsConfig as GoogleCloudStorageOutputSecretsConfig
 from monad.models.google_cloud_storage_output_settings_config import GoogleCloudStorageOutputSettingsConfig as GoogleCloudStorageOutputSettingsConfig
+from monad.models.google_cloud_storage_pubsub_settings_config import GoogleCloudStoragePubsubSettingsConfig as GoogleCloudStoragePubsubSettingsConfig
+from monad.models.google_cloud_storage_secrets_config import GoogleCloudStorageSecretsConfig as GoogleCloudStorageSecretsConfig
+from monad.models.google_cloud_storage_settings_config import GoogleCloudStorageSettingsConfig as GoogleCloudStorageSettingsConfig
+from monad.models.google_pubsub_secrets_config import GooglePubsubSecretsConfig as GooglePubsubSecretsConfig
+from monad.models.google_pubsub_settings_config import GooglePubsubSettingsConfig as GooglePubsubSettingsConfig
 from monad.models.google_secops_settings_config import GoogleSecopsSettingsConfig as GoogleSecopsSettingsConfig
 from monad.models.google_workspace_secrets_config import GoogleWorkspaceSecretsConfig as GoogleWorkspaceSecretsConfig
 from monad.models.google_workspace_settings_config import GoogleWorkspaceSettingsConfig as GoogleWorkspaceSettingsConfig
+from monad.models.greenhouse_audit_logs_secrets_config import GreenhouseAuditLogsSecretsConfig as GreenhouseAuditLogsSecretsConfig
+from monad.models.greenhouse_audit_logs_settings_config import GreenhouseAuditLogsSettingsConfig as GreenhouseAuditLogsSettingsConfig
 from monad.models.hash_arguments_config import HashArgumentsConfig as HashArgumentsConfig
 from monad.models.http_headers import HttpHeaders as HttpHeaders
 from monad.models.http_payload_structure import HttpPayloadStructure as HttpPayloadStructure
@@ -792,6 +1560,9 @@ from monad.models.hydrolix_auth_config import HydrolixAuthConfig as HydrolixAuth
 from monad.models.hydrolix_password_auth import HydrolixPasswordAuth as HydrolixPasswordAuth
 from monad.models.hydrolix_service_account_auth import HydrolixServiceAccountAuth as HydrolixServiceAccountAuth
 from monad.models.hydrolix_settings_config import HydrolixSettingsConfig as HydrolixSettingsConfig
+from monad.models.iam_access_analyzer_criterion import IamAccessAnalyzerCriterion as IamAccessAnalyzerCriterion
+from monad.models.iam_access_analyzer_filter import IamAccessAnalyzerFilter as IamAccessAnalyzerFilter
+from monad.models.iam_access_analyzer_settings_config import IamAccessAnalyzerSettingsConfig as IamAccessAnalyzerSettingsConfig
 from monad.models.ibm_qradar_auth_config import IbmQradarAuthConfig as IbmQradarAuthConfig
 from monad.models.ibm_qradar_basic_auth_variant import IbmQradarBasicAuthVariant as IbmQradarBasicAuthVariant
 from monad.models.ibm_qradar_communication_config import IbmQradarCommunicationConfig as IbmQradarCommunicationConfig
@@ -800,28 +1571,95 @@ from monad.models.ibm_qradar_httpsmtls_variant import IbmQradarHTTPSMTLSVariant 
 from monad.models.ibm_qradar_https_variant import IbmQradarHTTPSVariant as IbmQradarHTTPSVariant
 from monad.models.ibm_qradar_header_auth_variant import IbmQradarHeaderAuthVariant as IbmQradarHeaderAuthVariant
 from monad.models.ibm_qradar_settings_config import IbmQradarSettingsConfig as IbmQradarSettingsConfig
+from monad.models.idira_detailed_raw_events_event_type import IdiraDetailedRawEventsEventType as IdiraDetailedRawEventsEventType
+from monad.models.idira_detailed_raw_events_settings_config import IdiraDetailedRawEventsSettingsConfig as IdiraDetailedRawEventsSettingsConfig
+from monad.models.idira_settings_config import IdiraSettingsConfig as IdiraSettingsConfig
+from monad.models.individual_alerts_secrets_config import IndividualAlertsSecretsConfig as IndividualAlertsSecretsConfig
+from monad.models.individual_alerts_settings_config import IndividualAlertsSettingsConfig as IndividualAlertsSettingsConfig
 from monad.models.inputs_connector_meta import InputsConnectorMeta as InputsConnectorMeta
+from monad.models.inspector_secrets_config import InspectorSecretsConfig as InspectorSecretsConfig
+from monad.models.inspector_settings_config import InspectorSettingsConfig as InspectorSettingsConfig
+from monad.models.ioc_list_selection import IocListSelection as IocListSelection
+from monad.models.ioc_settings_config import IocSettingsConfig as IocSettingsConfig
+from monad.models.ioc_threat_list_source import IocThreatListSource as IocThreatListSource
+from monad.models.island_browser_region import IslandBrowserRegion as IslandBrowserRegion
+from monad.models.island_compromised_credentials_settings_config import IslandCompromisedCredentialsSettingsConfig as IslandCompromisedCredentialsSettingsConfig
+from monad.models.island_devices_settings_config import IslandDevicesSettingsConfig as IslandDevicesSettingsConfig
+from monad.models.island_siem_event_settings_config import IslandSiemEventSettingsConfig as IslandSiemEventSettingsConfig
+from monad.models.island_users_settings_config import IslandUsersSettingsConfig as IslandUsersSettingsConfig
+from monad.models.issues_secrets_config import IssuesSecretsConfig as IssuesSecretsConfig
+from monad.models.issues_settings_config import IssuesSettingsConfig as IssuesSettingsConfig
+from monad.models.jamf_computers_inventory_settings_config import JamfComputersInventorySettingsConfig as JamfComputersInventorySettingsConfig
+from monad.models.jamf_mobile_devices_settings_config import JamfMobileDevicesSettingsConfig as JamfMobileDevicesSettingsConfig
+from monad.models.jamf_users_settings_config import JamfUsersSettingsConfig as JamfUsersSettingsConfig
+from monad.models.jira_secrets_config import JiraSecretsConfig as JiraSecretsConfig
+from monad.models.jira_settings_config import JiraSettingsConfig as JiraSettingsConfig
+from monad.models.jobrunr_settings_config import JobrunrSettingsConfig as JobrunrSettingsConfig
 from monad.models.jq_arguments_config import JqArgumentsConfig as JqArgumentsConfig
 from monad.models.json_format_type import JsonFormatType as JsonFormatType
 from monad.models.json_json_formatter import JsonJsonFormatter as JsonJsonFormatter
+from monad.models.jumpcloud_events_secrets_config import JumpcloudEventsSecretsConfig as JumpcloudEventsSecretsConfig
+from monad.models.jumpcloud_events_settings_config import JumpcloudEventsSettingsConfig as JumpcloudEventsSettingsConfig
 from monad.models.kafka_acks import KafkaAcks as KafkaAcks
 from monad.models.kafka_compression_type import KafkaCompressionType as KafkaCompressionType
 from monad.models.kafka_kafka_header import KafkaKafkaHeader as KafkaKafkaHeader
+from monad.models.kafka_messages_settings_config import KafkaMessagesSettingsConfig as KafkaMessagesSettingsConfig
 from monad.models.kafka_payload_format import KafkaPayloadFormat as KafkaPayloadFormat
 from monad.models.kafka_sasl_mechanism import KafkaSaslMechanism as KafkaSaslMechanism
 from monad.models.kafka_secrets_config import KafkaSecretsConfig as KafkaSecretsConfig
 from monad.models.kafka_security_protocol import KafkaSecurityProtocol as KafkaSecurityProtocol
 from monad.models.kafka_settings_config import KafkaSettingsConfig as KafkaSettingsConfig
+from monad.models.kafkabase_message_format import KafkabaseMessageFormat as KafkabaseMessageFormat
+from monad.models.kafkabase_sasl_mechanism import KafkabaseSASLMechanism as KafkabaseSASLMechanism
+from monad.models.kafkabase_sasl_plaintext_variant import KafkabaseSASLPlaintextVariant as KafkabaseSASLPlaintextVariant
+from monad.models.kafkabase_saslsslmtls_variant import KafkabaseSASLSSLMTLSVariant as KafkabaseSASLSSLMTLSVariant
+from monad.models.kafkabase_saslssl_variant import KafkabaseSASLSSLVariant as KafkabaseSASLSSLVariant
+from monad.models.kafkabase_sslmtls_variant import KafkabaseSSLMTLSVariant as KafkabaseSSLMTLSVariant
+from monad.models.kafkabase_ssl_variant import KafkabaseSSLVariant as KafkabaseSSLVariant
+from monad.models.kafkabase_security_config import KafkabaseSecurityConfig as KafkabaseSecurityConfig
+from monad.models.kafkabase_security_protocol import KafkabaseSecurityProtocol as KafkabaseSecurityProtocol
+from monad.models.kafkabase_start_offset import KafkabaseStartOffset as KafkabaseStartOffset
+from monad.models.key_filter_filter_variant import KeyFilterFilterVariant as KeyFilterFilterVariant
+from monad.models.key_filter_key_filter import KeyFilterKeyFilter as KeyFilterKeyFilter
+from monad.models.key_filter_key_filter_mode import KeyFilterKeyFilterMode as KeyFilterKeyFilterMode
+from monad.models.key_filter_key_filter_operator import KeyFilterKeyFilterOperator as KeyFilterKeyFilterOperator
+from monad.models.key_filter_key_filter_type import KeyFilterKeyFilterType as KeyFilterKeyFilterType
+from monad.models.kms_kms_ttype import KmsKMSTtype as KmsKMSTtype
+from monad.models.kms_settings_config import KmsSettingsConfig as KmsSettingsConfig
+from monad.models.koi_audit_logs_secrets_config import KoiAuditLogsSecretsConfig as KoiAuditLogsSecretsConfig
+from monad.models.koi_audit_logs_settings_config import KoiAuditLogsSettingsConfig as KoiAuditLogsSettingsConfig
+from monad.models.kolide_audit_logs_secrets_config import KolideAuditLogsSecretsConfig as KolideAuditLogsSecretsConfig
+from monad.models.kolide_audit_logs_settings_config import KolideAuditLogsSettingsConfig as KolideAuditLogsSettingsConfig
 from monad.models.kv_lookup_output_settings_config import KvLookupOutputSettingsConfig as KvLookupOutputSettingsConfig
 from monad.models.kv_lookup_settings_config import KvLookupSettingsConfig as KvLookupSettingsConfig
 from monad.models.kvlookup_get_metadata_response import KvlookupGetMetadataResponse as KvlookupGetMetadataResponse
+from monad.models.lansweeper_vulnerabilities_settings_config import LansweeperVulnerabilitiesSettingsConfig as LansweeperVulnerabilitiesSettingsConfig
 from monad.models.leafconditions_info import LeafconditionsInfo as LeafconditionsInfo
 from monad.models.log_analytics_query_secrets_config import LogAnalyticsQuerySecretsConfig as LogAnalyticsQuerySecretsConfig
 from monad.models.log_analytics_query_settings_config import LogAnalyticsQuerySettingsConfig as LogAnalyticsQuerySettingsConfig
+from monad.models.log_events_stream_config_secrets import LogEventsStreamConfigSecrets as LogEventsStreamConfigSecrets
+from monad.models.log_events_stream_config_settings import LogEventsStreamConfigSettings as LogEventsStreamConfigSettings
+from monad.models.log_events_stream_input_mode import LogEventsStreamInputMode as LogEventsStreamInputMode
+from monad.models.looker_audit_logs_secrets_config import LookerAuditLogsSecretsConfig as LookerAuditLogsSecretsConfig
+from monad.models.looker_audit_logs_settings_config import LookerAuditLogsSettingsConfig as LookerAuditLogsSettingsConfig
 from monad.models.mask_arguments_config import MaskArgumentsConfig as MaskArgumentsConfig
 from monad.models.mask_deterministic_variant import MaskDeterministicVariant as MaskDeterministicVariant
 from monad.models.mask_mode_config import MaskModeConfig as MaskModeConfig
 from monad.models.math_multiply_with_value_arguments_config import MathMultiplyWithValueArgumentsConfig as MathMultiplyWithValueArgumentsConfig
+from monad.models.meraki_config_logs_secrets_config import MerakiConfigLogsSecretsConfig as MerakiConfigLogsSecretsConfig
+from monad.models.meraki_config_logs_settings_config import MerakiConfigLogsSettingsConfig as MerakiConfigLogsSettingsConfig
+from monad.models.method_financial_accounts_settings_config import MethodFinancialAccountsSettingsConfig as MethodFinancialAccountsSettingsConfig
+from monad.models.method_financial_events_settings_config import MethodFinancialEventsSettingsConfig as MethodFinancialEventsSettingsConfig
+from monad.models.method_financial_webhooks_settings_config import MethodFinancialWebhooksSettingsConfig as MethodFinancialWebhooksSettingsConfig
+from monad.models.microsoft365_generic_secrets_config import Microsoft365GenericSecretsConfig as Microsoft365GenericSecretsConfig
+from monad.models.microsoft365_generic_settings_config import Microsoft365GenericSettingsConfig as Microsoft365GenericSettingsConfig
+from monad.models.microsoft_azure_queue_storage_secrets_config import MicrosoftAzureQueueStorageSecretsConfig as MicrosoftAzureQueueStorageSecretsConfig
+from monad.models.microsoft_azure_queue_storage_settings_config import MicrosoftAzureQueueStorageSettingsConfig as MicrosoftAzureQueueStorageSettingsConfig
+from monad.models.mlflow_experiments_auth_basic_variant import MlflowExperimentsAuthBasicVariant as MlflowExperimentsAuthBasicVariant
+from monad.models.mlflow_experiments_auth_bearer_variant import MlflowExperimentsAuthBearerVariant as MlflowExperimentsAuthBearerVariant
+from monad.models.mlflow_experiments_auth_config import MlflowExperimentsAuthConfig as MlflowExperimentsAuthConfig
+from monad.models.mlflow_experiments_settings_config import MlflowExperimentsSettingsConfig as MlflowExperimentsSettingsConfig
+from monad.models.mlflow_genai_traces_settings import MlflowGenaiTracesSettings as MlflowGenaiTracesSettings
 from monad.models.models_api_key import ModelsAPIKey as ModelsAPIKey
 from monad.models.models_api_key_list import ModelsAPIKeyList as ModelsAPIKeyList
 from monad.models.models_api_key_with_token import ModelsAPIKeyWithToken as ModelsAPIKeyWithToken
@@ -946,30 +1784,87 @@ from monad.models.models_user_auth_provider import ModelsUserAuthProvider as Mod
 from monad.models.models_user_organization import ModelsUserOrganization as ModelsUserOrganization
 from monad.models.models_user_organization_list import ModelsUserOrganizationList as ModelsUserOrganizationList
 from monad.models.models_user_role_with_permissions import ModelsUserRoleWithPermissions as ModelsUserRoleWithPermissions
+from monad.models.monad_graphql_input_variable import MonadGraphqlInputVariable as MonadGraphqlInputVariable
 from monad.models.monad_log_settings_config import MonadLogSettingsConfig as MonadLogSettingsConfig
+from monad.models.mongodb_secrets_config import MongodbSecretsConfig as MongodbSecretsConfig
+from monad.models.mongodb_settings_config import MongodbSettingsConfig as MongodbSettingsConfig
+from monad.models.mulesoft_audit_logs_secrets_config import MulesoftAuditLogsSecretsConfig as MulesoftAuditLogsSecretsConfig
+from monad.models.mulesoft_audit_logs_settings_config import MulesoftAuditLogsSettingsConfig as MulesoftAuditLogsSettingsConfig
 from monad.models.mutate_type_arguments_config import MutateTypeArgumentsConfig as MutateTypeArgumentsConfig
 from monad.models.mutate_value_where_key_eq_and_value_eq_arguments_config import MutateValueWhereKeyEqAndValueEqArgumentsConfig as MutateValueWhereKeyEqAndValueEqArgumentsConfig
 from monad.models.mutate_value_where_key_eq_arguments_config import MutateValueWhereKeyEqArgumentsConfig as MutateValueWhereKeyEqArgumentsConfig
+from monad.models.neat_pulse_audit_logs_settings_config import NeatPulseAuditLogsSettingsConfig as NeatPulseAuditLogsSettingsConfig
+from monad.models.netsuite_suitebilling_audit_logs_secrets_config import NetsuiteSuitebillingAuditLogsSecretsConfig as NetsuiteSuitebillingAuditLogsSecretsConfig
+from monad.models.netsuite_suitebilling_audit_logs_settings_config import NetsuiteSuitebillingAuditLogsSettingsConfig as NetsuiteSuitebillingAuditLogsSettingsConfig
 from monad.models.next_gen_siem_secrets_config import NextGenSiemSecretsConfig as NextGenSiemSecretsConfig
 from monad.models.next_gen_siem_settings_config import NextGenSiemSettingsConfig as NextGenSiemSettingsConfig
+from monad.models.nightfall_config_secrets import NightfallConfigSecrets as NightfallConfigSecrets
+from monad.models.nightfall_config_settings import NightfallConfigSettings as NightfallConfigSettings
+from monad.models.nist_cvssv3_severity import NistCVSSV3Severity as NistCVSSV3Severity
+from monad.models.nist_cve_settings_config import NistCveSettingsConfig as NistCveSettingsConfig
+from monad.models.object_storage_input_secrets_config import ObjectStorageInputSecretsConfig as ObjectStorageInputSecretsConfig
+from monad.models.object_storage_input_settings_config import ObjectStorageInputSettingsConfig as ObjectStorageInputSettingsConfig
 from monad.models.object_storage_secrets_config import ObjectStorageSecretsConfig as ObjectStorageSecretsConfig
 from monad.models.object_storage_settings_config import ObjectStorageSettingsConfig as ObjectStorageSettingsConfig
+from monad.models.okta_apps_settings_config import OktaAppsSettingsConfig as OktaAppsSettingsConfig
+from monad.models.okta_groups_settings_config import OktaGroupsSettingsConfig as OktaGroupsSettingsConfig
+from monad.models.okta_secrets_config import OktaSecretsConfig as OktaSecretsConfig
+from monad.models.okta_systemlog_settings_config import OktaSystemlogSettingsConfig as OktaSystemlogSettingsConfig
+from monad.models.okta_users_settings_config import OktaUsersSettingsConfig as OktaUsersSettingsConfig
+from monad.models.onelogin_events_secrets_config import OneloginEventsSecretsConfig as OneloginEventsSecretsConfig
+from monad.models.onelogin_events_settings_config import OneloginEventsSettingsConfig as OneloginEventsSettingsConfig
+from monad.models.opal_events_secrets_config import OpalEventsSecretsConfig as OpalEventsSecretsConfig
+from monad.models.opal_events_settings_config import OpalEventsSettingsConfig as OpalEventsSettingsConfig
+from monad.models.openai_audit_logs_secret_config import OpenaiAuditLogsSecretConfig as OpenaiAuditLogsSecretConfig
+from monad.models.openai_audit_logs_settings_config import OpenaiAuditLogsSettingsConfig as OpenaiAuditLogsSettingsConfig
+from monad.models.openai_chat_completions_settings_config import OpenaiChatCompletionsSettingsConfig as OpenaiChatCompletionsSettingsConfig
+from monad.models.openai_compliance_logs_settings_config import OpenaiComplianceLogsSettingsConfig as OpenaiComplianceLogsSettingsConfig
+from monad.models.openai_compliance_logs_source_config import OpenaiComplianceLogsSourceConfig as OpenaiComplianceLogsSourceConfig
+from monad.models.openai_compliance_logs_source_organization import OpenaiComplianceLogsSourceOrganization as OpenaiComplianceLogsSourceOrganization
+from monad.models.openai_compliance_logs_source_workspace import OpenaiComplianceLogsSourceWorkspace as OpenaiComplianceLogsSourceWorkspace
+from monad.models.opencti_indicators_secrets_config import OpenctiIndicatorsSecretsConfig as OpenctiIndicatorsSecretsConfig
+from monad.models.opencti_indicators_settings_config import OpenctiIndicatorsSettingsConfig as OpenctiIndicatorsSettingsConfig
 from monad.models.opensearch_auth_mode import OpensearchAuthMode as OpensearchAuthMode
 from monad.models.opensearch_secrets_config import OpensearchSecretsConfig as OpensearchSecretsConfig
 from monad.models.opensearch_settings_config import OpensearchSettingsConfig as OpensearchSettingsConfig
 from monad.models.operation_information import OperationInformation as OperationInformation
+from monad.models.operation_logs_secrets_config import OperationLogsSecretsConfig as OperationLogsSecretsConfig
+from monad.models.operation_logs_settings_config import OperationLogsSettingsConfig as OperationLogsSettingsConfig
+from monad.models.oracle_login_events_secret_config import OracleLoginEventsSecretConfig as OracleLoginEventsSecretConfig
+from monad.models.oracle_login_events_settings_config import OracleLoginEventsSettingsConfig as OracleLoginEventsSettingsConfig
+from monad.models.oracle_oci_audit_events_settings_config import OracleOciAuditEventsSettingsConfig as OracleOciAuditEventsSettingsConfig
+from monad.models.oracle_oci_logs_settings_config import OracleOciLogsSettingsConfig as OracleOciLogsSettingsConfig
+from monad.models.org_audit_logs_secrets_config import OrgAuditLogsSecretsConfig as OrgAuditLogsSecretsConfig
+from monad.models.org_audit_logs_settings_config import OrgAuditLogsSettingsConfig as OrgAuditLogsSettingsConfig
 from monad.models.outputs_connector_meta import OutputsConnectorMeta as OutputsConnectorMeta
+from monad.models.ownbackup_account_events_secrets_config import OwnbackupAccountEventsSecretsConfig as OwnbackupAccountEventsSecretsConfig
+from monad.models.ownbackup_account_events_settings_config import OwnbackupAccountEventsSettingsConfig as OwnbackupAccountEventsSettingsConfig
 from monad.models.pagerduty_alerts_config import PagerdutyAlertsConfig as PagerdutyAlertsConfig
+from monad.models.pagerduty_audit_records_secrets_config import PagerdutyAuditRecordsSecretsConfig as PagerdutyAuditRecordsSecretsConfig
+from monad.models.pagerduty_audit_records_settings_config import PagerdutyAuditRecordsSettingsConfig as PagerdutyAuditRecordsSettingsConfig
 from monad.models.pagerduty_event_type import PagerdutyEventType as PagerdutyEventType
 from monad.models.pagerduty_secrets_config import PagerdutySecretsConfig as PagerdutySecretsConfig
 from monad.models.pagerduty_settings_config import PagerdutySettingsConfig as PagerdutySettingsConfig
 from monad.models.pagerduty_summary_config import PagerdutySummaryConfig as PagerdutySummaryConfig
+from monad.models.palo_alto_cloudsecurity_secrets_config import PaloAltoCloudsecuritySecretsConfig as PaloAltoCloudsecuritySecretsConfig
+from monad.models.palo_alto_cloudsecurity_settings_config import PaloAltoCloudsecuritySettingsConfig as PaloAltoCloudsecuritySettingsConfig
+from monad.models.palo_alto_data_security_alerts_secrets_config import PaloAltoDataSecurityAlertsSecretsConfig as PaloAltoDataSecurityAlertsSecretsConfig
+from monad.models.palo_alto_data_security_alerts_settings_config import PaloAltoDataSecurityAlertsSettingsConfig as PaloAltoDataSecurityAlertsSettingsConfig
 from monad.models.panther_secrets_config import PantherSecretsConfig as PantherSecretsConfig
 from monad.models.panther_settings_config import PantherSettingsConfig as PantherSettingsConfig
 from monad.models.parquet_parquet_formatter import ParquetParquetFormatter as ParquetParquetFormatter
+from monad.models.password_secrets_config import PasswordSecretsConfig as PasswordSecretsConfig
+from monad.models.password_settings_config import PasswordSettingsConfig as PasswordSettingsConfig
+from monad.models.persona_secret_config import PersonaSecretConfig as PersonaSecretConfig
+from monad.models.persona_settings_config import PersonaSettingsConfig as PersonaSettingsConfig
 from monad.models.pipelines_status import PipelinesStatus as PipelinesStatus
+from monad.models.plaid_webhooks_settings_config import PlaidWebhooksSettingsConfig as PlaidWebhooksSettingsConfig
+from monad.models.polymer_secrets_config import PolymerSecretsConfig as PolymerSecretsConfig
+from monad.models.polymer_settings_config import PolymerSettingsConfig as PolymerSettingsConfig
 from monad.models.postgresql_secrets_config import PostgresqlSecretsConfig as PostgresqlSecretsConfig
 from monad.models.postgresql_settings_config import PostgresqlSettingsConfig as PostgresqlSettingsConfig
+from monad.models.postman_audit_logs_secrets_config import PostmanAuditLogsSecretsConfig as PostmanAuditLogsSecretsConfig
+from monad.models.postman_audit_logs_settings_config import PostmanAuditLogsSettingsConfig as PostmanAuditLogsSettingsConfig
 from monad.models.preview_input_request import PreviewInputRequest as PreviewInputRequest
 from monad.models.preview_output_request import PreviewOutputRequest as PreviewOutputRequest
 from monad.models.prometheus_auth_config import PrometheusAuthConfig as PrometheusAuthConfig
@@ -979,14 +1874,29 @@ from monad.models.prometheus_field_metric_variant import PrometheusFieldMetricVa
 from monad.models.prometheus_metric_name_config import PrometheusMetricNameConfig as PrometheusMetricNameConfig
 from monad.models.prometheus_settings_config import PrometheusSettingsConfig as PrometheusSettingsConfig
 from monad.models.prometheus_static_metric_variant import PrometheusStaticMetricVariant as PrometheusStaticMetricVariant
+from monad.models.proofpoint_settings_config import ProofpointSettingsConfig as ProofpointSettingsConfig
+from monad.models.prowler_compliance_overview_secrets_config import ProwlerComplianceOverviewSecretsConfig as ProwlerComplianceOverviewSecretsConfig
+from monad.models.prowler_compliance_overview_settings_config import ProwlerComplianceOverviewSettingsConfig as ProwlerComplianceOverviewSettingsConfig
+from monad.models.prowler_findings_secrets_config import ProwlerFindingsSecretsConfig as ProwlerFindingsSecretsConfig
+from monad.models.prowler_findings_settings_config import ProwlerFindingsSettingsConfig as ProwlerFindingsSettingsConfig
+from monad.models.pubsub_secrets_config import PubsubSecretsConfig as PubsubSecretsConfig
+from monad.models.pubsub_settings_config import PubsubSettingsConfig as PubsubSettingsConfig
 from monad.models.rapid7_insightidr_settings_config import Rapid7InsightidrSettingsConfig as Rapid7InsightidrSettingsConfig
+from monad.models.rapid7_secrets_config import Rapid7SecretsConfig as Rapid7SecretsConfig
+from monad.models.rapid7_settings_config import Rapid7SettingsConfig as Rapid7SettingsConfig
+from monad.models.rds_audit_logs_secrets_config import RdsAuditLogsSecretsConfig as RdsAuditLogsSecretsConfig
+from monad.models.rds_audit_logs_settings_config import RdsAuditLogsSettingsConfig as RdsAuditLogsSettingsConfig
+from monad.models.redshift_audit_logs_settings_config import RedshiftAuditLogsSettingsConfig as RedshiftAuditLogsSettingsConfig
 from monad.models.regenerate_api_key_request import RegenerateAPIKeyRequest as RegenerateAPIKeyRequest
 from monad.models.rename_key_arguments_config import RenameKeyArgumentsConfig as RenameKeyArgumentsConfig
 from monad.models.rename_key_where_value_eq_arguments_config import RenameKeyWhereValueEqArgumentsConfig as RenameKeyWhereValueEqArgumentsConfig
 from monad.models.replace_enrichment_request import ReplaceEnrichmentRequest as ReplaceEnrichmentRequest
 from monad.models.replace_input_request import ReplaceInputRequest as ReplaceInputRequest
 from monad.models.replace_output_request import ReplaceOutputRequest as ReplaceOutputRequest
+from monad.models.resource_evaluations_settings_config import ResourceEvaluationsSettingsConfig as ResourceEvaluationsSettingsConfig
 from monad.models.responder_error_response import ResponderErrorResponse as ResponderErrorResponse
+from monad.models.rootly_audit_logs_secrets_config import RootlyAuditLogsSecretsConfig as RootlyAuditLogsSecretsConfig
+from monad.models.rootly_audit_logs_settings_config import RootlyAuditLogsSettingsConfig as RootlyAuditLogsSettingsConfig
 from monad.models.routes_add_user_to_organization_request import RoutesAddUserToOrganizationRequest as RoutesAddUserToOrganizationRequest
 from monad.models.routes_create_organization_request import RoutesCreateOrganizationRequest as RoutesCreateOrganizationRequest
 from monad.models.routes_create_transform_request import RoutesCreateTransformRequest as RoutesCreateTransformRequest
@@ -1110,8 +2020,21 @@ from monad.models.routes_v3_update_connection_request_saml import RoutesV3Update
 from monad.models.routes_v3_update_enrichment_request import RoutesV3UpdateEnrichmentRequest as RoutesV3UpdateEnrichmentRequest
 from monad.models.routes_v3_update_tag_request import RoutesV3UpdateTagRequest as RoutesV3UpdateTagRequest
 from monad.models.runreveal_settings_config import RunrevealSettingsConfig as RunrevealSettingsConfig
+from monad.models.runzero_api_token_auth_config import RunzeroAPITokenAuthConfig as RunzeroAPITokenAuthConfig
+from monad.models.runzero_assets_settings import RunzeroAssetsSettings as RunzeroAssetsSettings
+from monad.models.runzero_auth_config import RunzeroAuthConfig as RunzeroAuthConfig
+from monad.models.runzero_findings_settings import RunzeroFindingsSettings as RunzeroFindingsSettings
+from monad.models.runzero_o_auth2_auth_config import RunzeroOAuth2AuthConfig as RunzeroOAuth2AuthConfig
+from monad.models.runzero_users_settings import RunzeroUsersSettings as RunzeroUsersSettings
+from monad.models.runzero_vulnerabilities_settings import RunzeroVulnerabilitiesSettings as RunzeroVulnerabilitiesSettings
 from monad.models.s3_secrets_config import S3SecretsConfig as S3SecretsConfig
 from monad.models.s3_settings_config import S3SettingsConfig as S3SettingsConfig
+from monad.models.sailpoint_events_auth_config import SailpointEventsAuthConfig as SailpointEventsAuthConfig
+from monad.models.sailpoint_events_settings_config import SailpointEventsSettingsConfig as SailpointEventsSettingsConfig
+from monad.models.salesforce_search_events_secrets_config import SalesforceSearchEventsSecretsConfig as SalesforceSearchEventsSecretsConfig
+from monad.models.salesforce_search_events_settings_config import SalesforceSearchEventsSettingsConfig as SalesforceSearchEventsSettingsConfig
+from monad.models.salesforce_users_secrets_config import SalesforceUsersSecretsConfig as SalesforceUsersSecretsConfig
+from monad.models.salesforce_users_settings_config import SalesforceUsersSettingsConfig as SalesforceUsersSettingsConfig
 from monad.models.scanner_auth_config import ScannerAuthConfig as ScannerAuthConfig
 from monad.models.scanner_delimited_variant import ScannerDelimitedVariant as ScannerDelimitedVariant
 from monad.models.scanner_format_config import ScannerFormatConfig as ScannerFormatConfig
@@ -1129,38 +2052,131 @@ from monad.models.secret_processesor_input_config_settings import SecretProcesse
 from monad.models.secret_processesor_output_config import SecretProcessesorOutputConfig as SecretProcessesorOutputConfig
 from monad.models.secret_processesor_output_config_secrets import SecretProcessesorOutputConfigSecrets as SecretProcessesorOutputConfigSecrets
 from monad.models.secret_processesor_output_config_settings import SecretProcessesorOutputConfigSettings as SecretProcessesorOutputConfigSettings
+from monad.models.secretsmanager_settings_config import SecretsmanagerSettingsConfig as SecretsmanagerSettingsConfig
+from monad.models.security_groups_filter import SecurityGroupsFilter as SecurityGroupsFilter
+from monad.models.security_groups_settings_config import SecurityGroupsSettingsConfig as SecurityGroupsSettingsConfig
 from monad.models.security_lake_settings_config import SecurityLakeSettingsConfig as SecurityLakeSettingsConfig
 from monad.models.security_lake_source_account_details import SecurityLakeSourceAccountDetails as SecurityLakeSourceAccountDetails
+from monad.models.semgrep_code_findings_secrets_config import SemgrepCodeFindingsSecretsConfig as SemgrepCodeFindingsSecretsConfig
+from monad.models.semgrep_code_findings_settings_config import SemgrepCodeFindingsSettingsConfig as SemgrepCodeFindingsSettingsConfig
+from monad.models.semgrep_deployments_secrets_config import SemgrepDeploymentsSecretsConfig as SemgrepDeploymentsSecretsConfig
+from monad.models.semgrep_deployments_settings_config import SemgrepDeploymentsSettingsConfig as SemgrepDeploymentsSettingsConfig
+from monad.models.semgrep_project_details_secrets_config import SemgrepProjectDetailsSecretsConfig as SemgrepProjectDetailsSecretsConfig
+from monad.models.semgrep_project_details_settings_config import SemgrepProjectDetailsSettingsConfig as SemgrepProjectDetailsSettingsConfig
+from monad.models.semgrep_projects_secrets_config import SemgrepProjectsSecretsConfig as SemgrepProjectsSecretsConfig
+from monad.models.semgrep_projects_settings_config import SemgrepProjectsSettingsConfig as SemgrepProjectsSettingsConfig
+from monad.models.semgrep_supply_chain_findings_secrets_config import SemgrepSupplyChainFindingsSecretsConfig as SemgrepSupplyChainFindingsSecretsConfig
+from monad.models.semgrep_supply_chain_findings_settings_config import SemgrepSupplyChainFindingsSettingsConfig as SemgrepSupplyChainFindingsSettingsConfig
 from monad.models.sentinel_threat_intelligence_settings_config import SentinelThreatIntelligenceSettingsConfig as SentinelThreatIntelligenceSettingsConfig
 from monad.models.sentinelv2_dcr_config import Sentinelv2DCRConfig as Sentinelv2DCRConfig
 from monad.models.sentinelv2_managed_dcr_variant import Sentinelv2ManagedDCRVariant as Sentinelv2ManagedDCRVariant
 from monad.models.sentinelv2_manual_dcr_variant import Sentinelv2ManualDCRVariant as Sentinelv2ManualDCRVariant
 from monad.models.sentinelv2_secrets_config import Sentinelv2SecretsConfig as Sentinelv2SecretsConfig
 from monad.models.sentinelv2_settings_config import Sentinelv2SettingsConfig as Sentinelv2SettingsConfig
+from monad.models.sentry_org_audit_logs_secrets_config import SentryOrgAuditLogsSecretsConfig as SentryOrgAuditLogsSecretsConfig
+from monad.models.sentry_org_audit_logs_settings_config import SentryOrgAuditLogsSettingsConfig as SentryOrgAuditLogsSettingsConfig
+from monad.models.serval_audit_logs_settings_config import ServalAuditLogsSettingsConfig as ServalAuditLogsSettingsConfig
+from monad.models.servicenow_secrets_config import ServicenowSecretsConfig as ServicenowSecretsConfig
+from monad.models.servicenow_settings_config import ServicenowSettingsConfig as ServicenowSettingsConfig
 from monad.models.set_storage_type_cost_request import SetStorageTypeCostRequest as SetStorageTypeCostRequest
 from monad.models.slack_auth_config import SlackAuthConfig as SlackAuthConfig
 from monad.models.slack_bot_token_variant import SlackBotTokenVariant as SlackBotTokenVariant
+from monad.models.slack_enterprise_audit_logs_secrets_config import SlackEnterpriseAuditLogsSecretsConfig as SlackEnterpriseAuditLogsSecretsConfig
+from monad.models.slack_enterprise_audit_logs_settings_config import SlackEnterpriseAuditLogsSettingsConfig as SlackEnterpriseAuditLogsSettingsConfig
 from monad.models.slack_settings_config import SlackSettingsConfig as SlackSettingsConfig
+from monad.models.slack_users_secrets_config import SlackUsersSecretsConfig as SlackUsersSecretsConfig
+from monad.models.slack_users_settings_config import SlackUsersSettingsConfig as SlackUsersSettingsConfig
 from monad.models.slack_webhook_variant import SlackWebhookVariant as SlackWebhookVariant
+from monad.models.slackgroups_secrets_config import SlackgroupsSecretsConfig as SlackgroupsSecretsConfig
+from monad.models.slackgroups_settings_config import SlackgroupsSettingsConfig as SlackgroupsSettingsConfig
+from monad.models.snowflake_auth_type import SnowflakeAuthType as SnowflakeAuthType
+from monad.models.snowflake_authentication_logs_secrets_config import SnowflakeAuthenticationLogsSecretsConfig as SnowflakeAuthenticationLogsSecretsConfig
+from monad.models.snowflake_authentication_logs_settings_config import SnowflakeAuthenticationLogsSettingsConfig as SnowflakeAuthenticationLogsSettingsConfig
+from monad.models.snowflake_authentication_logs_source import SnowflakeAuthenticationLogsSource as SnowflakeAuthenticationLogsSource
+from monad.models.snowflake_input_secrets_config import SnowflakeInputSecretsConfig as SnowflakeInputSecretsConfig
+from monad.models.snowflake_input_settings_config import SnowflakeInputSettingsConfig as SnowflakeInputSettingsConfig
 from monad.models.snowflake_output_secrets_config import SnowflakeOutputSecretsConfig as SnowflakeOutputSecretsConfig
 from monad.models.snowflake_output_settings_config import SnowflakeOutputSettingsConfig as SnowflakeOutputSettingsConfig
+from monad.models.snowflake_secrets_config import SnowflakeSecretsConfig as SnowflakeSecretsConfig
+from monad.models.snowflake_settings_config import SnowflakeSettingsConfig as SnowflakeSettingsConfig
 from monad.models.snowflake_snowpipe_streaming_settings_config import SnowflakeSnowpipeStreamingSettingsConfig as SnowflakeSnowpipeStreamingSettingsConfig
+from monad.models.snyk_issues_secrets_config import SnykIssuesSecretsConfig as SnykIssuesSecretsConfig
+from monad.models.snyk_issues_settings_config import SnykIssuesSettingsConfig as SnykIssuesSettingsConfig
+from monad.models.snyk_organizations_secrets_config import SnykOrganizationsSecretsConfig as SnykOrganizationsSecretsConfig
+from monad.models.snyk_organizations_settings_config import SnykOrganizationsSettingsConfig as SnykOrganizationsSettingsConfig
+from monad.models.snyk_projects_secrets_config import SnykProjectsSecretsConfig as SnykProjectsSecretsConfig
+from monad.models.snyk_projects_settings_config import SnykProjectsSettingsConfig as SnykProjectsSettingsConfig
+from monad.models.snyk_targets_secrets_config import SnykTargetsSecretsConfig as SnykTargetsSecretsConfig
+from monad.models.snyk_targets_settings_config import SnykTargetsSettingsConfig as SnykTargetsSettingsConfig
+from monad.models.splunk_enterprise_notable_events_secrets_config import SplunkEnterpriseNotableEventsSecretsConfig as SplunkEnterpriseNotableEventsSecretsConfig
+from monad.models.splunk_enterprise_notable_events_settings_config import SplunkEnterpriseNotableEventsSettingsConfig as SplunkEnterpriseNotableEventsSettingsConfig
+from monad.models.splunk_enterprise_search_results_secrets_config import SplunkEnterpriseSearchResultsSecretsConfig as SplunkEnterpriseSearchResultsSecretsConfig
+from monad.models.splunk_enterprise_search_results_settings_config import SplunkEnterpriseSearchResultsSettingsConfig as SplunkEnterpriseSearchResultsSettingsConfig
+from monad.models.splunk_observability_incidents_secrets_config import SplunkObservabilityIncidentsSecretsConfig as SplunkObservabilityIncidentsSecretsConfig
+from monad.models.splunk_observability_incidents_settings_config import SplunkObservabilityIncidentsSettingsConfig as SplunkObservabilityIncidentsSettingsConfig
 from monad.models.splunk_secrets_config import SplunkSecretsConfig as SplunkSecretsConfig
 from monad.models.splunk_settings_config import SplunkSettingsConfig as SplunkSettingsConfig
+from monad.models.splunk_soar_secrets_config import SplunkSoarSecretsConfig as SplunkSoarSecretsConfig
+from monad.models.splunk_soar_settings_config import SplunkSoarSettingsConfig as SplunkSoarSettingsConfig
+from monad.models.sprinklr_user_webhooks_settings_config import SprinklrUserWebhooksSettingsConfig as SprinklrUserWebhooksSettingsConfig
+from monad.models.sqs_s3_base_key_filter import SqsS3BaseKeyFilter as SqsS3BaseKeyFilter
+from monad.models.sqs_settings_config import SqsSettingsConfig as SqsSettingsConfig
 from monad.models.sumologic_secrets_config import SumologicSecretsConfig as SumologicSecretsConfig
 from monad.models.sumologic_settings_config import SumologicSettingsConfig as SumologicSettingsConfig
 from monad.models.sumologic_source_metadata import SumologicSourceMetadata as SumologicSourceMetadata
 from monad.models.sumologic_sumo_field import SumologicSumoField as SumologicSumoField
 from monad.models.synthetic_data_custom_settings_config import SyntheticDataCustomSettingsConfig as SyntheticDataCustomSettingsConfig
 from monad.models.synthetic_data_settings_config import SyntheticDataSettingsConfig as SyntheticDataSettingsConfig
+from monad.models.syslog_cert_fingerprint import SyslogCertFingerprint as SyslogCertFingerprint
+from monad.models.syslog_settings import SyslogSettings as SyslogSettings
+from monad.models.tailscale_audit_logs_secrets_config import TailscaleAuditLogsSecretsConfig as TailscaleAuditLogsSecretsConfig
+from monad.models.tailscale_audit_logs_settings_config import TailscaleAuditLogsSettingsConfig as TailscaleAuditLogsSettingsConfig
+from monad.models.tailscale_device_fields import TailscaleDeviceFields as TailscaleDeviceFields
+from monad.models.tailscale_network_flow_logs_secrets_config import TailscaleNetworkFlowLogsSecretsConfig as TailscaleNetworkFlowLogsSecretsConfig
+from monad.models.tailscale_network_flow_logs_settings_config import TailscaleNetworkFlowLogsSettingsConfig as TailscaleNetworkFlowLogsSettingsConfig
+from monad.models.tailscale_user_role import TailscaleUserRole as TailscaleUserRole
+from monad.models.tailscale_user_type import TailscaleUserType as TailscaleUserType
+from monad.models.tailscale_users_secrets_config import TailscaleUsersSecretsConfig as TailscaleUsersSecretsConfig
+from monad.models.tailscale_users_settings_config import TailscaleUsersSettingsConfig as TailscaleUsersSettingsConfig
+from monad.models.tanium_graphql_input_secrets_config import TaniumGraphqlInputSecretsConfig as TaniumGraphqlInputSecretsConfig
+from monad.models.tanium_graphql_input_settings_config import TaniumGraphqlInputSettingsConfig as TaniumGraphqlInputSettingsConfig
+from monad.models.tanium_secrets_config import TaniumSecretsConfig as TaniumSecretsConfig
+from monad.models.tanium_settings_config import TaniumSettingsConfig as TaniumSettingsConfig
+from monad.models.team_access_logs_secrets_config import TeamAccessLogsSecretsConfig as TeamAccessLogsSecretsConfig
+from monad.models.team_access_logs_settings_config import TeamAccessLogsSettingsConfig as TeamAccessLogsSettingsConfig
+from monad.models.team_integration_logs_secrets_config import TeamIntegrationLogsSecretsConfig as TeamIntegrationLogsSecretsConfig
+from monad.models.team_integration_logs_settings_config import TeamIntegrationLogsSettingsConfig as TeamIntegrationLogsSettingsConfig
+from monad.models.telephony_logs_secrets_config import TelephonyLogsSecretsConfig as TelephonyLogsSecretsConfig
+from monad.models.telephony_logs_settings_config import TelephonyLogsSettingsConfig as TelephonyLogsSettingsConfig
+from monad.models.teleport_secret_config import TeleportSecretConfig as TeleportSecretConfig
+from monad.models.teleport_settings_config import TeleportSettingsConfig as TeleportSettingsConfig
+from monad.models.tenable_assets_cron_secrets_config import TenableAssetsCronSecretsConfig as TenableAssetsCronSecretsConfig
+from monad.models.tenable_assets_cron_settings_config import TenableAssetsCronSettingsConfig as TenableAssetsCronSettingsConfig
+from monad.models.tenable_assets_secrets_config import TenableAssetsSecretsConfig as TenableAssetsSecretsConfig
+from monad.models.tenable_assets_settings_config import TenableAssetsSettingsConfig as TenableAssetsSettingsConfig
+from monad.models.tenable_vulnerabilities_cron_secrets_config import TenableVulnerabilitiesCronSecretsConfig as TenableVulnerabilitiesCronSecretsConfig
+from monad.models.tenable_vulnerabilities_cron_settings_config import TenableVulnerabilitiesCronSettingsConfig as TenableVulnerabilitiesCronSettingsConfig
+from monad.models.tenable_vulnerabilities_secrets_config import TenableVulnerabilitiesSecretsConfig as TenableVulnerabilitiesSecretsConfig
+from monad.models.tenable_vulnerabilities_settings_config import TenableVulnerabilitiesSettingsConfig as TenableVulnerabilitiesSettingsConfig
 from monad.models.test_enrichment_connection_request import TestEnrichmentConnectionRequest as TestEnrichmentConnectionRequest
 from monad.models.test_input_connection_request import TestInputConnectionRequest as TestInputConnectionRequest
 from monad.models.test_output_connection_request import TestOutputConnectionRequest as TestOutputConnectionRequest
 from monad.models.test_pipeline_node_connection_request import TestPipelineNodeConnectionRequest as TestPipelineNodeConnectionRequest
+from monad.models.tines_audit_logs_secrets_config import TinesAuditLogsSecretsConfig as TinesAuditLogsSecretsConfig
+from monad.models.tines_audit_logs_settings_config import TinesAuditLogsSettingsConfig as TinesAuditLogsSettingsConfig
 from monad.models.tines_events_logs_secrets_config import TinesEventsLogsSecretsConfig as TinesEventsLogsSecretsConfig
 from monad.models.tines_events_logs_settings_config import TinesEventsLogsSettingsConfig as TinesEventsLogsSettingsConfig
 from monad.models.tsuga_secrets_config import TsugaSecretsConfig as TsugaSecretsConfig
 from monad.models.tsuga_settings_config import TsugaSettingsConfig as TsugaSettingsConfig
+from monad.models.twilio_events_secrets_config import TwilioEventsSecretsConfig as TwilioEventsSecretsConfig
+from monad.models.twilio_events_settings_config import TwilioEventsSettingsConfig as TwilioEventsSettingsConfig
+from monad.models.twilio_sendgrid_email_activity_secrets_config import TwilioSendgridEmailActivitySecretsConfig as TwilioSendgridEmailActivitySecretsConfig
+from monad.models.twilio_sendgrid_email_activity_settings_config import TwilioSendgridEmailActivitySettingsConfig as TwilioSendgridEmailActivitySettingsConfig
+from monad.models.twilio_sendgrid_event_webhook_secrets_config import TwilioSendgridEventWebhookSecretsConfig as TwilioSendgridEventWebhookSecretsConfig
+from monad.models.types_child_type import TypesChildType as TypesChildType
+from monad.models.types_filter_name_string_type import TypesFilterNameStringType as TypesFilterNameStringType
+from monad.models.universal_secrets_config import UniversalSecretsConfig as UniversalSecretsConfig
+from monad.models.universal_settings_config import UniversalSettingsConfig as UniversalSettingsConfig
 from monad.models.update_api_key_request import UpdateAPIKeyRequest as UpdateAPIKeyRequest
 from monad.models.update_alert_rule_request import UpdateAlertRuleRequest as UpdateAlertRuleRequest
 from monad.models.update_billing_account_request import UpdateBillingAccountRequest as UpdateBillingAccountRequest
@@ -1175,9 +2191,61 @@ from monad.models.update_pipeline_request import UpdatePipelineRequest as Update
 from monad.models.update_pipeline_v1_request import UpdatePipelineV1Request as UpdatePipelineV1Request
 from monad.models.update_role_request import UpdateRoleRequest as UpdateRoleRequest
 from monad.models.update_tag_request import UpdateTagRequest as UpdateTagRequest
+from monad.models.upwind_region import UpwindRegion as UpwindRegion
+from monad.models.upwind_security_configuration_findings_settings_config import UpwindSecurityConfigurationFindingsSettingsConfig as UpwindSecurityConfigurationFindingsSettingsConfig
+from monad.models.upwind_security_inventory_assets_settings_config import UpwindSecurityInventoryAssetsSettingsConfig as UpwindSecurityInventoryAssetsSettingsConfig
+from monad.models.upwind_security_threat_detections_settings_config import UpwindSecurityThreatDetectionsSettingsConfig as UpwindSecurityThreatDetectionsSettingsConfig
+from monad.models.upwind_security_vulnerability_findings_settings_config import UpwindSecurityVulnerabilityFindingsSettingsConfig as UpwindSecurityVulnerabilityFindingsSettingsConfig
+from monad.models.users_secrets_config import UsersSecretsConfig as UsersSecretsConfig
+from monad.models.users_settings_config import UsersSettingsConfig as UsersSettingsConfig
 from monad.models.utc_timestamp_arguments_config import UtcTimestampArgumentsConfig as UtcTimestampArgumentsConfig
 from monad.models.utc_timestamp_timestamp_format import UtcTimestampTimestampFormat as UtcTimestampTimestampFormat
+from monad.models.veracode_applications_secrets_config import VeracodeApplicationsSecretsConfig as VeracodeApplicationsSecretsConfig
+from monad.models.veracode_applications_settings_config import VeracodeApplicationsSettingsConfig as VeracodeApplicationsSettingsConfig
+from monad.models.vercel_user_events_secrets_config import VercelUserEventsSecretsConfig as VercelUserEventsSecretsConfig
+from monad.models.vercel_user_events_settings_config import VercelUserEventsSettingsConfig as VercelUserEventsSettingsConfig
+from monad.models.voltio_audit_logs_secrets_config import VoltioAuditLogsSecretsConfig as VoltioAuditLogsSecretsConfig
+from monad.models.voltio_audit_logs_settings_config import VoltioAuditLogsSettingsConfig as VoltioAuditLogsSettingsConfig
+from monad.models.vulnerabilities_cron_secrets_config import VulnerabilitiesCronSecretsConfig as VulnerabilitiesCronSecretsConfig
+from monad.models.vulnerabilities_cron_settings_config import VulnerabilitiesCronSettingsConfig as VulnerabilitiesCronSettingsConfig
+from monad.models.vulnerabilities_secrets_config import VulnerabilitiesSecretsConfig as VulnerabilitiesSecretsConfig
+from monad.models.vulnerabilities_settings_config import VulnerabilitiesSettingsConfig as VulnerabilitiesSettingsConfig
+from monad.models.vulnerability_findings_secrets_config import VulnerabilityFindingsSecretsConfig as VulnerabilityFindingsSecretsConfig
+from monad.models.vulnerability_findings_settings_config import VulnerabilityFindingsSettingsConfig as VulnerabilityFindingsSettingsConfig
 from monad.models.wazuh_secrets_config import WazuhSecretsConfig as WazuhSecretsConfig
 from monad.models.wazuh_settings_config import WazuhSettingsConfig as WazuhSettingsConfig
+from monad.models.wellsfargo_secrets_config import WellsfargoSecretsConfig as WellsfargoSecretsConfig
+from monad.models.wellsfargo_settings_config import WellsfargoSettingsConfig as WellsfargoSettingsConfig
+from monad.models.wiz_asset_status import WizAssetStatus as WizAssetStatus
+from monad.models.wiz_asset_type import WizAssetType as WizAssetType
+from monad.models.wiz_audit_logs_secrets_config import WizAuditLogsSecretsConfig as WizAuditLogsSecretsConfig
+from monad.models.wiz_audit_logs_settings_config import WizAuditLogsSettingsConfig as WizAuditLogsSettingsConfig
+from monad.models.wiz_cloud_platform import WizCloudPlatform as WizCloudPlatform
+from monad.models.wiz_detection_method import WizDetectionMethod as WizDetectionMethod
+from monad.models.wiz_entity_type import WizEntityType as WizEntityType
+from monad.models.wiz_issue_severity import WizIssueSeverity as WizIssueSeverity
+from monad.models.wiz_issue_status import WizIssueStatus as WizIssueStatus
+from monad.models.wiz_issue_type import WizIssueType as WizIssueType
+from monad.models.wiz_note_filter import WizNoteFilter as WizNoteFilter
+from monad.models.wiz_remediation_filter import WizRemediationFilter as WizRemediationFilter
+from monad.models.wiz_resolution_reason import WizResolutionReason as WizResolutionReason
+from monad.models.wiz_result import WizResult as WizResult
+from monad.models.wiz_risk_type import WizRiskType as WizRiskType
+from monad.models.wiz_service_ticket_filter import WizServiceTicketFilter as WizServiceTicketFilter
+from monad.models.wiz_stack_layer import WizStackLayer as WizStackLayer
+from monad.models.wiz_status import WizStatus as WizStatus
+from monad.models.wiz_vendor_severity import WizVendorSeverity as WizVendorSeverity
+from monad.models.workato_secrets_config import WorkatoSecretsConfig as WorkatoSecretsConfig
+from monad.models.workato_settings_config import WorkatoSettingsConfig as WorkatoSettingsConfig
+from monad.models.workiva_activity_logs_secrets_config import WorkivaActivityLogsSecretsConfig as WorkivaActivityLogsSecretsConfig
+from monad.models.workiva_activity_logs_settings_config import WorkivaActivityLogsSettingsConfig as WorkivaActivityLogsSettingsConfig
 from monad.models.xsiam_settings_config import XsiamSettingsConfig as XsiamSettingsConfig
+from monad.models.zendesk_audit_logs_api_auth_config import ZendeskAuditLogsAPIAuthConfig as ZendeskAuditLogsAPIAuthConfig
+from monad.models.zendesk_audit_logs_auth_config import ZendeskAuditLogsAuthConfig as ZendeskAuditLogsAuthConfig
+from monad.models.zendesk_audit_logs_auth_type import ZendeskAuditLogsAuthType as ZendeskAuditLogsAuthType
+from monad.models.zendesk_audit_logs_client_credentials_auth_config import ZendeskAuditLogsClientCredentialsAuthConfig as ZendeskAuditLogsClientCredentialsAuthConfig
+from monad.models.zendesk_audit_logs_o_auth_config import ZendeskAuditLogsOAuthConfig as ZendeskAuditLogsOAuthConfig
+from monad.models.zendesk_audit_logs_settings_config import ZendeskAuditLogsSettingsConfig as ZendeskAuditLogsSettingsConfig
+from monad.models.zoom_secrets_config import ZoomSecretsConfig as ZoomSecretsConfig
+from monad.models.zoom_settings_config import ZoomSettingsConfig as ZoomSettingsConfig
 

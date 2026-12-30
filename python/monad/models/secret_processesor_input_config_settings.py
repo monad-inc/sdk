@@ -18,53 +18,852 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, Dict, List, Optional
+from monad.models.abnormal_settings_config import AbnormalSettingsConfig
+from monad.models.aikido_activity_log_settings_config import AikidoActivityLogSettingsConfig
+from monad.models.aikido_issues_settings_config import AikidoIssuesSettingsConfig
+from monad.models.aikido_oauth_activity_log_settings_config import AikidoOauthActivityLogSettingsConfig
+from monad.models.aikido_oauth_issues_settings_config import AikidoOauthIssuesSettingsConfig
+from monad.models.aiven_service_logs_settings_config import AivenServiceLogsSettingsConfig
 from monad.models.aks_audit_logs_settings_config import AksAuditLogsSettingsConfig
+from monad.models.alienvault_otx_common_settings import AlienvaultOtxCommonSettings
+from monad.models.alienvault_otx_indicators_settings_config import AlienvaultOtxIndicatorsSettingsConfig
+from monad.models.anaplan_audit_logs_settings_config import AnaplanAuditLogsSettingsConfig
+from monad.models.anthropic_chat_messages_settings_config import AnthropicChatMessagesSettingsConfig
+from monad.models.anthropic_claude_code_settings import AnthropicClaudeCodeSettings
+from monad.models.anthropic_claude_cowork_settings import AnthropicClaudeCoworkSettings
+from monad.models.anthropic_compliance_activities_settings_config import AnthropicComplianceActivitiesSettingsConfig
+from monad.models.anthropic_groups_settings_config import AnthropicGroupsSettingsConfig
+from monad.models.anthropic_organizations_settings_config import AnthropicOrganizationsSettingsConfig
+from monad.models.anthropic_projects_settings_config import AnthropicProjectsSettingsConfig
+from monad.models.anthropic_roles_settings_config import AnthropicRolesSettingsConfig
+from monad.models.anthropic_users_settings_config import AnthropicUsersSettingsConfig
+from monad.models.apple_business_audit_events_settings_config import AppleBusinessAuditEventsSettingsConfig
+from monad.models.arize_audit_logs_settings_config import ArizeAuditLogsSettingsConfig
+from monad.models.armorcode_audit_logs_settings_config import ArmorcodeAuditLogsSettingsConfig
+from monad.models.atlassian_cron_settings_config import AtlassianCronSettingsConfig
+from monad.models.atlassian_settings_config import AtlassianSettingsConfig
+from monad.models.auth0_config_settings import Auth0ConfigSettings
+from monad.models.auth_logs_settings_config import AuthLogsSettingsConfig
+from monad.models.aws_config_inventory_settings_config import AwsConfigInventorySettingsConfig
+from monad.models.aws_guardduty_settings_config import AwsGuarddutySettingsConfig
+from monad.models.aws_iam_aliases_settings_config import AwsIamAliasesSettingsConfig
+from monad.models.aws_organizations_settings_config import AwsOrganizationsSettingsConfig
+from monad.models.aws_s3_settings_config import AwsS3SettingsConfig
+from monad.models.aws_sqs_s3_bedrock_invocation_logs_settings_config import AwsSqsS3BedrockInvocationLogsSettingsConfig
+from monad.models.aws_sqs_s3_cloudtrail_settings_config import AwsSqsS3CloudtrailSettingsConfig
+from monad.models.aws_sqs_s3_guardduty_settings_config import AwsSqsS3GuarddutySettingsConfig
+from monad.models.awssecurityhub_settings_config import AwssecurityhubSettingsConfig
+from monad.models.awssqss3_settings_config import Awssqss3SettingsConfig
+from monad.models.azure_activity_logs_settings_config import AzureActivityLogsSettingsConfig
+from monad.models.azure_blob_storage_queue_settings_config import AzureBlobStorageQueueSettingsConfig
 from monad.models.azure_blob_storage_settings_config import AzureBlobStorageSettingsConfig
+from monad.models.azure_event_hubs_settings_config import AzureEventHubsSettingsConfig
+from monad.models.azure_virtual_machine_settings_config import AzureVirtualMachineSettingsConfig
 from monad.models.azure_vnet_flow_logs_settings_config import AzureVnetFlowLogsSettingsConfig
+from monad.models.backblaze_b2_settings_config import BackblazeB2SettingsConfig
+from monad.models.bedrock_invocation_logs_settings_config import BedrockInvocationLogsSettingsConfig
+from monad.models.bigquery_cron_settings_config import BigqueryCronSettingsConfig
+from monad.models.bigquery_input_settings_config import BigqueryInputSettingsConfig
+from monad.models.bitwarden_events_settings_config import BitwardenEventsSettingsConfig
+from monad.models.bitwarden_users_settings_config import BitwardenUsersSettingsConfig
+from monad.models.box_events_settings_config import BoxEventsSettingsConfig
+from monad.models.box_users_settings_config import BoxUsersSettingsConfig
+from monad.models.braintrust_audit_logs_settings_config import BraintrustAuditLogsSettingsConfig
+from monad.models.brinqa_audit_logs_settings_config import BrinqaAuditLogsSettingsConfig
+from monad.models.bugsnag_org_events_settings_config import BugsnagOrgEventsSettingsConfig
+from monad.models.buildkite_audit_logs_settings_config import BuildkiteAuditLogsSettingsConfig
+from monad.models.buildkite_graphql_input_settings_config import BuildkiteGraphqlInputSettingsConfig
+from monad.models.captivate_iq_audit_logs_settings_config import CaptivateIqAuditLogsSettingsConfig
+from monad.models.cato_networks_events_settings_config import CatoNetworksEventsSettingsConfig
 from monad.models.cisa_user_settings_config import CisaUserSettingsConfig
+from monad.models.cloud_asset_inventory_settings_config import CloudAssetInventorySettingsConfig
+from monad.models.cloud_configuration_findings_settings_config import CloudConfigurationFindingsSettingsConfig
+from monad.models.cloud_logs_settings_config import CloudLogsSettingsConfig
+from monad.models.cloud_resource_inventory_settings_config import CloudResourceInventorySettingsConfig
+from monad.models.cloudflare_access_login_events_settings_config import CloudflareAccessLoginEventsSettingsConfig
+from monad.models.cloudflare_audit_logs_settings_config import CloudflareAuditLogsSettingsConfig
+from monad.models.cloudflare_ddos_attack_analytics_settings_config import CloudflareDdosAttackAnalyticsSettingsConfig
+from monad.models.cloudflare_dns_records_settings_config import CloudflareDnsRecordsSettingsConfig
+from monad.models.cloudflare_firewall_events_settings_config import CloudflareFirewallEventsSettingsConfig
+from monad.models.cloudflare_http_requests_settings_config import CloudflareHttpRequestsSettingsConfig
+from monad.models.cloudflare_page_shield_connections_settings_config import CloudflarePageShieldConnectionsSettingsConfig
+from monad.models.cloudflare_rulesets_settings_config import CloudflareRulesetsSettingsConfig
+from monad.models.cloudflare_security_insights_settings_config import CloudflareSecurityInsightsSettingsConfig
+from monad.models.cloudflare_url_scanner_settings_config import CloudflareUrlScannerSettingsConfig
+from monad.models.cloudflare_users_settings_config import CloudflareUsersSettingsConfig
+from monad.models.cloudflare_zero_trust_access_requests_settings_config import CloudflareZeroTrustAccessRequestsSettingsConfig
+from monad.models.cloudflare_zones_settings_config import CloudflareZonesSettingsConfig
+from monad.models.cloudsmith_audit_logs_settings_config import CloudsmithAuditLogsSettingsConfig
+from monad.models.cloudtrail_settings_config import CloudtrailSettingsConfig
+from monad.models.cloudwatch_logs_stream_settings import CloudwatchLogsStreamSettings
+from monad.models.cloudwatch_settings_config import CloudwatchSettingsConfig
+from monad.models.clumio_audit_logs_settings_config import ClumioAuditLogsSettingsConfig
+from monad.models.clumio_consolidated_alerts_settings_config import ClumioConsolidatedAlertsSettingsConfig
+from monad.models.coda_audit_events_settings_config import CodaAuditEventsSettingsConfig
+from monad.models.cognito_users_settings_config import CognitoUsersSettingsConfig
+from monad.models.confluent_audit_logs_settings_config import ConfluentAuditLogsSettingsConfig
+from monad.models.confluent_messages_settings_config import ConfluentMessagesSettingsConfig
+from monad.models.contact_center_operation_logs_settings_config import ContactCenterOperationLogsSettingsConfig
+from monad.models.cortex_xsoar_management_logs_settings_config import CortexXsoarManagementLogsSettingsConfig
+from monad.models.crowdstrike_edr_actors_info_settings_config import CrowdstrikeEdrActorsInfoSettingsConfig
+from monad.models.crowdstrike_edr_device_details_settings_config import CrowdstrikeEdrDeviceDetailsSettingsConfig
+from monad.models.crowdstrike_edr_login_sessions_settings_config import CrowdstrikeEdrLoginSessionsSettingsConfig
+from monad.models.crowdstrike_edr_roles_info_settings_config import CrowdstrikeEdrRolesInfoSettingsConfig
+from monad.models.crowdstrike_edr_users_info_settings_config import CrowdstrikeEdrUsersInfoSettingsConfig
+from monad.models.crowdstrike_fdr_settings_config import CrowdstrikeFdrSettingsConfig
+from monad.models.cursor_audit_logs_settings_config import CursorAuditLogsSettingsConfig
+from monad.models.customer_event_data_settings_config import CustomerEventDataSettingsConfig
+from monad.models.datadog_logs_settings_config import DatadogLogsSettingsConfig
+from monad.models.defender_for_endpoint_alerts_settings_config import DefenderForEndpointAlertsSettingsConfig
+from monad.models.defender_xdr_settings_config import DefenderXdrSettingsConfig
+from monad.models.defenderforcloud_settings_config import DefenderforcloudSettingsConfig
+from monad.models.devices_settings_config import DevicesSettingsConfig
+from monad.models.dialpad_change_log_settings_config import DialpadChangeLogSettingsConfig
+from monad.models.dtm_alerts_settings_config import DtmAlertsSettingsConfig
+from monad.models.duo_security_activity_logs_settings_config import DuoSecurityActivityLogsSettingsConfig
+from monad.models.eks_audit_logs_settings_config import EksAuditLogsSettingsConfig
+from monad.models.endor_labs_audit_logs_settings_config import EndorLabsAuditLogsSettingsConfig
+from monad.models.entra_id_settings_config import EntraIdSettingsConfig
+from monad.models.event_settings_config import EventSettingsConfig
+from monad.models.experian_audit_logs_settings_config import ExperianAuditLogsSettingsConfig
+from monad.models.finxact_errlog_settings_config import FinxactErrlogSettingsConfig
+from monad.models.finxact_login_events_settings_config import FinxactLoginEventsSettingsConfig
+from monad.models.finxact_msgrq_msgrs_settings_config import FinxactMsgrqMsgrsSettingsConfig
+from monad.models.finxact_rulelog_settings_config import FinxactRulelogSettingsConfig
+from monad.models.finxact_settings_config import FinxactSettingsConfig
+from monad.models.fleetdm_activity_logs_settings_config import FleetdmActivityLogsSettingsConfig
+from monad.models.floqast_audit_logs_settings_config import FloqastAuditLogsSettingsConfig
+from monad.models.full_scans_settings_config import FullScansSettingsConfig
+from monad.models.genesys_cloud_settings_config import GenesysCloudSettingsConfig
+from monad.models.github_actions_workflow_logs_settings_config import GithubActionsWorkflowLogsSettingsConfig
 from monad.models.github_actions_workflow_logs_webhook_settings_config import GithubActionsWorkflowLogsWebhookSettingsConfig
+from monad.models.github_advisory_db_settings_config import GithubAdvisoryDbSettingsConfig
+from monad.models.github_audit_logs_settings_config import GithubAuditLogsSettingsConfig
+from monad.models.github_copilot_logs_settings_config import GithubCopilotLogsSettingsConfig
+from monad.models.github_dependabot_alerts_settings_config import GithubDependabotAlertsSettingsConfig
+from monad.models.gitlab_issues_settings_config import GitlabIssuesSettingsConfig
+from monad.models.gke_audit_logs_settings_config import GkeAuditLogsSettingsConfig
+from monad.models.glean_settings_config import GleanSettingsConfig
+from monad.models.google_cloud_storage_pubsub_settings_config import GoogleCloudStoragePubsubSettingsConfig
+from monad.models.google_cloud_storage_settings_config import GoogleCloudStorageSettingsConfig
+from monad.models.google_pubsub_settings_config import GooglePubsubSettingsConfig
 from monad.models.google_workspace_settings_config import GoogleWorkspaceSettingsConfig
+from monad.models.greenhouse_audit_logs_settings_config import GreenhouseAuditLogsSettingsConfig
+from monad.models.iam_access_analyzer_settings_config import IamAccessAnalyzerSettingsConfig
+from monad.models.idira_detailed_raw_events_settings_config import IdiraDetailedRawEventsSettingsConfig
+from monad.models.idira_settings_config import IdiraSettingsConfig
+from monad.models.individual_alerts_settings_config import IndividualAlertsSettingsConfig
+from monad.models.inspector_settings_config import InspectorSettingsConfig
+from monad.models.ioc_settings_config import IocSettingsConfig
+from monad.models.island_compromised_credentials_settings_config import IslandCompromisedCredentialsSettingsConfig
+from monad.models.island_devices_settings_config import IslandDevicesSettingsConfig
+from monad.models.island_siem_event_settings_config import IslandSiemEventSettingsConfig
+from monad.models.island_users_settings_config import IslandUsersSettingsConfig
+from monad.models.issues_settings_config import IssuesSettingsConfig
+from monad.models.jamf_computers_inventory_settings_config import JamfComputersInventorySettingsConfig
+from monad.models.jamf_mobile_devices_settings_config import JamfMobileDevicesSettingsConfig
+from monad.models.jamf_users_settings_config import JamfUsersSettingsConfig
+from monad.models.jira_settings_config import JiraSettingsConfig
+from monad.models.jobrunr_settings_config import JobrunrSettingsConfig
+from monad.models.jumpcloud_events_settings_config import JumpcloudEventsSettingsConfig
+from monad.models.kafka_messages_settings_config import KafkaMessagesSettingsConfig
+from monad.models.kms_settings_config import KmsSettingsConfig
+from monad.models.koi_audit_logs_settings_config import KoiAuditLogsSettingsConfig
+from monad.models.kolide_audit_logs_settings_config import KolideAuditLogsSettingsConfig
+from monad.models.lansweeper_vulnerabilities_settings_config import LansweeperVulnerabilitiesSettingsConfig
 from monad.models.log_analytics_query_settings_config import LogAnalyticsQuerySettingsConfig
+from monad.models.log_events_stream_config_settings import LogEventsStreamConfigSettings
+from monad.models.looker_audit_logs_settings_config import LookerAuditLogsSettingsConfig
+from monad.models.meraki_config_logs_settings_config import MerakiConfigLogsSettingsConfig
+from monad.models.method_financial_accounts_settings_config import MethodFinancialAccountsSettingsConfig
+from monad.models.method_financial_events_settings_config import MethodFinancialEventsSettingsConfig
+from monad.models.method_financial_webhooks_settings_config import MethodFinancialWebhooksSettingsConfig
+from monad.models.microsoft365_generic_settings_config import Microsoft365GenericSettingsConfig
+from monad.models.microsoft_azure_queue_storage_settings_config import MicrosoftAzureQueueStorageSettingsConfig
+from monad.models.mlflow_experiments_settings_config import MlflowExperimentsSettingsConfig
+from monad.models.mlflow_genai_traces_settings import MlflowGenaiTracesSettings
 from monad.models.monad_log_settings_config import MonadLogSettingsConfig
+from monad.models.mongodb_settings_config import MongodbSettingsConfig
+from monad.models.mulesoft_audit_logs_settings_config import MulesoftAuditLogsSettingsConfig
+from monad.models.neat_pulse_audit_logs_settings_config import NeatPulseAuditLogsSettingsConfig
+from monad.models.netsuite_suitebilling_audit_logs_settings_config import NetsuiteSuitebillingAuditLogsSettingsConfig
+from monad.models.nightfall_config_settings import NightfallConfigSettings
+from monad.models.nist_cve_settings_config import NistCveSettingsConfig
+from monad.models.object_storage_input_settings_config import ObjectStorageInputSettingsConfig
+from monad.models.okta_apps_settings_config import OktaAppsSettingsConfig
+from monad.models.okta_groups_settings_config import OktaGroupsSettingsConfig
+from monad.models.okta_systemlog_settings_config import OktaSystemlogSettingsConfig
+from monad.models.okta_users_settings_config import OktaUsersSettingsConfig
+from monad.models.onelogin_events_settings_config import OneloginEventsSettingsConfig
+from monad.models.opal_events_settings_config import OpalEventsSettingsConfig
+from monad.models.openai_audit_logs_settings_config import OpenaiAuditLogsSettingsConfig
+from monad.models.openai_chat_completions_settings_config import OpenaiChatCompletionsSettingsConfig
+from monad.models.openai_compliance_logs_settings_config import OpenaiComplianceLogsSettingsConfig
+from monad.models.opencti_indicators_settings_config import OpenctiIndicatorsSettingsConfig
+from monad.models.operation_logs_settings_config import OperationLogsSettingsConfig
+from monad.models.oracle_login_events_settings_config import OracleLoginEventsSettingsConfig
+from monad.models.oracle_oci_audit_events_settings_config import OracleOciAuditEventsSettingsConfig
+from monad.models.oracle_oci_logs_settings_config import OracleOciLogsSettingsConfig
+from monad.models.org_audit_logs_settings_config import OrgAuditLogsSettingsConfig
+from monad.models.ownbackup_account_events_settings_config import OwnbackupAccountEventsSettingsConfig
+from monad.models.pagerduty_audit_records_settings_config import PagerdutyAuditRecordsSettingsConfig
+from monad.models.palo_alto_cloudsecurity_settings_config import PaloAltoCloudsecuritySettingsConfig
+from monad.models.palo_alto_data_security_alerts_settings_config import PaloAltoDataSecurityAlertsSettingsConfig
+from monad.models.password_settings_config import PasswordSettingsConfig
+from monad.models.persona_settings_config import PersonaSettingsConfig
+from monad.models.plaid_webhooks_settings_config import PlaidWebhooksSettingsConfig
+from monad.models.polymer_settings_config import PolymerSettingsConfig
+from monad.models.postman_audit_logs_settings_config import PostmanAuditLogsSettingsConfig
+from monad.models.proofpoint_settings_config import ProofpointSettingsConfig
+from monad.models.prowler_compliance_overview_settings_config import ProwlerComplianceOverviewSettingsConfig
+from monad.models.prowler_findings_settings_config import ProwlerFindingsSettingsConfig
+from monad.models.pubsub_settings_config import PubsubSettingsConfig
+from monad.models.rapid7_settings_config import Rapid7SettingsConfig
+from monad.models.rds_audit_logs_settings_config import RdsAuditLogsSettingsConfig
+from monad.models.redshift_audit_logs_settings_config import RedshiftAuditLogsSettingsConfig
+from monad.models.resource_evaluations_settings_config import ResourceEvaluationsSettingsConfig
+from monad.models.rootly_audit_logs_settings_config import RootlyAuditLogsSettingsConfig
+from monad.models.runzero_assets_settings import RunzeroAssetsSettings
+from monad.models.runzero_findings_settings import RunzeroFindingsSettings
+from monad.models.runzero_users_settings import RunzeroUsersSettings
+from monad.models.runzero_vulnerabilities_settings import RunzeroVulnerabilitiesSettings
+from monad.models.sailpoint_events_settings_config import SailpointEventsSettingsConfig
+from monad.models.salesforce_search_events_settings_config import SalesforceSearchEventsSettingsConfig
+from monad.models.salesforce_users_settings_config import SalesforceUsersSettingsConfig
+from monad.models.secretsmanager_settings_config import SecretsmanagerSettingsConfig
+from monad.models.security_groups_settings_config import SecurityGroupsSettingsConfig
+from monad.models.semgrep_code_findings_settings_config import SemgrepCodeFindingsSettingsConfig
+from monad.models.semgrep_deployments_settings_config import SemgrepDeploymentsSettingsConfig
+from monad.models.semgrep_project_details_settings_config import SemgrepProjectDetailsSettingsConfig
+from monad.models.semgrep_projects_settings_config import SemgrepProjectsSettingsConfig
+from monad.models.semgrep_supply_chain_findings_settings_config import SemgrepSupplyChainFindingsSettingsConfig
+from monad.models.sentry_org_audit_logs_settings_config import SentryOrgAuditLogsSettingsConfig
+from monad.models.serval_audit_logs_settings_config import ServalAuditLogsSettingsConfig
+from monad.models.servicenow_settings_config import ServicenowSettingsConfig
+from monad.models.slack_enterprise_audit_logs_settings_config import SlackEnterpriseAuditLogsSettingsConfig
+from monad.models.slack_users_settings_config import SlackUsersSettingsConfig
+from monad.models.slackgroups_settings_config import SlackgroupsSettingsConfig
+from monad.models.snowflake_authentication_logs_settings_config import SnowflakeAuthenticationLogsSettingsConfig
+from monad.models.snowflake_input_settings_config import SnowflakeInputSettingsConfig
+from monad.models.snowflake_settings_config import SnowflakeSettingsConfig
+from monad.models.snyk_issues_settings_config import SnykIssuesSettingsConfig
+from monad.models.snyk_organizations_settings_config import SnykOrganizationsSettingsConfig
+from monad.models.snyk_projects_settings_config import SnykProjectsSettingsConfig
+from monad.models.snyk_targets_settings_config import SnykTargetsSettingsConfig
+from monad.models.splunk_enterprise_notable_events_settings_config import SplunkEnterpriseNotableEventsSettingsConfig
+from monad.models.splunk_enterprise_search_results_settings_config import SplunkEnterpriseSearchResultsSettingsConfig
+from monad.models.splunk_observability_incidents_settings_config import SplunkObservabilityIncidentsSettingsConfig
+from monad.models.splunk_soar_settings_config import SplunkSoarSettingsConfig
+from monad.models.sprinklr_user_webhooks_settings_config import SprinklrUserWebhooksSettingsConfig
+from monad.models.sqs_settings_config import SqsSettingsConfig
 from monad.models.synthetic_data_custom_settings_config import SyntheticDataCustomSettingsConfig
 from monad.models.synthetic_data_settings_config import SyntheticDataSettingsConfig
+from monad.models.syslog_settings import SyslogSettings
+from monad.models.tailscale_audit_logs_settings_config import TailscaleAuditLogsSettingsConfig
+from monad.models.tailscale_network_flow_logs_settings_config import TailscaleNetworkFlowLogsSettingsConfig
+from monad.models.tailscale_users_settings_config import TailscaleUsersSettingsConfig
+from monad.models.tanium_graphql_input_settings_config import TaniumGraphqlInputSettingsConfig
+from monad.models.tanium_settings_config import TaniumSettingsConfig
+from monad.models.team_access_logs_settings_config import TeamAccessLogsSettingsConfig
+from monad.models.team_integration_logs_settings_config import TeamIntegrationLogsSettingsConfig
+from monad.models.telephony_logs_settings_config import TelephonyLogsSettingsConfig
+from monad.models.teleport_settings_config import TeleportSettingsConfig
+from monad.models.tenable_assets_cron_settings_config import TenableAssetsCronSettingsConfig
+from monad.models.tenable_assets_settings_config import TenableAssetsSettingsConfig
+from monad.models.tenable_vulnerabilities_cron_settings_config import TenableVulnerabilitiesCronSettingsConfig
+from monad.models.tenable_vulnerabilities_settings_config import TenableVulnerabilitiesSettingsConfig
+from monad.models.tines_audit_logs_settings_config import TinesAuditLogsSettingsConfig
 from monad.models.tines_events_logs_settings_config import TinesEventsLogsSettingsConfig
+from monad.models.twilio_events_settings_config import TwilioEventsSettingsConfig
+from monad.models.twilio_sendgrid_email_activity_settings_config import TwilioSendgridEmailActivitySettingsConfig
+from monad.models.universal_settings_config import UniversalSettingsConfig
+from monad.models.upwind_security_configuration_findings_settings_config import UpwindSecurityConfigurationFindingsSettingsConfig
+from monad.models.upwind_security_inventory_assets_settings_config import UpwindSecurityInventoryAssetsSettingsConfig
+from monad.models.upwind_security_threat_detections_settings_config import UpwindSecurityThreatDetectionsSettingsConfig
+from monad.models.upwind_security_vulnerability_findings_settings_config import UpwindSecurityVulnerabilityFindingsSettingsConfig
+from monad.models.users_settings_config import UsersSettingsConfig
+from monad.models.veracode_applications_settings_config import VeracodeApplicationsSettingsConfig
+from monad.models.vercel_user_events_settings_config import VercelUserEventsSettingsConfig
+from monad.models.voltio_audit_logs_settings_config import VoltioAuditLogsSettingsConfig
+from monad.models.vulnerabilities_cron_settings_config import VulnerabilitiesCronSettingsConfig
+from monad.models.vulnerabilities_settings_config import VulnerabilitiesSettingsConfig
+from monad.models.vulnerability_findings_settings_config import VulnerabilityFindingsSettingsConfig
+from monad.models.wellsfargo_settings_config import WellsfargoSettingsConfig
+from monad.models.wiz_audit_logs_settings_config import WizAuditLogsSettingsConfig
+from monad.models.workato_settings_config import WorkatoSettingsConfig
+from monad.models.workiva_activity_logs_settings_config import WorkivaActivityLogsSettingsConfig
+from monad.models.zendesk_audit_logs_settings_config import ZendeskAuditLogsSettingsConfig
+from monad.models.zoom_settings_config import ZoomSettingsConfig
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-SECRETPROCESSESORINPUTCONFIGSETTINGS_ONE_OF_SCHEMAS = ["AksAuditLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "CisaUserSettingsConfig", "Dict[str, object]", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TinesEventsLogsSettingsConfig"]
+SECRETPROCESSESORINPUTCONFIGSETTINGS_ONE_OF_SCHEMAS = ["AbnormalSettingsConfig", "AikidoActivityLogSettingsConfig", "AikidoIssuesSettingsConfig", "AikidoOauthActivityLogSettingsConfig", "AikidoOauthIssuesSettingsConfig", "AivenServiceLogsSettingsConfig", "AksAuditLogsSettingsConfig", "AlienvaultOtxCommonSettings", "AlienvaultOtxIndicatorsSettingsConfig", "AnaplanAuditLogsSettingsConfig", "AnthropicChatMessagesSettingsConfig", "AnthropicClaudeCodeSettings", "AnthropicClaudeCoworkSettings", "AnthropicComplianceActivitiesSettingsConfig", "AnthropicGroupsSettingsConfig", "AnthropicOrganizationsSettingsConfig", "AnthropicProjectsSettingsConfig", "AnthropicRolesSettingsConfig", "AnthropicUsersSettingsConfig", "AppleBusinessAuditEventsSettingsConfig", "ArizeAuditLogsSettingsConfig", "ArmorcodeAuditLogsSettingsConfig", "AtlassianCronSettingsConfig", "AtlassianSettingsConfig", "Auth0ConfigSettings", "AuthLogsSettingsConfig", "AwsConfigInventorySettingsConfig", "AwsGuarddutySettingsConfig", "AwsIamAliasesSettingsConfig", "AwsOrganizationsSettingsConfig", "AwsS3SettingsConfig", "AwsSqsS3BedrockInvocationLogsSettingsConfig", "AwsSqsS3CloudtrailSettingsConfig", "AwsSqsS3GuarddutySettingsConfig", "AwssecurityhubSettingsConfig", "Awssqss3SettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageQueueSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureEventHubsSettingsConfig", "AzureVirtualMachineSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "BackblazeB2SettingsConfig", "BedrockInvocationLogsSettingsConfig", "BigqueryCronSettingsConfig", "BigqueryInputSettingsConfig", "BitwardenEventsSettingsConfig", "BitwardenUsersSettingsConfig", "BoxEventsSettingsConfig", "BoxUsersSettingsConfig", "BraintrustAuditLogsSettingsConfig", "BrinqaAuditLogsSettingsConfig", "BugsnagOrgEventsSettingsConfig", "BuildkiteAuditLogsSettingsConfig", "BuildkiteGraphqlInputSettingsConfig", "CaptivateIqAuditLogsSettingsConfig", "CatoNetworksEventsSettingsConfig", "CisaUserSettingsConfig", "CloudAssetInventorySettingsConfig", "CloudConfigurationFindingsSettingsConfig", "CloudLogsSettingsConfig", "CloudResourceInventorySettingsConfig", "CloudflareAccessLoginEventsSettingsConfig", "CloudflareAuditLogsSettingsConfig", "CloudflareDdosAttackAnalyticsSettingsConfig", "CloudflareDnsRecordsSettingsConfig", "CloudflareFirewallEventsSettingsConfig", "CloudflareHttpRequestsSettingsConfig", "CloudflarePageShieldConnectionsSettingsConfig", "CloudflareRulesetsSettingsConfig", "CloudflareSecurityInsightsSettingsConfig", "CloudflareUrlScannerSettingsConfig", "CloudflareUsersSettingsConfig", "CloudflareZeroTrustAccessRequestsSettingsConfig", "CloudflareZonesSettingsConfig", "CloudsmithAuditLogsSettingsConfig", "CloudtrailSettingsConfig", "CloudwatchLogsStreamSettings", "CloudwatchSettingsConfig", "ClumioAuditLogsSettingsConfig", "ClumioConsolidatedAlertsSettingsConfig", "CodaAuditEventsSettingsConfig", "CognitoUsersSettingsConfig", "ConfluentAuditLogsSettingsConfig", "ConfluentMessagesSettingsConfig", "ContactCenterOperationLogsSettingsConfig", "CortexXsoarManagementLogsSettingsConfig", "CrowdstrikeEdrActorsInfoSettingsConfig", "CrowdstrikeEdrDeviceDetailsSettingsConfig", "CrowdstrikeEdrLoginSessionsSettingsConfig", "CrowdstrikeEdrRolesInfoSettingsConfig", "CrowdstrikeEdrUsersInfoSettingsConfig", "CrowdstrikeFdrSettingsConfig", "CursorAuditLogsSettingsConfig", "CustomerEventDataSettingsConfig", "DatadogLogsSettingsConfig", "DefenderForEndpointAlertsSettingsConfig", "DefenderXdrSettingsConfig", "DefenderforcloudSettingsConfig", "DevicesSettingsConfig", "DialpadChangeLogSettingsConfig", "Dict[str, object]", "DtmAlertsSettingsConfig", "DuoSecurityActivityLogsSettingsConfig", "EksAuditLogsSettingsConfig", "EndorLabsAuditLogsSettingsConfig", "EntraIdSettingsConfig", "EventSettingsConfig", "ExperianAuditLogsSettingsConfig", "FinxactErrlogSettingsConfig", "FinxactLoginEventsSettingsConfig", "FinxactMsgrqMsgrsSettingsConfig", "FinxactRulelogSettingsConfig", "FinxactSettingsConfig", "FleetdmActivityLogsSettingsConfig", "FloqastAuditLogsSettingsConfig", "FullScansSettingsConfig", "GenesysCloudSettingsConfig", "GithubActionsWorkflowLogsSettingsConfig", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GithubAdvisoryDbSettingsConfig", "GithubAuditLogsSettingsConfig", "GithubCopilotLogsSettingsConfig", "GithubDependabotAlertsSettingsConfig", "GitlabIssuesSettingsConfig", "GkeAuditLogsSettingsConfig", "GleanSettingsConfig", "GoogleCloudStoragePubsubSettingsConfig", "GoogleCloudStorageSettingsConfig", "GooglePubsubSettingsConfig", "GoogleWorkspaceSettingsConfig", "GreenhouseAuditLogsSettingsConfig", "IamAccessAnalyzerSettingsConfig", "IdiraDetailedRawEventsSettingsConfig", "IdiraSettingsConfig", "IndividualAlertsSettingsConfig", "InspectorSettingsConfig", "IocSettingsConfig", "IslandCompromisedCredentialsSettingsConfig", "IslandDevicesSettingsConfig", "IslandSiemEventSettingsConfig", "IslandUsersSettingsConfig", "IssuesSettingsConfig", "JamfComputersInventorySettingsConfig", "JamfMobileDevicesSettingsConfig", "JamfUsersSettingsConfig", "JiraSettingsConfig", "JobrunrSettingsConfig", "JumpcloudEventsSettingsConfig", "KafkaMessagesSettingsConfig", "KmsSettingsConfig", "KoiAuditLogsSettingsConfig", "KolideAuditLogsSettingsConfig", "LansweeperVulnerabilitiesSettingsConfig", "LogAnalyticsQuerySettingsConfig", "LogEventsStreamConfigSettings", "LookerAuditLogsSettingsConfig", "MerakiConfigLogsSettingsConfig", "MethodFinancialAccountsSettingsConfig", "MethodFinancialEventsSettingsConfig", "MethodFinancialWebhooksSettingsConfig", "Microsoft365GenericSettingsConfig", "MicrosoftAzureQueueStorageSettingsConfig", "MlflowExperimentsSettingsConfig", "MlflowGenaiTracesSettings", "MonadLogSettingsConfig", "MongodbSettingsConfig", "MulesoftAuditLogsSettingsConfig", "NeatPulseAuditLogsSettingsConfig", "NetsuiteSuitebillingAuditLogsSettingsConfig", "NightfallConfigSettings", "NistCveSettingsConfig", "ObjectStorageInputSettingsConfig", "OktaAppsSettingsConfig", "OktaGroupsSettingsConfig", "OktaSystemlogSettingsConfig", "OktaUsersSettingsConfig", "OneloginEventsSettingsConfig", "OpalEventsSettingsConfig", "OpenaiAuditLogsSettingsConfig", "OpenaiChatCompletionsSettingsConfig", "OpenaiComplianceLogsSettingsConfig", "OpenctiIndicatorsSettingsConfig", "OperationLogsSettingsConfig", "OracleLoginEventsSettingsConfig", "OracleOciAuditEventsSettingsConfig", "OracleOciLogsSettingsConfig", "OrgAuditLogsSettingsConfig", "OwnbackupAccountEventsSettingsConfig", "PagerdutyAuditRecordsSettingsConfig", "PaloAltoCloudsecuritySettingsConfig", "PaloAltoDataSecurityAlertsSettingsConfig", "PasswordSettingsConfig", "PersonaSettingsConfig", "PlaidWebhooksSettingsConfig", "PolymerSettingsConfig", "PostmanAuditLogsSettingsConfig", "ProofpointSettingsConfig", "ProwlerComplianceOverviewSettingsConfig", "ProwlerFindingsSettingsConfig", "PubsubSettingsConfig", "Rapid7SettingsConfig", "RdsAuditLogsSettingsConfig", "RedshiftAuditLogsSettingsConfig", "ResourceEvaluationsSettingsConfig", "RootlyAuditLogsSettingsConfig", "RunzeroAssetsSettings", "RunzeroFindingsSettings", "RunzeroUsersSettings", "RunzeroVulnerabilitiesSettings", "SailpointEventsSettingsConfig", "SalesforceSearchEventsSettingsConfig", "SalesforceUsersSettingsConfig", "SecretsmanagerSettingsConfig", "SecurityGroupsSettingsConfig", "SemgrepCodeFindingsSettingsConfig", "SemgrepDeploymentsSettingsConfig", "SemgrepProjectDetailsSettingsConfig", "SemgrepProjectsSettingsConfig", "SemgrepSupplyChainFindingsSettingsConfig", "SentryOrgAuditLogsSettingsConfig", "ServalAuditLogsSettingsConfig", "ServicenowSettingsConfig", "SlackEnterpriseAuditLogsSettingsConfig", "SlackUsersSettingsConfig", "SlackgroupsSettingsConfig", "SnowflakeAuthenticationLogsSettingsConfig", "SnowflakeInputSettingsConfig", "SnowflakeSettingsConfig", "SnykIssuesSettingsConfig", "SnykOrganizationsSettingsConfig", "SnykProjectsSettingsConfig", "SnykTargetsSettingsConfig", "SplunkEnterpriseNotableEventsSettingsConfig", "SplunkEnterpriseSearchResultsSettingsConfig", "SplunkObservabilityIncidentsSettingsConfig", "SplunkSoarSettingsConfig", "SprinklrUserWebhooksSettingsConfig", "SqsSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "SyslogSettings", "TailscaleAuditLogsSettingsConfig", "TailscaleNetworkFlowLogsSettingsConfig", "TailscaleUsersSettingsConfig", "TaniumGraphqlInputSettingsConfig", "TaniumSettingsConfig", "TeamAccessLogsSettingsConfig", "TeamIntegrationLogsSettingsConfig", "TelephonyLogsSettingsConfig", "TeleportSettingsConfig", "TenableAssetsCronSettingsConfig", "TenableAssetsSettingsConfig", "TenableVulnerabilitiesCronSettingsConfig", "TenableVulnerabilitiesSettingsConfig", "TinesAuditLogsSettingsConfig", "TinesEventsLogsSettingsConfig", "TwilioEventsSettingsConfig", "TwilioSendgridEmailActivitySettingsConfig", "UniversalSettingsConfig", "UpwindSecurityConfigurationFindingsSettingsConfig", "UpwindSecurityInventoryAssetsSettingsConfig", "UpwindSecurityThreatDetectionsSettingsConfig", "UpwindSecurityVulnerabilityFindingsSettingsConfig", "UsersSettingsConfig", "VeracodeApplicationsSettingsConfig", "VercelUserEventsSettingsConfig", "VoltioAuditLogsSettingsConfig", "VulnerabilitiesCronSettingsConfig", "VulnerabilitiesSettingsConfig", "VulnerabilityFindingsSettingsConfig", "WellsfargoSettingsConfig", "WizAuditLogsSettingsConfig", "WorkatoSettingsConfig", "WorkivaActivityLogsSettingsConfig", "ZendeskAuditLogsSettingsConfig", "ZoomSettingsConfig", "object"]
 
 class SecretProcessesorInputConfigSettings(BaseModel):
     """
     SecretProcessesorInputConfigSettings
     """
+    # data type: AbnormalSettingsConfig
+    oneof_schema_1_validator: Optional[AbnormalSettingsConfig] = None
+    # data type: AikidoActivityLogSettingsConfig
+    oneof_schema_2_validator: Optional[AikidoActivityLogSettingsConfig] = None
+    # data type: AikidoIssuesSettingsConfig
+    oneof_schema_3_validator: Optional[AikidoIssuesSettingsConfig] = None
+    # data type: AikidoOauthActivityLogSettingsConfig
+    oneof_schema_4_validator: Optional[AikidoOauthActivityLogSettingsConfig] = None
+    # data type: AikidoOauthIssuesSettingsConfig
+    oneof_schema_5_validator: Optional[AikidoOauthIssuesSettingsConfig] = None
+    # data type: AivenServiceLogsSettingsConfig
+    oneof_schema_6_validator: Optional[AivenServiceLogsSettingsConfig] = None
     # data type: AksAuditLogsSettingsConfig
-    oneof_schema_1_validator: Optional[AksAuditLogsSettingsConfig] = None
+    oneof_schema_7_validator: Optional[AksAuditLogsSettingsConfig] = None
+    # data type: AlienvaultOtxCommonSettings
+    oneof_schema_8_validator: Optional[AlienvaultOtxCommonSettings] = None
+    # data type: AlienvaultOtxIndicatorsSettingsConfig
+    oneof_schema_9_validator: Optional[AlienvaultOtxIndicatorsSettingsConfig] = None
+    # data type: AnaplanAuditLogsSettingsConfig
+    oneof_schema_10_validator: Optional[AnaplanAuditLogsSettingsConfig] = None
+    # data type: AnthropicChatMessagesSettingsConfig
+    oneof_schema_11_validator: Optional[AnthropicChatMessagesSettingsConfig] = None
+    # data type: AnthropicClaudeCodeSettings
+    oneof_schema_12_validator: Optional[AnthropicClaudeCodeSettings] = None
+    # data type: AnthropicClaudeCoworkSettings
+    oneof_schema_13_validator: Optional[AnthropicClaudeCoworkSettings] = None
+    # data type: AnthropicComplianceActivitiesSettingsConfig
+    oneof_schema_14_validator: Optional[AnthropicComplianceActivitiesSettingsConfig] = None
+    # data type: AnthropicGroupsSettingsConfig
+    oneof_schema_15_validator: Optional[AnthropicGroupsSettingsConfig] = None
+    # data type: AnthropicOrganizationsSettingsConfig
+    oneof_schema_16_validator: Optional[AnthropicOrganizationsSettingsConfig] = None
+    # data type: AnthropicProjectsSettingsConfig
+    oneof_schema_17_validator: Optional[AnthropicProjectsSettingsConfig] = None
+    # data type: AnthropicRolesSettingsConfig
+    oneof_schema_18_validator: Optional[AnthropicRolesSettingsConfig] = None
+    # data type: AnthropicUsersSettingsConfig
+    oneof_schema_19_validator: Optional[AnthropicUsersSettingsConfig] = None
+    # data type: AppleBusinessAuditEventsSettingsConfig
+    oneof_schema_20_validator: Optional[AppleBusinessAuditEventsSettingsConfig] = None
+    # data type: ArizeAuditLogsSettingsConfig
+    oneof_schema_21_validator: Optional[ArizeAuditLogsSettingsConfig] = None
+    # data type: ArmorcodeAuditLogsSettingsConfig
+    oneof_schema_22_validator: Optional[ArmorcodeAuditLogsSettingsConfig] = None
+    # data type: AtlassianCronSettingsConfig
+    oneof_schema_23_validator: Optional[AtlassianCronSettingsConfig] = None
+    # data type: AtlassianSettingsConfig
+    oneof_schema_24_validator: Optional[AtlassianSettingsConfig] = None
+    # data type: Auth0ConfigSettings
+    oneof_schema_25_validator: Optional[Auth0ConfigSettings] = None
+    # data type: AuthLogsSettingsConfig
+    oneof_schema_26_validator: Optional[AuthLogsSettingsConfig] = None
+    # data type: AwsConfigInventorySettingsConfig
+    oneof_schema_27_validator: Optional[AwsConfigInventorySettingsConfig] = None
+    # data type: AwsGuarddutySettingsConfig
+    oneof_schema_28_validator: Optional[AwsGuarddutySettingsConfig] = None
+    # data type: AwsIamAliasesSettingsConfig
+    oneof_schema_29_validator: Optional[AwsIamAliasesSettingsConfig] = None
+    # data type: AwsOrganizationsSettingsConfig
+    oneof_schema_30_validator: Optional[AwsOrganizationsSettingsConfig] = None
+    # data type: AwsS3SettingsConfig
+    oneof_schema_31_validator: Optional[AwsS3SettingsConfig] = None
+    # data type: AwsSqsS3BedrockInvocationLogsSettingsConfig
+    oneof_schema_32_validator: Optional[AwsSqsS3BedrockInvocationLogsSettingsConfig] = None
+    # data type: AwsSqsS3CloudtrailSettingsConfig
+    oneof_schema_33_validator: Optional[AwsSqsS3CloudtrailSettingsConfig] = None
+    # data type: AwsSqsS3GuarddutySettingsConfig
+    oneof_schema_34_validator: Optional[AwsSqsS3GuarddutySettingsConfig] = None
+    # data type: AwssecurityhubSettingsConfig
+    oneof_schema_35_validator: Optional[AwssecurityhubSettingsConfig] = None
+    # data type: Awssqss3SettingsConfig
+    oneof_schema_36_validator: Optional[Awssqss3SettingsConfig] = None
+    # data type: AzureActivityLogsSettingsConfig
+    oneof_schema_37_validator: Optional[AzureActivityLogsSettingsConfig] = None
     # data type: AzureBlobStorageSettingsConfig
-    oneof_schema_2_validator: Optional[AzureBlobStorageSettingsConfig] = None
+    oneof_schema_38_validator: Optional[AzureBlobStorageSettingsConfig] = None
+    # data type: AzureBlobStorageQueueSettingsConfig
+    oneof_schema_39_validator: Optional[AzureBlobStorageQueueSettingsConfig] = None
+    # data type: AzureEventHubsSettingsConfig
+    oneof_schema_40_validator: Optional[AzureEventHubsSettingsConfig] = None
+    # data type: AzureVirtualMachineSettingsConfig
+    oneof_schema_41_validator: Optional[AzureVirtualMachineSettingsConfig] = None
     # data type: AzureVnetFlowLogsSettingsConfig
-    oneof_schema_3_validator: Optional[AzureVnetFlowLogsSettingsConfig] = None
+    oneof_schema_42_validator: Optional[AzureVnetFlowLogsSettingsConfig] = None
+    # data type: BackblazeB2SettingsConfig
+    oneof_schema_43_validator: Optional[BackblazeB2SettingsConfig] = None
+    # data type: BedrockInvocationLogsSettingsConfig
+    oneof_schema_44_validator: Optional[BedrockInvocationLogsSettingsConfig] = None
+    # data type: BigqueryCronSettingsConfig
+    oneof_schema_45_validator: Optional[BigqueryCronSettingsConfig] = None
+    # data type: BigqueryInputSettingsConfig
+    oneof_schema_46_validator: Optional[BigqueryInputSettingsConfig] = None
+    # data type: BitwardenEventsSettingsConfig
+    oneof_schema_47_validator: Optional[BitwardenEventsSettingsConfig] = None
+    # data type: BitwardenUsersSettingsConfig
+    oneof_schema_48_validator: Optional[BitwardenUsersSettingsConfig] = None
+    # data type: BoxEventsSettingsConfig
+    oneof_schema_49_validator: Optional[BoxEventsSettingsConfig] = None
+    # data type: BoxUsersSettingsConfig
+    oneof_schema_50_validator: Optional[BoxUsersSettingsConfig] = None
+    # data type: BraintrustAuditLogsSettingsConfig
+    oneof_schema_51_validator: Optional[BraintrustAuditLogsSettingsConfig] = None
+    # data type: BrinqaAuditLogsSettingsConfig
+    oneof_schema_52_validator: Optional[BrinqaAuditLogsSettingsConfig] = None
+    # data type: BugsnagOrgEventsSettingsConfig
+    oneof_schema_53_validator: Optional[BugsnagOrgEventsSettingsConfig] = None
+    # data type: BuildkiteAuditLogsSettingsConfig
+    oneof_schema_54_validator: Optional[BuildkiteAuditLogsSettingsConfig] = None
+    # data type: BuildkiteGraphqlInputSettingsConfig
+    oneof_schema_55_validator: Optional[BuildkiteGraphqlInputSettingsConfig] = None
+    # data type: CaptivateIqAuditLogsSettingsConfig
+    oneof_schema_56_validator: Optional[CaptivateIqAuditLogsSettingsConfig] = None
+    # data type: CatoNetworksEventsSettingsConfig
+    oneof_schema_57_validator: Optional[CatoNetworksEventsSettingsConfig] = None
     # data type: CisaUserSettingsConfig
-    oneof_schema_4_validator: Optional[CisaUserSettingsConfig] = None
+    oneof_schema_58_validator: Optional[CisaUserSettingsConfig] = None
+    # data type: CloudAssetInventorySettingsConfig
+    oneof_schema_59_validator: Optional[CloudAssetInventorySettingsConfig] = None
+    # data type: CloudConfigurationFindingsSettingsConfig
+    oneof_schema_60_validator: Optional[CloudConfigurationFindingsSettingsConfig] = None
+    # data type: CloudLogsSettingsConfig
+    oneof_schema_61_validator: Optional[CloudLogsSettingsConfig] = None
+    # data type: CloudResourceInventorySettingsConfig
+    oneof_schema_62_validator: Optional[CloudResourceInventorySettingsConfig] = None
+    # data type: CloudflareAccessLoginEventsSettingsConfig
+    oneof_schema_63_validator: Optional[CloudflareAccessLoginEventsSettingsConfig] = None
+    # data type: CloudflareAuditLogsSettingsConfig
+    oneof_schema_64_validator: Optional[CloudflareAuditLogsSettingsConfig] = None
+    # data type: CloudflareDdosAttackAnalyticsSettingsConfig
+    oneof_schema_65_validator: Optional[CloudflareDdosAttackAnalyticsSettingsConfig] = None
+    # data type: CloudflareDnsRecordsSettingsConfig
+    oneof_schema_66_validator: Optional[CloudflareDnsRecordsSettingsConfig] = None
+    # data type: CloudflareFirewallEventsSettingsConfig
+    oneof_schema_67_validator: Optional[CloudflareFirewallEventsSettingsConfig] = None
+    # data type: CloudflareHttpRequestsSettingsConfig
+    oneof_schema_68_validator: Optional[CloudflareHttpRequestsSettingsConfig] = None
+    # data type: CloudflarePageShieldConnectionsSettingsConfig
+    oneof_schema_69_validator: Optional[CloudflarePageShieldConnectionsSettingsConfig] = None
+    # data type: CloudflareRulesetsSettingsConfig
+    oneof_schema_70_validator: Optional[CloudflareRulesetsSettingsConfig] = None
+    # data type: CloudflareSecurityInsightsSettingsConfig
+    oneof_schema_71_validator: Optional[CloudflareSecurityInsightsSettingsConfig] = None
+    # data type: CloudflareUrlScannerSettingsConfig
+    oneof_schema_72_validator: Optional[CloudflareUrlScannerSettingsConfig] = None
+    # data type: CloudflareUsersSettingsConfig
+    oneof_schema_73_validator: Optional[CloudflareUsersSettingsConfig] = None
+    # data type: CloudflareZeroTrustAccessRequestsSettingsConfig
+    oneof_schema_74_validator: Optional[CloudflareZeroTrustAccessRequestsSettingsConfig] = None
+    # data type: CloudflareZonesSettingsConfig
+    oneof_schema_75_validator: Optional[CloudflareZonesSettingsConfig] = None
+    # data type: CloudsmithAuditLogsSettingsConfig
+    oneof_schema_76_validator: Optional[CloudsmithAuditLogsSettingsConfig] = None
+    # data type: CloudtrailSettingsConfig
+    oneof_schema_77_validator: Optional[CloudtrailSettingsConfig] = None
+    # data type: CloudwatchSettingsConfig
+    oneof_schema_78_validator: Optional[CloudwatchSettingsConfig] = None
+    # data type: CloudwatchLogsStreamSettings
+    oneof_schema_79_validator: Optional[CloudwatchLogsStreamSettings] = None
+    # data type: ClumioAuditLogsSettingsConfig
+    oneof_schema_80_validator: Optional[ClumioAuditLogsSettingsConfig] = None
+    # data type: ClumioConsolidatedAlertsSettingsConfig
+    oneof_schema_81_validator: Optional[ClumioConsolidatedAlertsSettingsConfig] = None
+    # data type: CodaAuditEventsSettingsConfig
+    oneof_schema_82_validator: Optional[CodaAuditEventsSettingsConfig] = None
+    # data type: CognitoUsersSettingsConfig
+    oneof_schema_83_validator: Optional[CognitoUsersSettingsConfig] = None
+    # data type: ConfluentAuditLogsSettingsConfig
+    oneof_schema_84_validator: Optional[ConfluentAuditLogsSettingsConfig] = None
+    # data type: ConfluentMessagesSettingsConfig
+    oneof_schema_85_validator: Optional[ConfluentMessagesSettingsConfig] = None
+    # data type: ContactCenterOperationLogsSettingsConfig
+    oneof_schema_86_validator: Optional[ContactCenterOperationLogsSettingsConfig] = None
+    # data type: CortexXsoarManagementLogsSettingsConfig
+    oneof_schema_87_validator: Optional[CortexXsoarManagementLogsSettingsConfig] = None
+    # data type: CrowdstrikeEdrActorsInfoSettingsConfig
+    oneof_schema_88_validator: Optional[CrowdstrikeEdrActorsInfoSettingsConfig] = None
+    # data type: CrowdstrikeEdrDeviceDetailsSettingsConfig
+    oneof_schema_89_validator: Optional[CrowdstrikeEdrDeviceDetailsSettingsConfig] = None
+    # data type: CrowdstrikeEdrLoginSessionsSettingsConfig
+    oneof_schema_90_validator: Optional[CrowdstrikeEdrLoginSessionsSettingsConfig] = None
+    # data type: CrowdstrikeEdrRolesInfoSettingsConfig
+    oneof_schema_91_validator: Optional[CrowdstrikeEdrRolesInfoSettingsConfig] = None
+    # data type: CrowdstrikeEdrUsersInfoSettingsConfig
+    oneof_schema_92_validator: Optional[CrowdstrikeEdrUsersInfoSettingsConfig] = None
+    # data type: CrowdstrikeFdrSettingsConfig
+    oneof_schema_93_validator: Optional[CrowdstrikeFdrSettingsConfig] = None
+    # data type: CursorAuditLogsSettingsConfig
+    oneof_schema_94_validator: Optional[CursorAuditLogsSettingsConfig] = None
+    # data type: CustomerEventDataSettingsConfig
+    oneof_schema_95_validator: Optional[CustomerEventDataSettingsConfig] = None
+    # data type: DatadogLogsSettingsConfig
+    oneof_schema_96_validator: Optional[DatadogLogsSettingsConfig] = None
+    # data type: DefenderForEndpointAlertsSettingsConfig
+    oneof_schema_97_validator: Optional[DefenderForEndpointAlertsSettingsConfig] = None
+    # data type: DefenderXdrSettingsConfig
+    oneof_schema_98_validator: Optional[DefenderXdrSettingsConfig] = None
+    # data type: DefenderforcloudSettingsConfig
+    oneof_schema_99_validator: Optional[DefenderforcloudSettingsConfig] = None
+    # data type: DevicesSettingsConfig
+    oneof_schema_100_validator: Optional[DevicesSettingsConfig] = None
+    # data type: DialpadChangeLogSettingsConfig
+    oneof_schema_101_validator: Optional[DialpadChangeLogSettingsConfig] = None
+    # data type: DtmAlertsSettingsConfig
+    oneof_schema_102_validator: Optional[DtmAlertsSettingsConfig] = None
+    # data type: DuoSecurityActivityLogsSettingsConfig
+    oneof_schema_103_validator: Optional[DuoSecurityActivityLogsSettingsConfig] = None
+    # data type: EksAuditLogsSettingsConfig
+    oneof_schema_104_validator: Optional[EksAuditLogsSettingsConfig] = None
+    # data type: EndorLabsAuditLogsSettingsConfig
+    oneof_schema_105_validator: Optional[EndorLabsAuditLogsSettingsConfig] = None
+    # data type: EntraIdSettingsConfig
+    oneof_schema_106_validator: Optional[EntraIdSettingsConfig] = None
+    # data type: EventSettingsConfig
+    oneof_schema_107_validator: Optional[EventSettingsConfig] = None
+    # data type: ExperianAuditLogsSettingsConfig
+    oneof_schema_108_validator: Optional[ExperianAuditLogsSettingsConfig] = None
+    # data type: FinxactSettingsConfig
+    oneof_schema_109_validator: Optional[FinxactSettingsConfig] = None
+    # data type: FinxactErrlogSettingsConfig
+    oneof_schema_110_validator: Optional[FinxactErrlogSettingsConfig] = None
+    # data type: FinxactLoginEventsSettingsConfig
+    oneof_schema_111_validator: Optional[FinxactLoginEventsSettingsConfig] = None
+    # data type: FinxactMsgrqMsgrsSettingsConfig
+    oneof_schema_112_validator: Optional[FinxactMsgrqMsgrsSettingsConfig] = None
+    # data type: FinxactRulelogSettingsConfig
+    oneof_schema_113_validator: Optional[FinxactRulelogSettingsConfig] = None
+    # data type: FleetdmActivityLogsSettingsConfig
+    oneof_schema_114_validator: Optional[FleetdmActivityLogsSettingsConfig] = None
+    # data type: FloqastAuditLogsSettingsConfig
+    oneof_schema_115_validator: Optional[FloqastAuditLogsSettingsConfig] = None
+    # data type: FullScansSettingsConfig
+    oneof_schema_116_validator: Optional[FullScansSettingsConfig] = None
+    # data type: object
+    oneof_schema_117_validator: Optional[Dict[str, Any]] = Field(default=None, description="Monad HTTP settings")
+    # data type: GenesysCloudSettingsConfig
+    oneof_schema_118_validator: Optional[GenesysCloudSettingsConfig] = None
+    # data type: GithubActionsWorkflowLogsSettingsConfig
+    oneof_schema_119_validator: Optional[GithubActionsWorkflowLogsSettingsConfig] = None
     # data type: GithubActionsWorkflowLogsWebhookSettingsConfig
-    oneof_schema_5_validator: Optional[GithubActionsWorkflowLogsWebhookSettingsConfig] = None
+    oneof_schema_120_validator: Optional[GithubActionsWorkflowLogsWebhookSettingsConfig] = None
+    # data type: GithubAdvisoryDbSettingsConfig
+    oneof_schema_121_validator: Optional[GithubAdvisoryDbSettingsConfig] = None
+    # data type: GithubAuditLogsSettingsConfig
+    oneof_schema_122_validator: Optional[GithubAuditLogsSettingsConfig] = None
+    # data type: GithubCopilotLogsSettingsConfig
+    oneof_schema_123_validator: Optional[GithubCopilotLogsSettingsConfig] = None
+    # data type: GithubDependabotAlertsSettingsConfig
+    oneof_schema_124_validator: Optional[GithubDependabotAlertsSettingsConfig] = None
+    # data type: GitlabIssuesSettingsConfig
+    oneof_schema_125_validator: Optional[GitlabIssuesSettingsConfig] = None
+    # data type: GkeAuditLogsSettingsConfig
+    oneof_schema_126_validator: Optional[GkeAuditLogsSettingsConfig] = None
+    # data type: GleanSettingsConfig
+    oneof_schema_127_validator: Optional[GleanSettingsConfig] = None
+    # data type: GoogleCloudStorageSettingsConfig
+    oneof_schema_128_validator: Optional[GoogleCloudStorageSettingsConfig] = None
+    # data type: GoogleCloudStoragePubsubSettingsConfig
+    oneof_schema_129_validator: Optional[GoogleCloudStoragePubsubSettingsConfig] = None
+    # data type: GooglePubsubSettingsConfig
+    oneof_schema_130_validator: Optional[GooglePubsubSettingsConfig] = None
     # data type: GoogleWorkspaceSettingsConfig
-    oneof_schema_6_validator: Optional[GoogleWorkspaceSettingsConfig] = None
+    oneof_schema_131_validator: Optional[GoogleWorkspaceSettingsConfig] = None
+    # data type: GreenhouseAuditLogsSettingsConfig
+    oneof_schema_132_validator: Optional[GreenhouseAuditLogsSettingsConfig] = None
+    # data type: IamAccessAnalyzerSettingsConfig
+    oneof_schema_133_validator: Optional[IamAccessAnalyzerSettingsConfig] = None
+    # data type: IdiraSettingsConfig
+    oneof_schema_134_validator: Optional[IdiraSettingsConfig] = None
+    # data type: IdiraDetailedRawEventsSettingsConfig
+    oneof_schema_135_validator: Optional[IdiraDetailedRawEventsSettingsConfig] = None
+    # data type: IndividualAlertsSettingsConfig
+    oneof_schema_136_validator: Optional[IndividualAlertsSettingsConfig] = None
+    # data type: InspectorSettingsConfig
+    oneof_schema_137_validator: Optional[InspectorSettingsConfig] = None
+    # data type: IocSettingsConfig
+    oneof_schema_138_validator: Optional[IocSettingsConfig] = None
+    # data type: IslandCompromisedCredentialsSettingsConfig
+    oneof_schema_139_validator: Optional[IslandCompromisedCredentialsSettingsConfig] = None
+    # data type: IslandDevicesSettingsConfig
+    oneof_schema_140_validator: Optional[IslandDevicesSettingsConfig] = None
+    # data type: IslandSiemEventSettingsConfig
+    oneof_schema_141_validator: Optional[IslandSiemEventSettingsConfig] = None
+    # data type: IslandUsersSettingsConfig
+    oneof_schema_142_validator: Optional[IslandUsersSettingsConfig] = None
+    # data type: IssuesSettingsConfig
+    oneof_schema_143_validator: Optional[IssuesSettingsConfig] = None
+    # data type: JamfComputersInventorySettingsConfig
+    oneof_schema_144_validator: Optional[JamfComputersInventorySettingsConfig] = None
+    # data type: JamfMobileDevicesSettingsConfig
+    oneof_schema_145_validator: Optional[JamfMobileDevicesSettingsConfig] = None
+    # data type: JamfUsersSettingsConfig
+    oneof_schema_146_validator: Optional[JamfUsersSettingsConfig] = None
+    # data type: JiraSettingsConfig
+    oneof_schema_147_validator: Optional[JiraSettingsConfig] = None
+    # data type: JobrunrSettingsConfig
+    oneof_schema_148_validator: Optional[JobrunrSettingsConfig] = None
+    # data type: JumpcloudEventsSettingsConfig
+    oneof_schema_149_validator: Optional[JumpcloudEventsSettingsConfig] = None
+    # data type: KafkaMessagesSettingsConfig
+    oneof_schema_150_validator: Optional[KafkaMessagesSettingsConfig] = None
+    # data type: KmsSettingsConfig
+    oneof_schema_151_validator: Optional[KmsSettingsConfig] = None
+    # data type: KoiAuditLogsSettingsConfig
+    oneof_schema_152_validator: Optional[KoiAuditLogsSettingsConfig] = None
+    # data type: KolideAuditLogsSettingsConfig
+    oneof_schema_153_validator: Optional[KolideAuditLogsSettingsConfig] = None
+    # data type: LansweeperVulnerabilitiesSettingsConfig
+    oneof_schema_154_validator: Optional[LansweeperVulnerabilitiesSettingsConfig] = None
     # data type: LogAnalyticsQuerySettingsConfig
-    oneof_schema_7_validator: Optional[LogAnalyticsQuerySettingsConfig] = None
+    oneof_schema_155_validator: Optional[LogAnalyticsQuerySettingsConfig] = None
+    # data type: LogEventsStreamConfigSettings
+    oneof_schema_156_validator: Optional[LogEventsStreamConfigSettings] = None
+    # data type: LookerAuditLogsSettingsConfig
+    oneof_schema_157_validator: Optional[LookerAuditLogsSettingsConfig] = None
+    # data type: MerakiConfigLogsSettingsConfig
+    oneof_schema_158_validator: Optional[MerakiConfigLogsSettingsConfig] = None
+    # data type: MethodFinancialAccountsSettingsConfig
+    oneof_schema_159_validator: Optional[MethodFinancialAccountsSettingsConfig] = None
+    # data type: MethodFinancialEventsSettingsConfig
+    oneof_schema_160_validator: Optional[MethodFinancialEventsSettingsConfig] = None
+    # data type: MethodFinancialWebhooksSettingsConfig
+    oneof_schema_161_validator: Optional[MethodFinancialWebhooksSettingsConfig] = None
+    # data type: Microsoft365GenericSettingsConfig
+    oneof_schema_162_validator: Optional[Microsoft365GenericSettingsConfig] = None
+    # data type: MicrosoftAzureQueueStorageSettingsConfig
+    oneof_schema_163_validator: Optional[MicrosoftAzureQueueStorageSettingsConfig] = None
+    # data type: MlflowExperimentsSettingsConfig
+    oneof_schema_164_validator: Optional[MlflowExperimentsSettingsConfig] = None
+    # data type: MlflowGenaiTracesSettings
+    oneof_schema_165_validator: Optional[MlflowGenaiTracesSettings] = None
     # data type: Dict[str, object]
-    oneof_schema_8_validator: Optional[Dict[str, Any]] = None
+    oneof_schema_166_validator: Optional[Dict[str, Any]] = None
     # data type: MonadLogSettingsConfig
-    oneof_schema_9_validator: Optional[MonadLogSettingsConfig] = None
+    oneof_schema_167_validator: Optional[MonadLogSettingsConfig] = None
+    # data type: MongodbSettingsConfig
+    oneof_schema_168_validator: Optional[MongodbSettingsConfig] = None
+    # data type: MulesoftAuditLogsSettingsConfig
+    oneof_schema_169_validator: Optional[MulesoftAuditLogsSettingsConfig] = None
+    # data type: NeatPulseAuditLogsSettingsConfig
+    oneof_schema_170_validator: Optional[NeatPulseAuditLogsSettingsConfig] = None
+    # data type: NetsuiteSuitebillingAuditLogsSettingsConfig
+    oneof_schema_171_validator: Optional[NetsuiteSuitebillingAuditLogsSettingsConfig] = None
+    # data type: NightfallConfigSettings
+    oneof_schema_172_validator: Optional[NightfallConfigSettings] = None
+    # data type: NistCveSettingsConfig
+    oneof_schema_173_validator: Optional[NistCveSettingsConfig] = None
+    # data type: ObjectStorageInputSettingsConfig
+    oneof_schema_174_validator: Optional[ObjectStorageInputSettingsConfig] = None
+    # data type: OktaAppsSettingsConfig
+    oneof_schema_175_validator: Optional[OktaAppsSettingsConfig] = None
+    # data type: OktaGroupsSettingsConfig
+    oneof_schema_176_validator: Optional[OktaGroupsSettingsConfig] = None
+    # data type: OktaSystemlogSettingsConfig
+    oneof_schema_177_validator: Optional[OktaSystemlogSettingsConfig] = None
+    # data type: OktaUsersSettingsConfig
+    oneof_schema_178_validator: Optional[OktaUsersSettingsConfig] = None
+    # data type: OneloginEventsSettingsConfig
+    oneof_schema_179_validator: Optional[OneloginEventsSettingsConfig] = None
+    # data type: OpalEventsSettingsConfig
+    oneof_schema_180_validator: Optional[OpalEventsSettingsConfig] = None
+    # data type: OpenaiAuditLogsSettingsConfig
+    oneof_schema_181_validator: Optional[OpenaiAuditLogsSettingsConfig] = None
+    # data type: OpenaiChatCompletionsSettingsConfig
+    oneof_schema_182_validator: Optional[OpenaiChatCompletionsSettingsConfig] = None
+    # data type: OpenaiComplianceLogsSettingsConfig
+    oneof_schema_183_validator: Optional[OpenaiComplianceLogsSettingsConfig] = None
+    # data type: OpenctiIndicatorsSettingsConfig
+    oneof_schema_184_validator: Optional[OpenctiIndicatorsSettingsConfig] = None
+    # data type: OperationLogsSettingsConfig
+    oneof_schema_185_validator: Optional[OperationLogsSettingsConfig] = None
+    # data type: OracleLoginEventsSettingsConfig
+    oneof_schema_186_validator: Optional[OracleLoginEventsSettingsConfig] = None
+    # data type: OracleOciAuditEventsSettingsConfig
+    oneof_schema_187_validator: Optional[OracleOciAuditEventsSettingsConfig] = None
+    # data type: OracleOciLogsSettingsConfig
+    oneof_schema_188_validator: Optional[OracleOciLogsSettingsConfig] = None
+    # data type: OrgAuditLogsSettingsConfig
+    oneof_schema_189_validator: Optional[OrgAuditLogsSettingsConfig] = None
+    # data type: OwnbackupAccountEventsSettingsConfig
+    oneof_schema_190_validator: Optional[OwnbackupAccountEventsSettingsConfig] = None
+    # data type: PagerdutyAuditRecordsSettingsConfig
+    oneof_schema_191_validator: Optional[PagerdutyAuditRecordsSettingsConfig] = None
+    # data type: PaloAltoCloudsecuritySettingsConfig
+    oneof_schema_192_validator: Optional[PaloAltoCloudsecuritySettingsConfig] = None
+    # data type: PaloAltoDataSecurityAlertsSettingsConfig
+    oneof_schema_193_validator: Optional[PaloAltoDataSecurityAlertsSettingsConfig] = None
+    # data type: PasswordSettingsConfig
+    oneof_schema_194_validator: Optional[PasswordSettingsConfig] = None
+    # data type: PersonaSettingsConfig
+    oneof_schema_195_validator: Optional[PersonaSettingsConfig] = None
+    # data type: PlaidWebhooksSettingsConfig
+    oneof_schema_196_validator: Optional[PlaidWebhooksSettingsConfig] = None
+    # data type: PolymerSettingsConfig
+    oneof_schema_197_validator: Optional[PolymerSettingsConfig] = None
+    # data type: PostmanAuditLogsSettingsConfig
+    oneof_schema_198_validator: Optional[PostmanAuditLogsSettingsConfig] = None
+    # data type: ProofpointSettingsConfig
+    oneof_schema_199_validator: Optional[ProofpointSettingsConfig] = None
+    # data type: ProwlerComplianceOverviewSettingsConfig
+    oneof_schema_200_validator: Optional[ProwlerComplianceOverviewSettingsConfig] = None
+    # data type: ProwlerFindingsSettingsConfig
+    oneof_schema_201_validator: Optional[ProwlerFindingsSettingsConfig] = None
+    # data type: PubsubSettingsConfig
+    oneof_schema_202_validator: Optional[PubsubSettingsConfig] = None
+    # data type: Rapid7SettingsConfig
+    oneof_schema_203_validator: Optional[Rapid7SettingsConfig] = None
+    # data type: RdsAuditLogsSettingsConfig
+    oneof_schema_204_validator: Optional[RdsAuditLogsSettingsConfig] = None
+    # data type: RedshiftAuditLogsSettingsConfig
+    oneof_schema_205_validator: Optional[RedshiftAuditLogsSettingsConfig] = None
+    # data type: ResourceEvaluationsSettingsConfig
+    oneof_schema_206_validator: Optional[ResourceEvaluationsSettingsConfig] = None
+    # data type: RootlyAuditLogsSettingsConfig
+    oneof_schema_207_validator: Optional[RootlyAuditLogsSettingsConfig] = None
+    # data type: RunzeroAssetsSettings
+    oneof_schema_208_validator: Optional[RunzeroAssetsSettings] = None
+    # data type: RunzeroFindingsSettings
+    oneof_schema_209_validator: Optional[RunzeroFindingsSettings] = None
+    # data type: RunzeroUsersSettings
+    oneof_schema_210_validator: Optional[RunzeroUsersSettings] = None
+    # data type: RunzeroVulnerabilitiesSettings
+    oneof_schema_211_validator: Optional[RunzeroVulnerabilitiesSettings] = None
+    # data type: SailpointEventsSettingsConfig
+    oneof_schema_212_validator: Optional[SailpointEventsSettingsConfig] = None
+    # data type: SalesforceSearchEventsSettingsConfig
+    oneof_schema_213_validator: Optional[SalesforceSearchEventsSettingsConfig] = None
+    # data type: SalesforceUsersSettingsConfig
+    oneof_schema_214_validator: Optional[SalesforceUsersSettingsConfig] = None
+    # data type: SecretsmanagerSettingsConfig
+    oneof_schema_215_validator: Optional[SecretsmanagerSettingsConfig] = None
+    # data type: SecurityGroupsSettingsConfig
+    oneof_schema_216_validator: Optional[SecurityGroupsSettingsConfig] = None
+    # data type: SemgrepCodeFindingsSettingsConfig
+    oneof_schema_217_validator: Optional[SemgrepCodeFindingsSettingsConfig] = None
+    # data type: SemgrepDeploymentsSettingsConfig
+    oneof_schema_218_validator: Optional[SemgrepDeploymentsSettingsConfig] = None
+    # data type: SemgrepProjectDetailsSettingsConfig
+    oneof_schema_219_validator: Optional[SemgrepProjectDetailsSettingsConfig] = None
+    # data type: SemgrepProjectsSettingsConfig
+    oneof_schema_220_validator: Optional[SemgrepProjectsSettingsConfig] = None
+    # data type: SemgrepSupplyChainFindingsSettingsConfig
+    oneof_schema_221_validator: Optional[SemgrepSupplyChainFindingsSettingsConfig] = None
+    # data type: SentryOrgAuditLogsSettingsConfig
+    oneof_schema_222_validator: Optional[SentryOrgAuditLogsSettingsConfig] = None
+    # data type: ServalAuditLogsSettingsConfig
+    oneof_schema_223_validator: Optional[ServalAuditLogsSettingsConfig] = None
+    # data type: ServicenowSettingsConfig
+    oneof_schema_224_validator: Optional[ServicenowSettingsConfig] = None
+    # data type: SlackEnterpriseAuditLogsSettingsConfig
+    oneof_schema_225_validator: Optional[SlackEnterpriseAuditLogsSettingsConfig] = None
+    # data type: SlackUsersSettingsConfig
+    oneof_schema_226_validator: Optional[SlackUsersSettingsConfig] = None
+    # data type: SlackgroupsSettingsConfig
+    oneof_schema_227_validator: Optional[SlackgroupsSettingsConfig] = None
+    # data type: SnowflakeSettingsConfig
+    oneof_schema_228_validator: Optional[SnowflakeSettingsConfig] = None
+    # data type: SnowflakeAuthenticationLogsSettingsConfig
+    oneof_schema_229_validator: Optional[SnowflakeAuthenticationLogsSettingsConfig] = None
+    # data type: SnowflakeInputSettingsConfig
+    oneof_schema_230_validator: Optional[SnowflakeInputSettingsConfig] = None
+    # data type: SnykIssuesSettingsConfig
+    oneof_schema_231_validator: Optional[SnykIssuesSettingsConfig] = None
+    # data type: SnykOrganizationsSettingsConfig
+    oneof_schema_232_validator: Optional[SnykOrganizationsSettingsConfig] = None
+    # data type: SnykProjectsSettingsConfig
+    oneof_schema_233_validator: Optional[SnykProjectsSettingsConfig] = None
+    # data type: SnykTargetsSettingsConfig
+    oneof_schema_234_validator: Optional[SnykTargetsSettingsConfig] = None
+    # data type: SplunkEnterpriseNotableEventsSettingsConfig
+    oneof_schema_235_validator: Optional[SplunkEnterpriseNotableEventsSettingsConfig] = None
+    # data type: SplunkEnterpriseSearchResultsSettingsConfig
+    oneof_schema_236_validator: Optional[SplunkEnterpriseSearchResultsSettingsConfig] = None
+    # data type: SplunkObservabilityIncidentsSettingsConfig
+    oneof_schema_237_validator: Optional[SplunkObservabilityIncidentsSettingsConfig] = None
+    # data type: SplunkSoarSettingsConfig
+    oneof_schema_238_validator: Optional[SplunkSoarSettingsConfig] = None
+    # data type: SprinklrUserWebhooksSettingsConfig
+    oneof_schema_239_validator: Optional[SprinklrUserWebhooksSettingsConfig] = None
+    # data type: SqsSettingsConfig
+    oneof_schema_240_validator: Optional[SqsSettingsConfig] = None
     # data type: SyntheticDataSettingsConfig
-    oneof_schema_10_validator: Optional[SyntheticDataSettingsConfig] = None
+    oneof_schema_241_validator: Optional[SyntheticDataSettingsConfig] = None
     # data type: SyntheticDataCustomSettingsConfig
-    oneof_schema_11_validator: Optional[SyntheticDataCustomSettingsConfig] = None
+    oneof_schema_242_validator: Optional[SyntheticDataCustomSettingsConfig] = None
+    # data type: SyslogSettings
+    oneof_schema_243_validator: Optional[SyslogSettings] = None
+    # data type: TailscaleAuditLogsSettingsConfig
+    oneof_schema_244_validator: Optional[TailscaleAuditLogsSettingsConfig] = None
+    # data type: TailscaleNetworkFlowLogsSettingsConfig
+    oneof_schema_245_validator: Optional[TailscaleNetworkFlowLogsSettingsConfig] = None
+    # data type: TailscaleUsersSettingsConfig
+    oneof_schema_246_validator: Optional[TailscaleUsersSettingsConfig] = None
+    # data type: TaniumSettingsConfig
+    oneof_schema_247_validator: Optional[TaniumSettingsConfig] = None
+    # data type: TaniumGraphqlInputSettingsConfig
+    oneof_schema_248_validator: Optional[TaniumGraphqlInputSettingsConfig] = None
+    # data type: TeamAccessLogsSettingsConfig
+    oneof_schema_249_validator: Optional[TeamAccessLogsSettingsConfig] = None
+    # data type: TeamIntegrationLogsSettingsConfig
+    oneof_schema_250_validator: Optional[TeamIntegrationLogsSettingsConfig] = None
+    # data type: TelephonyLogsSettingsConfig
+    oneof_schema_251_validator: Optional[TelephonyLogsSettingsConfig] = None
+    # data type: TeleportSettingsConfig
+    oneof_schema_252_validator: Optional[TeleportSettingsConfig] = None
+    # data type: TenableAssetsSettingsConfig
+    oneof_schema_253_validator: Optional[TenableAssetsSettingsConfig] = None
+    # data type: TenableAssetsCronSettingsConfig
+    oneof_schema_254_validator: Optional[TenableAssetsCronSettingsConfig] = None
+    # data type: TenableVulnerabilitiesSettingsConfig
+    oneof_schema_255_validator: Optional[TenableVulnerabilitiesSettingsConfig] = None
+    # data type: TenableVulnerabilitiesCronSettingsConfig
+    oneof_schema_256_validator: Optional[TenableVulnerabilitiesCronSettingsConfig] = None
+    # data type: TinesAuditLogsSettingsConfig
+    oneof_schema_257_validator: Optional[TinesAuditLogsSettingsConfig] = None
     # data type: TinesEventsLogsSettingsConfig
-    oneof_schema_12_validator: Optional[TinesEventsLogsSettingsConfig] = None
-    actual_instance: Optional[Union[AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig]] = None
-    one_of_schemas: Set[str] = { "AksAuditLogsSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "CisaUserSettingsConfig", "Dict[str, object]", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GoogleWorkspaceSettingsConfig", "LogAnalyticsQuerySettingsConfig", "MonadLogSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "TinesEventsLogsSettingsConfig" }
+    oneof_schema_258_validator: Optional[TinesEventsLogsSettingsConfig] = None
+    # data type: TwilioEventsSettingsConfig
+    oneof_schema_259_validator: Optional[TwilioEventsSettingsConfig] = None
+    # data type: TwilioSendgridEmailActivitySettingsConfig
+    oneof_schema_260_validator: Optional[TwilioSendgridEmailActivitySettingsConfig] = None
+    # data type: object
+    oneof_schema_261_validator: Optional[Dict[str, Any]] = None
+    # data type: UniversalSettingsConfig
+    oneof_schema_262_validator: Optional[UniversalSettingsConfig] = None
+    # data type: UpwindSecurityConfigurationFindingsSettingsConfig
+    oneof_schema_263_validator: Optional[UpwindSecurityConfigurationFindingsSettingsConfig] = None
+    # data type: UpwindSecurityInventoryAssetsSettingsConfig
+    oneof_schema_264_validator: Optional[UpwindSecurityInventoryAssetsSettingsConfig] = None
+    # data type: UpwindSecurityThreatDetectionsSettingsConfig
+    oneof_schema_265_validator: Optional[UpwindSecurityThreatDetectionsSettingsConfig] = None
+    # data type: UpwindSecurityVulnerabilityFindingsSettingsConfig
+    oneof_schema_266_validator: Optional[UpwindSecurityVulnerabilityFindingsSettingsConfig] = None
+    # data type: UsersSettingsConfig
+    oneof_schema_267_validator: Optional[UsersSettingsConfig] = None
+    # data type: VeracodeApplicationsSettingsConfig
+    oneof_schema_268_validator: Optional[VeracodeApplicationsSettingsConfig] = None
+    # data type: VercelUserEventsSettingsConfig
+    oneof_schema_269_validator: Optional[VercelUserEventsSettingsConfig] = None
+    # data type: VoltioAuditLogsSettingsConfig
+    oneof_schema_270_validator: Optional[VoltioAuditLogsSettingsConfig] = None
+    # data type: VulnerabilitiesSettingsConfig
+    oneof_schema_271_validator: Optional[VulnerabilitiesSettingsConfig] = None
+    # data type: VulnerabilitiesCronSettingsConfig
+    oneof_schema_272_validator: Optional[VulnerabilitiesCronSettingsConfig] = None
+    # data type: VulnerabilityFindingsSettingsConfig
+    oneof_schema_273_validator: Optional[VulnerabilityFindingsSettingsConfig] = None
+    # data type: WellsfargoSettingsConfig
+    oneof_schema_274_validator: Optional[WellsfargoSettingsConfig] = None
+    # data type: WizAuditLogsSettingsConfig
+    oneof_schema_275_validator: Optional[WizAuditLogsSettingsConfig] = None
+    # data type: WorkatoSettingsConfig
+    oneof_schema_276_validator: Optional[WorkatoSettingsConfig] = None
+    # data type: WorkivaActivityLogsSettingsConfig
+    oneof_schema_277_validator: Optional[WorkivaActivityLogsSettingsConfig] = None
+    # data type: ZendeskAuditLogsSettingsConfig
+    oneof_schema_278_validator: Optional[ZendeskAuditLogsSettingsConfig] = None
+    # data type: ZoomSettingsConfig
+    oneof_schema_279_validator: Optional[ZoomSettingsConfig] = None
+    actual_instance: Optional[Union[AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, Dict[str, object], DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig, object]] = None
+    one_of_schemas: Set[str] = { "AbnormalSettingsConfig", "AikidoActivityLogSettingsConfig", "AikidoIssuesSettingsConfig", "AikidoOauthActivityLogSettingsConfig", "AikidoOauthIssuesSettingsConfig", "AivenServiceLogsSettingsConfig", "AksAuditLogsSettingsConfig", "AlienvaultOtxCommonSettings", "AlienvaultOtxIndicatorsSettingsConfig", "AnaplanAuditLogsSettingsConfig", "AnthropicChatMessagesSettingsConfig", "AnthropicClaudeCodeSettings", "AnthropicClaudeCoworkSettings", "AnthropicComplianceActivitiesSettingsConfig", "AnthropicGroupsSettingsConfig", "AnthropicOrganizationsSettingsConfig", "AnthropicProjectsSettingsConfig", "AnthropicRolesSettingsConfig", "AnthropicUsersSettingsConfig", "AppleBusinessAuditEventsSettingsConfig", "ArizeAuditLogsSettingsConfig", "ArmorcodeAuditLogsSettingsConfig", "AtlassianCronSettingsConfig", "AtlassianSettingsConfig", "Auth0ConfigSettings", "AuthLogsSettingsConfig", "AwsConfigInventorySettingsConfig", "AwsGuarddutySettingsConfig", "AwsIamAliasesSettingsConfig", "AwsOrganizationsSettingsConfig", "AwsS3SettingsConfig", "AwsSqsS3BedrockInvocationLogsSettingsConfig", "AwsSqsS3CloudtrailSettingsConfig", "AwsSqsS3GuarddutySettingsConfig", "AwssecurityhubSettingsConfig", "Awssqss3SettingsConfig", "AzureActivityLogsSettingsConfig", "AzureBlobStorageQueueSettingsConfig", "AzureBlobStorageSettingsConfig", "AzureEventHubsSettingsConfig", "AzureVirtualMachineSettingsConfig", "AzureVnetFlowLogsSettingsConfig", "BackblazeB2SettingsConfig", "BedrockInvocationLogsSettingsConfig", "BigqueryCronSettingsConfig", "BigqueryInputSettingsConfig", "BitwardenEventsSettingsConfig", "BitwardenUsersSettingsConfig", "BoxEventsSettingsConfig", "BoxUsersSettingsConfig", "BraintrustAuditLogsSettingsConfig", "BrinqaAuditLogsSettingsConfig", "BugsnagOrgEventsSettingsConfig", "BuildkiteAuditLogsSettingsConfig", "BuildkiteGraphqlInputSettingsConfig", "CaptivateIqAuditLogsSettingsConfig", "CatoNetworksEventsSettingsConfig", "CisaUserSettingsConfig", "CloudAssetInventorySettingsConfig", "CloudConfigurationFindingsSettingsConfig", "CloudLogsSettingsConfig", "CloudResourceInventorySettingsConfig", "CloudflareAccessLoginEventsSettingsConfig", "CloudflareAuditLogsSettingsConfig", "CloudflareDdosAttackAnalyticsSettingsConfig", "CloudflareDnsRecordsSettingsConfig", "CloudflareFirewallEventsSettingsConfig", "CloudflareHttpRequestsSettingsConfig", "CloudflarePageShieldConnectionsSettingsConfig", "CloudflareRulesetsSettingsConfig", "CloudflareSecurityInsightsSettingsConfig", "CloudflareUrlScannerSettingsConfig", "CloudflareUsersSettingsConfig", "CloudflareZeroTrustAccessRequestsSettingsConfig", "CloudflareZonesSettingsConfig", "CloudsmithAuditLogsSettingsConfig", "CloudtrailSettingsConfig", "CloudwatchLogsStreamSettings", "CloudwatchSettingsConfig", "ClumioAuditLogsSettingsConfig", "ClumioConsolidatedAlertsSettingsConfig", "CodaAuditEventsSettingsConfig", "CognitoUsersSettingsConfig", "ConfluentAuditLogsSettingsConfig", "ConfluentMessagesSettingsConfig", "ContactCenterOperationLogsSettingsConfig", "CortexXsoarManagementLogsSettingsConfig", "CrowdstrikeEdrActorsInfoSettingsConfig", "CrowdstrikeEdrDeviceDetailsSettingsConfig", "CrowdstrikeEdrLoginSessionsSettingsConfig", "CrowdstrikeEdrRolesInfoSettingsConfig", "CrowdstrikeEdrUsersInfoSettingsConfig", "CrowdstrikeFdrSettingsConfig", "CursorAuditLogsSettingsConfig", "CustomerEventDataSettingsConfig", "DatadogLogsSettingsConfig", "DefenderForEndpointAlertsSettingsConfig", "DefenderXdrSettingsConfig", "DefenderforcloudSettingsConfig", "DevicesSettingsConfig", "DialpadChangeLogSettingsConfig", "Dict[str, object]", "DtmAlertsSettingsConfig", "DuoSecurityActivityLogsSettingsConfig", "EksAuditLogsSettingsConfig", "EndorLabsAuditLogsSettingsConfig", "EntraIdSettingsConfig", "EventSettingsConfig", "ExperianAuditLogsSettingsConfig", "FinxactErrlogSettingsConfig", "FinxactLoginEventsSettingsConfig", "FinxactMsgrqMsgrsSettingsConfig", "FinxactRulelogSettingsConfig", "FinxactSettingsConfig", "FleetdmActivityLogsSettingsConfig", "FloqastAuditLogsSettingsConfig", "FullScansSettingsConfig", "GenesysCloudSettingsConfig", "GithubActionsWorkflowLogsSettingsConfig", "GithubActionsWorkflowLogsWebhookSettingsConfig", "GithubAdvisoryDbSettingsConfig", "GithubAuditLogsSettingsConfig", "GithubCopilotLogsSettingsConfig", "GithubDependabotAlertsSettingsConfig", "GitlabIssuesSettingsConfig", "GkeAuditLogsSettingsConfig", "GleanSettingsConfig", "GoogleCloudStoragePubsubSettingsConfig", "GoogleCloudStorageSettingsConfig", "GooglePubsubSettingsConfig", "GoogleWorkspaceSettingsConfig", "GreenhouseAuditLogsSettingsConfig", "IamAccessAnalyzerSettingsConfig", "IdiraDetailedRawEventsSettingsConfig", "IdiraSettingsConfig", "IndividualAlertsSettingsConfig", "InspectorSettingsConfig", "IocSettingsConfig", "IslandCompromisedCredentialsSettingsConfig", "IslandDevicesSettingsConfig", "IslandSiemEventSettingsConfig", "IslandUsersSettingsConfig", "IssuesSettingsConfig", "JamfComputersInventorySettingsConfig", "JamfMobileDevicesSettingsConfig", "JamfUsersSettingsConfig", "JiraSettingsConfig", "JobrunrSettingsConfig", "JumpcloudEventsSettingsConfig", "KafkaMessagesSettingsConfig", "KmsSettingsConfig", "KoiAuditLogsSettingsConfig", "KolideAuditLogsSettingsConfig", "LansweeperVulnerabilitiesSettingsConfig", "LogAnalyticsQuerySettingsConfig", "LogEventsStreamConfigSettings", "LookerAuditLogsSettingsConfig", "MerakiConfigLogsSettingsConfig", "MethodFinancialAccountsSettingsConfig", "MethodFinancialEventsSettingsConfig", "MethodFinancialWebhooksSettingsConfig", "Microsoft365GenericSettingsConfig", "MicrosoftAzureQueueStorageSettingsConfig", "MlflowExperimentsSettingsConfig", "MlflowGenaiTracesSettings", "MonadLogSettingsConfig", "MongodbSettingsConfig", "MulesoftAuditLogsSettingsConfig", "NeatPulseAuditLogsSettingsConfig", "NetsuiteSuitebillingAuditLogsSettingsConfig", "NightfallConfigSettings", "NistCveSettingsConfig", "ObjectStorageInputSettingsConfig", "OktaAppsSettingsConfig", "OktaGroupsSettingsConfig", "OktaSystemlogSettingsConfig", "OktaUsersSettingsConfig", "OneloginEventsSettingsConfig", "OpalEventsSettingsConfig", "OpenaiAuditLogsSettingsConfig", "OpenaiChatCompletionsSettingsConfig", "OpenaiComplianceLogsSettingsConfig", "OpenctiIndicatorsSettingsConfig", "OperationLogsSettingsConfig", "OracleLoginEventsSettingsConfig", "OracleOciAuditEventsSettingsConfig", "OracleOciLogsSettingsConfig", "OrgAuditLogsSettingsConfig", "OwnbackupAccountEventsSettingsConfig", "PagerdutyAuditRecordsSettingsConfig", "PaloAltoCloudsecuritySettingsConfig", "PaloAltoDataSecurityAlertsSettingsConfig", "PasswordSettingsConfig", "PersonaSettingsConfig", "PlaidWebhooksSettingsConfig", "PolymerSettingsConfig", "PostmanAuditLogsSettingsConfig", "ProofpointSettingsConfig", "ProwlerComplianceOverviewSettingsConfig", "ProwlerFindingsSettingsConfig", "PubsubSettingsConfig", "Rapid7SettingsConfig", "RdsAuditLogsSettingsConfig", "RedshiftAuditLogsSettingsConfig", "ResourceEvaluationsSettingsConfig", "RootlyAuditLogsSettingsConfig", "RunzeroAssetsSettings", "RunzeroFindingsSettings", "RunzeroUsersSettings", "RunzeroVulnerabilitiesSettings", "SailpointEventsSettingsConfig", "SalesforceSearchEventsSettingsConfig", "SalesforceUsersSettingsConfig", "SecretsmanagerSettingsConfig", "SecurityGroupsSettingsConfig", "SemgrepCodeFindingsSettingsConfig", "SemgrepDeploymentsSettingsConfig", "SemgrepProjectDetailsSettingsConfig", "SemgrepProjectsSettingsConfig", "SemgrepSupplyChainFindingsSettingsConfig", "SentryOrgAuditLogsSettingsConfig", "ServalAuditLogsSettingsConfig", "ServicenowSettingsConfig", "SlackEnterpriseAuditLogsSettingsConfig", "SlackUsersSettingsConfig", "SlackgroupsSettingsConfig", "SnowflakeAuthenticationLogsSettingsConfig", "SnowflakeInputSettingsConfig", "SnowflakeSettingsConfig", "SnykIssuesSettingsConfig", "SnykOrganizationsSettingsConfig", "SnykProjectsSettingsConfig", "SnykTargetsSettingsConfig", "SplunkEnterpriseNotableEventsSettingsConfig", "SplunkEnterpriseSearchResultsSettingsConfig", "SplunkObservabilityIncidentsSettingsConfig", "SplunkSoarSettingsConfig", "SprinklrUserWebhooksSettingsConfig", "SqsSettingsConfig", "SyntheticDataCustomSettingsConfig", "SyntheticDataSettingsConfig", "SyslogSettings", "TailscaleAuditLogsSettingsConfig", "TailscaleNetworkFlowLogsSettingsConfig", "TailscaleUsersSettingsConfig", "TaniumGraphqlInputSettingsConfig", "TaniumSettingsConfig", "TeamAccessLogsSettingsConfig", "TeamIntegrationLogsSettingsConfig", "TelephonyLogsSettingsConfig", "TeleportSettingsConfig", "TenableAssetsCronSettingsConfig", "TenableAssetsSettingsConfig", "TenableVulnerabilitiesCronSettingsConfig", "TenableVulnerabilitiesSettingsConfig", "TinesAuditLogsSettingsConfig", "TinesEventsLogsSettingsConfig", "TwilioEventsSettingsConfig", "TwilioSendgridEmailActivitySettingsConfig", "UniversalSettingsConfig", "UpwindSecurityConfigurationFindingsSettingsConfig", "UpwindSecurityInventoryAssetsSettingsConfig", "UpwindSecurityThreatDetectionsSettingsConfig", "UpwindSecurityVulnerabilityFindingsSettingsConfig", "UsersSettingsConfig", "VeracodeApplicationsSettingsConfig", "VercelUserEventsSettingsConfig", "VoltioAuditLogsSettingsConfig", "VulnerabilitiesCronSettingsConfig", "VulnerabilitiesSettingsConfig", "VulnerabilityFindingsSettingsConfig", "WellsfargoSettingsConfig", "WizAuditLogsSettingsConfig", "WorkatoSettingsConfig", "WorkivaActivityLogsSettingsConfig", "ZendeskAuditLogsSettingsConfig", "ZoomSettingsConfig", "object" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -87,9 +886,189 @@ class SecretProcessesorInputConfigSettings(BaseModel):
         instance = SecretProcessesorInputConfigSettings.model_construct()
         error_messages = []
         match = 0
+        # validate data type: AbnormalSettingsConfig
+        if not isinstance(v, AbnormalSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AbnormalSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AikidoActivityLogSettingsConfig
+        if not isinstance(v, AikidoActivityLogSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AikidoActivityLogSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AikidoIssuesSettingsConfig
+        if not isinstance(v, AikidoIssuesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AikidoIssuesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AikidoOauthActivityLogSettingsConfig
+        if not isinstance(v, AikidoOauthActivityLogSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AikidoOauthActivityLogSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AikidoOauthIssuesSettingsConfig
+        if not isinstance(v, AikidoOauthIssuesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AikidoOauthIssuesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AivenServiceLogsSettingsConfig
+        if not isinstance(v, AivenServiceLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AivenServiceLogsSettingsConfig`")
+        else:
+            match += 1
         # validate data type: AksAuditLogsSettingsConfig
         if not isinstance(v, AksAuditLogsSettingsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `AksAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AlienvaultOtxCommonSettings
+        if not isinstance(v, AlienvaultOtxCommonSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AlienvaultOtxCommonSettings`")
+        else:
+            match += 1
+        # validate data type: AlienvaultOtxIndicatorsSettingsConfig
+        if not isinstance(v, AlienvaultOtxIndicatorsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AlienvaultOtxIndicatorsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AnaplanAuditLogsSettingsConfig
+        if not isinstance(v, AnaplanAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnaplanAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicChatMessagesSettingsConfig
+        if not isinstance(v, AnthropicChatMessagesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicChatMessagesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicClaudeCodeSettings
+        if not isinstance(v, AnthropicClaudeCodeSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicClaudeCodeSettings`")
+        else:
+            match += 1
+        # validate data type: AnthropicClaudeCoworkSettings
+        if not isinstance(v, AnthropicClaudeCoworkSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicClaudeCoworkSettings`")
+        else:
+            match += 1
+        # validate data type: AnthropicComplianceActivitiesSettingsConfig
+        if not isinstance(v, AnthropicComplianceActivitiesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicComplianceActivitiesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicGroupsSettingsConfig
+        if not isinstance(v, AnthropicGroupsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicGroupsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicOrganizationsSettingsConfig
+        if not isinstance(v, AnthropicOrganizationsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicOrganizationsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicProjectsSettingsConfig
+        if not isinstance(v, AnthropicProjectsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicProjectsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicRolesSettingsConfig
+        if not isinstance(v, AnthropicRolesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicRolesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicUsersSettingsConfig
+        if not isinstance(v, AnthropicUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AppleBusinessAuditEventsSettingsConfig
+        if not isinstance(v, AppleBusinessAuditEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AppleBusinessAuditEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ArizeAuditLogsSettingsConfig
+        if not isinstance(v, ArizeAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ArizeAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ArmorcodeAuditLogsSettingsConfig
+        if not isinstance(v, ArmorcodeAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ArmorcodeAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AtlassianCronSettingsConfig
+        if not isinstance(v, AtlassianCronSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AtlassianCronSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AtlassianSettingsConfig
+        if not isinstance(v, AtlassianSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AtlassianSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: Auth0ConfigSettings
+        if not isinstance(v, Auth0ConfigSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `Auth0ConfigSettings`")
+        else:
+            match += 1
+        # validate data type: AuthLogsSettingsConfig
+        if not isinstance(v, AuthLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AuthLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AwsConfigInventorySettingsConfig
+        if not isinstance(v, AwsConfigInventorySettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsConfigInventorySettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AwsGuarddutySettingsConfig
+        if not isinstance(v, AwsGuarddutySettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsGuarddutySettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AwsIamAliasesSettingsConfig
+        if not isinstance(v, AwsIamAliasesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsIamAliasesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AwsOrganizationsSettingsConfig
+        if not isinstance(v, AwsOrganizationsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsOrganizationsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AwsS3SettingsConfig
+        if not isinstance(v, AwsS3SettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsS3SettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AwsSqsS3BedrockInvocationLogsSettingsConfig
+        if not isinstance(v, AwsSqsS3BedrockInvocationLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsSqsS3BedrockInvocationLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AwsSqsS3CloudtrailSettingsConfig
+        if not isinstance(v, AwsSqsS3CloudtrailSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsSqsS3CloudtrailSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AwsSqsS3GuarddutySettingsConfig
+        if not isinstance(v, AwsSqsS3GuarddutySettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsSqsS3GuarddutySettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AwssecurityhubSettingsConfig
+        if not isinstance(v, AwssecurityhubSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwssecurityhubSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: Awssqss3SettingsConfig
+        if not isinstance(v, Awssqss3SettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `Awssqss3SettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AzureActivityLogsSettingsConfig
+        if not isinstance(v, AzureActivityLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AzureActivityLogsSettingsConfig`")
         else:
             match += 1
         # validate data type: AzureBlobStorageSettingsConfig
@@ -97,9 +1076,99 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `AzureBlobStorageSettingsConfig`")
         else:
             match += 1
+        # validate data type: AzureBlobStorageQueueSettingsConfig
+        if not isinstance(v, AzureBlobStorageQueueSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AzureBlobStorageQueueSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AzureEventHubsSettingsConfig
+        if not isinstance(v, AzureEventHubsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AzureEventHubsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: AzureVirtualMachineSettingsConfig
+        if not isinstance(v, AzureVirtualMachineSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AzureVirtualMachineSettingsConfig`")
+        else:
+            match += 1
         # validate data type: AzureVnetFlowLogsSettingsConfig
         if not isinstance(v, AzureVnetFlowLogsSettingsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `AzureVnetFlowLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BackblazeB2SettingsConfig
+        if not isinstance(v, BackblazeB2SettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BackblazeB2SettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BedrockInvocationLogsSettingsConfig
+        if not isinstance(v, BedrockInvocationLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BedrockInvocationLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BigqueryCronSettingsConfig
+        if not isinstance(v, BigqueryCronSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BigqueryCronSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BigqueryInputSettingsConfig
+        if not isinstance(v, BigqueryInputSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BigqueryInputSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BitwardenEventsSettingsConfig
+        if not isinstance(v, BitwardenEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BitwardenEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BitwardenUsersSettingsConfig
+        if not isinstance(v, BitwardenUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BitwardenUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BoxEventsSettingsConfig
+        if not isinstance(v, BoxEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BoxEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BoxUsersSettingsConfig
+        if not isinstance(v, BoxUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BoxUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BraintrustAuditLogsSettingsConfig
+        if not isinstance(v, BraintrustAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BraintrustAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BrinqaAuditLogsSettingsConfig
+        if not isinstance(v, BrinqaAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BrinqaAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BugsnagOrgEventsSettingsConfig
+        if not isinstance(v, BugsnagOrgEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BugsnagOrgEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BuildkiteAuditLogsSettingsConfig
+        if not isinstance(v, BuildkiteAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BuildkiteAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: BuildkiteGraphqlInputSettingsConfig
+        if not isinstance(v, BuildkiteGraphqlInputSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BuildkiteGraphqlInputSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CaptivateIqAuditLogsSettingsConfig
+        if not isinstance(v, CaptivateIqAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CaptivateIqAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CatoNetworksEventsSettingsConfig
+        if not isinstance(v, CatoNetworksEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CatoNetworksEventsSettingsConfig`")
         else:
             match += 1
         # validate data type: CisaUserSettingsConfig
@@ -107,9 +1176,365 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `CisaUserSettingsConfig`")
         else:
             match += 1
+        # validate data type: CloudAssetInventorySettingsConfig
+        if not isinstance(v, CloudAssetInventorySettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudAssetInventorySettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudConfigurationFindingsSettingsConfig
+        if not isinstance(v, CloudConfigurationFindingsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudConfigurationFindingsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudLogsSettingsConfig
+        if not isinstance(v, CloudLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudResourceInventorySettingsConfig
+        if not isinstance(v, CloudResourceInventorySettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudResourceInventorySettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareAccessLoginEventsSettingsConfig
+        if not isinstance(v, CloudflareAccessLoginEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareAccessLoginEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareAuditLogsSettingsConfig
+        if not isinstance(v, CloudflareAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareDdosAttackAnalyticsSettingsConfig
+        if not isinstance(v, CloudflareDdosAttackAnalyticsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareDdosAttackAnalyticsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareDnsRecordsSettingsConfig
+        if not isinstance(v, CloudflareDnsRecordsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareDnsRecordsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareFirewallEventsSettingsConfig
+        if not isinstance(v, CloudflareFirewallEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareFirewallEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareHttpRequestsSettingsConfig
+        if not isinstance(v, CloudflareHttpRequestsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareHttpRequestsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflarePageShieldConnectionsSettingsConfig
+        if not isinstance(v, CloudflarePageShieldConnectionsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflarePageShieldConnectionsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareRulesetsSettingsConfig
+        if not isinstance(v, CloudflareRulesetsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareRulesetsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareSecurityInsightsSettingsConfig
+        if not isinstance(v, CloudflareSecurityInsightsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareSecurityInsightsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareUrlScannerSettingsConfig
+        if not isinstance(v, CloudflareUrlScannerSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareUrlScannerSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareUsersSettingsConfig
+        if not isinstance(v, CloudflareUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareZeroTrustAccessRequestsSettingsConfig
+        if not isinstance(v, CloudflareZeroTrustAccessRequestsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareZeroTrustAccessRequestsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareZonesSettingsConfig
+        if not isinstance(v, CloudflareZonesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareZonesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudsmithAuditLogsSettingsConfig
+        if not isinstance(v, CloudsmithAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudsmithAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudtrailSettingsConfig
+        if not isinstance(v, CloudtrailSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudtrailSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudwatchSettingsConfig
+        if not isinstance(v, CloudwatchSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudwatchSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudwatchLogsStreamSettings
+        if not isinstance(v, CloudwatchLogsStreamSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudwatchLogsStreamSettings`")
+        else:
+            match += 1
+        # validate data type: ClumioAuditLogsSettingsConfig
+        if not isinstance(v, ClumioAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ClumioAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ClumioConsolidatedAlertsSettingsConfig
+        if not isinstance(v, ClumioConsolidatedAlertsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ClumioConsolidatedAlertsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CodaAuditEventsSettingsConfig
+        if not isinstance(v, CodaAuditEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CodaAuditEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CognitoUsersSettingsConfig
+        if not isinstance(v, CognitoUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CognitoUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ConfluentAuditLogsSettingsConfig
+        if not isinstance(v, ConfluentAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ConfluentAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ConfluentMessagesSettingsConfig
+        if not isinstance(v, ConfluentMessagesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ConfluentMessagesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ContactCenterOperationLogsSettingsConfig
+        if not isinstance(v, ContactCenterOperationLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ContactCenterOperationLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CortexXsoarManagementLogsSettingsConfig
+        if not isinstance(v, CortexXsoarManagementLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CortexXsoarManagementLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeEdrActorsInfoSettingsConfig
+        if not isinstance(v, CrowdstrikeEdrActorsInfoSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeEdrActorsInfoSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeEdrDeviceDetailsSettingsConfig
+        if not isinstance(v, CrowdstrikeEdrDeviceDetailsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeEdrDeviceDetailsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeEdrLoginSessionsSettingsConfig
+        if not isinstance(v, CrowdstrikeEdrLoginSessionsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeEdrLoginSessionsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeEdrRolesInfoSettingsConfig
+        if not isinstance(v, CrowdstrikeEdrRolesInfoSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeEdrRolesInfoSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeEdrUsersInfoSettingsConfig
+        if not isinstance(v, CrowdstrikeEdrUsersInfoSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeEdrUsersInfoSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeFdrSettingsConfig
+        if not isinstance(v, CrowdstrikeFdrSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeFdrSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CursorAuditLogsSettingsConfig
+        if not isinstance(v, CursorAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CursorAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: CustomerEventDataSettingsConfig
+        if not isinstance(v, CustomerEventDataSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CustomerEventDataSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: DatadogLogsSettingsConfig
+        if not isinstance(v, DatadogLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DatadogLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: DefenderForEndpointAlertsSettingsConfig
+        if not isinstance(v, DefenderForEndpointAlertsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DefenderForEndpointAlertsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: DefenderXdrSettingsConfig
+        if not isinstance(v, DefenderXdrSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DefenderXdrSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: DefenderforcloudSettingsConfig
+        if not isinstance(v, DefenderforcloudSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DefenderforcloudSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: DevicesSettingsConfig
+        if not isinstance(v, DevicesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DevicesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: DialpadChangeLogSettingsConfig
+        if not isinstance(v, DialpadChangeLogSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DialpadChangeLogSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: DtmAlertsSettingsConfig
+        if not isinstance(v, DtmAlertsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DtmAlertsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: DuoSecurityActivityLogsSettingsConfig
+        if not isinstance(v, DuoSecurityActivityLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DuoSecurityActivityLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: EksAuditLogsSettingsConfig
+        if not isinstance(v, EksAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EksAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: EndorLabsAuditLogsSettingsConfig
+        if not isinstance(v, EndorLabsAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EndorLabsAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: EntraIdSettingsConfig
+        if not isinstance(v, EntraIdSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EntraIdSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: EventSettingsConfig
+        if not isinstance(v, EventSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EventSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ExperianAuditLogsSettingsConfig
+        if not isinstance(v, ExperianAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ExperianAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: FinxactSettingsConfig
+        if not isinstance(v, FinxactSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FinxactSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: FinxactErrlogSettingsConfig
+        if not isinstance(v, FinxactErrlogSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FinxactErrlogSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: FinxactLoginEventsSettingsConfig
+        if not isinstance(v, FinxactLoginEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FinxactLoginEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: FinxactMsgrqMsgrsSettingsConfig
+        if not isinstance(v, FinxactMsgrqMsgrsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FinxactMsgrqMsgrsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: FinxactRulelogSettingsConfig
+        if not isinstance(v, FinxactRulelogSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FinxactRulelogSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: FleetdmActivityLogsSettingsConfig
+        if not isinstance(v, FleetdmActivityLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FleetdmActivityLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: FloqastAuditLogsSettingsConfig
+        if not isinstance(v, FloqastAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FloqastAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: FullScansSettingsConfig
+        if not isinstance(v, FullScansSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FullScansSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: object
+        try:
+            instance.oneof_schema_117_validator = v
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # validate data type: GenesysCloudSettingsConfig
+        if not isinstance(v, GenesysCloudSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GenesysCloudSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GithubActionsWorkflowLogsSettingsConfig
+        if not isinstance(v, GithubActionsWorkflowLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GithubActionsWorkflowLogsSettingsConfig`")
+        else:
+            match += 1
         # validate data type: GithubActionsWorkflowLogsWebhookSettingsConfig
         if not isinstance(v, GithubActionsWorkflowLogsWebhookSettingsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `GithubActionsWorkflowLogsWebhookSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GithubAdvisoryDbSettingsConfig
+        if not isinstance(v, GithubAdvisoryDbSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GithubAdvisoryDbSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GithubAuditLogsSettingsConfig
+        if not isinstance(v, GithubAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GithubAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GithubCopilotLogsSettingsConfig
+        if not isinstance(v, GithubCopilotLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GithubCopilotLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GithubDependabotAlertsSettingsConfig
+        if not isinstance(v, GithubDependabotAlertsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GithubDependabotAlertsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GitlabIssuesSettingsConfig
+        if not isinstance(v, GitlabIssuesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GitlabIssuesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GkeAuditLogsSettingsConfig
+        if not isinstance(v, GkeAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GkeAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GleanSettingsConfig
+        if not isinstance(v, GleanSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GleanSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GoogleCloudStorageSettingsConfig
+        if not isinstance(v, GoogleCloudStorageSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GoogleCloudStorageSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GoogleCloudStoragePubsubSettingsConfig
+        if not isinstance(v, GoogleCloudStoragePubsubSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GoogleCloudStoragePubsubSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: GooglePubsubSettingsConfig
+        if not isinstance(v, GooglePubsubSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GooglePubsubSettingsConfig`")
         else:
             match += 1
         # validate data type: GoogleWorkspaceSettingsConfig
@@ -117,20 +1542,550 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `GoogleWorkspaceSettingsConfig`")
         else:
             match += 1
+        # validate data type: GreenhouseAuditLogsSettingsConfig
+        if not isinstance(v, GreenhouseAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GreenhouseAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: IamAccessAnalyzerSettingsConfig
+        if not isinstance(v, IamAccessAnalyzerSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IamAccessAnalyzerSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: IdiraSettingsConfig
+        if not isinstance(v, IdiraSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IdiraSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: IdiraDetailedRawEventsSettingsConfig
+        if not isinstance(v, IdiraDetailedRawEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IdiraDetailedRawEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: IndividualAlertsSettingsConfig
+        if not isinstance(v, IndividualAlertsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IndividualAlertsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: InspectorSettingsConfig
+        if not isinstance(v, InspectorSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `InspectorSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: IocSettingsConfig
+        if not isinstance(v, IocSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IocSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: IslandCompromisedCredentialsSettingsConfig
+        if not isinstance(v, IslandCompromisedCredentialsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IslandCompromisedCredentialsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: IslandDevicesSettingsConfig
+        if not isinstance(v, IslandDevicesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IslandDevicesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: IslandSiemEventSettingsConfig
+        if not isinstance(v, IslandSiemEventSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IslandSiemEventSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: IslandUsersSettingsConfig
+        if not isinstance(v, IslandUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IslandUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: IssuesSettingsConfig
+        if not isinstance(v, IssuesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IssuesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: JamfComputersInventorySettingsConfig
+        if not isinstance(v, JamfComputersInventorySettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `JamfComputersInventorySettingsConfig`")
+        else:
+            match += 1
+        # validate data type: JamfMobileDevicesSettingsConfig
+        if not isinstance(v, JamfMobileDevicesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `JamfMobileDevicesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: JamfUsersSettingsConfig
+        if not isinstance(v, JamfUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `JamfUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: JiraSettingsConfig
+        if not isinstance(v, JiraSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `JiraSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: JobrunrSettingsConfig
+        if not isinstance(v, JobrunrSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `JobrunrSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: JumpcloudEventsSettingsConfig
+        if not isinstance(v, JumpcloudEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `JumpcloudEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: KafkaMessagesSettingsConfig
+        if not isinstance(v, KafkaMessagesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `KafkaMessagesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: KmsSettingsConfig
+        if not isinstance(v, KmsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `KmsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: KoiAuditLogsSettingsConfig
+        if not isinstance(v, KoiAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `KoiAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: KolideAuditLogsSettingsConfig
+        if not isinstance(v, KolideAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `KolideAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: LansweeperVulnerabilitiesSettingsConfig
+        if not isinstance(v, LansweeperVulnerabilitiesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `LansweeperVulnerabilitiesSettingsConfig`")
+        else:
+            match += 1
         # validate data type: LogAnalyticsQuerySettingsConfig
         if not isinstance(v, LogAnalyticsQuerySettingsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `LogAnalyticsQuerySettingsConfig`")
         else:
             match += 1
+        # validate data type: LogEventsStreamConfigSettings
+        if not isinstance(v, LogEventsStreamConfigSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `LogEventsStreamConfigSettings`")
+        else:
+            match += 1
+        # validate data type: LookerAuditLogsSettingsConfig
+        if not isinstance(v, LookerAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `LookerAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: MerakiConfigLogsSettingsConfig
+        if not isinstance(v, MerakiConfigLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MerakiConfigLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: MethodFinancialAccountsSettingsConfig
+        if not isinstance(v, MethodFinancialAccountsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MethodFinancialAccountsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: MethodFinancialEventsSettingsConfig
+        if not isinstance(v, MethodFinancialEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MethodFinancialEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: MethodFinancialWebhooksSettingsConfig
+        if not isinstance(v, MethodFinancialWebhooksSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MethodFinancialWebhooksSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: Microsoft365GenericSettingsConfig
+        if not isinstance(v, Microsoft365GenericSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `Microsoft365GenericSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: MicrosoftAzureQueueStorageSettingsConfig
+        if not isinstance(v, MicrosoftAzureQueueStorageSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MicrosoftAzureQueueStorageSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: MlflowExperimentsSettingsConfig
+        if not isinstance(v, MlflowExperimentsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MlflowExperimentsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: MlflowGenaiTracesSettings
+        if not isinstance(v, MlflowGenaiTracesSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MlflowGenaiTracesSettings`")
+        else:
+            match += 1
         # validate data type: Dict[str, object]
         try:
-            instance.oneof_schema_8_validator = v
+            instance.oneof_schema_166_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # validate data type: MonadLogSettingsConfig
         if not isinstance(v, MonadLogSettingsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `MonadLogSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: MongodbSettingsConfig
+        if not isinstance(v, MongodbSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MongodbSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: MulesoftAuditLogsSettingsConfig
+        if not isinstance(v, MulesoftAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MulesoftAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: NeatPulseAuditLogsSettingsConfig
+        if not isinstance(v, NeatPulseAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `NeatPulseAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: NetsuiteSuitebillingAuditLogsSettingsConfig
+        if not isinstance(v, NetsuiteSuitebillingAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `NetsuiteSuitebillingAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: NightfallConfigSettings
+        if not isinstance(v, NightfallConfigSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `NightfallConfigSettings`")
+        else:
+            match += 1
+        # validate data type: NistCveSettingsConfig
+        if not isinstance(v, NistCveSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `NistCveSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ObjectStorageInputSettingsConfig
+        if not isinstance(v, ObjectStorageInputSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ObjectStorageInputSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OktaAppsSettingsConfig
+        if not isinstance(v, OktaAppsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OktaAppsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OktaGroupsSettingsConfig
+        if not isinstance(v, OktaGroupsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OktaGroupsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OktaSystemlogSettingsConfig
+        if not isinstance(v, OktaSystemlogSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OktaSystemlogSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OktaUsersSettingsConfig
+        if not isinstance(v, OktaUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OktaUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OneloginEventsSettingsConfig
+        if not isinstance(v, OneloginEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OneloginEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OpalEventsSettingsConfig
+        if not isinstance(v, OpalEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OpalEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OpenaiAuditLogsSettingsConfig
+        if not isinstance(v, OpenaiAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenaiAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OpenaiChatCompletionsSettingsConfig
+        if not isinstance(v, OpenaiChatCompletionsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenaiChatCompletionsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OpenaiComplianceLogsSettingsConfig
+        if not isinstance(v, OpenaiComplianceLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenaiComplianceLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OpenctiIndicatorsSettingsConfig
+        if not isinstance(v, OpenctiIndicatorsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenctiIndicatorsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OperationLogsSettingsConfig
+        if not isinstance(v, OperationLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OperationLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OracleLoginEventsSettingsConfig
+        if not isinstance(v, OracleLoginEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OracleLoginEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OracleOciAuditEventsSettingsConfig
+        if not isinstance(v, OracleOciAuditEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OracleOciAuditEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OracleOciLogsSettingsConfig
+        if not isinstance(v, OracleOciLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OracleOciLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OrgAuditLogsSettingsConfig
+        if not isinstance(v, OrgAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OrgAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: OwnbackupAccountEventsSettingsConfig
+        if not isinstance(v, OwnbackupAccountEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OwnbackupAccountEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: PagerdutyAuditRecordsSettingsConfig
+        if not isinstance(v, PagerdutyAuditRecordsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PagerdutyAuditRecordsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: PaloAltoCloudsecuritySettingsConfig
+        if not isinstance(v, PaloAltoCloudsecuritySettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PaloAltoCloudsecuritySettingsConfig`")
+        else:
+            match += 1
+        # validate data type: PaloAltoDataSecurityAlertsSettingsConfig
+        if not isinstance(v, PaloAltoDataSecurityAlertsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PaloAltoDataSecurityAlertsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: PasswordSettingsConfig
+        if not isinstance(v, PasswordSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PasswordSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: PersonaSettingsConfig
+        if not isinstance(v, PersonaSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PersonaSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: PlaidWebhooksSettingsConfig
+        if not isinstance(v, PlaidWebhooksSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PlaidWebhooksSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: PolymerSettingsConfig
+        if not isinstance(v, PolymerSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PolymerSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: PostmanAuditLogsSettingsConfig
+        if not isinstance(v, PostmanAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PostmanAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ProofpointSettingsConfig
+        if not isinstance(v, ProofpointSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ProofpointSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ProwlerComplianceOverviewSettingsConfig
+        if not isinstance(v, ProwlerComplianceOverviewSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ProwlerComplianceOverviewSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ProwlerFindingsSettingsConfig
+        if not isinstance(v, ProwlerFindingsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ProwlerFindingsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: PubsubSettingsConfig
+        if not isinstance(v, PubsubSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PubsubSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: Rapid7SettingsConfig
+        if not isinstance(v, Rapid7SettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `Rapid7SettingsConfig`")
+        else:
+            match += 1
+        # validate data type: RdsAuditLogsSettingsConfig
+        if not isinstance(v, RdsAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `RdsAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: RedshiftAuditLogsSettingsConfig
+        if not isinstance(v, RedshiftAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `RedshiftAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ResourceEvaluationsSettingsConfig
+        if not isinstance(v, ResourceEvaluationsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ResourceEvaluationsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: RootlyAuditLogsSettingsConfig
+        if not isinstance(v, RootlyAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `RootlyAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: RunzeroAssetsSettings
+        if not isinstance(v, RunzeroAssetsSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `RunzeroAssetsSettings`")
+        else:
+            match += 1
+        # validate data type: RunzeroFindingsSettings
+        if not isinstance(v, RunzeroFindingsSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `RunzeroFindingsSettings`")
+        else:
+            match += 1
+        # validate data type: RunzeroUsersSettings
+        if not isinstance(v, RunzeroUsersSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `RunzeroUsersSettings`")
+        else:
+            match += 1
+        # validate data type: RunzeroVulnerabilitiesSettings
+        if not isinstance(v, RunzeroVulnerabilitiesSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `RunzeroVulnerabilitiesSettings`")
+        else:
+            match += 1
+        # validate data type: SailpointEventsSettingsConfig
+        if not isinstance(v, SailpointEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SailpointEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SalesforceSearchEventsSettingsConfig
+        if not isinstance(v, SalesforceSearchEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SalesforceSearchEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SalesforceUsersSettingsConfig
+        if not isinstance(v, SalesforceUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SalesforceUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SecretsmanagerSettingsConfig
+        if not isinstance(v, SecretsmanagerSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SecretsmanagerSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SecurityGroupsSettingsConfig
+        if not isinstance(v, SecurityGroupsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SecurityGroupsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SemgrepCodeFindingsSettingsConfig
+        if not isinstance(v, SemgrepCodeFindingsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SemgrepCodeFindingsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SemgrepDeploymentsSettingsConfig
+        if not isinstance(v, SemgrepDeploymentsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SemgrepDeploymentsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SemgrepProjectDetailsSettingsConfig
+        if not isinstance(v, SemgrepProjectDetailsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SemgrepProjectDetailsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SemgrepProjectsSettingsConfig
+        if not isinstance(v, SemgrepProjectsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SemgrepProjectsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SemgrepSupplyChainFindingsSettingsConfig
+        if not isinstance(v, SemgrepSupplyChainFindingsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SemgrepSupplyChainFindingsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SentryOrgAuditLogsSettingsConfig
+        if not isinstance(v, SentryOrgAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SentryOrgAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ServalAuditLogsSettingsConfig
+        if not isinstance(v, ServalAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ServalAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ServicenowSettingsConfig
+        if not isinstance(v, ServicenowSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ServicenowSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SlackEnterpriseAuditLogsSettingsConfig
+        if not isinstance(v, SlackEnterpriseAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SlackEnterpriseAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SlackUsersSettingsConfig
+        if not isinstance(v, SlackUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SlackUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SlackgroupsSettingsConfig
+        if not isinstance(v, SlackgroupsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SlackgroupsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SnowflakeSettingsConfig
+        if not isinstance(v, SnowflakeSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnowflakeSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SnowflakeAuthenticationLogsSettingsConfig
+        if not isinstance(v, SnowflakeAuthenticationLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnowflakeAuthenticationLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SnowflakeInputSettingsConfig
+        if not isinstance(v, SnowflakeInputSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnowflakeInputSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SnykIssuesSettingsConfig
+        if not isinstance(v, SnykIssuesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnykIssuesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SnykOrganizationsSettingsConfig
+        if not isinstance(v, SnykOrganizationsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnykOrganizationsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SnykProjectsSettingsConfig
+        if not isinstance(v, SnykProjectsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnykProjectsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SnykTargetsSettingsConfig
+        if not isinstance(v, SnykTargetsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnykTargetsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SplunkEnterpriseNotableEventsSettingsConfig
+        if not isinstance(v, SplunkEnterpriseNotableEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SplunkEnterpriseNotableEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SplunkEnterpriseSearchResultsSettingsConfig
+        if not isinstance(v, SplunkEnterpriseSearchResultsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SplunkEnterpriseSearchResultsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SplunkObservabilityIncidentsSettingsConfig
+        if not isinstance(v, SplunkObservabilityIncidentsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SplunkObservabilityIncidentsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SplunkSoarSettingsConfig
+        if not isinstance(v, SplunkSoarSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SplunkSoarSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SprinklrUserWebhooksSettingsConfig
+        if not isinstance(v, SprinklrUserWebhooksSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SprinklrUserWebhooksSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: SqsSettingsConfig
+        if not isinstance(v, SqsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SqsSettingsConfig`")
         else:
             match += 1
         # validate data type: SyntheticDataSettingsConfig
@@ -143,17 +2098,198 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `SyntheticDataCustomSettingsConfig`")
         else:
             match += 1
+        # validate data type: SyslogSettings
+        if not isinstance(v, SyslogSettings):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SyslogSettings`")
+        else:
+            match += 1
+        # validate data type: TailscaleAuditLogsSettingsConfig
+        if not isinstance(v, TailscaleAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TailscaleAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TailscaleNetworkFlowLogsSettingsConfig
+        if not isinstance(v, TailscaleNetworkFlowLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TailscaleNetworkFlowLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TailscaleUsersSettingsConfig
+        if not isinstance(v, TailscaleUsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TailscaleUsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TaniumSettingsConfig
+        if not isinstance(v, TaniumSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TaniumSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TaniumGraphqlInputSettingsConfig
+        if not isinstance(v, TaniumGraphqlInputSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TaniumGraphqlInputSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TeamAccessLogsSettingsConfig
+        if not isinstance(v, TeamAccessLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TeamAccessLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TeamIntegrationLogsSettingsConfig
+        if not isinstance(v, TeamIntegrationLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TeamIntegrationLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TelephonyLogsSettingsConfig
+        if not isinstance(v, TelephonyLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TelephonyLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TeleportSettingsConfig
+        if not isinstance(v, TeleportSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TeleportSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TenableAssetsSettingsConfig
+        if not isinstance(v, TenableAssetsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TenableAssetsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TenableAssetsCronSettingsConfig
+        if not isinstance(v, TenableAssetsCronSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TenableAssetsCronSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TenableVulnerabilitiesSettingsConfig
+        if not isinstance(v, TenableVulnerabilitiesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TenableVulnerabilitiesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TenableVulnerabilitiesCronSettingsConfig
+        if not isinstance(v, TenableVulnerabilitiesCronSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TenableVulnerabilitiesCronSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TinesAuditLogsSettingsConfig
+        if not isinstance(v, TinesAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TinesAuditLogsSettingsConfig`")
+        else:
+            match += 1
         # validate data type: TinesEventsLogsSettingsConfig
         if not isinstance(v, TinesEventsLogsSettingsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `TinesEventsLogsSettingsConfig`")
         else:
             match += 1
+        # validate data type: TwilioEventsSettingsConfig
+        if not isinstance(v, TwilioEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TwilioEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: TwilioSendgridEmailActivitySettingsConfig
+        if not isinstance(v, TwilioSendgridEmailActivitySettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TwilioSendgridEmailActivitySettingsConfig`")
+        else:
+            match += 1
+        # validate data type: object
+        try:
+            instance.oneof_schema_261_validator = v
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # validate data type: UniversalSettingsConfig
+        if not isinstance(v, UniversalSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `UniversalSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: UpwindSecurityConfigurationFindingsSettingsConfig
+        if not isinstance(v, UpwindSecurityConfigurationFindingsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `UpwindSecurityConfigurationFindingsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: UpwindSecurityInventoryAssetsSettingsConfig
+        if not isinstance(v, UpwindSecurityInventoryAssetsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `UpwindSecurityInventoryAssetsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: UpwindSecurityThreatDetectionsSettingsConfig
+        if not isinstance(v, UpwindSecurityThreatDetectionsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `UpwindSecurityThreatDetectionsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: UpwindSecurityVulnerabilityFindingsSettingsConfig
+        if not isinstance(v, UpwindSecurityVulnerabilityFindingsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `UpwindSecurityVulnerabilityFindingsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: UsersSettingsConfig
+        if not isinstance(v, UsersSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `UsersSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: VeracodeApplicationsSettingsConfig
+        if not isinstance(v, VeracodeApplicationsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VeracodeApplicationsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: VercelUserEventsSettingsConfig
+        if not isinstance(v, VercelUserEventsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VercelUserEventsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: VoltioAuditLogsSettingsConfig
+        if not isinstance(v, VoltioAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VoltioAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: VulnerabilitiesSettingsConfig
+        if not isinstance(v, VulnerabilitiesSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VulnerabilitiesSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: VulnerabilitiesCronSettingsConfig
+        if not isinstance(v, VulnerabilitiesCronSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VulnerabilitiesCronSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: VulnerabilityFindingsSettingsConfig
+        if not isinstance(v, VulnerabilityFindingsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VulnerabilityFindingsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: WellsfargoSettingsConfig
+        if not isinstance(v, WellsfargoSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `WellsfargoSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: WizAuditLogsSettingsConfig
+        if not isinstance(v, WizAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `WizAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: WorkatoSettingsConfig
+        if not isinstance(v, WorkatoSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `WorkatoSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: WorkivaActivityLogsSettingsConfig
+        if not isinstance(v, WorkivaActivityLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `WorkivaActivityLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ZendeskAuditLogsSettingsConfig
+        if not isinstance(v, ZendeskAuditLogsSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ZendeskAuditLogsSettingsConfig`")
+        else:
+            match += 1
+        # validate data type: ZoomSettingsConfig
+        if not isinstance(v, ZoomSettingsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ZoomSettingsConfig`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, Dict[str, object], DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig, object. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSettings with oneOf schemas: AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, Dict[str, object], DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig, object. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -168,9 +2304,225 @@ class SecretProcessesorInputConfigSettings(BaseModel):
         error_messages = []
         match = 0
 
+        # deserialize data into AbnormalSettingsConfig
+        try:
+            instance.actual_instance = AbnormalSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AikidoActivityLogSettingsConfig
+        try:
+            instance.actual_instance = AikidoActivityLogSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AikidoIssuesSettingsConfig
+        try:
+            instance.actual_instance = AikidoIssuesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AikidoOauthActivityLogSettingsConfig
+        try:
+            instance.actual_instance = AikidoOauthActivityLogSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AikidoOauthIssuesSettingsConfig
+        try:
+            instance.actual_instance = AikidoOauthIssuesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AivenServiceLogsSettingsConfig
+        try:
+            instance.actual_instance = AivenServiceLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into AksAuditLogsSettingsConfig
         try:
             instance.actual_instance = AksAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AlienvaultOtxCommonSettings
+        try:
+            instance.actual_instance = AlienvaultOtxCommonSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AlienvaultOtxIndicatorsSettingsConfig
+        try:
+            instance.actual_instance = AlienvaultOtxIndicatorsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnaplanAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = AnaplanAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicChatMessagesSettingsConfig
+        try:
+            instance.actual_instance = AnthropicChatMessagesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicClaudeCodeSettings
+        try:
+            instance.actual_instance = AnthropicClaudeCodeSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicClaudeCoworkSettings
+        try:
+            instance.actual_instance = AnthropicClaudeCoworkSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicComplianceActivitiesSettingsConfig
+        try:
+            instance.actual_instance = AnthropicComplianceActivitiesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicGroupsSettingsConfig
+        try:
+            instance.actual_instance = AnthropicGroupsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicOrganizationsSettingsConfig
+        try:
+            instance.actual_instance = AnthropicOrganizationsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicProjectsSettingsConfig
+        try:
+            instance.actual_instance = AnthropicProjectsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicRolesSettingsConfig
+        try:
+            instance.actual_instance = AnthropicRolesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicUsersSettingsConfig
+        try:
+            instance.actual_instance = AnthropicUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AppleBusinessAuditEventsSettingsConfig
+        try:
+            instance.actual_instance = AppleBusinessAuditEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ArizeAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = ArizeAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ArmorcodeAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = ArmorcodeAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AtlassianCronSettingsConfig
+        try:
+            instance.actual_instance = AtlassianCronSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AtlassianSettingsConfig
+        try:
+            instance.actual_instance = AtlassianSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into Auth0ConfigSettings
+        try:
+            instance.actual_instance = Auth0ConfigSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AuthLogsSettingsConfig
+        try:
+            instance.actual_instance = AuthLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwsConfigInventorySettingsConfig
+        try:
+            instance.actual_instance = AwsConfigInventorySettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwsGuarddutySettingsConfig
+        try:
+            instance.actual_instance = AwsGuarddutySettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwsIamAliasesSettingsConfig
+        try:
+            instance.actual_instance = AwsIamAliasesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwsOrganizationsSettingsConfig
+        try:
+            instance.actual_instance = AwsOrganizationsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwsS3SettingsConfig
+        try:
+            instance.actual_instance = AwsS3SettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwsSqsS3BedrockInvocationLogsSettingsConfig
+        try:
+            instance.actual_instance = AwsSqsS3BedrockInvocationLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwsSqsS3CloudtrailSettingsConfig
+        try:
+            instance.actual_instance = AwsSqsS3CloudtrailSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwsSqsS3GuarddutySettingsConfig
+        try:
+            instance.actual_instance = AwsSqsS3GuarddutySettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwssecurityhubSettingsConfig
+        try:
+            instance.actual_instance = AwssecurityhubSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into Awssqss3SettingsConfig
+        try:
+            instance.actual_instance = Awssqss3SettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AzureActivityLogsSettingsConfig
+        try:
+            instance.actual_instance = AzureActivityLogsSettingsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -180,9 +2532,117 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into AzureBlobStorageQueueSettingsConfig
+        try:
+            instance.actual_instance = AzureBlobStorageQueueSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AzureEventHubsSettingsConfig
+        try:
+            instance.actual_instance = AzureEventHubsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AzureVirtualMachineSettingsConfig
+        try:
+            instance.actual_instance = AzureVirtualMachineSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into AzureVnetFlowLogsSettingsConfig
         try:
             instance.actual_instance = AzureVnetFlowLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BackblazeB2SettingsConfig
+        try:
+            instance.actual_instance = BackblazeB2SettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BedrockInvocationLogsSettingsConfig
+        try:
+            instance.actual_instance = BedrockInvocationLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BigqueryCronSettingsConfig
+        try:
+            instance.actual_instance = BigqueryCronSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BigqueryInputSettingsConfig
+        try:
+            instance.actual_instance = BigqueryInputSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BitwardenEventsSettingsConfig
+        try:
+            instance.actual_instance = BitwardenEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BitwardenUsersSettingsConfig
+        try:
+            instance.actual_instance = BitwardenUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BoxEventsSettingsConfig
+        try:
+            instance.actual_instance = BoxEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BoxUsersSettingsConfig
+        try:
+            instance.actual_instance = BoxUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BraintrustAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = BraintrustAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BrinqaAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = BrinqaAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BugsnagOrgEventsSettingsConfig
+        try:
+            instance.actual_instance = BugsnagOrgEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BuildkiteAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = BuildkiteAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BuildkiteGraphqlInputSettingsConfig
+        try:
+            instance.actual_instance = BuildkiteGraphqlInputSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CaptivateIqAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = CaptivateIqAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CatoNetworksEventsSettingsConfig
+        try:
+            instance.actual_instance = CatoNetworksEventsSettingsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -192,9 +2652,438 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into CloudAssetInventorySettingsConfig
+        try:
+            instance.actual_instance = CloudAssetInventorySettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudConfigurationFindingsSettingsConfig
+        try:
+            instance.actual_instance = CloudConfigurationFindingsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudLogsSettingsConfig
+        try:
+            instance.actual_instance = CloudLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudResourceInventorySettingsConfig
+        try:
+            instance.actual_instance = CloudResourceInventorySettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareAccessLoginEventsSettingsConfig
+        try:
+            instance.actual_instance = CloudflareAccessLoginEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = CloudflareAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareDdosAttackAnalyticsSettingsConfig
+        try:
+            instance.actual_instance = CloudflareDdosAttackAnalyticsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareDnsRecordsSettingsConfig
+        try:
+            instance.actual_instance = CloudflareDnsRecordsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareFirewallEventsSettingsConfig
+        try:
+            instance.actual_instance = CloudflareFirewallEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareHttpRequestsSettingsConfig
+        try:
+            instance.actual_instance = CloudflareHttpRequestsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflarePageShieldConnectionsSettingsConfig
+        try:
+            instance.actual_instance = CloudflarePageShieldConnectionsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareRulesetsSettingsConfig
+        try:
+            instance.actual_instance = CloudflareRulesetsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareSecurityInsightsSettingsConfig
+        try:
+            instance.actual_instance = CloudflareSecurityInsightsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareUrlScannerSettingsConfig
+        try:
+            instance.actual_instance = CloudflareUrlScannerSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareUsersSettingsConfig
+        try:
+            instance.actual_instance = CloudflareUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareZeroTrustAccessRequestsSettingsConfig
+        try:
+            instance.actual_instance = CloudflareZeroTrustAccessRequestsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareZonesSettingsConfig
+        try:
+            instance.actual_instance = CloudflareZonesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudsmithAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = CloudsmithAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudtrailSettingsConfig
+        try:
+            instance.actual_instance = CloudtrailSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudwatchSettingsConfig
+        try:
+            instance.actual_instance = CloudwatchSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudwatchLogsStreamSettings
+        try:
+            instance.actual_instance = CloudwatchLogsStreamSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ClumioAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = ClumioAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ClumioConsolidatedAlertsSettingsConfig
+        try:
+            instance.actual_instance = ClumioConsolidatedAlertsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CodaAuditEventsSettingsConfig
+        try:
+            instance.actual_instance = CodaAuditEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CognitoUsersSettingsConfig
+        try:
+            instance.actual_instance = CognitoUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ConfluentAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = ConfluentAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ConfluentMessagesSettingsConfig
+        try:
+            instance.actual_instance = ConfluentMessagesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ContactCenterOperationLogsSettingsConfig
+        try:
+            instance.actual_instance = ContactCenterOperationLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CortexXsoarManagementLogsSettingsConfig
+        try:
+            instance.actual_instance = CortexXsoarManagementLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeEdrActorsInfoSettingsConfig
+        try:
+            instance.actual_instance = CrowdstrikeEdrActorsInfoSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeEdrDeviceDetailsSettingsConfig
+        try:
+            instance.actual_instance = CrowdstrikeEdrDeviceDetailsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeEdrLoginSessionsSettingsConfig
+        try:
+            instance.actual_instance = CrowdstrikeEdrLoginSessionsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeEdrRolesInfoSettingsConfig
+        try:
+            instance.actual_instance = CrowdstrikeEdrRolesInfoSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeEdrUsersInfoSettingsConfig
+        try:
+            instance.actual_instance = CrowdstrikeEdrUsersInfoSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeFdrSettingsConfig
+        try:
+            instance.actual_instance = CrowdstrikeFdrSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CursorAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = CursorAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CustomerEventDataSettingsConfig
+        try:
+            instance.actual_instance = CustomerEventDataSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DatadogLogsSettingsConfig
+        try:
+            instance.actual_instance = DatadogLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DefenderForEndpointAlertsSettingsConfig
+        try:
+            instance.actual_instance = DefenderForEndpointAlertsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DefenderXdrSettingsConfig
+        try:
+            instance.actual_instance = DefenderXdrSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DefenderforcloudSettingsConfig
+        try:
+            instance.actual_instance = DefenderforcloudSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DevicesSettingsConfig
+        try:
+            instance.actual_instance = DevicesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DialpadChangeLogSettingsConfig
+        try:
+            instance.actual_instance = DialpadChangeLogSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DtmAlertsSettingsConfig
+        try:
+            instance.actual_instance = DtmAlertsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DuoSecurityActivityLogsSettingsConfig
+        try:
+            instance.actual_instance = DuoSecurityActivityLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EksAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = EksAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EndorLabsAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = EndorLabsAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EntraIdSettingsConfig
+        try:
+            instance.actual_instance = EntraIdSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EventSettingsConfig
+        try:
+            instance.actual_instance = EventSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ExperianAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = ExperianAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FinxactSettingsConfig
+        try:
+            instance.actual_instance = FinxactSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FinxactErrlogSettingsConfig
+        try:
+            instance.actual_instance = FinxactErrlogSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FinxactLoginEventsSettingsConfig
+        try:
+            instance.actual_instance = FinxactLoginEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FinxactMsgrqMsgrsSettingsConfig
+        try:
+            instance.actual_instance = FinxactMsgrqMsgrsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FinxactRulelogSettingsConfig
+        try:
+            instance.actual_instance = FinxactRulelogSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FleetdmActivityLogsSettingsConfig
+        try:
+            instance.actual_instance = FleetdmActivityLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FloqastAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = FloqastAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FullScansSettingsConfig
+        try:
+            instance.actual_instance = FullScansSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into object
+        try:
+            # validation
+            instance.oneof_schema_117_validator = json.loads(json_str)
+            # assign value to actual_instance
+            instance.actual_instance = instance.oneof_schema_117_validator
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GenesysCloudSettingsConfig
+        try:
+            instance.actual_instance = GenesysCloudSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GithubActionsWorkflowLogsSettingsConfig
+        try:
+            instance.actual_instance = GithubActionsWorkflowLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into GithubActionsWorkflowLogsWebhookSettingsConfig
         try:
             instance.actual_instance = GithubActionsWorkflowLogsWebhookSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GithubAdvisoryDbSettingsConfig
+        try:
+            instance.actual_instance = GithubAdvisoryDbSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GithubAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = GithubAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GithubCopilotLogsSettingsConfig
+        try:
+            instance.actual_instance = GithubCopilotLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GithubDependabotAlertsSettingsConfig
+        try:
+            instance.actual_instance = GithubDependabotAlertsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GitlabIssuesSettingsConfig
+        try:
+            instance.actual_instance = GitlabIssuesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GkeAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = GkeAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GleanSettingsConfig
+        try:
+            instance.actual_instance = GleanSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GoogleCloudStorageSettingsConfig
+        try:
+            instance.actual_instance = GoogleCloudStorageSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GoogleCloudStoragePubsubSettingsConfig
+        try:
+            instance.actual_instance = GoogleCloudStoragePubsubSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GooglePubsubSettingsConfig
+        try:
+            instance.actual_instance = GooglePubsubSettingsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -204,24 +3093,660 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into GreenhouseAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = GreenhouseAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IamAccessAnalyzerSettingsConfig
+        try:
+            instance.actual_instance = IamAccessAnalyzerSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IdiraSettingsConfig
+        try:
+            instance.actual_instance = IdiraSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IdiraDetailedRawEventsSettingsConfig
+        try:
+            instance.actual_instance = IdiraDetailedRawEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IndividualAlertsSettingsConfig
+        try:
+            instance.actual_instance = IndividualAlertsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into InspectorSettingsConfig
+        try:
+            instance.actual_instance = InspectorSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IocSettingsConfig
+        try:
+            instance.actual_instance = IocSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IslandCompromisedCredentialsSettingsConfig
+        try:
+            instance.actual_instance = IslandCompromisedCredentialsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IslandDevicesSettingsConfig
+        try:
+            instance.actual_instance = IslandDevicesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IslandSiemEventSettingsConfig
+        try:
+            instance.actual_instance = IslandSiemEventSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IslandUsersSettingsConfig
+        try:
+            instance.actual_instance = IslandUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IssuesSettingsConfig
+        try:
+            instance.actual_instance = IssuesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into JamfComputersInventorySettingsConfig
+        try:
+            instance.actual_instance = JamfComputersInventorySettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into JamfMobileDevicesSettingsConfig
+        try:
+            instance.actual_instance = JamfMobileDevicesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into JamfUsersSettingsConfig
+        try:
+            instance.actual_instance = JamfUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into JiraSettingsConfig
+        try:
+            instance.actual_instance = JiraSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into JobrunrSettingsConfig
+        try:
+            instance.actual_instance = JobrunrSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into JumpcloudEventsSettingsConfig
+        try:
+            instance.actual_instance = JumpcloudEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into KafkaMessagesSettingsConfig
+        try:
+            instance.actual_instance = KafkaMessagesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into KmsSettingsConfig
+        try:
+            instance.actual_instance = KmsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into KoiAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = KoiAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into KolideAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = KolideAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into LansweeperVulnerabilitiesSettingsConfig
+        try:
+            instance.actual_instance = LansweeperVulnerabilitiesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into LogAnalyticsQuerySettingsConfig
         try:
             instance.actual_instance = LogAnalyticsQuerySettingsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into LogEventsStreamConfigSettings
+        try:
+            instance.actual_instance = LogEventsStreamConfigSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into LookerAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = LookerAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MerakiConfigLogsSettingsConfig
+        try:
+            instance.actual_instance = MerakiConfigLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MethodFinancialAccountsSettingsConfig
+        try:
+            instance.actual_instance = MethodFinancialAccountsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MethodFinancialEventsSettingsConfig
+        try:
+            instance.actual_instance = MethodFinancialEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MethodFinancialWebhooksSettingsConfig
+        try:
+            instance.actual_instance = MethodFinancialWebhooksSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into Microsoft365GenericSettingsConfig
+        try:
+            instance.actual_instance = Microsoft365GenericSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MicrosoftAzureQueueStorageSettingsConfig
+        try:
+            instance.actual_instance = MicrosoftAzureQueueStorageSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MlflowExperimentsSettingsConfig
+        try:
+            instance.actual_instance = MlflowExperimentsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MlflowGenaiTracesSettings
+        try:
+            instance.actual_instance = MlflowGenaiTracesSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into Dict[str, object]
         try:
             # validation
-            instance.oneof_schema_8_validator = json.loads(json_str)
+            instance.oneof_schema_166_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_8_validator
+            instance.actual_instance = instance.oneof_schema_166_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # deserialize data into MonadLogSettingsConfig
         try:
             instance.actual_instance = MonadLogSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MongodbSettingsConfig
+        try:
+            instance.actual_instance = MongodbSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MulesoftAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = MulesoftAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into NeatPulseAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = NeatPulseAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into NetsuiteSuitebillingAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = NetsuiteSuitebillingAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into NightfallConfigSettings
+        try:
+            instance.actual_instance = NightfallConfigSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into NistCveSettingsConfig
+        try:
+            instance.actual_instance = NistCveSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ObjectStorageInputSettingsConfig
+        try:
+            instance.actual_instance = ObjectStorageInputSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OktaAppsSettingsConfig
+        try:
+            instance.actual_instance = OktaAppsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OktaGroupsSettingsConfig
+        try:
+            instance.actual_instance = OktaGroupsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OktaSystemlogSettingsConfig
+        try:
+            instance.actual_instance = OktaSystemlogSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OktaUsersSettingsConfig
+        try:
+            instance.actual_instance = OktaUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OneloginEventsSettingsConfig
+        try:
+            instance.actual_instance = OneloginEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OpalEventsSettingsConfig
+        try:
+            instance.actual_instance = OpalEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OpenaiAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = OpenaiAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OpenaiChatCompletionsSettingsConfig
+        try:
+            instance.actual_instance = OpenaiChatCompletionsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OpenaiComplianceLogsSettingsConfig
+        try:
+            instance.actual_instance = OpenaiComplianceLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OpenctiIndicatorsSettingsConfig
+        try:
+            instance.actual_instance = OpenctiIndicatorsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OperationLogsSettingsConfig
+        try:
+            instance.actual_instance = OperationLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OracleLoginEventsSettingsConfig
+        try:
+            instance.actual_instance = OracleLoginEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OracleOciAuditEventsSettingsConfig
+        try:
+            instance.actual_instance = OracleOciAuditEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OracleOciLogsSettingsConfig
+        try:
+            instance.actual_instance = OracleOciLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OrgAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = OrgAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OwnbackupAccountEventsSettingsConfig
+        try:
+            instance.actual_instance = OwnbackupAccountEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PagerdutyAuditRecordsSettingsConfig
+        try:
+            instance.actual_instance = PagerdutyAuditRecordsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PaloAltoCloudsecuritySettingsConfig
+        try:
+            instance.actual_instance = PaloAltoCloudsecuritySettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PaloAltoDataSecurityAlertsSettingsConfig
+        try:
+            instance.actual_instance = PaloAltoDataSecurityAlertsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PasswordSettingsConfig
+        try:
+            instance.actual_instance = PasswordSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PersonaSettingsConfig
+        try:
+            instance.actual_instance = PersonaSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PlaidWebhooksSettingsConfig
+        try:
+            instance.actual_instance = PlaidWebhooksSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PolymerSettingsConfig
+        try:
+            instance.actual_instance = PolymerSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PostmanAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = PostmanAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ProofpointSettingsConfig
+        try:
+            instance.actual_instance = ProofpointSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ProwlerComplianceOverviewSettingsConfig
+        try:
+            instance.actual_instance = ProwlerComplianceOverviewSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ProwlerFindingsSettingsConfig
+        try:
+            instance.actual_instance = ProwlerFindingsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PubsubSettingsConfig
+        try:
+            instance.actual_instance = PubsubSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into Rapid7SettingsConfig
+        try:
+            instance.actual_instance = Rapid7SettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into RdsAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = RdsAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into RedshiftAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = RedshiftAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ResourceEvaluationsSettingsConfig
+        try:
+            instance.actual_instance = ResourceEvaluationsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into RootlyAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = RootlyAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into RunzeroAssetsSettings
+        try:
+            instance.actual_instance = RunzeroAssetsSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into RunzeroFindingsSettings
+        try:
+            instance.actual_instance = RunzeroFindingsSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into RunzeroUsersSettings
+        try:
+            instance.actual_instance = RunzeroUsersSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into RunzeroVulnerabilitiesSettings
+        try:
+            instance.actual_instance = RunzeroVulnerabilitiesSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SailpointEventsSettingsConfig
+        try:
+            instance.actual_instance = SailpointEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SalesforceSearchEventsSettingsConfig
+        try:
+            instance.actual_instance = SalesforceSearchEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SalesforceUsersSettingsConfig
+        try:
+            instance.actual_instance = SalesforceUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SecretsmanagerSettingsConfig
+        try:
+            instance.actual_instance = SecretsmanagerSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SecurityGroupsSettingsConfig
+        try:
+            instance.actual_instance = SecurityGroupsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SemgrepCodeFindingsSettingsConfig
+        try:
+            instance.actual_instance = SemgrepCodeFindingsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SemgrepDeploymentsSettingsConfig
+        try:
+            instance.actual_instance = SemgrepDeploymentsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SemgrepProjectDetailsSettingsConfig
+        try:
+            instance.actual_instance = SemgrepProjectDetailsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SemgrepProjectsSettingsConfig
+        try:
+            instance.actual_instance = SemgrepProjectsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SemgrepSupplyChainFindingsSettingsConfig
+        try:
+            instance.actual_instance = SemgrepSupplyChainFindingsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SentryOrgAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = SentryOrgAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ServalAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = ServalAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ServicenowSettingsConfig
+        try:
+            instance.actual_instance = ServicenowSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SlackEnterpriseAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = SlackEnterpriseAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SlackUsersSettingsConfig
+        try:
+            instance.actual_instance = SlackUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SlackgroupsSettingsConfig
+        try:
+            instance.actual_instance = SlackgroupsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnowflakeSettingsConfig
+        try:
+            instance.actual_instance = SnowflakeSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnowflakeAuthenticationLogsSettingsConfig
+        try:
+            instance.actual_instance = SnowflakeAuthenticationLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnowflakeInputSettingsConfig
+        try:
+            instance.actual_instance = SnowflakeInputSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnykIssuesSettingsConfig
+        try:
+            instance.actual_instance = SnykIssuesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnykOrganizationsSettingsConfig
+        try:
+            instance.actual_instance = SnykOrganizationsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnykProjectsSettingsConfig
+        try:
+            instance.actual_instance = SnykProjectsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnykTargetsSettingsConfig
+        try:
+            instance.actual_instance = SnykTargetsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SplunkEnterpriseNotableEventsSettingsConfig
+        try:
+            instance.actual_instance = SplunkEnterpriseNotableEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SplunkEnterpriseSearchResultsSettingsConfig
+        try:
+            instance.actual_instance = SplunkEnterpriseSearchResultsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SplunkObservabilityIncidentsSettingsConfig
+        try:
+            instance.actual_instance = SplunkObservabilityIncidentsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SplunkSoarSettingsConfig
+        try:
+            instance.actual_instance = SplunkSoarSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SprinklrUserWebhooksSettingsConfig
+        try:
+            instance.actual_instance = SprinklrUserWebhooksSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SqsSettingsConfig
+        try:
+            instance.actual_instance = SqsSettingsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -237,19 +3762,238 @@ class SecretProcessesorInputConfigSettings(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into SyslogSettings
+        try:
+            instance.actual_instance = SyslogSettings.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TailscaleAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = TailscaleAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TailscaleNetworkFlowLogsSettingsConfig
+        try:
+            instance.actual_instance = TailscaleNetworkFlowLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TailscaleUsersSettingsConfig
+        try:
+            instance.actual_instance = TailscaleUsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TaniumSettingsConfig
+        try:
+            instance.actual_instance = TaniumSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TaniumGraphqlInputSettingsConfig
+        try:
+            instance.actual_instance = TaniumGraphqlInputSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TeamAccessLogsSettingsConfig
+        try:
+            instance.actual_instance = TeamAccessLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TeamIntegrationLogsSettingsConfig
+        try:
+            instance.actual_instance = TeamIntegrationLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TelephonyLogsSettingsConfig
+        try:
+            instance.actual_instance = TelephonyLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TeleportSettingsConfig
+        try:
+            instance.actual_instance = TeleportSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TenableAssetsSettingsConfig
+        try:
+            instance.actual_instance = TenableAssetsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TenableAssetsCronSettingsConfig
+        try:
+            instance.actual_instance = TenableAssetsCronSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TenableVulnerabilitiesSettingsConfig
+        try:
+            instance.actual_instance = TenableVulnerabilitiesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TenableVulnerabilitiesCronSettingsConfig
+        try:
+            instance.actual_instance = TenableVulnerabilitiesCronSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TinesAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = TinesAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into TinesEventsLogsSettingsConfig
         try:
             instance.actual_instance = TinesEventsLogsSettingsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into TwilioEventsSettingsConfig
+        try:
+            instance.actual_instance = TwilioEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TwilioSendgridEmailActivitySettingsConfig
+        try:
+            instance.actual_instance = TwilioSendgridEmailActivitySettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into object
+        try:
+            # validation
+            instance.oneof_schema_261_validator = json.loads(json_str)
+            # assign value to actual_instance
+            instance.actual_instance = instance.oneof_schema_261_validator
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into UniversalSettingsConfig
+        try:
+            instance.actual_instance = UniversalSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into UpwindSecurityConfigurationFindingsSettingsConfig
+        try:
+            instance.actual_instance = UpwindSecurityConfigurationFindingsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into UpwindSecurityInventoryAssetsSettingsConfig
+        try:
+            instance.actual_instance = UpwindSecurityInventoryAssetsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into UpwindSecurityThreatDetectionsSettingsConfig
+        try:
+            instance.actual_instance = UpwindSecurityThreatDetectionsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into UpwindSecurityVulnerabilityFindingsSettingsConfig
+        try:
+            instance.actual_instance = UpwindSecurityVulnerabilityFindingsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into UsersSettingsConfig
+        try:
+            instance.actual_instance = UsersSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VeracodeApplicationsSettingsConfig
+        try:
+            instance.actual_instance = VeracodeApplicationsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VercelUserEventsSettingsConfig
+        try:
+            instance.actual_instance = VercelUserEventsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VoltioAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = VoltioAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VulnerabilitiesSettingsConfig
+        try:
+            instance.actual_instance = VulnerabilitiesSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VulnerabilitiesCronSettingsConfig
+        try:
+            instance.actual_instance = VulnerabilitiesCronSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VulnerabilityFindingsSettingsConfig
+        try:
+            instance.actual_instance = VulnerabilityFindingsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into WellsfargoSettingsConfig
+        try:
+            instance.actual_instance = WellsfargoSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into WizAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = WizAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into WorkatoSettingsConfig
+        try:
+            instance.actual_instance = WorkatoSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into WorkivaActivityLogsSettingsConfig
+        try:
+            instance.actual_instance = WorkivaActivityLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ZendeskAuditLogsSettingsConfig
+        try:
+            instance.actual_instance = ZendeskAuditLogsSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ZoomSettingsConfig
+        try:
+            instance.actual_instance = ZoomSettingsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, Dict[str, object], DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig, object. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSettings with oneOf schemas: AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, Dict[str, object], DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig, object. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -263,7 +4007,7 @@ class SecretProcessesorInputConfigSettings(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AksAuditLogsSettingsConfig, AzureBlobStorageSettingsConfig, AzureVnetFlowLogsSettingsConfig, CisaUserSettingsConfig, Dict[str, object], GithubActionsWorkflowLogsWebhookSettingsConfig, GoogleWorkspaceSettingsConfig, LogAnalyticsQuerySettingsConfig, MonadLogSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, TinesEventsLogsSettingsConfig]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AbnormalSettingsConfig, AikidoActivityLogSettingsConfig, AikidoIssuesSettingsConfig, AikidoOauthActivityLogSettingsConfig, AikidoOauthIssuesSettingsConfig, AivenServiceLogsSettingsConfig, AksAuditLogsSettingsConfig, AlienvaultOtxCommonSettings, AlienvaultOtxIndicatorsSettingsConfig, AnaplanAuditLogsSettingsConfig, AnthropicChatMessagesSettingsConfig, AnthropicClaudeCodeSettings, AnthropicClaudeCoworkSettings, AnthropicComplianceActivitiesSettingsConfig, AnthropicGroupsSettingsConfig, AnthropicOrganizationsSettingsConfig, AnthropicProjectsSettingsConfig, AnthropicRolesSettingsConfig, AnthropicUsersSettingsConfig, AppleBusinessAuditEventsSettingsConfig, ArizeAuditLogsSettingsConfig, ArmorcodeAuditLogsSettingsConfig, AtlassianCronSettingsConfig, AtlassianSettingsConfig, Auth0ConfigSettings, AuthLogsSettingsConfig, AwsConfigInventorySettingsConfig, AwsGuarddutySettingsConfig, AwsIamAliasesSettingsConfig, AwsOrganizationsSettingsConfig, AwsS3SettingsConfig, AwsSqsS3BedrockInvocationLogsSettingsConfig, AwsSqsS3CloudtrailSettingsConfig, AwsSqsS3GuarddutySettingsConfig, AwssecurityhubSettingsConfig, Awssqss3SettingsConfig, AzureActivityLogsSettingsConfig, AzureBlobStorageQueueSettingsConfig, AzureBlobStorageSettingsConfig, AzureEventHubsSettingsConfig, AzureVirtualMachineSettingsConfig, AzureVnetFlowLogsSettingsConfig, BackblazeB2SettingsConfig, BedrockInvocationLogsSettingsConfig, BigqueryCronSettingsConfig, BigqueryInputSettingsConfig, BitwardenEventsSettingsConfig, BitwardenUsersSettingsConfig, BoxEventsSettingsConfig, BoxUsersSettingsConfig, BraintrustAuditLogsSettingsConfig, BrinqaAuditLogsSettingsConfig, BugsnagOrgEventsSettingsConfig, BuildkiteAuditLogsSettingsConfig, BuildkiteGraphqlInputSettingsConfig, CaptivateIqAuditLogsSettingsConfig, CatoNetworksEventsSettingsConfig, CisaUserSettingsConfig, CloudAssetInventorySettingsConfig, CloudConfigurationFindingsSettingsConfig, CloudLogsSettingsConfig, CloudResourceInventorySettingsConfig, CloudflareAccessLoginEventsSettingsConfig, CloudflareAuditLogsSettingsConfig, CloudflareDdosAttackAnalyticsSettingsConfig, CloudflareDnsRecordsSettingsConfig, CloudflareFirewallEventsSettingsConfig, CloudflareHttpRequestsSettingsConfig, CloudflarePageShieldConnectionsSettingsConfig, CloudflareRulesetsSettingsConfig, CloudflareSecurityInsightsSettingsConfig, CloudflareUrlScannerSettingsConfig, CloudflareUsersSettingsConfig, CloudflareZeroTrustAccessRequestsSettingsConfig, CloudflareZonesSettingsConfig, CloudsmithAuditLogsSettingsConfig, CloudtrailSettingsConfig, CloudwatchLogsStreamSettings, CloudwatchSettingsConfig, ClumioAuditLogsSettingsConfig, ClumioConsolidatedAlertsSettingsConfig, CodaAuditEventsSettingsConfig, CognitoUsersSettingsConfig, ConfluentAuditLogsSettingsConfig, ConfluentMessagesSettingsConfig, ContactCenterOperationLogsSettingsConfig, CortexXsoarManagementLogsSettingsConfig, CrowdstrikeEdrActorsInfoSettingsConfig, CrowdstrikeEdrDeviceDetailsSettingsConfig, CrowdstrikeEdrLoginSessionsSettingsConfig, CrowdstrikeEdrRolesInfoSettingsConfig, CrowdstrikeEdrUsersInfoSettingsConfig, CrowdstrikeFdrSettingsConfig, CursorAuditLogsSettingsConfig, CustomerEventDataSettingsConfig, DatadogLogsSettingsConfig, DefenderForEndpointAlertsSettingsConfig, DefenderXdrSettingsConfig, DefenderforcloudSettingsConfig, DevicesSettingsConfig, DialpadChangeLogSettingsConfig, Dict[str, object], DtmAlertsSettingsConfig, DuoSecurityActivityLogsSettingsConfig, EksAuditLogsSettingsConfig, EndorLabsAuditLogsSettingsConfig, EntraIdSettingsConfig, EventSettingsConfig, ExperianAuditLogsSettingsConfig, FinxactErrlogSettingsConfig, FinxactLoginEventsSettingsConfig, FinxactMsgrqMsgrsSettingsConfig, FinxactRulelogSettingsConfig, FinxactSettingsConfig, FleetdmActivityLogsSettingsConfig, FloqastAuditLogsSettingsConfig, FullScansSettingsConfig, GenesysCloudSettingsConfig, GithubActionsWorkflowLogsSettingsConfig, GithubActionsWorkflowLogsWebhookSettingsConfig, GithubAdvisoryDbSettingsConfig, GithubAuditLogsSettingsConfig, GithubCopilotLogsSettingsConfig, GithubDependabotAlertsSettingsConfig, GitlabIssuesSettingsConfig, GkeAuditLogsSettingsConfig, GleanSettingsConfig, GoogleCloudStoragePubsubSettingsConfig, GoogleCloudStorageSettingsConfig, GooglePubsubSettingsConfig, GoogleWorkspaceSettingsConfig, GreenhouseAuditLogsSettingsConfig, IamAccessAnalyzerSettingsConfig, IdiraDetailedRawEventsSettingsConfig, IdiraSettingsConfig, IndividualAlertsSettingsConfig, InspectorSettingsConfig, IocSettingsConfig, IslandCompromisedCredentialsSettingsConfig, IslandDevicesSettingsConfig, IslandSiemEventSettingsConfig, IslandUsersSettingsConfig, IssuesSettingsConfig, JamfComputersInventorySettingsConfig, JamfMobileDevicesSettingsConfig, JamfUsersSettingsConfig, JiraSettingsConfig, JobrunrSettingsConfig, JumpcloudEventsSettingsConfig, KafkaMessagesSettingsConfig, KmsSettingsConfig, KoiAuditLogsSettingsConfig, KolideAuditLogsSettingsConfig, LansweeperVulnerabilitiesSettingsConfig, LogAnalyticsQuerySettingsConfig, LogEventsStreamConfigSettings, LookerAuditLogsSettingsConfig, MerakiConfigLogsSettingsConfig, MethodFinancialAccountsSettingsConfig, MethodFinancialEventsSettingsConfig, MethodFinancialWebhooksSettingsConfig, Microsoft365GenericSettingsConfig, MicrosoftAzureQueueStorageSettingsConfig, MlflowExperimentsSettingsConfig, MlflowGenaiTracesSettings, MonadLogSettingsConfig, MongodbSettingsConfig, MulesoftAuditLogsSettingsConfig, NeatPulseAuditLogsSettingsConfig, NetsuiteSuitebillingAuditLogsSettingsConfig, NightfallConfigSettings, NistCveSettingsConfig, ObjectStorageInputSettingsConfig, OktaAppsSettingsConfig, OktaGroupsSettingsConfig, OktaSystemlogSettingsConfig, OktaUsersSettingsConfig, OneloginEventsSettingsConfig, OpalEventsSettingsConfig, OpenaiAuditLogsSettingsConfig, OpenaiChatCompletionsSettingsConfig, OpenaiComplianceLogsSettingsConfig, OpenctiIndicatorsSettingsConfig, OperationLogsSettingsConfig, OracleLoginEventsSettingsConfig, OracleOciAuditEventsSettingsConfig, OracleOciLogsSettingsConfig, OrgAuditLogsSettingsConfig, OwnbackupAccountEventsSettingsConfig, PagerdutyAuditRecordsSettingsConfig, PaloAltoCloudsecuritySettingsConfig, PaloAltoDataSecurityAlertsSettingsConfig, PasswordSettingsConfig, PersonaSettingsConfig, PlaidWebhooksSettingsConfig, PolymerSettingsConfig, PostmanAuditLogsSettingsConfig, ProofpointSettingsConfig, ProwlerComplianceOverviewSettingsConfig, ProwlerFindingsSettingsConfig, PubsubSettingsConfig, Rapid7SettingsConfig, RdsAuditLogsSettingsConfig, RedshiftAuditLogsSettingsConfig, ResourceEvaluationsSettingsConfig, RootlyAuditLogsSettingsConfig, RunzeroAssetsSettings, RunzeroFindingsSettings, RunzeroUsersSettings, RunzeroVulnerabilitiesSettings, SailpointEventsSettingsConfig, SalesforceSearchEventsSettingsConfig, SalesforceUsersSettingsConfig, SecretsmanagerSettingsConfig, SecurityGroupsSettingsConfig, SemgrepCodeFindingsSettingsConfig, SemgrepDeploymentsSettingsConfig, SemgrepProjectDetailsSettingsConfig, SemgrepProjectsSettingsConfig, SemgrepSupplyChainFindingsSettingsConfig, SentryOrgAuditLogsSettingsConfig, ServalAuditLogsSettingsConfig, ServicenowSettingsConfig, SlackEnterpriseAuditLogsSettingsConfig, SlackUsersSettingsConfig, SlackgroupsSettingsConfig, SnowflakeAuthenticationLogsSettingsConfig, SnowflakeInputSettingsConfig, SnowflakeSettingsConfig, SnykIssuesSettingsConfig, SnykOrganizationsSettingsConfig, SnykProjectsSettingsConfig, SnykTargetsSettingsConfig, SplunkEnterpriseNotableEventsSettingsConfig, SplunkEnterpriseSearchResultsSettingsConfig, SplunkObservabilityIncidentsSettingsConfig, SplunkSoarSettingsConfig, SprinklrUserWebhooksSettingsConfig, SqsSettingsConfig, SyntheticDataCustomSettingsConfig, SyntheticDataSettingsConfig, SyslogSettings, TailscaleAuditLogsSettingsConfig, TailscaleNetworkFlowLogsSettingsConfig, TailscaleUsersSettingsConfig, TaniumGraphqlInputSettingsConfig, TaniumSettingsConfig, TeamAccessLogsSettingsConfig, TeamIntegrationLogsSettingsConfig, TelephonyLogsSettingsConfig, TeleportSettingsConfig, TenableAssetsCronSettingsConfig, TenableAssetsSettingsConfig, TenableVulnerabilitiesCronSettingsConfig, TenableVulnerabilitiesSettingsConfig, TinesAuditLogsSettingsConfig, TinesEventsLogsSettingsConfig, TwilioEventsSettingsConfig, TwilioSendgridEmailActivitySettingsConfig, UniversalSettingsConfig, UpwindSecurityConfigurationFindingsSettingsConfig, UpwindSecurityInventoryAssetsSettingsConfig, UpwindSecurityThreatDetectionsSettingsConfig, UpwindSecurityVulnerabilityFindingsSettingsConfig, UsersSettingsConfig, VeracodeApplicationsSettingsConfig, VercelUserEventsSettingsConfig, VoltioAuditLogsSettingsConfig, VulnerabilitiesCronSettingsConfig, VulnerabilitiesSettingsConfig, VulnerabilityFindingsSettingsConfig, WellsfargoSettingsConfig, WizAuditLogsSettingsConfig, WorkatoSettingsConfig, WorkivaActivityLogsSettingsConfig, ZendeskAuditLogsSettingsConfig, ZoomSettingsConfig, object]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

@@ -10,17 +10,282 @@
  * Do not edit the class manually.
  */
 
+import { AbnormalSettingsConfig } from '../models/AbnormalSettingsConfig';
+import { AikidoActivityLogSettingsConfig } from '../models/AikidoActivityLogSettingsConfig';
+import { AikidoIssuesSettingsConfig } from '../models/AikidoIssuesSettingsConfig';
+import { AikidoOauthActivityLogSettingsConfig } from '../models/AikidoOauthActivityLogSettingsConfig';
+import { AikidoOauthIssuesSettingsConfig } from '../models/AikidoOauthIssuesSettingsConfig';
+import { AivenServiceLogsSettingsConfig } from '../models/AivenServiceLogsSettingsConfig';
 import { AksAuditLogsSettingsConfig } from '../models/AksAuditLogsSettingsConfig';
+import { AlienvaultOtxCommonSettings } from '../models/AlienvaultOtxCommonSettings';
+import { AlienvaultOtxIndicatorsSettingsConfig } from '../models/AlienvaultOtxIndicatorsSettingsConfig';
+import { AnaplanAuditLogsSettingsConfig } from '../models/AnaplanAuditLogsSettingsConfig';
+import { AnthropicChatMessagesSettingsConfig } from '../models/AnthropicChatMessagesSettingsConfig';
+import { AnthropicClaudeCodeSettings } from '../models/AnthropicClaudeCodeSettings';
+import { AnthropicClaudeCoworkSettings } from '../models/AnthropicClaudeCoworkSettings';
+import { AnthropicComplianceActivitiesSettingsConfig } from '../models/AnthropicComplianceActivitiesSettingsConfig';
+import { AnthropicGroupsSettingsConfig } from '../models/AnthropicGroupsSettingsConfig';
+import { AnthropicOrganizationsSettingsConfig } from '../models/AnthropicOrganizationsSettingsConfig';
+import { AnthropicProjectsSettingsConfig } from '../models/AnthropicProjectsSettingsConfig';
+import { AnthropicRolesSettingsConfig } from '../models/AnthropicRolesSettingsConfig';
+import { AnthropicUsersSettingsConfig } from '../models/AnthropicUsersSettingsConfig';
+import { AppleBusinessAuditEventsSettingsConfig } from '../models/AppleBusinessAuditEventsSettingsConfig';
+import { ArizeAuditLogsSettingsConfig } from '../models/ArizeAuditLogsSettingsConfig';
+import { ArmorcodeAuditLogsSettingsConfig } from '../models/ArmorcodeAuditLogsSettingsConfig';
+import { AtlassianCronSettingsConfig } from '../models/AtlassianCronSettingsConfig';
+import { AtlassianSettingsConfig } from '../models/AtlassianSettingsConfig';
+import { Auth0ConfigSettings } from '../models/Auth0ConfigSettings';
+import { AuthLogsSettingsConfig } from '../models/AuthLogsSettingsConfig';
+import { AwsConfigInventorySettingsConfig } from '../models/AwsConfigInventorySettingsConfig';
+import { AwsGuarddutySettingsConfig } from '../models/AwsGuarddutySettingsConfig';
+import { AwsIamAliasesSettingsConfig } from '../models/AwsIamAliasesSettingsConfig';
+import { AwsOrganizationsSettingsConfig } from '../models/AwsOrganizationsSettingsConfig';
+import { AwsS3SettingsConfig } from '../models/AwsS3SettingsConfig';
+import { AwsSqsS3BedrockInvocationLogsSettingsConfig } from '../models/AwsSqsS3BedrockInvocationLogsSettingsConfig';
+import { AwsSqsS3CloudtrailSettingsConfig } from '../models/AwsSqsS3CloudtrailSettingsConfig';
+import { AwsSqsS3GuarddutySettingsConfig } from '../models/AwsSqsS3GuarddutySettingsConfig';
+import { AwssecurityhubSettingsConfig } from '../models/AwssecurityhubSettingsConfig';
+import { Awssqss3SettingsConfig } from '../models/Awssqss3SettingsConfig';
+import { AzureActivityLogsSettingsConfig } from '../models/AzureActivityLogsSettingsConfig';
+import { AzureBlobStorageQueueSettingsConfig } from '../models/AzureBlobStorageQueueSettingsConfig';
 import { AzureBlobStorageSettingsConfig } from '../models/AzureBlobStorageSettingsConfig';
+import { AzureEventHubsSettingsConfig } from '../models/AzureEventHubsSettingsConfig';
+import { AzureVirtualMachineSettingsConfig } from '../models/AzureVirtualMachineSettingsConfig';
 import { AzureVnetFlowLogsSettingsConfig } from '../models/AzureVnetFlowLogsSettingsConfig';
+import { BackblazeB2SettingsConfig } from '../models/BackblazeB2SettingsConfig';
+import { BedrockInvocationLogsSettingsConfig } from '../models/BedrockInvocationLogsSettingsConfig';
+import { BigqueryCronSettingsConfig } from '../models/BigqueryCronSettingsConfig';
+import { BigqueryInputSettingsConfig } from '../models/BigqueryInputSettingsConfig';
+import { BitwardenEventsSettingsConfig } from '../models/BitwardenEventsSettingsConfig';
+import { BitwardenUsersSettingsConfig } from '../models/BitwardenUsersSettingsConfig';
+import { BoxEventsSettingsConfig } from '../models/BoxEventsSettingsConfig';
+import { BoxUsersSettingsConfig } from '../models/BoxUsersSettingsConfig';
+import { BraintrustAuditLogsSettingsConfig } from '../models/BraintrustAuditLogsSettingsConfig';
+import { BrinqaAuditLogsSettingsConfig } from '../models/BrinqaAuditLogsSettingsConfig';
+import { BugsnagOrgEventsSettingsConfig } from '../models/BugsnagOrgEventsSettingsConfig';
+import { BuildkiteAuditLogsSettingsConfig } from '../models/BuildkiteAuditLogsSettingsConfig';
+import { BuildkiteGraphqlInputSettingsConfig } from '../models/BuildkiteGraphqlInputSettingsConfig';
+import { CaptivateIqAuditLogsSettingsConfig } from '../models/CaptivateIqAuditLogsSettingsConfig';
+import { CatoNetworksEventsSettingsConfig } from '../models/CatoNetworksEventsSettingsConfig';
 import { CisaUserSettingsConfig } from '../models/CisaUserSettingsConfig';
+import { CloudAssetInventorySettingsConfig } from '../models/CloudAssetInventorySettingsConfig';
+import { CloudConfigurationFindingsSettingsConfig } from '../models/CloudConfigurationFindingsSettingsConfig';
+import { CloudLogsSettingsConfig } from '../models/CloudLogsSettingsConfig';
+import { CloudResourceInventorySettingsConfig } from '../models/CloudResourceInventorySettingsConfig';
+import { CloudflareAccessLoginEventsSettingsConfig } from '../models/CloudflareAccessLoginEventsSettingsConfig';
+import { CloudflareAuditLogsSettingsConfig } from '../models/CloudflareAuditLogsSettingsConfig';
+import { CloudflareDdosAttackAnalyticsSettingsConfig } from '../models/CloudflareDdosAttackAnalyticsSettingsConfig';
+import { CloudflareDnsRecordsSettingsConfig } from '../models/CloudflareDnsRecordsSettingsConfig';
+import { CloudflareFirewallEventsSettingsConfig } from '../models/CloudflareFirewallEventsSettingsConfig';
+import { CloudflareHttpRequestsSettingsConfig } from '../models/CloudflareHttpRequestsSettingsConfig';
+import { CloudflarePageShieldConnectionsSettingsConfig } from '../models/CloudflarePageShieldConnectionsSettingsConfig';
+import { CloudflareRulesetsSettingsConfig } from '../models/CloudflareRulesetsSettingsConfig';
+import { CloudflareSecurityInsightsSettingsConfig } from '../models/CloudflareSecurityInsightsSettingsConfig';
+import { CloudflareUrlScannerSettingsConfig } from '../models/CloudflareUrlScannerSettingsConfig';
+import { CloudflareUsersSettingsConfig } from '../models/CloudflareUsersSettingsConfig';
+import { CloudflareZeroTrustAccessRequestsSettingsConfig } from '../models/CloudflareZeroTrustAccessRequestsSettingsConfig';
+import { CloudflareZonesSettingsConfig } from '../models/CloudflareZonesSettingsConfig';
+import { CloudsmithAuditLogsSettingsConfig } from '../models/CloudsmithAuditLogsSettingsConfig';
+import { CloudtrailSettingsConfig } from '../models/CloudtrailSettingsConfig';
+import { CloudwatchLogsStreamSettings } from '../models/CloudwatchLogsStreamSettings';
+import { CloudwatchSettingsConfig } from '../models/CloudwatchSettingsConfig';
+import { ClumioAuditLogsSettingsConfig } from '../models/ClumioAuditLogsSettingsConfig';
+import { ClumioConsolidatedAlertsSettingsConfig } from '../models/ClumioConsolidatedAlertsSettingsConfig';
+import { CodaAuditEventsSettingsConfig } from '../models/CodaAuditEventsSettingsConfig';
+import { CognitoUsersSettingsConfig } from '../models/CognitoUsersSettingsConfig';
+import { ConfluentAuditLogsSettingsConfig } from '../models/ConfluentAuditLogsSettingsConfig';
+import { ConfluentMessagesSettingsConfig } from '../models/ConfluentMessagesSettingsConfig';
+import { ContactCenterOperationLogsSettingsConfig } from '../models/ContactCenterOperationLogsSettingsConfig';
+import { CortexXsoarManagementLogsSettingsConfig } from '../models/CortexXsoarManagementLogsSettingsConfig';
+import { CrowdstrikeEdrActorsInfoSettingsConfig } from '../models/CrowdstrikeEdrActorsInfoSettingsConfig';
+import { CrowdstrikeEdrDeviceDetailsSettingsConfig } from '../models/CrowdstrikeEdrDeviceDetailsSettingsConfig';
+import { CrowdstrikeEdrLoginSessionsSettingsConfig } from '../models/CrowdstrikeEdrLoginSessionsSettingsConfig';
+import { CrowdstrikeEdrRolesInfoSettingsConfig } from '../models/CrowdstrikeEdrRolesInfoSettingsConfig';
+import { CrowdstrikeEdrUsersInfoSettingsConfig } from '../models/CrowdstrikeEdrUsersInfoSettingsConfig';
+import { CrowdstrikeFdrSettingsConfig } from '../models/CrowdstrikeFdrSettingsConfig';
+import { CursorAuditLogsSettingsConfig } from '../models/CursorAuditLogsSettingsConfig';
+import { CustomerEventDataSettingsConfig } from '../models/CustomerEventDataSettingsConfig';
+import { DatadogLogsSettingsConfig } from '../models/DatadogLogsSettingsConfig';
+import { DefenderForEndpointAlertsSettingsConfig } from '../models/DefenderForEndpointAlertsSettingsConfig';
+import { DefenderXdrSettingsConfig } from '../models/DefenderXdrSettingsConfig';
+import { DefenderforcloudSettingsConfig } from '../models/DefenderforcloudSettingsConfig';
+import { DevicesSettingsConfig } from '../models/DevicesSettingsConfig';
+import { DialpadChangeLogSettingsConfig } from '../models/DialpadChangeLogSettingsConfig';
+import { DtmAlertsSettingsConfig } from '../models/DtmAlertsSettingsConfig';
+import { DuoSecurityActivityLogsSettingsConfig } from '../models/DuoSecurityActivityLogsSettingsConfig';
+import { EksAuditLogsSettingsConfig } from '../models/EksAuditLogsSettingsConfig';
+import { EndorLabsAuditLogsSettingsConfig } from '../models/EndorLabsAuditLogsSettingsConfig';
+import { EntraIdSettingsConfig } from '../models/EntraIdSettingsConfig';
+import { EventSettingsConfig } from '../models/EventSettingsConfig';
+import { ExperianAuditLogsSettingsConfig } from '../models/ExperianAuditLogsSettingsConfig';
+import { FinxactErrlogSettingsConfig } from '../models/FinxactErrlogSettingsConfig';
+import { FinxactLoginEventsSettingsConfig } from '../models/FinxactLoginEventsSettingsConfig';
+import { FinxactMsgrqMsgrsSettingsConfig } from '../models/FinxactMsgrqMsgrsSettingsConfig';
+import { FinxactRulelogSettingsConfig } from '../models/FinxactRulelogSettingsConfig';
+import { FinxactSettingsConfig } from '../models/FinxactSettingsConfig';
+import { FleetdmActivityLogsSettingsConfig } from '../models/FleetdmActivityLogsSettingsConfig';
+import { FloqastAuditLogsSettingsConfig } from '../models/FloqastAuditLogsSettingsConfig';
+import { FullScansSettingsConfig } from '../models/FullScansSettingsConfig';
+import { GenesysCloudSettingsConfig } from '../models/GenesysCloudSettingsConfig';
+import { GithubActionsWorkflowLogsSettingsConfig } from '../models/GithubActionsWorkflowLogsSettingsConfig';
 import { GithubActionsWorkflowLogsWebhookSettingsConfig } from '../models/GithubActionsWorkflowLogsWebhookSettingsConfig';
+import { GithubAdvisoryDbSettingsConfig } from '../models/GithubAdvisoryDbSettingsConfig';
+import { GithubAuditLogsSettingsConfig } from '../models/GithubAuditLogsSettingsConfig';
+import { GithubCopilotLogsSettingsConfig } from '../models/GithubCopilotLogsSettingsConfig';
+import { GithubDependabotAlertsSettingsConfig } from '../models/GithubDependabotAlertsSettingsConfig';
+import { GitlabIssuesSettingsConfig } from '../models/GitlabIssuesSettingsConfig';
+import { GkeAuditLogsSettingsConfig } from '../models/GkeAuditLogsSettingsConfig';
+import { GleanSettingsConfig } from '../models/GleanSettingsConfig';
+import { GoogleCloudStoragePubsubSettingsConfig } from '../models/GoogleCloudStoragePubsubSettingsConfig';
+import { GoogleCloudStorageSettingsConfig } from '../models/GoogleCloudStorageSettingsConfig';
+import { GooglePubsubSettingsConfig } from '../models/GooglePubsubSettingsConfig';
 import { GoogleWorkspaceSettingsConfig } from '../models/GoogleWorkspaceSettingsConfig';
+import { GreenhouseAuditLogsSettingsConfig } from '../models/GreenhouseAuditLogsSettingsConfig';
+import { IamAccessAnalyzerSettingsConfig } from '../models/IamAccessAnalyzerSettingsConfig';
+import { IdiraDetailedRawEventsSettingsConfig } from '../models/IdiraDetailedRawEventsSettingsConfig';
+import { IdiraSettingsConfig } from '../models/IdiraSettingsConfig';
+import { IndividualAlertsSettingsConfig } from '../models/IndividualAlertsSettingsConfig';
+import { InspectorSettingsConfig } from '../models/InspectorSettingsConfig';
+import { IocSettingsConfig } from '../models/IocSettingsConfig';
+import { IslandCompromisedCredentialsSettingsConfig } from '../models/IslandCompromisedCredentialsSettingsConfig';
+import { IslandDevicesSettingsConfig } from '../models/IslandDevicesSettingsConfig';
+import { IslandSiemEventSettingsConfig } from '../models/IslandSiemEventSettingsConfig';
+import { IslandUsersSettingsConfig } from '../models/IslandUsersSettingsConfig';
+import { IssuesSettingsConfig } from '../models/IssuesSettingsConfig';
+import { JamfComputersInventorySettingsConfig } from '../models/JamfComputersInventorySettingsConfig';
+import { JamfMobileDevicesSettingsConfig } from '../models/JamfMobileDevicesSettingsConfig';
+import { JamfUsersSettingsConfig } from '../models/JamfUsersSettingsConfig';
+import { JiraSettingsConfig } from '../models/JiraSettingsConfig';
+import { JobrunrSettingsConfig } from '../models/JobrunrSettingsConfig';
+import { JumpcloudEventsSettingsConfig } from '../models/JumpcloudEventsSettingsConfig';
+import { KafkaMessagesSettingsConfig } from '../models/KafkaMessagesSettingsConfig';
+import { KmsSettingsConfig } from '../models/KmsSettingsConfig';
+import { KoiAuditLogsSettingsConfig } from '../models/KoiAuditLogsSettingsConfig';
+import { KolideAuditLogsSettingsConfig } from '../models/KolideAuditLogsSettingsConfig';
+import { LansweeperVulnerabilitiesSettingsConfig } from '../models/LansweeperVulnerabilitiesSettingsConfig';
 import { LogAnalyticsQuerySettingsConfig } from '../models/LogAnalyticsQuerySettingsConfig';
+import { LogEventsStreamConfigSettings } from '../models/LogEventsStreamConfigSettings';
+import { LookerAuditLogsSettingsConfig } from '../models/LookerAuditLogsSettingsConfig';
+import { MerakiConfigLogsSettingsConfig } from '../models/MerakiConfigLogsSettingsConfig';
+import { MethodFinancialAccountsSettingsConfig } from '../models/MethodFinancialAccountsSettingsConfig';
+import { MethodFinancialEventsSettingsConfig } from '../models/MethodFinancialEventsSettingsConfig';
+import { MethodFinancialWebhooksSettingsConfig } from '../models/MethodFinancialWebhooksSettingsConfig';
+import { Microsoft365GenericSettingsConfig } from '../models/Microsoft365GenericSettingsConfig';
+import { MicrosoftAzureQueueStorageSettingsConfig } from '../models/MicrosoftAzureQueueStorageSettingsConfig';
+import { MlflowExperimentsSettingsConfig } from '../models/MlflowExperimentsSettingsConfig';
+import { MlflowGenaiTracesSettings } from '../models/MlflowGenaiTracesSettings';
 import { MonadLogSettingsConfig } from '../models/MonadLogSettingsConfig';
+import { MongodbSettingsConfig } from '../models/MongodbSettingsConfig';
+import { MulesoftAuditLogsSettingsConfig } from '../models/MulesoftAuditLogsSettingsConfig';
+import { NeatPulseAuditLogsSettingsConfig } from '../models/NeatPulseAuditLogsSettingsConfig';
+import { NetsuiteSuitebillingAuditLogsSettingsConfig } from '../models/NetsuiteSuitebillingAuditLogsSettingsConfig';
+import { NightfallConfigSettings } from '../models/NightfallConfigSettings';
+import { NistCveSettingsConfig } from '../models/NistCveSettingsConfig';
+import { ObjectStorageInputSettingsConfig } from '../models/ObjectStorageInputSettingsConfig';
+import { OktaAppsSettingsConfig } from '../models/OktaAppsSettingsConfig';
+import { OktaGroupsSettingsConfig } from '../models/OktaGroupsSettingsConfig';
+import { OktaSystemlogSettingsConfig } from '../models/OktaSystemlogSettingsConfig';
+import { OktaUsersSettingsConfig } from '../models/OktaUsersSettingsConfig';
+import { OneloginEventsSettingsConfig } from '../models/OneloginEventsSettingsConfig';
+import { OpalEventsSettingsConfig } from '../models/OpalEventsSettingsConfig';
+import { OpenaiAuditLogsSettingsConfig } from '../models/OpenaiAuditLogsSettingsConfig';
+import { OpenaiChatCompletionsSettingsConfig } from '../models/OpenaiChatCompletionsSettingsConfig';
+import { OpenaiComplianceLogsSettingsConfig } from '../models/OpenaiComplianceLogsSettingsConfig';
+import { OpenctiIndicatorsSettingsConfig } from '../models/OpenctiIndicatorsSettingsConfig';
+import { OperationLogsSettingsConfig } from '../models/OperationLogsSettingsConfig';
+import { OracleLoginEventsSettingsConfig } from '../models/OracleLoginEventsSettingsConfig';
+import { OracleOciAuditEventsSettingsConfig } from '../models/OracleOciAuditEventsSettingsConfig';
+import { OracleOciLogsSettingsConfig } from '../models/OracleOciLogsSettingsConfig';
+import { OrgAuditLogsSettingsConfig } from '../models/OrgAuditLogsSettingsConfig';
+import { OwnbackupAccountEventsSettingsConfig } from '../models/OwnbackupAccountEventsSettingsConfig';
+import { PagerdutyAuditRecordsSettingsConfig } from '../models/PagerdutyAuditRecordsSettingsConfig';
+import { PaloAltoCloudsecuritySettingsConfig } from '../models/PaloAltoCloudsecuritySettingsConfig';
+import { PaloAltoDataSecurityAlertsSettingsConfig } from '../models/PaloAltoDataSecurityAlertsSettingsConfig';
+import { PasswordSettingsConfig } from '../models/PasswordSettingsConfig';
+import { PersonaSettingsConfig } from '../models/PersonaSettingsConfig';
+import { PlaidWebhooksSettingsConfig } from '../models/PlaidWebhooksSettingsConfig';
+import { PolymerSettingsConfig } from '../models/PolymerSettingsConfig';
+import { PostmanAuditLogsSettingsConfig } from '../models/PostmanAuditLogsSettingsConfig';
+import { ProofpointSettingsConfig } from '../models/ProofpointSettingsConfig';
+import { ProwlerComplianceOverviewSettingsConfig } from '../models/ProwlerComplianceOverviewSettingsConfig';
+import { ProwlerFindingsSettingsConfig } from '../models/ProwlerFindingsSettingsConfig';
+import { PubsubSettingsConfig } from '../models/PubsubSettingsConfig';
+import { Rapid7SettingsConfig } from '../models/Rapid7SettingsConfig';
+import { RdsAuditLogsSettingsConfig } from '../models/RdsAuditLogsSettingsConfig';
+import { RedshiftAuditLogsSettingsConfig } from '../models/RedshiftAuditLogsSettingsConfig';
+import { ResourceEvaluationsSettingsConfig } from '../models/ResourceEvaluationsSettingsConfig';
+import { RootlyAuditLogsSettingsConfig } from '../models/RootlyAuditLogsSettingsConfig';
+import { RunzeroAssetsSettings } from '../models/RunzeroAssetsSettings';
+import { RunzeroFindingsSettings } from '../models/RunzeroFindingsSettings';
+import { RunzeroUsersSettings } from '../models/RunzeroUsersSettings';
+import { RunzeroVulnerabilitiesSettings } from '../models/RunzeroVulnerabilitiesSettings';
+import { SailpointEventsSettingsConfig } from '../models/SailpointEventsSettingsConfig';
+import { SalesforceSearchEventsSettingsConfig } from '../models/SalesforceSearchEventsSettingsConfig';
+import { SalesforceUsersSettingsConfig } from '../models/SalesforceUsersSettingsConfig';
+import { SecretsmanagerSettingsConfig } from '../models/SecretsmanagerSettingsConfig';
+import { SecurityGroupsSettingsConfig } from '../models/SecurityGroupsSettingsConfig';
+import { SemgrepCodeFindingsSettingsConfig } from '../models/SemgrepCodeFindingsSettingsConfig';
+import { SemgrepDeploymentsSettingsConfig } from '../models/SemgrepDeploymentsSettingsConfig';
+import { SemgrepProjectDetailsSettingsConfig } from '../models/SemgrepProjectDetailsSettingsConfig';
+import { SemgrepProjectsSettingsConfig } from '../models/SemgrepProjectsSettingsConfig';
+import { SemgrepSupplyChainFindingsSettingsConfig } from '../models/SemgrepSupplyChainFindingsSettingsConfig';
+import { SentryOrgAuditLogsSettingsConfig } from '../models/SentryOrgAuditLogsSettingsConfig';
+import { ServalAuditLogsSettingsConfig } from '../models/ServalAuditLogsSettingsConfig';
+import { ServicenowSettingsConfig } from '../models/ServicenowSettingsConfig';
+import { SlackEnterpriseAuditLogsSettingsConfig } from '../models/SlackEnterpriseAuditLogsSettingsConfig';
+import { SlackUsersSettingsConfig } from '../models/SlackUsersSettingsConfig';
+import { SlackgroupsSettingsConfig } from '../models/SlackgroupsSettingsConfig';
+import { SnowflakeAuthenticationLogsSettingsConfig } from '../models/SnowflakeAuthenticationLogsSettingsConfig';
+import { SnowflakeInputSettingsConfig } from '../models/SnowflakeInputSettingsConfig';
+import { SnowflakeSettingsConfig } from '../models/SnowflakeSettingsConfig';
+import { SnykIssuesSettingsConfig } from '../models/SnykIssuesSettingsConfig';
+import { SnykOrganizationsSettingsConfig } from '../models/SnykOrganizationsSettingsConfig';
+import { SnykProjectsSettingsConfig } from '../models/SnykProjectsSettingsConfig';
+import { SnykTargetsSettingsConfig } from '../models/SnykTargetsSettingsConfig';
+import { SplunkEnterpriseNotableEventsSettingsConfig } from '../models/SplunkEnterpriseNotableEventsSettingsConfig';
+import { SplunkEnterpriseSearchResultsSettingsConfig } from '../models/SplunkEnterpriseSearchResultsSettingsConfig';
+import { SplunkObservabilityIncidentsSettingsConfig } from '../models/SplunkObservabilityIncidentsSettingsConfig';
+import { SplunkSoarSettingsConfig } from '../models/SplunkSoarSettingsConfig';
+import { SprinklrUserWebhooksSettingsConfig } from '../models/SprinklrUserWebhooksSettingsConfig';
+import { SqsSettingsConfig } from '../models/SqsSettingsConfig';
 import { SyntheticDataCustomSettingsConfig } from '../models/SyntheticDataCustomSettingsConfig';
 import { SyntheticDataSettingsConfig } from '../models/SyntheticDataSettingsConfig';
+import { SyslogSettings } from '../models/SyslogSettings';
+import { TailscaleAuditLogsSettingsConfig } from '../models/TailscaleAuditLogsSettingsConfig';
+import { TailscaleNetworkFlowLogsSettingsConfig } from '../models/TailscaleNetworkFlowLogsSettingsConfig';
+import { TailscaleUsersSettingsConfig } from '../models/TailscaleUsersSettingsConfig';
+import { TaniumGraphqlInputSettingsConfig } from '../models/TaniumGraphqlInputSettingsConfig';
+import { TaniumSettingsConfig } from '../models/TaniumSettingsConfig';
+import { TeamAccessLogsSettingsConfig } from '../models/TeamAccessLogsSettingsConfig';
+import { TeamIntegrationLogsSettingsConfig } from '../models/TeamIntegrationLogsSettingsConfig';
+import { TelephonyLogsSettingsConfig } from '../models/TelephonyLogsSettingsConfig';
+import { TeleportSettingsConfig } from '../models/TeleportSettingsConfig';
+import { TenableAssetsCronSettingsConfig } from '../models/TenableAssetsCronSettingsConfig';
+import { TenableAssetsSettingsConfig } from '../models/TenableAssetsSettingsConfig';
+import { TenableVulnerabilitiesCronSettingsConfig } from '../models/TenableVulnerabilitiesCronSettingsConfig';
+import { TenableVulnerabilitiesSettingsConfig } from '../models/TenableVulnerabilitiesSettingsConfig';
+import { TinesAuditLogsSettingsConfig } from '../models/TinesAuditLogsSettingsConfig';
 import { TinesEventsLogsSettingsConfig } from '../models/TinesEventsLogsSettingsConfig';
+import { TwilioEventsSettingsConfig } from '../models/TwilioEventsSettingsConfig';
+import { TwilioSendgridEmailActivitySettingsConfig } from '../models/TwilioSendgridEmailActivitySettingsConfig';
+import { UniversalSettingsConfig } from '../models/UniversalSettingsConfig';
+import { UpwindSecurityConfigurationFindingsSettingsConfig } from '../models/UpwindSecurityConfigurationFindingsSettingsConfig';
+import { UpwindSecurityInventoryAssetsSettingsConfig } from '../models/UpwindSecurityInventoryAssetsSettingsConfig';
+import { UpwindSecurityThreatDetectionsSettingsConfig } from '../models/UpwindSecurityThreatDetectionsSettingsConfig';
+import { UpwindSecurityVulnerabilityFindingsSettingsConfig } from '../models/UpwindSecurityVulnerabilityFindingsSettingsConfig';
+import { UsersSettingsConfig } from '../models/UsersSettingsConfig';
+import { VeracodeApplicationsSettingsConfig } from '../models/VeracodeApplicationsSettingsConfig';
+import { VercelUserEventsSettingsConfig } from '../models/VercelUserEventsSettingsConfig';
+import { VoltioAuditLogsSettingsConfig } from '../models/VoltioAuditLogsSettingsConfig';
+import { VulnerabilitiesCronSettingsConfig } from '../models/VulnerabilitiesCronSettingsConfig';
+import { VulnerabilitiesSettingsConfig } from '../models/VulnerabilitiesSettingsConfig';
+import { VulnerabilityFindingsSettingsConfig } from '../models/VulnerabilityFindingsSettingsConfig';
+import { WellsfargoSettingsConfig } from '../models/WellsfargoSettingsConfig';
+import { WizAuditLogsSettingsConfig } from '../models/WizAuditLogsSettingsConfig';
+import { WorkatoSettingsConfig } from '../models/WorkatoSettingsConfig';
+import { WorkivaActivityLogsSettingsConfig } from '../models/WorkivaActivityLogsSettingsConfig';
+import { ZendeskAuditLogsSettingsConfig } from '../models/ZendeskAuditLogsSettingsConfig';
+import { ZoomSettingsConfig } from '../models/ZoomSettingsConfig';
 import { HttpFile } from '../http/http';
 
 /**
@@ -28,7 +293,7 @@ import { HttpFile } from '../http/http';
  * Type
  * @export
  */
-export type SecretProcessesorInputConfigSettings = AksAuditLogsSettingsConfig | AzureBlobStorageSettingsConfig | AzureVnetFlowLogsSettingsConfig | CisaUserSettingsConfig | GithubActionsWorkflowLogsWebhookSettingsConfig | GoogleWorkspaceSettingsConfig | LogAnalyticsQuerySettingsConfig | MonadLogSettingsConfig | SyntheticDataCustomSettingsConfig | SyntheticDataSettingsConfig | TinesEventsLogsSettingsConfig | { [key: string]: any; };
+export type SecretProcessesorInputConfigSettings = AbnormalSettingsConfig | AikidoActivityLogSettingsConfig | AikidoIssuesSettingsConfig | AikidoOauthActivityLogSettingsConfig | AikidoOauthIssuesSettingsConfig | AivenServiceLogsSettingsConfig | AksAuditLogsSettingsConfig | AlienvaultOtxCommonSettings | AlienvaultOtxIndicatorsSettingsConfig | AnaplanAuditLogsSettingsConfig | AnthropicChatMessagesSettingsConfig | AnthropicClaudeCodeSettings | AnthropicClaudeCoworkSettings | AnthropicComplianceActivitiesSettingsConfig | AnthropicGroupsSettingsConfig | AnthropicOrganizationsSettingsConfig | AnthropicProjectsSettingsConfig | AnthropicRolesSettingsConfig | AnthropicUsersSettingsConfig | AppleBusinessAuditEventsSettingsConfig | ArizeAuditLogsSettingsConfig | ArmorcodeAuditLogsSettingsConfig | AtlassianCronSettingsConfig | AtlassianSettingsConfig | Auth0ConfigSettings | AuthLogsSettingsConfig | AwsConfigInventorySettingsConfig | AwsGuarddutySettingsConfig | AwsIamAliasesSettingsConfig | AwsOrganizationsSettingsConfig | AwsS3SettingsConfig | AwsSqsS3BedrockInvocationLogsSettingsConfig | AwsSqsS3CloudtrailSettingsConfig | AwsSqsS3GuarddutySettingsConfig | AwssecurityhubSettingsConfig | Awssqss3SettingsConfig | AzureActivityLogsSettingsConfig | AzureBlobStorageQueueSettingsConfig | AzureBlobStorageSettingsConfig | AzureEventHubsSettingsConfig | AzureVirtualMachineSettingsConfig | AzureVnetFlowLogsSettingsConfig | BackblazeB2SettingsConfig | BedrockInvocationLogsSettingsConfig | BigqueryCronSettingsConfig | BigqueryInputSettingsConfig | BitwardenEventsSettingsConfig | BitwardenUsersSettingsConfig | BoxEventsSettingsConfig | BoxUsersSettingsConfig | BraintrustAuditLogsSettingsConfig | BrinqaAuditLogsSettingsConfig | BugsnagOrgEventsSettingsConfig | BuildkiteAuditLogsSettingsConfig | BuildkiteGraphqlInputSettingsConfig | CaptivateIqAuditLogsSettingsConfig | CatoNetworksEventsSettingsConfig | CisaUserSettingsConfig | CloudAssetInventorySettingsConfig | CloudConfigurationFindingsSettingsConfig | CloudLogsSettingsConfig | CloudResourceInventorySettingsConfig | CloudflareAccessLoginEventsSettingsConfig | CloudflareAuditLogsSettingsConfig | CloudflareDdosAttackAnalyticsSettingsConfig | CloudflareDnsRecordsSettingsConfig | CloudflareFirewallEventsSettingsConfig | CloudflareHttpRequestsSettingsConfig | CloudflarePageShieldConnectionsSettingsConfig | CloudflareRulesetsSettingsConfig | CloudflareSecurityInsightsSettingsConfig | CloudflareUrlScannerSettingsConfig | CloudflareUsersSettingsConfig | CloudflareZeroTrustAccessRequestsSettingsConfig | CloudflareZonesSettingsConfig | CloudsmithAuditLogsSettingsConfig | CloudtrailSettingsConfig | CloudwatchLogsStreamSettings | CloudwatchSettingsConfig | ClumioAuditLogsSettingsConfig | ClumioConsolidatedAlertsSettingsConfig | CodaAuditEventsSettingsConfig | CognitoUsersSettingsConfig | ConfluentAuditLogsSettingsConfig | ConfluentMessagesSettingsConfig | ContactCenterOperationLogsSettingsConfig | CortexXsoarManagementLogsSettingsConfig | CrowdstrikeEdrActorsInfoSettingsConfig | CrowdstrikeEdrDeviceDetailsSettingsConfig | CrowdstrikeEdrLoginSessionsSettingsConfig | CrowdstrikeEdrRolesInfoSettingsConfig | CrowdstrikeEdrUsersInfoSettingsConfig | CrowdstrikeFdrSettingsConfig | CursorAuditLogsSettingsConfig | CustomerEventDataSettingsConfig | DatadogLogsSettingsConfig | DefenderForEndpointAlertsSettingsConfig | DefenderXdrSettingsConfig | DefenderforcloudSettingsConfig | DevicesSettingsConfig | DialpadChangeLogSettingsConfig | DtmAlertsSettingsConfig | DuoSecurityActivityLogsSettingsConfig | EksAuditLogsSettingsConfig | EndorLabsAuditLogsSettingsConfig | EntraIdSettingsConfig | EventSettingsConfig | ExperianAuditLogsSettingsConfig | FinxactErrlogSettingsConfig | FinxactLoginEventsSettingsConfig | FinxactMsgrqMsgrsSettingsConfig | FinxactRulelogSettingsConfig | FinxactSettingsConfig | FleetdmActivityLogsSettingsConfig | FloqastAuditLogsSettingsConfig | FullScansSettingsConfig | GenesysCloudSettingsConfig | GithubActionsWorkflowLogsSettingsConfig | GithubActionsWorkflowLogsWebhookSettingsConfig | GithubAdvisoryDbSettingsConfig | GithubAuditLogsSettingsConfig | GithubCopilotLogsSettingsConfig | GithubDependabotAlertsSettingsConfig | GitlabIssuesSettingsConfig | GkeAuditLogsSettingsConfig | GleanSettingsConfig | GoogleCloudStoragePubsubSettingsConfig | GoogleCloudStorageSettingsConfig | GooglePubsubSettingsConfig | GoogleWorkspaceSettingsConfig | GreenhouseAuditLogsSettingsConfig | IamAccessAnalyzerSettingsConfig | IdiraDetailedRawEventsSettingsConfig | IdiraSettingsConfig | IndividualAlertsSettingsConfig | InspectorSettingsConfig | IocSettingsConfig | IslandCompromisedCredentialsSettingsConfig | IslandDevicesSettingsConfig | IslandSiemEventSettingsConfig | IslandUsersSettingsConfig | IssuesSettingsConfig | JamfComputersInventorySettingsConfig | JamfMobileDevicesSettingsConfig | JamfUsersSettingsConfig | JiraSettingsConfig | JobrunrSettingsConfig | JumpcloudEventsSettingsConfig | KafkaMessagesSettingsConfig | KmsSettingsConfig | KoiAuditLogsSettingsConfig | KolideAuditLogsSettingsConfig | LansweeperVulnerabilitiesSettingsConfig | LogAnalyticsQuerySettingsConfig | LogEventsStreamConfigSettings | LookerAuditLogsSettingsConfig | MerakiConfigLogsSettingsConfig | MethodFinancialAccountsSettingsConfig | MethodFinancialEventsSettingsConfig | MethodFinancialWebhooksSettingsConfig | Microsoft365GenericSettingsConfig | MicrosoftAzureQueueStorageSettingsConfig | MlflowExperimentsSettingsConfig | MlflowGenaiTracesSettings | MonadLogSettingsConfig | MongodbSettingsConfig | MulesoftAuditLogsSettingsConfig | NeatPulseAuditLogsSettingsConfig | NetsuiteSuitebillingAuditLogsSettingsConfig | NightfallConfigSettings | NistCveSettingsConfig | ObjectStorageInputSettingsConfig | OktaAppsSettingsConfig | OktaGroupsSettingsConfig | OktaSystemlogSettingsConfig | OktaUsersSettingsConfig | OneloginEventsSettingsConfig | OpalEventsSettingsConfig | OpenaiAuditLogsSettingsConfig | OpenaiChatCompletionsSettingsConfig | OpenaiComplianceLogsSettingsConfig | OpenctiIndicatorsSettingsConfig | OperationLogsSettingsConfig | OracleLoginEventsSettingsConfig | OracleOciAuditEventsSettingsConfig | OracleOciLogsSettingsConfig | OrgAuditLogsSettingsConfig | OwnbackupAccountEventsSettingsConfig | PagerdutyAuditRecordsSettingsConfig | PaloAltoCloudsecuritySettingsConfig | PaloAltoDataSecurityAlertsSettingsConfig | PasswordSettingsConfig | PersonaSettingsConfig | PlaidWebhooksSettingsConfig | PolymerSettingsConfig | PostmanAuditLogsSettingsConfig | ProofpointSettingsConfig | ProwlerComplianceOverviewSettingsConfig | ProwlerFindingsSettingsConfig | PubsubSettingsConfig | Rapid7SettingsConfig | RdsAuditLogsSettingsConfig | RedshiftAuditLogsSettingsConfig | ResourceEvaluationsSettingsConfig | RootlyAuditLogsSettingsConfig | RunzeroAssetsSettings | RunzeroFindingsSettings | RunzeroUsersSettings | RunzeroVulnerabilitiesSettings | SailpointEventsSettingsConfig | SalesforceSearchEventsSettingsConfig | SalesforceUsersSettingsConfig | SecretsmanagerSettingsConfig | SecurityGroupsSettingsConfig | SemgrepCodeFindingsSettingsConfig | SemgrepDeploymentsSettingsConfig | SemgrepProjectDetailsSettingsConfig | SemgrepProjectsSettingsConfig | SemgrepSupplyChainFindingsSettingsConfig | SentryOrgAuditLogsSettingsConfig | ServalAuditLogsSettingsConfig | ServicenowSettingsConfig | SlackEnterpriseAuditLogsSettingsConfig | SlackUsersSettingsConfig | SlackgroupsSettingsConfig | SnowflakeAuthenticationLogsSettingsConfig | SnowflakeInputSettingsConfig | SnowflakeSettingsConfig | SnykIssuesSettingsConfig | SnykOrganizationsSettingsConfig | SnykProjectsSettingsConfig | SnykTargetsSettingsConfig | SplunkEnterpriseNotableEventsSettingsConfig | SplunkEnterpriseSearchResultsSettingsConfig | SplunkObservabilityIncidentsSettingsConfig | SplunkSoarSettingsConfig | SprinklrUserWebhooksSettingsConfig | SqsSettingsConfig | SyntheticDataCustomSettingsConfig | SyntheticDataSettingsConfig | SyslogSettings | TailscaleAuditLogsSettingsConfig | TailscaleNetworkFlowLogsSettingsConfig | TailscaleUsersSettingsConfig | TaniumGraphqlInputSettingsConfig | TaniumSettingsConfig | TeamAccessLogsSettingsConfig | TeamIntegrationLogsSettingsConfig | TelephonyLogsSettingsConfig | TeleportSettingsConfig | TenableAssetsCronSettingsConfig | TenableAssetsSettingsConfig | TenableVulnerabilitiesCronSettingsConfig | TenableVulnerabilitiesSettingsConfig | TinesAuditLogsSettingsConfig | TinesEventsLogsSettingsConfig | TwilioEventsSettingsConfig | TwilioSendgridEmailActivitySettingsConfig | UniversalSettingsConfig | UpwindSecurityConfigurationFindingsSettingsConfig | UpwindSecurityInventoryAssetsSettingsConfig | UpwindSecurityThreatDetectionsSettingsConfig | UpwindSecurityVulnerabilityFindingsSettingsConfig | UsersSettingsConfig | VeracodeApplicationsSettingsConfig | VercelUserEventsSettingsConfig | VoltioAuditLogsSettingsConfig | VulnerabilitiesCronSettingsConfig | VulnerabilitiesSettingsConfig | VulnerabilityFindingsSettingsConfig | WellsfargoSettingsConfig | WizAuditLogsSettingsConfig | WorkatoSettingsConfig | WorkivaActivityLogsSettingsConfig | ZendeskAuditLogsSettingsConfig | ZoomSettingsConfig | any | { [key: string]: any; };
 
 /**
 * @type SecretProcessesorInputConfigSettingsClass
@@ -39,6 +304,272 @@ export class SecretProcessesorInputConfigSettingsClass {
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

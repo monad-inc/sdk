@@ -18,43 +18,585 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, Dict, List, Optional
+from monad.models.aikido_activity_log_secrets_config import AikidoActivityLogSecretsConfig
+from monad.models.aikido_issues_secrets_config import AikidoIssuesSecretsConfig
+from monad.models.aikido_oauth_activity_log_secrets_config import AikidoOauthActivityLogSecretsConfig
+from monad.models.aikido_oauth_issues_secrets_config import AikidoOauthIssuesSecretsConfig
+from monad.models.aiven_service_logs_secrets_config import AivenServiceLogsSecretsConfig
+from monad.models.alienvault_otx_credentials import AlienvaultOtxCredentials
+from monad.models.alienvault_otx_indicators_secrets_config import AlienvaultOtxIndicatorsSecretsConfig
+from monad.models.anthropic_chat_messages_secrets_config import AnthropicChatMessagesSecretsConfig
+from monad.models.anthropic_compliance_activities_secrets_config import AnthropicComplianceActivitiesSecretsConfig
+from monad.models.anthropic_groups_secrets_config import AnthropicGroupsSecretsConfig
+from monad.models.anthropic_organizations_secrets_config import AnthropicOrganizationsSecretsConfig
+from monad.models.anthropic_projects_secrets_config import AnthropicProjectsSecretsConfig
+from monad.models.anthropic_roles_secrets_config import AnthropicRolesSecretsConfig
+from monad.models.anthropic_users_secrets_config import AnthropicUsersSecretsConfig
+from monad.models.apple_business_audit_events_secrets_config import AppleBusinessAuditEventsSecretsConfig
+from monad.models.arize_audit_logs_secrets_config import ArizeAuditLogsSecretsConfig
+from monad.models.atlassian_secrets_config import AtlassianSecretsConfig
+from monad.models.auth0_config_secrets import Auth0ConfigSecrets
+from monad.models.auth_logs_secrets_config import AuthLogsSecretsConfig
+from monad.models.aws_guardduty_secrets_config import AwsGuarddutySecretsConfig
+from monad.models.awssecurityhub_secrets_config import AwssecurityhubSecretsConfig
+from monad.models.azure_activity_logs_secrets_config import AzureActivityLogsSecretsConfig
 from monad.models.azure_blob_storage_secrets_config import AzureBlobStorageSecretsConfig
+from monad.models.azure_event_hubs_secrets_config import AzureEventHubsSecretsConfig
+from monad.models.azure_virtual_machine_settings_secret import AzureVirtualMachineSettingsSecret
 from monad.models.azure_vnet_flow_logs_secrets_config import AzureVnetFlowLogsSecretsConfig
+from monad.models.backblaze_b2_secrets_config import BackblazeB2SecretsConfig
+from monad.models.bedrock_invocation_logs_secrets_config import BedrockInvocationLogsSecretsConfig
+from monad.models.bigquery_cron_secrets_config import BigqueryCronSecretsConfig
+from monad.models.bigquery_input_secrets_config import BigqueryInputSecretsConfig
+from monad.models.bitwarden_secrets_config import BitwardenSecretsConfig
+from monad.models.box_events_secrets_config import BoxEventsSecretsConfig
+from monad.models.box_users_secrets_config import BoxUsersSecretsConfig
+from monad.models.brinqa_audit_logs_secrets_config import BrinqaAuditLogsSecretsConfig
+from monad.models.bugsnag_org_events_secrets_config import BugsnagOrgEventsSecretsConfig
+from monad.models.buildkite_audit_logs_secrets_config import BuildkiteAuditLogsSecretsConfig
+from monad.models.buildkite_graphql_input_secrets_config import BuildkiteGraphqlInputSecretsConfig
+from monad.models.captivate_iq_audit_logs_secrets_config import CaptivateIqAuditLogsSecretsConfig
+from monad.models.cato_networks_events_secrets_config import CatoNetworksEventsSecretsConfig
+from monad.models.cloud_asset_inventory_secrets_config import CloudAssetInventorySecretsConfig
+from monad.models.cloud_configuration_findings_secrets_config import CloudConfigurationFindingsSecretsConfig
+from monad.models.cloud_logs_secrets_config import CloudLogsSecretsConfig
+from monad.models.cloud_resource_inventory_secrets_config import CloudResourceInventorySecretsConfig
+from monad.models.cloudflare_access_login_events_secrets_config import CloudflareAccessLoginEventsSecretsConfig
+from monad.models.cloudflare_audit_logs_secrets_config import CloudflareAuditLogsSecretsConfig
+from monad.models.cloudflare_ddos_attack_analytics_secrets_config import CloudflareDdosAttackAnalyticsSecretsConfig
+from monad.models.cloudflare_dns_records_secrets_config import CloudflareDnsRecordsSecretsConfig
+from monad.models.cloudflare_firewall_events_secrets_config import CloudflareFirewallEventsSecretsConfig
+from monad.models.cloudflare_http_requests_secrets_config import CloudflareHttpRequestsSecretsConfig
+from monad.models.cloudflare_page_shield_connections_secrets_config import CloudflarePageShieldConnectionsSecretsConfig
+from monad.models.cloudflare_rulesets_secrets_config import CloudflareRulesetsSecretsConfig
+from monad.models.cloudflare_security_insights_secrets_config import CloudflareSecurityInsightsSecretsConfig
+from monad.models.cloudflare_url_scanner_secrets_config import CloudflareUrlScannerSecretsConfig
+from monad.models.cloudflare_users_secrets_config import CloudflareUsersSecretsConfig
+from monad.models.cloudflare_zero_trust_access_requests_secrets_config import CloudflareZeroTrustAccessRequestsSecretsConfig
+from monad.models.cloudflare_zones_secrets_config import CloudflareZonesSecretsConfig
+from monad.models.cloudsmith_audit_logs_secrets_config import CloudsmithAuditLogsSecretsConfig
+from monad.models.cloudwatch_secrets_config import CloudwatchSecretsConfig
+from monad.models.clumio_audit_logs_secrets_config import ClumioAuditLogsSecretsConfig
+from monad.models.clumio_consolidated_alerts_secrets_config import ClumioConsolidatedAlertsSecretsConfig
+from monad.models.coda_audit_events_secrets_config import CodaAuditEventsSecretsConfig
+from monad.models.cortex_xsoar_management_logs_secrets_config import CortexXsoarManagementLogsSecretsConfig
+from monad.models.crowdstrike_edr_actors_info_secrets_config import CrowdstrikeEdrActorsInfoSecretsConfig
+from monad.models.crowdstrike_edr_device_details_secrets_config import CrowdstrikeEdrDeviceDetailsSecretsConfig
+from monad.models.crowdstrike_edr_login_sessions_secrets_config import CrowdstrikeEdrLoginSessionsSecretsConfig
+from monad.models.crowdstrike_edr_roles_info_secrets_config import CrowdstrikeEdrRolesInfoSecretsConfig
+from monad.models.crowdstrike_edr_users_info_secrets_config import CrowdstrikeEdrUsersInfoSecretsConfig
+from monad.models.crowdstrike_fdr_secrets_config import CrowdstrikeFdrSecretsConfig
+from monad.models.customer_event_data_secrets_config import CustomerEventDataSecretsConfig
+from monad.models.defender_for_endpoint_alerts_secrets_config import DefenderForEndpointAlertsSecretsConfig
+from monad.models.defender_xdr_secrets_config import DefenderXdrSecretsConfig
+from monad.models.defenderforcloud_secrets_config import DefenderforcloudSecretsConfig
+from monad.models.devices_secrets_config import DevicesSecretsConfig
+from monad.models.duo_security_activity_logs_secrets_config import DuoSecurityActivityLogsSecretsConfig
+from monad.models.eks_audit_logs_secrets_config import EksAuditLogsSecretsConfig
+from monad.models.endor_labs_audit_logs_secrets_config import EndorLabsAuditLogsSecretsConfig
+from monad.models.entra_id_secrets_config import EntraIdSecretsConfig
+from monad.models.event_secrets_config import EventSecretsConfig
+from monad.models.fleetdm_activity_logs_secrets_config import FleetdmActivityLogsSecretsConfig
+from monad.models.floqast_audit_logs_secrets_config import FloqastAuditLogsSecretsConfig
+from monad.models.full_scans_secrets_config import FullScansSecretsConfig
+from monad.models.genesys_cloud_secrets_config import GenesysCloudSecretsConfig
+from monad.models.github_audit_logs_secrets_config import GithubAuditLogsSecretsConfig
+from monad.models.github_com_monad_inc_inputs_pkg_inputs_aws_common_secrets_config import GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig
+from monad.models.gitlab_issues_secrets_config import GitlabIssuesSecretsConfig
+from monad.models.gke_audit_logs_secrets_config import GkeAuditLogsSecretsConfig
+from monad.models.glean_secrets_config import GleanSecretsConfig
+from monad.models.google_cloud_storage_secrets_config import GoogleCloudStorageSecretsConfig
+from monad.models.google_pubsub_secrets_config import GooglePubsubSecretsConfig
 from monad.models.google_workspace_secrets_config import GoogleWorkspaceSecretsConfig
+from monad.models.greenhouse_audit_logs_secrets_config import GreenhouseAuditLogsSecretsConfig
+from monad.models.individual_alerts_secrets_config import IndividualAlertsSecretsConfig
+from monad.models.inspector_secrets_config import InspectorSecretsConfig
+from monad.models.issues_secrets_config import IssuesSecretsConfig
+from monad.models.jira_secrets_config import JiraSecretsConfig
+from monad.models.jumpcloud_events_secrets_config import JumpcloudEventsSecretsConfig
+from monad.models.koi_audit_logs_secrets_config import KoiAuditLogsSecretsConfig
+from monad.models.kolide_audit_logs_secrets_config import KolideAuditLogsSecretsConfig
 from monad.models.log_analytics_query_secrets_config import LogAnalyticsQuerySecretsConfig
+from monad.models.log_events_stream_config_secrets import LogEventsStreamConfigSecrets
+from monad.models.looker_audit_logs_secrets_config import LookerAuditLogsSecretsConfig
+from monad.models.meraki_config_logs_secrets_config import MerakiConfigLogsSecretsConfig
+from monad.models.microsoft365_generic_secrets_config import Microsoft365GenericSecretsConfig
+from monad.models.microsoft_azure_queue_storage_secrets_config import MicrosoftAzureQueueStorageSecretsConfig
+from monad.models.mongodb_secrets_config import MongodbSecretsConfig
+from monad.models.mulesoft_audit_logs_secrets_config import MulesoftAuditLogsSecretsConfig
+from monad.models.netsuite_suitebilling_audit_logs_secrets_config import NetsuiteSuitebillingAuditLogsSecretsConfig
+from monad.models.nightfall_config_secrets import NightfallConfigSecrets
+from monad.models.object_storage_input_secrets_config import ObjectStorageInputSecretsConfig
+from monad.models.okta_secrets_config import OktaSecretsConfig
+from monad.models.onelogin_events_secrets_config import OneloginEventsSecretsConfig
+from monad.models.opal_events_secrets_config import OpalEventsSecretsConfig
+from monad.models.openai_audit_logs_secret_config import OpenaiAuditLogsSecretConfig
+from monad.models.opencti_indicators_secrets_config import OpenctiIndicatorsSecretsConfig
+from monad.models.operation_logs_secrets_config import OperationLogsSecretsConfig
+from monad.models.oracle_login_events_secret_config import OracleLoginEventsSecretConfig
+from monad.models.org_audit_logs_secrets_config import OrgAuditLogsSecretsConfig
+from monad.models.ownbackup_account_events_secrets_config import OwnbackupAccountEventsSecretsConfig
+from monad.models.pagerduty_audit_records_secrets_config import PagerdutyAuditRecordsSecretsConfig
+from monad.models.palo_alto_cloudsecurity_secrets_config import PaloAltoCloudsecuritySecretsConfig
+from monad.models.palo_alto_data_security_alerts_secrets_config import PaloAltoDataSecurityAlertsSecretsConfig
+from monad.models.password_secrets_config import PasswordSecretsConfig
+from monad.models.persona_secret_config import PersonaSecretConfig
+from monad.models.polymer_secrets_config import PolymerSecretsConfig
+from monad.models.postman_audit_logs_secrets_config import PostmanAuditLogsSecretsConfig
+from monad.models.prowler_compliance_overview_secrets_config import ProwlerComplianceOverviewSecretsConfig
+from monad.models.prowler_findings_secrets_config import ProwlerFindingsSecretsConfig
+from monad.models.pubsub_secrets_config import PubsubSecretsConfig
+from monad.models.rapid7_secrets_config import Rapid7SecretsConfig
+from monad.models.rds_audit_logs_secrets_config import RdsAuditLogsSecretsConfig
+from monad.models.rootly_audit_logs_secrets_config import RootlyAuditLogsSecretsConfig
+from monad.models.salesforce_search_events_secrets_config import SalesforceSearchEventsSecretsConfig
+from monad.models.salesforce_users_secrets_config import SalesforceUsersSecretsConfig
+from monad.models.semgrep_code_findings_secrets_config import SemgrepCodeFindingsSecretsConfig
+from monad.models.semgrep_deployments_secrets_config import SemgrepDeploymentsSecretsConfig
+from monad.models.semgrep_project_details_secrets_config import SemgrepProjectDetailsSecretsConfig
+from monad.models.semgrep_projects_secrets_config import SemgrepProjectsSecretsConfig
+from monad.models.semgrep_supply_chain_findings_secrets_config import SemgrepSupplyChainFindingsSecretsConfig
+from monad.models.sentry_org_audit_logs_secrets_config import SentryOrgAuditLogsSecretsConfig
+from monad.models.servicenow_secrets_config import ServicenowSecretsConfig
+from monad.models.slack_enterprise_audit_logs_secrets_config import SlackEnterpriseAuditLogsSecretsConfig
+from monad.models.slack_users_secrets_config import SlackUsersSecretsConfig
+from monad.models.slackgroups_secrets_config import SlackgroupsSecretsConfig
+from monad.models.snowflake_authentication_logs_secrets_config import SnowflakeAuthenticationLogsSecretsConfig
+from monad.models.snowflake_input_secrets_config import SnowflakeInputSecretsConfig
+from monad.models.snowflake_secrets_config import SnowflakeSecretsConfig
+from monad.models.snyk_issues_secrets_config import SnykIssuesSecretsConfig
+from monad.models.snyk_organizations_secrets_config import SnykOrganizationsSecretsConfig
+from monad.models.snyk_projects_secrets_config import SnykProjectsSecretsConfig
+from monad.models.snyk_targets_secrets_config import SnykTargetsSecretsConfig
+from monad.models.splunk_enterprise_notable_events_secrets_config import SplunkEnterpriseNotableEventsSecretsConfig
+from monad.models.splunk_enterprise_search_results_secrets_config import SplunkEnterpriseSearchResultsSecretsConfig
+from monad.models.splunk_observability_incidents_secrets_config import SplunkObservabilityIncidentsSecretsConfig
+from monad.models.splunk_soar_secrets_config import SplunkSoarSecretsConfig
+from monad.models.tailscale_audit_logs_secrets_config import TailscaleAuditLogsSecretsConfig
+from monad.models.tailscale_network_flow_logs_secrets_config import TailscaleNetworkFlowLogsSecretsConfig
+from monad.models.tailscale_users_secrets_config import TailscaleUsersSecretsConfig
+from monad.models.tanium_graphql_input_secrets_config import TaniumGraphqlInputSecretsConfig
+from monad.models.tanium_secrets_config import TaniumSecretsConfig
+from monad.models.team_access_logs_secrets_config import TeamAccessLogsSecretsConfig
+from monad.models.team_integration_logs_secrets_config import TeamIntegrationLogsSecretsConfig
+from monad.models.telephony_logs_secrets_config import TelephonyLogsSecretsConfig
+from monad.models.teleport_secret_config import TeleportSecretConfig
+from monad.models.tenable_assets_cron_secrets_config import TenableAssetsCronSecretsConfig
+from monad.models.tenable_assets_secrets_config import TenableAssetsSecretsConfig
+from monad.models.tenable_vulnerabilities_cron_secrets_config import TenableVulnerabilitiesCronSecretsConfig
+from monad.models.tenable_vulnerabilities_secrets_config import TenableVulnerabilitiesSecretsConfig
+from monad.models.tines_audit_logs_secrets_config import TinesAuditLogsSecretsConfig
 from monad.models.tines_events_logs_secrets_config import TinesEventsLogsSecretsConfig
+from monad.models.twilio_events_secrets_config import TwilioEventsSecretsConfig
+from monad.models.twilio_sendgrid_email_activity_secrets_config import TwilioSendgridEmailActivitySecretsConfig
+from monad.models.twilio_sendgrid_event_webhook_secrets_config import TwilioSendgridEventWebhookSecretsConfig
+from monad.models.universal_secrets_config import UniversalSecretsConfig
+from monad.models.users_secrets_config import UsersSecretsConfig
+from monad.models.veracode_applications_secrets_config import VeracodeApplicationsSecretsConfig
+from monad.models.vercel_user_events_secrets_config import VercelUserEventsSecretsConfig
+from monad.models.voltio_audit_logs_secrets_config import VoltioAuditLogsSecretsConfig
+from monad.models.vulnerabilities_cron_secrets_config import VulnerabilitiesCronSecretsConfig
+from monad.models.vulnerabilities_secrets_config import VulnerabilitiesSecretsConfig
+from monad.models.vulnerability_findings_secrets_config import VulnerabilityFindingsSecretsConfig
+from monad.models.wellsfargo_secrets_config import WellsfargoSecretsConfig
+from monad.models.wiz_audit_logs_secrets_config import WizAuditLogsSecretsConfig
+from monad.models.workato_secrets_config import WorkatoSecretsConfig
+from monad.models.workiva_activity_logs_secrets_config import WorkivaActivityLogsSecretsConfig
+from monad.models.zoom_secrets_config import ZoomSecretsConfig
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-SECRETPROCESSESORINPUTCONFIGSECRETS_ONE_OF_SCHEMAS = ["AzureBlobStorageSecretsConfig", "AzureVnetFlowLogsSecretsConfig", "Dict[str, object]", "GoogleWorkspaceSecretsConfig", "LogAnalyticsQuerySecretsConfig", "TinesEventsLogsSecretsConfig", "object"]
+SECRETPROCESSESORINPUTCONFIGSECRETS_ONE_OF_SCHEMAS = ["AikidoActivityLogSecretsConfig", "AikidoIssuesSecretsConfig", "AikidoOauthActivityLogSecretsConfig", "AikidoOauthIssuesSecretsConfig", "AivenServiceLogsSecretsConfig", "AlienvaultOtxCredentials", "AlienvaultOtxIndicatorsSecretsConfig", "AnthropicChatMessagesSecretsConfig", "AnthropicComplianceActivitiesSecretsConfig", "AnthropicGroupsSecretsConfig", "AnthropicOrganizationsSecretsConfig", "AnthropicProjectsSecretsConfig", "AnthropicRolesSecretsConfig", "AnthropicUsersSecretsConfig", "AppleBusinessAuditEventsSecretsConfig", "ArizeAuditLogsSecretsConfig", "AtlassianSecretsConfig", "Auth0ConfigSecrets", "AuthLogsSecretsConfig", "AwsGuarddutySecretsConfig", "AwssecurityhubSecretsConfig", "AzureActivityLogsSecretsConfig", "AzureBlobStorageSecretsConfig", "AzureEventHubsSecretsConfig", "AzureVirtualMachineSettingsSecret", "AzureVnetFlowLogsSecretsConfig", "BackblazeB2SecretsConfig", "BedrockInvocationLogsSecretsConfig", "BigqueryCronSecretsConfig", "BigqueryInputSecretsConfig", "BitwardenSecretsConfig", "BoxEventsSecretsConfig", "BoxUsersSecretsConfig", "BrinqaAuditLogsSecretsConfig", "BugsnagOrgEventsSecretsConfig", "BuildkiteAuditLogsSecretsConfig", "BuildkiteGraphqlInputSecretsConfig", "CaptivateIqAuditLogsSecretsConfig", "CatoNetworksEventsSecretsConfig", "CloudAssetInventorySecretsConfig", "CloudConfigurationFindingsSecretsConfig", "CloudLogsSecretsConfig", "CloudResourceInventorySecretsConfig", "CloudflareAccessLoginEventsSecretsConfig", "CloudflareAuditLogsSecretsConfig", "CloudflareDdosAttackAnalyticsSecretsConfig", "CloudflareDnsRecordsSecretsConfig", "CloudflareFirewallEventsSecretsConfig", "CloudflareHttpRequestsSecretsConfig", "CloudflarePageShieldConnectionsSecretsConfig", "CloudflareRulesetsSecretsConfig", "CloudflareSecurityInsightsSecretsConfig", "CloudflareUrlScannerSecretsConfig", "CloudflareUsersSecretsConfig", "CloudflareZeroTrustAccessRequestsSecretsConfig", "CloudflareZonesSecretsConfig", "CloudsmithAuditLogsSecretsConfig", "CloudwatchSecretsConfig", "ClumioAuditLogsSecretsConfig", "ClumioConsolidatedAlertsSecretsConfig", "CodaAuditEventsSecretsConfig", "CortexXsoarManagementLogsSecretsConfig", "CrowdstrikeEdrActorsInfoSecretsConfig", "CrowdstrikeEdrDeviceDetailsSecretsConfig", "CrowdstrikeEdrLoginSessionsSecretsConfig", "CrowdstrikeEdrRolesInfoSecretsConfig", "CrowdstrikeEdrUsersInfoSecretsConfig", "CrowdstrikeFdrSecretsConfig", "CustomerEventDataSecretsConfig", "DefenderForEndpointAlertsSecretsConfig", "DefenderXdrSecretsConfig", "DefenderforcloudSecretsConfig", "DevicesSecretsConfig", "Dict[str, object]", "DuoSecurityActivityLogsSecretsConfig", "EksAuditLogsSecretsConfig", "EndorLabsAuditLogsSecretsConfig", "EntraIdSecretsConfig", "EventSecretsConfig", "FleetdmActivityLogsSecretsConfig", "FloqastAuditLogsSecretsConfig", "FullScansSecretsConfig", "GenesysCloudSecretsConfig", "GithubAuditLogsSecretsConfig", "GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig", "GitlabIssuesSecretsConfig", "GkeAuditLogsSecretsConfig", "GleanSecretsConfig", "GoogleCloudStorageSecretsConfig", "GooglePubsubSecretsConfig", "GoogleWorkspaceSecretsConfig", "GreenhouseAuditLogsSecretsConfig", "IndividualAlertsSecretsConfig", "InspectorSecretsConfig", "IssuesSecretsConfig", "JiraSecretsConfig", "JumpcloudEventsSecretsConfig", "KoiAuditLogsSecretsConfig", "KolideAuditLogsSecretsConfig", "LogAnalyticsQuerySecretsConfig", "LogEventsStreamConfigSecrets", "LookerAuditLogsSecretsConfig", "MerakiConfigLogsSecretsConfig", "Microsoft365GenericSecretsConfig", "MicrosoftAzureQueueStorageSecretsConfig", "MongodbSecretsConfig", "MulesoftAuditLogsSecretsConfig", "NetsuiteSuitebillingAuditLogsSecretsConfig", "NightfallConfigSecrets", "ObjectStorageInputSecretsConfig", "OktaSecretsConfig", "OneloginEventsSecretsConfig", "OpalEventsSecretsConfig", "OpenaiAuditLogsSecretConfig", "OpenctiIndicatorsSecretsConfig", "OperationLogsSecretsConfig", "OracleLoginEventsSecretConfig", "OrgAuditLogsSecretsConfig", "OwnbackupAccountEventsSecretsConfig", "PagerdutyAuditRecordsSecretsConfig", "PaloAltoCloudsecuritySecretsConfig", "PaloAltoDataSecurityAlertsSecretsConfig", "PasswordSecretsConfig", "PersonaSecretConfig", "PolymerSecretsConfig", "PostmanAuditLogsSecretsConfig", "ProwlerComplianceOverviewSecretsConfig", "ProwlerFindingsSecretsConfig", "PubsubSecretsConfig", "Rapid7SecretsConfig", "RdsAuditLogsSecretsConfig", "RootlyAuditLogsSecretsConfig", "SalesforceSearchEventsSecretsConfig", "SalesforceUsersSecretsConfig", "SemgrepCodeFindingsSecretsConfig", "SemgrepDeploymentsSecretsConfig", "SemgrepProjectDetailsSecretsConfig", "SemgrepProjectsSecretsConfig", "SemgrepSupplyChainFindingsSecretsConfig", "SentryOrgAuditLogsSecretsConfig", "ServicenowSecretsConfig", "SlackEnterpriseAuditLogsSecretsConfig", "SlackUsersSecretsConfig", "SlackgroupsSecretsConfig", "SnowflakeAuthenticationLogsSecretsConfig", "SnowflakeInputSecretsConfig", "SnowflakeSecretsConfig", "SnykIssuesSecretsConfig", "SnykOrganizationsSecretsConfig", "SnykProjectsSecretsConfig", "SnykTargetsSecretsConfig", "SplunkEnterpriseNotableEventsSecretsConfig", "SplunkEnterpriseSearchResultsSecretsConfig", "SplunkObservabilityIncidentsSecretsConfig", "SplunkSoarSecretsConfig", "TailscaleAuditLogsSecretsConfig", "TailscaleNetworkFlowLogsSecretsConfig", "TailscaleUsersSecretsConfig", "TaniumGraphqlInputSecretsConfig", "TaniumSecretsConfig", "TeamAccessLogsSecretsConfig", "TeamIntegrationLogsSecretsConfig", "TelephonyLogsSecretsConfig", "TeleportSecretConfig", "TenableAssetsCronSecretsConfig", "TenableAssetsSecretsConfig", "TenableVulnerabilitiesCronSecretsConfig", "TenableVulnerabilitiesSecretsConfig", "TinesAuditLogsSecretsConfig", "TinesEventsLogsSecretsConfig", "TwilioEventsSecretsConfig", "TwilioSendgridEmailActivitySecretsConfig", "TwilioSendgridEventWebhookSecretsConfig", "UniversalSecretsConfig", "UsersSecretsConfig", "VeracodeApplicationsSecretsConfig", "VercelUserEventsSecretsConfig", "VoltioAuditLogsSecretsConfig", "VulnerabilitiesCronSecretsConfig", "VulnerabilitiesSecretsConfig", "VulnerabilityFindingsSecretsConfig", "WellsfargoSecretsConfig", "WizAuditLogsSecretsConfig", "WorkatoSecretsConfig", "WorkivaActivityLogsSecretsConfig", "ZoomSecretsConfig", "object"]
 
 class SecretProcessesorInputConfigSecrets(BaseModel):
     """
     SecretProcessesorInputConfigSecrets
     """
+    # data type: AikidoActivityLogSecretsConfig
+    oneof_schema_1_validator: Optional[AikidoActivityLogSecretsConfig] = None
+    # data type: AikidoIssuesSecretsConfig
+    oneof_schema_2_validator: Optional[AikidoIssuesSecretsConfig] = None
+    # data type: AikidoOauthActivityLogSecretsConfig
+    oneof_schema_3_validator: Optional[AikidoOauthActivityLogSecretsConfig] = None
+    # data type: AikidoOauthIssuesSecretsConfig
+    oneof_schema_4_validator: Optional[AikidoOauthIssuesSecretsConfig] = None
+    # data type: AivenServiceLogsSecretsConfig
+    oneof_schema_5_validator: Optional[AivenServiceLogsSecretsConfig] = None
+    # data type: AlienvaultOtxCredentials
+    oneof_schema_6_validator: Optional[AlienvaultOtxCredentials] = None
+    # data type: AlienvaultOtxIndicatorsSecretsConfig
+    oneof_schema_7_validator: Optional[AlienvaultOtxIndicatorsSecretsConfig] = None
+    # data type: AnthropicChatMessagesSecretsConfig
+    oneof_schema_8_validator: Optional[AnthropicChatMessagesSecretsConfig] = None
+    # data type: AnthropicComplianceActivitiesSecretsConfig
+    oneof_schema_9_validator: Optional[AnthropicComplianceActivitiesSecretsConfig] = None
+    # data type: AnthropicGroupsSecretsConfig
+    oneof_schema_10_validator: Optional[AnthropicGroupsSecretsConfig] = None
+    # data type: AnthropicOrganizationsSecretsConfig
+    oneof_schema_11_validator: Optional[AnthropicOrganizationsSecretsConfig] = None
+    # data type: AnthropicProjectsSecretsConfig
+    oneof_schema_12_validator: Optional[AnthropicProjectsSecretsConfig] = None
+    # data type: AnthropicRolesSecretsConfig
+    oneof_schema_13_validator: Optional[AnthropicRolesSecretsConfig] = None
+    # data type: AnthropicUsersSecretsConfig
+    oneof_schema_14_validator: Optional[AnthropicUsersSecretsConfig] = None
+    # data type: AppleBusinessAuditEventsSecretsConfig
+    oneof_schema_15_validator: Optional[AppleBusinessAuditEventsSecretsConfig] = None
+    # data type: ArizeAuditLogsSecretsConfig
+    oneof_schema_16_validator: Optional[ArizeAuditLogsSecretsConfig] = None
+    # data type: AtlassianSecretsConfig
+    oneof_schema_17_validator: Optional[AtlassianSecretsConfig] = None
+    # data type: Auth0ConfigSecrets
+    oneof_schema_18_validator: Optional[Auth0ConfigSecrets] = None
+    # data type: AuthLogsSecretsConfig
+    oneof_schema_19_validator: Optional[AuthLogsSecretsConfig] = None
+    # data type: AwsGuarddutySecretsConfig
+    oneof_schema_20_validator: Optional[AwsGuarddutySecretsConfig] = None
+    # data type: AwssecurityhubSecretsConfig
+    oneof_schema_21_validator: Optional[AwssecurityhubSecretsConfig] = None
+    # data type: AzureActivityLogsSecretsConfig
+    oneof_schema_22_validator: Optional[AzureActivityLogsSecretsConfig] = None
     # data type: AzureBlobStorageSecretsConfig
-    oneof_schema_1_validator: Optional[AzureBlobStorageSecretsConfig] = None
+    oneof_schema_23_validator: Optional[AzureBlobStorageSecretsConfig] = None
+    # data type: AzureEventHubsSecretsConfig
+    oneof_schema_24_validator: Optional[AzureEventHubsSecretsConfig] = None
+    # data type: AzureVirtualMachineSettingsSecret
+    oneof_schema_25_validator: Optional[AzureVirtualMachineSettingsSecret] = None
     # data type: AzureVnetFlowLogsSecretsConfig
-    oneof_schema_2_validator: Optional[AzureVnetFlowLogsSecretsConfig] = None
+    oneof_schema_26_validator: Optional[AzureVnetFlowLogsSecretsConfig] = None
+    # data type: BackblazeB2SecretsConfig
+    oneof_schema_27_validator: Optional[BackblazeB2SecretsConfig] = None
+    # data type: BedrockInvocationLogsSecretsConfig
+    oneof_schema_28_validator: Optional[BedrockInvocationLogsSecretsConfig] = None
+    # data type: BigqueryCronSecretsConfig
+    oneof_schema_29_validator: Optional[BigqueryCronSecretsConfig] = None
+    # data type: BigqueryInputSecretsConfig
+    oneof_schema_30_validator: Optional[BigqueryInputSecretsConfig] = None
+    # data type: BitwardenSecretsConfig
+    oneof_schema_31_validator: Optional[BitwardenSecretsConfig] = None
+    # data type: BoxEventsSecretsConfig
+    oneof_schema_32_validator: Optional[BoxEventsSecretsConfig] = None
+    # data type: BoxUsersSecretsConfig
+    oneof_schema_33_validator: Optional[BoxUsersSecretsConfig] = None
+    # data type: BrinqaAuditLogsSecretsConfig
+    oneof_schema_34_validator: Optional[BrinqaAuditLogsSecretsConfig] = None
+    # data type: BugsnagOrgEventsSecretsConfig
+    oneof_schema_35_validator: Optional[BugsnagOrgEventsSecretsConfig] = None
+    # data type: BuildkiteAuditLogsSecretsConfig
+    oneof_schema_36_validator: Optional[BuildkiteAuditLogsSecretsConfig] = None
+    # data type: BuildkiteGraphqlInputSecretsConfig
+    oneof_schema_37_validator: Optional[BuildkiteGraphqlInputSecretsConfig] = None
+    # data type: CaptivateIqAuditLogsSecretsConfig
+    oneof_schema_38_validator: Optional[CaptivateIqAuditLogsSecretsConfig] = None
+    # data type: CatoNetworksEventsSecretsConfig
+    oneof_schema_39_validator: Optional[CatoNetworksEventsSecretsConfig] = None
     # data type: object
-    oneof_schema_3_validator: Optional[Dict[str, Any]] = Field(default=None, description="CISA KEV secrets")
+    oneof_schema_40_validator: Optional[Dict[str, Any]] = Field(default=None, description="CISA KEV secrets")
+    # data type: CloudAssetInventorySecretsConfig
+    oneof_schema_41_validator: Optional[CloudAssetInventorySecretsConfig] = None
+    # data type: CloudConfigurationFindingsSecretsConfig
+    oneof_schema_42_validator: Optional[CloudConfigurationFindingsSecretsConfig] = None
+    # data type: CloudLogsSecretsConfig
+    oneof_schema_43_validator: Optional[CloudLogsSecretsConfig] = None
+    # data type: CloudResourceInventorySecretsConfig
+    oneof_schema_44_validator: Optional[CloudResourceInventorySecretsConfig] = None
+    # data type: CloudflareAccessLoginEventsSecretsConfig
+    oneof_schema_45_validator: Optional[CloudflareAccessLoginEventsSecretsConfig] = None
+    # data type: CloudflareAuditLogsSecretsConfig
+    oneof_schema_46_validator: Optional[CloudflareAuditLogsSecretsConfig] = None
+    # data type: CloudflareDdosAttackAnalyticsSecretsConfig
+    oneof_schema_47_validator: Optional[CloudflareDdosAttackAnalyticsSecretsConfig] = None
+    # data type: CloudflareDnsRecordsSecretsConfig
+    oneof_schema_48_validator: Optional[CloudflareDnsRecordsSecretsConfig] = None
+    # data type: CloudflareFirewallEventsSecretsConfig
+    oneof_schema_49_validator: Optional[CloudflareFirewallEventsSecretsConfig] = None
+    # data type: CloudflareHttpRequestsSecretsConfig
+    oneof_schema_50_validator: Optional[CloudflareHttpRequestsSecretsConfig] = None
+    # data type: CloudflarePageShieldConnectionsSecretsConfig
+    oneof_schema_51_validator: Optional[CloudflarePageShieldConnectionsSecretsConfig] = None
+    # data type: CloudflareRulesetsSecretsConfig
+    oneof_schema_52_validator: Optional[CloudflareRulesetsSecretsConfig] = None
+    # data type: CloudflareSecurityInsightsSecretsConfig
+    oneof_schema_53_validator: Optional[CloudflareSecurityInsightsSecretsConfig] = None
+    # data type: CloudflareUrlScannerSecretsConfig
+    oneof_schema_54_validator: Optional[CloudflareUrlScannerSecretsConfig] = None
+    # data type: CloudflareUsersSecretsConfig
+    oneof_schema_55_validator: Optional[CloudflareUsersSecretsConfig] = None
+    # data type: CloudflareZeroTrustAccessRequestsSecretsConfig
+    oneof_schema_56_validator: Optional[CloudflareZeroTrustAccessRequestsSecretsConfig] = None
+    # data type: CloudflareZonesSecretsConfig
+    oneof_schema_57_validator: Optional[CloudflareZonesSecretsConfig] = None
+    # data type: CloudsmithAuditLogsSecretsConfig
+    oneof_schema_58_validator: Optional[CloudsmithAuditLogsSecretsConfig] = None
+    # data type: CloudwatchSecretsConfig
+    oneof_schema_59_validator: Optional[CloudwatchSecretsConfig] = None
+    # data type: ClumioAuditLogsSecretsConfig
+    oneof_schema_60_validator: Optional[ClumioAuditLogsSecretsConfig] = None
+    # data type: ClumioConsolidatedAlertsSecretsConfig
+    oneof_schema_61_validator: Optional[ClumioConsolidatedAlertsSecretsConfig] = None
+    # data type: CodaAuditEventsSecretsConfig
+    oneof_schema_62_validator: Optional[CodaAuditEventsSecretsConfig] = None
+    # data type: CortexXsoarManagementLogsSecretsConfig
+    oneof_schema_63_validator: Optional[CortexXsoarManagementLogsSecretsConfig] = None
+    # data type: CrowdstrikeEdrActorsInfoSecretsConfig
+    oneof_schema_64_validator: Optional[CrowdstrikeEdrActorsInfoSecretsConfig] = None
+    # data type: CrowdstrikeEdrDeviceDetailsSecretsConfig
+    oneof_schema_65_validator: Optional[CrowdstrikeEdrDeviceDetailsSecretsConfig] = None
+    # data type: CrowdstrikeEdrLoginSessionsSecretsConfig
+    oneof_schema_66_validator: Optional[CrowdstrikeEdrLoginSessionsSecretsConfig] = None
+    # data type: CrowdstrikeEdrRolesInfoSecretsConfig
+    oneof_schema_67_validator: Optional[CrowdstrikeEdrRolesInfoSecretsConfig] = None
+    # data type: CrowdstrikeEdrUsersInfoSecretsConfig
+    oneof_schema_68_validator: Optional[CrowdstrikeEdrUsersInfoSecretsConfig] = None
+    # data type: CrowdstrikeFdrSecretsConfig
+    oneof_schema_69_validator: Optional[CrowdstrikeFdrSecretsConfig] = None
+    # data type: CustomerEventDataSecretsConfig
+    oneof_schema_70_validator: Optional[CustomerEventDataSecretsConfig] = None
+    # data type: DefenderForEndpointAlertsSecretsConfig
+    oneof_schema_71_validator: Optional[DefenderForEndpointAlertsSecretsConfig] = None
+    # data type: DefenderXdrSecretsConfig
+    oneof_schema_72_validator: Optional[DefenderXdrSecretsConfig] = None
+    # data type: DefenderforcloudSecretsConfig
+    oneof_schema_73_validator: Optional[DefenderforcloudSecretsConfig] = None
+    # data type: DevicesSecretsConfig
+    oneof_schema_74_validator: Optional[DevicesSecretsConfig] = None
+    # data type: DuoSecurityActivityLogsSecretsConfig
+    oneof_schema_75_validator: Optional[DuoSecurityActivityLogsSecretsConfig] = None
+    # data type: EksAuditLogsSecretsConfig
+    oneof_schema_76_validator: Optional[EksAuditLogsSecretsConfig] = None
+    # data type: EndorLabsAuditLogsSecretsConfig
+    oneof_schema_77_validator: Optional[EndorLabsAuditLogsSecretsConfig] = None
+    # data type: EntraIdSecretsConfig
+    oneof_schema_78_validator: Optional[EntraIdSecretsConfig] = None
+    # data type: EventSecretsConfig
+    oneof_schema_79_validator: Optional[EventSecretsConfig] = None
+    # data type: FleetdmActivityLogsSecretsConfig
+    oneof_schema_80_validator: Optional[FleetdmActivityLogsSecretsConfig] = None
+    # data type: FloqastAuditLogsSecretsConfig
+    oneof_schema_81_validator: Optional[FloqastAuditLogsSecretsConfig] = None
+    # data type: FullScansSecretsConfig
+    oneof_schema_82_validator: Optional[FullScansSecretsConfig] = None
+    # data type: object
+    oneof_schema_83_validator: Optional[Dict[str, Any]] = Field(default=None, description="Monad HTTP secrets")
+    # data type: GenesysCloudSecretsConfig
+    oneof_schema_84_validator: Optional[GenesysCloudSecretsConfig] = None
+    # data type: GithubAuditLogsSecretsConfig
+    oneof_schema_85_validator: Optional[GithubAuditLogsSecretsConfig] = None
+    # data type: GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig
+    oneof_schema_86_validator: Optional[GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig] = None
+    # data type: GitlabIssuesSecretsConfig
+    oneof_schema_87_validator: Optional[GitlabIssuesSecretsConfig] = None
+    # data type: GkeAuditLogsSecretsConfig
+    oneof_schema_88_validator: Optional[GkeAuditLogsSecretsConfig] = None
+    # data type: GleanSecretsConfig
+    oneof_schema_89_validator: Optional[GleanSecretsConfig] = None
+    # data type: GoogleCloudStorageSecretsConfig
+    oneof_schema_90_validator: Optional[GoogleCloudStorageSecretsConfig] = None
+    # data type: GooglePubsubSecretsConfig
+    oneof_schema_91_validator: Optional[GooglePubsubSecretsConfig] = None
     # data type: GoogleWorkspaceSecretsConfig
-    oneof_schema_4_validator: Optional[GoogleWorkspaceSecretsConfig] = None
+    oneof_schema_92_validator: Optional[GoogleWorkspaceSecretsConfig] = None
+    # data type: GreenhouseAuditLogsSecretsConfig
+    oneof_schema_93_validator: Optional[GreenhouseAuditLogsSecretsConfig] = None
+    # data type: IndividualAlertsSecretsConfig
+    oneof_schema_94_validator: Optional[IndividualAlertsSecretsConfig] = None
+    # data type: InspectorSecretsConfig
+    oneof_schema_95_validator: Optional[InspectorSecretsConfig] = None
+    # data type: IssuesSecretsConfig
+    oneof_schema_96_validator: Optional[IssuesSecretsConfig] = None
+    # data type: JiraSecretsConfig
+    oneof_schema_97_validator: Optional[JiraSecretsConfig] = None
+    # data type: JumpcloudEventsSecretsConfig
+    oneof_schema_98_validator: Optional[JumpcloudEventsSecretsConfig] = None
+    # data type: KoiAuditLogsSecretsConfig
+    oneof_schema_99_validator: Optional[KoiAuditLogsSecretsConfig] = None
+    # data type: KolideAuditLogsSecretsConfig
+    oneof_schema_100_validator: Optional[KolideAuditLogsSecretsConfig] = None
     # data type: LogAnalyticsQuerySecretsConfig
-    oneof_schema_5_validator: Optional[LogAnalyticsQuerySecretsConfig] = None
+    oneof_schema_101_validator: Optional[LogAnalyticsQuerySecretsConfig] = None
+    # data type: LogEventsStreamConfigSecrets
+    oneof_schema_102_validator: Optional[LogEventsStreamConfigSecrets] = None
+    # data type: LookerAuditLogsSecretsConfig
+    oneof_schema_103_validator: Optional[LookerAuditLogsSecretsConfig] = None
+    # data type: MerakiConfigLogsSecretsConfig
+    oneof_schema_104_validator: Optional[MerakiConfigLogsSecretsConfig] = None
+    # data type: Microsoft365GenericSecretsConfig
+    oneof_schema_105_validator: Optional[Microsoft365GenericSecretsConfig] = None
+    # data type: MicrosoftAzureQueueStorageSecretsConfig
+    oneof_schema_106_validator: Optional[MicrosoftAzureQueueStorageSecretsConfig] = None
     # data type: Dict[str, object]
-    oneof_schema_6_validator: Optional[Dict[str, Any]] = None
+    oneof_schema_107_validator: Optional[Dict[str, Any]] = None
     # data type: object
-    oneof_schema_7_validator: Optional[Dict[str, Any]] = Field(default=None, description="Monad Log secrets")
+    oneof_schema_108_validator: Optional[Dict[str, Any]] = Field(default=None, description="Monad Log secrets")
+    # data type: MongodbSecretsConfig
+    oneof_schema_109_validator: Optional[MongodbSecretsConfig] = None
+    # data type: MulesoftAuditLogsSecretsConfig
+    oneof_schema_110_validator: Optional[MulesoftAuditLogsSecretsConfig] = None
+    # data type: NetsuiteSuitebillingAuditLogsSecretsConfig
+    oneof_schema_111_validator: Optional[NetsuiteSuitebillingAuditLogsSecretsConfig] = None
+    # data type: NightfallConfigSecrets
+    oneof_schema_112_validator: Optional[NightfallConfigSecrets] = None
+    # data type: ObjectStorageInputSecretsConfig
+    oneof_schema_113_validator: Optional[ObjectStorageInputSecretsConfig] = None
+    # data type: OktaSecretsConfig
+    oneof_schema_114_validator: Optional[OktaSecretsConfig] = None
+    # data type: OneloginEventsSecretsConfig
+    oneof_schema_115_validator: Optional[OneloginEventsSecretsConfig] = None
+    # data type: OpalEventsSecretsConfig
+    oneof_schema_116_validator: Optional[OpalEventsSecretsConfig] = None
+    # data type: OpenaiAuditLogsSecretConfig
+    oneof_schema_117_validator: Optional[OpenaiAuditLogsSecretConfig] = None
+    # data type: OpenctiIndicatorsSecretsConfig
+    oneof_schema_118_validator: Optional[OpenctiIndicatorsSecretsConfig] = None
+    # data type: OperationLogsSecretsConfig
+    oneof_schema_119_validator: Optional[OperationLogsSecretsConfig] = None
+    # data type: OracleLoginEventsSecretConfig
+    oneof_schema_120_validator: Optional[OracleLoginEventsSecretConfig] = None
+    # data type: OrgAuditLogsSecretsConfig
+    oneof_schema_121_validator: Optional[OrgAuditLogsSecretsConfig] = None
+    # data type: OwnbackupAccountEventsSecretsConfig
+    oneof_schema_122_validator: Optional[OwnbackupAccountEventsSecretsConfig] = None
+    # data type: PagerdutyAuditRecordsSecretsConfig
+    oneof_schema_123_validator: Optional[PagerdutyAuditRecordsSecretsConfig] = None
+    # data type: PaloAltoCloudsecuritySecretsConfig
+    oneof_schema_124_validator: Optional[PaloAltoCloudsecuritySecretsConfig] = None
+    # data type: PaloAltoDataSecurityAlertsSecretsConfig
+    oneof_schema_125_validator: Optional[PaloAltoDataSecurityAlertsSecretsConfig] = None
+    # data type: PasswordSecretsConfig
+    oneof_schema_126_validator: Optional[PasswordSecretsConfig] = None
+    # data type: PersonaSecretConfig
+    oneof_schema_127_validator: Optional[PersonaSecretConfig] = None
+    # data type: PolymerSecretsConfig
+    oneof_schema_128_validator: Optional[PolymerSecretsConfig] = None
+    # data type: PostmanAuditLogsSecretsConfig
+    oneof_schema_129_validator: Optional[PostmanAuditLogsSecretsConfig] = None
+    # data type: ProwlerComplianceOverviewSecretsConfig
+    oneof_schema_130_validator: Optional[ProwlerComplianceOverviewSecretsConfig] = None
+    # data type: ProwlerFindingsSecretsConfig
+    oneof_schema_131_validator: Optional[ProwlerFindingsSecretsConfig] = None
+    # data type: PubsubSecretsConfig
+    oneof_schema_132_validator: Optional[PubsubSecretsConfig] = None
+    # data type: Rapid7SecretsConfig
+    oneof_schema_133_validator: Optional[Rapid7SecretsConfig] = None
+    # data type: RdsAuditLogsSecretsConfig
+    oneof_schema_134_validator: Optional[RdsAuditLogsSecretsConfig] = None
+    # data type: RootlyAuditLogsSecretsConfig
+    oneof_schema_135_validator: Optional[RootlyAuditLogsSecretsConfig] = None
+    # data type: SalesforceSearchEventsSecretsConfig
+    oneof_schema_136_validator: Optional[SalesforceSearchEventsSecretsConfig] = None
+    # data type: SalesforceUsersSecretsConfig
+    oneof_schema_137_validator: Optional[SalesforceUsersSecretsConfig] = None
+    # data type: SemgrepCodeFindingsSecretsConfig
+    oneof_schema_138_validator: Optional[SemgrepCodeFindingsSecretsConfig] = None
+    # data type: SemgrepDeploymentsSecretsConfig
+    oneof_schema_139_validator: Optional[SemgrepDeploymentsSecretsConfig] = None
+    # data type: SemgrepProjectDetailsSecretsConfig
+    oneof_schema_140_validator: Optional[SemgrepProjectDetailsSecretsConfig] = None
+    # data type: SemgrepProjectsSecretsConfig
+    oneof_schema_141_validator: Optional[SemgrepProjectsSecretsConfig] = None
+    # data type: SemgrepSupplyChainFindingsSecretsConfig
+    oneof_schema_142_validator: Optional[SemgrepSupplyChainFindingsSecretsConfig] = None
+    # data type: SentryOrgAuditLogsSecretsConfig
+    oneof_schema_143_validator: Optional[SentryOrgAuditLogsSecretsConfig] = None
+    # data type: ServicenowSecretsConfig
+    oneof_schema_144_validator: Optional[ServicenowSecretsConfig] = None
+    # data type: SlackEnterpriseAuditLogsSecretsConfig
+    oneof_schema_145_validator: Optional[SlackEnterpriseAuditLogsSecretsConfig] = None
+    # data type: SlackUsersSecretsConfig
+    oneof_schema_146_validator: Optional[SlackUsersSecretsConfig] = None
+    # data type: SlackgroupsSecretsConfig
+    oneof_schema_147_validator: Optional[SlackgroupsSecretsConfig] = None
+    # data type: SnowflakeSecretsConfig
+    oneof_schema_148_validator: Optional[SnowflakeSecretsConfig] = None
+    # data type: SnowflakeAuthenticationLogsSecretsConfig
+    oneof_schema_149_validator: Optional[SnowflakeAuthenticationLogsSecretsConfig] = None
+    # data type: SnowflakeInputSecretsConfig
+    oneof_schema_150_validator: Optional[SnowflakeInputSecretsConfig] = None
+    # data type: SnykIssuesSecretsConfig
+    oneof_schema_151_validator: Optional[SnykIssuesSecretsConfig] = None
+    # data type: SnykOrganizationsSecretsConfig
+    oneof_schema_152_validator: Optional[SnykOrganizationsSecretsConfig] = None
+    # data type: SnykProjectsSecretsConfig
+    oneof_schema_153_validator: Optional[SnykProjectsSecretsConfig] = None
+    # data type: SnykTargetsSecretsConfig
+    oneof_schema_154_validator: Optional[SnykTargetsSecretsConfig] = None
+    # data type: SplunkEnterpriseNotableEventsSecretsConfig
+    oneof_schema_155_validator: Optional[SplunkEnterpriseNotableEventsSecretsConfig] = None
+    # data type: SplunkEnterpriseSearchResultsSecretsConfig
+    oneof_schema_156_validator: Optional[SplunkEnterpriseSearchResultsSecretsConfig] = None
+    # data type: SplunkObservabilityIncidentsSecretsConfig
+    oneof_schema_157_validator: Optional[SplunkObservabilityIncidentsSecretsConfig] = None
+    # data type: SplunkSoarSecretsConfig
+    oneof_schema_158_validator: Optional[SplunkSoarSecretsConfig] = None
     # data type: object
-    oneof_schema_8_validator: Optional[Dict[str, Any]] = Field(default=None, description="Demo secrets")
+    oneof_schema_159_validator: Optional[Dict[str, Any]] = Field(default=None, description="Demo secrets")
     # data type: object
-    oneof_schema_9_validator: Optional[Dict[str, Any]] = Field(default=None, description="Demo Custom secrets")
+    oneof_schema_160_validator: Optional[Dict[str, Any]] = Field(default=None, description="Demo Custom secrets")
+    # data type: TailscaleAuditLogsSecretsConfig
+    oneof_schema_161_validator: Optional[TailscaleAuditLogsSecretsConfig] = None
+    # data type: TailscaleNetworkFlowLogsSecretsConfig
+    oneof_schema_162_validator: Optional[TailscaleNetworkFlowLogsSecretsConfig] = None
+    # data type: TailscaleUsersSecretsConfig
+    oneof_schema_163_validator: Optional[TailscaleUsersSecretsConfig] = None
+    # data type: TaniumSecretsConfig
+    oneof_schema_164_validator: Optional[TaniumSecretsConfig] = None
+    # data type: TaniumGraphqlInputSecretsConfig
+    oneof_schema_165_validator: Optional[TaniumGraphqlInputSecretsConfig] = None
+    # data type: TeamAccessLogsSecretsConfig
+    oneof_schema_166_validator: Optional[TeamAccessLogsSecretsConfig] = None
+    # data type: TeamIntegrationLogsSecretsConfig
+    oneof_schema_167_validator: Optional[TeamIntegrationLogsSecretsConfig] = None
+    # data type: TelephonyLogsSecretsConfig
+    oneof_schema_168_validator: Optional[TelephonyLogsSecretsConfig] = None
+    # data type: TeleportSecretConfig
+    oneof_schema_169_validator: Optional[TeleportSecretConfig] = None
+    # data type: TenableAssetsSecretsConfig
+    oneof_schema_170_validator: Optional[TenableAssetsSecretsConfig] = None
+    # data type: TenableAssetsCronSecretsConfig
+    oneof_schema_171_validator: Optional[TenableAssetsCronSecretsConfig] = None
+    # data type: TenableVulnerabilitiesSecretsConfig
+    oneof_schema_172_validator: Optional[TenableVulnerabilitiesSecretsConfig] = None
+    # data type: TenableVulnerabilitiesCronSecretsConfig
+    oneof_schema_173_validator: Optional[TenableVulnerabilitiesCronSecretsConfig] = None
+    # data type: TinesAuditLogsSecretsConfig
+    oneof_schema_174_validator: Optional[TinesAuditLogsSecretsConfig] = None
     # data type: TinesEventsLogsSecretsConfig
-    oneof_schema_10_validator: Optional[TinesEventsLogsSecretsConfig] = None
-    actual_instance: Optional[Union[AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object]] = None
-    one_of_schemas: Set[str] = { "AzureBlobStorageSecretsConfig", "AzureVnetFlowLogsSecretsConfig", "Dict[str, object]", "GoogleWorkspaceSecretsConfig", "LogAnalyticsQuerySecretsConfig", "TinesEventsLogsSecretsConfig", "object" }
+    oneof_schema_175_validator: Optional[TinesEventsLogsSecretsConfig] = None
+    # data type: TwilioEventsSecretsConfig
+    oneof_schema_176_validator: Optional[TwilioEventsSecretsConfig] = None
+    # data type: TwilioSendgridEmailActivitySecretsConfig
+    oneof_schema_177_validator: Optional[TwilioSendgridEmailActivitySecretsConfig] = None
+    # data type: TwilioSendgridEventWebhookSecretsConfig
+    oneof_schema_178_validator: Optional[TwilioSendgridEventWebhookSecretsConfig] = None
+    # data type: UniversalSecretsConfig
+    oneof_schema_179_validator: Optional[UniversalSecretsConfig] = None
+    # data type: UsersSecretsConfig
+    oneof_schema_180_validator: Optional[UsersSecretsConfig] = None
+    # data type: VeracodeApplicationsSecretsConfig
+    oneof_schema_181_validator: Optional[VeracodeApplicationsSecretsConfig] = None
+    # data type: VercelUserEventsSecretsConfig
+    oneof_schema_182_validator: Optional[VercelUserEventsSecretsConfig] = None
+    # data type: VoltioAuditLogsSecretsConfig
+    oneof_schema_183_validator: Optional[VoltioAuditLogsSecretsConfig] = None
+    # data type: VulnerabilitiesSecretsConfig
+    oneof_schema_184_validator: Optional[VulnerabilitiesSecretsConfig] = None
+    # data type: VulnerabilitiesCronSecretsConfig
+    oneof_schema_185_validator: Optional[VulnerabilitiesCronSecretsConfig] = None
+    # data type: VulnerabilityFindingsSecretsConfig
+    oneof_schema_186_validator: Optional[VulnerabilityFindingsSecretsConfig] = None
+    # data type: WellsfargoSecretsConfig
+    oneof_schema_187_validator: Optional[WellsfargoSecretsConfig] = None
+    # data type: WizAuditLogsSecretsConfig
+    oneof_schema_188_validator: Optional[WizAuditLogsSecretsConfig] = None
+    # data type: WorkatoSecretsConfig
+    oneof_schema_189_validator: Optional[WorkatoSecretsConfig] = None
+    # data type: WorkivaActivityLogsSecretsConfig
+    oneof_schema_190_validator: Optional[WorkivaActivityLogsSecretsConfig] = None
+    # data type: ZoomSecretsConfig
+    oneof_schema_191_validator: Optional[ZoomSecretsConfig] = None
+    actual_instance: Optional[Union[AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, Dict[str, object], DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig, object]] = None
+    one_of_schemas: Set[str] = { "AikidoActivityLogSecretsConfig", "AikidoIssuesSecretsConfig", "AikidoOauthActivityLogSecretsConfig", "AikidoOauthIssuesSecretsConfig", "AivenServiceLogsSecretsConfig", "AlienvaultOtxCredentials", "AlienvaultOtxIndicatorsSecretsConfig", "AnthropicChatMessagesSecretsConfig", "AnthropicComplianceActivitiesSecretsConfig", "AnthropicGroupsSecretsConfig", "AnthropicOrganizationsSecretsConfig", "AnthropicProjectsSecretsConfig", "AnthropicRolesSecretsConfig", "AnthropicUsersSecretsConfig", "AppleBusinessAuditEventsSecretsConfig", "ArizeAuditLogsSecretsConfig", "AtlassianSecretsConfig", "Auth0ConfigSecrets", "AuthLogsSecretsConfig", "AwsGuarddutySecretsConfig", "AwssecurityhubSecretsConfig", "AzureActivityLogsSecretsConfig", "AzureBlobStorageSecretsConfig", "AzureEventHubsSecretsConfig", "AzureVirtualMachineSettingsSecret", "AzureVnetFlowLogsSecretsConfig", "BackblazeB2SecretsConfig", "BedrockInvocationLogsSecretsConfig", "BigqueryCronSecretsConfig", "BigqueryInputSecretsConfig", "BitwardenSecretsConfig", "BoxEventsSecretsConfig", "BoxUsersSecretsConfig", "BrinqaAuditLogsSecretsConfig", "BugsnagOrgEventsSecretsConfig", "BuildkiteAuditLogsSecretsConfig", "BuildkiteGraphqlInputSecretsConfig", "CaptivateIqAuditLogsSecretsConfig", "CatoNetworksEventsSecretsConfig", "CloudAssetInventorySecretsConfig", "CloudConfigurationFindingsSecretsConfig", "CloudLogsSecretsConfig", "CloudResourceInventorySecretsConfig", "CloudflareAccessLoginEventsSecretsConfig", "CloudflareAuditLogsSecretsConfig", "CloudflareDdosAttackAnalyticsSecretsConfig", "CloudflareDnsRecordsSecretsConfig", "CloudflareFirewallEventsSecretsConfig", "CloudflareHttpRequestsSecretsConfig", "CloudflarePageShieldConnectionsSecretsConfig", "CloudflareRulesetsSecretsConfig", "CloudflareSecurityInsightsSecretsConfig", "CloudflareUrlScannerSecretsConfig", "CloudflareUsersSecretsConfig", "CloudflareZeroTrustAccessRequestsSecretsConfig", "CloudflareZonesSecretsConfig", "CloudsmithAuditLogsSecretsConfig", "CloudwatchSecretsConfig", "ClumioAuditLogsSecretsConfig", "ClumioConsolidatedAlertsSecretsConfig", "CodaAuditEventsSecretsConfig", "CortexXsoarManagementLogsSecretsConfig", "CrowdstrikeEdrActorsInfoSecretsConfig", "CrowdstrikeEdrDeviceDetailsSecretsConfig", "CrowdstrikeEdrLoginSessionsSecretsConfig", "CrowdstrikeEdrRolesInfoSecretsConfig", "CrowdstrikeEdrUsersInfoSecretsConfig", "CrowdstrikeFdrSecretsConfig", "CustomerEventDataSecretsConfig", "DefenderForEndpointAlertsSecretsConfig", "DefenderXdrSecretsConfig", "DefenderforcloudSecretsConfig", "DevicesSecretsConfig", "Dict[str, object]", "DuoSecurityActivityLogsSecretsConfig", "EksAuditLogsSecretsConfig", "EndorLabsAuditLogsSecretsConfig", "EntraIdSecretsConfig", "EventSecretsConfig", "FleetdmActivityLogsSecretsConfig", "FloqastAuditLogsSecretsConfig", "FullScansSecretsConfig", "GenesysCloudSecretsConfig", "GithubAuditLogsSecretsConfig", "GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig", "GitlabIssuesSecretsConfig", "GkeAuditLogsSecretsConfig", "GleanSecretsConfig", "GoogleCloudStorageSecretsConfig", "GooglePubsubSecretsConfig", "GoogleWorkspaceSecretsConfig", "GreenhouseAuditLogsSecretsConfig", "IndividualAlertsSecretsConfig", "InspectorSecretsConfig", "IssuesSecretsConfig", "JiraSecretsConfig", "JumpcloudEventsSecretsConfig", "KoiAuditLogsSecretsConfig", "KolideAuditLogsSecretsConfig", "LogAnalyticsQuerySecretsConfig", "LogEventsStreamConfigSecrets", "LookerAuditLogsSecretsConfig", "MerakiConfigLogsSecretsConfig", "Microsoft365GenericSecretsConfig", "MicrosoftAzureQueueStorageSecretsConfig", "MongodbSecretsConfig", "MulesoftAuditLogsSecretsConfig", "NetsuiteSuitebillingAuditLogsSecretsConfig", "NightfallConfigSecrets", "ObjectStorageInputSecretsConfig", "OktaSecretsConfig", "OneloginEventsSecretsConfig", "OpalEventsSecretsConfig", "OpenaiAuditLogsSecretConfig", "OpenctiIndicatorsSecretsConfig", "OperationLogsSecretsConfig", "OracleLoginEventsSecretConfig", "OrgAuditLogsSecretsConfig", "OwnbackupAccountEventsSecretsConfig", "PagerdutyAuditRecordsSecretsConfig", "PaloAltoCloudsecuritySecretsConfig", "PaloAltoDataSecurityAlertsSecretsConfig", "PasswordSecretsConfig", "PersonaSecretConfig", "PolymerSecretsConfig", "PostmanAuditLogsSecretsConfig", "ProwlerComplianceOverviewSecretsConfig", "ProwlerFindingsSecretsConfig", "PubsubSecretsConfig", "Rapid7SecretsConfig", "RdsAuditLogsSecretsConfig", "RootlyAuditLogsSecretsConfig", "SalesforceSearchEventsSecretsConfig", "SalesforceUsersSecretsConfig", "SemgrepCodeFindingsSecretsConfig", "SemgrepDeploymentsSecretsConfig", "SemgrepProjectDetailsSecretsConfig", "SemgrepProjectsSecretsConfig", "SemgrepSupplyChainFindingsSecretsConfig", "SentryOrgAuditLogsSecretsConfig", "ServicenowSecretsConfig", "SlackEnterpriseAuditLogsSecretsConfig", "SlackUsersSecretsConfig", "SlackgroupsSecretsConfig", "SnowflakeAuthenticationLogsSecretsConfig", "SnowflakeInputSecretsConfig", "SnowflakeSecretsConfig", "SnykIssuesSecretsConfig", "SnykOrganizationsSecretsConfig", "SnykProjectsSecretsConfig", "SnykTargetsSecretsConfig", "SplunkEnterpriseNotableEventsSecretsConfig", "SplunkEnterpriseSearchResultsSecretsConfig", "SplunkObservabilityIncidentsSecretsConfig", "SplunkSoarSecretsConfig", "TailscaleAuditLogsSecretsConfig", "TailscaleNetworkFlowLogsSecretsConfig", "TailscaleUsersSecretsConfig", "TaniumGraphqlInputSecretsConfig", "TaniumSecretsConfig", "TeamAccessLogsSecretsConfig", "TeamIntegrationLogsSecretsConfig", "TelephonyLogsSecretsConfig", "TeleportSecretConfig", "TenableAssetsCronSecretsConfig", "TenableAssetsSecretsConfig", "TenableVulnerabilitiesCronSecretsConfig", "TenableVulnerabilitiesSecretsConfig", "TinesAuditLogsSecretsConfig", "TinesEventsLogsSecretsConfig", "TwilioEventsSecretsConfig", "TwilioSendgridEmailActivitySecretsConfig", "TwilioSendgridEventWebhookSecretsConfig", "UniversalSecretsConfig", "UsersSecretsConfig", "VeracodeApplicationsSecretsConfig", "VercelUserEventsSecretsConfig", "VoltioAuditLogsSecretsConfig", "VulnerabilitiesCronSecretsConfig", "VulnerabilitiesSecretsConfig", "VulnerabilityFindingsSecretsConfig", "WellsfargoSecretsConfig", "WizAuditLogsSecretsConfig", "WorkatoSecretsConfig", "WorkivaActivityLogsSecretsConfig", "ZoomSecretsConfig", "object" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -77,9 +619,129 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
         instance = SecretProcessesorInputConfigSecrets.model_construct()
         error_messages = []
         match = 0
+        # validate data type: AikidoActivityLogSecretsConfig
+        if not isinstance(v, AikidoActivityLogSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AikidoActivityLogSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AikidoIssuesSecretsConfig
+        if not isinstance(v, AikidoIssuesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AikidoIssuesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AikidoOauthActivityLogSecretsConfig
+        if not isinstance(v, AikidoOauthActivityLogSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AikidoOauthActivityLogSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AikidoOauthIssuesSecretsConfig
+        if not isinstance(v, AikidoOauthIssuesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AikidoOauthIssuesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AivenServiceLogsSecretsConfig
+        if not isinstance(v, AivenServiceLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AivenServiceLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AlienvaultOtxCredentials
+        if not isinstance(v, AlienvaultOtxCredentials):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AlienvaultOtxCredentials`")
+        else:
+            match += 1
+        # validate data type: AlienvaultOtxIndicatorsSecretsConfig
+        if not isinstance(v, AlienvaultOtxIndicatorsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AlienvaultOtxIndicatorsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicChatMessagesSecretsConfig
+        if not isinstance(v, AnthropicChatMessagesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicChatMessagesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicComplianceActivitiesSecretsConfig
+        if not isinstance(v, AnthropicComplianceActivitiesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicComplianceActivitiesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicGroupsSecretsConfig
+        if not isinstance(v, AnthropicGroupsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicGroupsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicOrganizationsSecretsConfig
+        if not isinstance(v, AnthropicOrganizationsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicOrganizationsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicProjectsSecretsConfig
+        if not isinstance(v, AnthropicProjectsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicProjectsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicRolesSecretsConfig
+        if not isinstance(v, AnthropicRolesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicRolesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AnthropicUsersSecretsConfig
+        if not isinstance(v, AnthropicUsersSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AnthropicUsersSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AppleBusinessAuditEventsSecretsConfig
+        if not isinstance(v, AppleBusinessAuditEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AppleBusinessAuditEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: ArizeAuditLogsSecretsConfig
+        if not isinstance(v, ArizeAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ArizeAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AtlassianSecretsConfig
+        if not isinstance(v, AtlassianSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AtlassianSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: Auth0ConfigSecrets
+        if not isinstance(v, Auth0ConfigSecrets):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `Auth0ConfigSecrets`")
+        else:
+            match += 1
+        # validate data type: AuthLogsSecretsConfig
+        if not isinstance(v, AuthLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AuthLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AwsGuarddutySecretsConfig
+        if not isinstance(v, AwsGuarddutySecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwsGuarddutySecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AwssecurityhubSecretsConfig
+        if not isinstance(v, AwssecurityhubSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AwssecurityhubSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AzureActivityLogsSecretsConfig
+        if not isinstance(v, AzureActivityLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AzureActivityLogsSecretsConfig`")
+        else:
+            match += 1
         # validate data type: AzureBlobStorageSecretsConfig
         if not isinstance(v, AzureBlobStorageSecretsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `AzureBlobStorageSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AzureEventHubsSecretsConfig
+        if not isinstance(v, AzureEventHubsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AzureEventHubsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: AzureVirtualMachineSettingsSecret
+        if not isinstance(v, AzureVirtualMachineSettingsSecret):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AzureVirtualMachineSettingsSecret`")
         else:
             match += 1
         # validate data type: AzureVnetFlowLogsSecretsConfig
@@ -87,15 +749,376 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `AzureVnetFlowLogsSecretsConfig`")
         else:
             match += 1
+        # validate data type: BackblazeB2SecretsConfig
+        if not isinstance(v, BackblazeB2SecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BackblazeB2SecretsConfig`")
+        else:
+            match += 1
+        # validate data type: BedrockInvocationLogsSecretsConfig
+        if not isinstance(v, BedrockInvocationLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BedrockInvocationLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: BigqueryCronSecretsConfig
+        if not isinstance(v, BigqueryCronSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BigqueryCronSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: BigqueryInputSecretsConfig
+        if not isinstance(v, BigqueryInputSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BigqueryInputSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: BitwardenSecretsConfig
+        if not isinstance(v, BitwardenSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BitwardenSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: BoxEventsSecretsConfig
+        if not isinstance(v, BoxEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BoxEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: BoxUsersSecretsConfig
+        if not isinstance(v, BoxUsersSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BoxUsersSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: BrinqaAuditLogsSecretsConfig
+        if not isinstance(v, BrinqaAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BrinqaAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: BugsnagOrgEventsSecretsConfig
+        if not isinstance(v, BugsnagOrgEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BugsnagOrgEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: BuildkiteAuditLogsSecretsConfig
+        if not isinstance(v, BuildkiteAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BuildkiteAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: BuildkiteGraphqlInputSecretsConfig
+        if not isinstance(v, BuildkiteGraphqlInputSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BuildkiteGraphqlInputSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CaptivateIqAuditLogsSecretsConfig
+        if not isinstance(v, CaptivateIqAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CaptivateIqAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CatoNetworksEventsSecretsConfig
+        if not isinstance(v, CatoNetworksEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CatoNetworksEventsSecretsConfig`")
+        else:
+            match += 1
         # validate data type: object
         try:
-            instance.oneof_schema_3_validator = v
+            instance.oneof_schema_40_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # validate data type: CloudAssetInventorySecretsConfig
+        if not isinstance(v, CloudAssetInventorySecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudAssetInventorySecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudConfigurationFindingsSecretsConfig
+        if not isinstance(v, CloudConfigurationFindingsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudConfigurationFindingsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudLogsSecretsConfig
+        if not isinstance(v, CloudLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudResourceInventorySecretsConfig
+        if not isinstance(v, CloudResourceInventorySecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudResourceInventorySecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareAccessLoginEventsSecretsConfig
+        if not isinstance(v, CloudflareAccessLoginEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareAccessLoginEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareAuditLogsSecretsConfig
+        if not isinstance(v, CloudflareAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareDdosAttackAnalyticsSecretsConfig
+        if not isinstance(v, CloudflareDdosAttackAnalyticsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareDdosAttackAnalyticsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareDnsRecordsSecretsConfig
+        if not isinstance(v, CloudflareDnsRecordsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareDnsRecordsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareFirewallEventsSecretsConfig
+        if not isinstance(v, CloudflareFirewallEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareFirewallEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareHttpRequestsSecretsConfig
+        if not isinstance(v, CloudflareHttpRequestsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareHttpRequestsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflarePageShieldConnectionsSecretsConfig
+        if not isinstance(v, CloudflarePageShieldConnectionsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflarePageShieldConnectionsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareRulesetsSecretsConfig
+        if not isinstance(v, CloudflareRulesetsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareRulesetsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareSecurityInsightsSecretsConfig
+        if not isinstance(v, CloudflareSecurityInsightsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareSecurityInsightsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareUrlScannerSecretsConfig
+        if not isinstance(v, CloudflareUrlScannerSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareUrlScannerSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareUsersSecretsConfig
+        if not isinstance(v, CloudflareUsersSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareUsersSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareZeroTrustAccessRequestsSecretsConfig
+        if not isinstance(v, CloudflareZeroTrustAccessRequestsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareZeroTrustAccessRequestsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudflareZonesSecretsConfig
+        if not isinstance(v, CloudflareZonesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudflareZonesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudsmithAuditLogsSecretsConfig
+        if not isinstance(v, CloudsmithAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudsmithAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CloudwatchSecretsConfig
+        if not isinstance(v, CloudwatchSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CloudwatchSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: ClumioAuditLogsSecretsConfig
+        if not isinstance(v, ClumioAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ClumioAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: ClumioConsolidatedAlertsSecretsConfig
+        if not isinstance(v, ClumioConsolidatedAlertsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ClumioConsolidatedAlertsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CodaAuditEventsSecretsConfig
+        if not isinstance(v, CodaAuditEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CodaAuditEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CortexXsoarManagementLogsSecretsConfig
+        if not isinstance(v, CortexXsoarManagementLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CortexXsoarManagementLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeEdrActorsInfoSecretsConfig
+        if not isinstance(v, CrowdstrikeEdrActorsInfoSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeEdrActorsInfoSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeEdrDeviceDetailsSecretsConfig
+        if not isinstance(v, CrowdstrikeEdrDeviceDetailsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeEdrDeviceDetailsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeEdrLoginSessionsSecretsConfig
+        if not isinstance(v, CrowdstrikeEdrLoginSessionsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeEdrLoginSessionsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeEdrRolesInfoSecretsConfig
+        if not isinstance(v, CrowdstrikeEdrRolesInfoSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeEdrRolesInfoSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeEdrUsersInfoSecretsConfig
+        if not isinstance(v, CrowdstrikeEdrUsersInfoSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeEdrUsersInfoSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CrowdstrikeFdrSecretsConfig
+        if not isinstance(v, CrowdstrikeFdrSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CrowdstrikeFdrSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: CustomerEventDataSecretsConfig
+        if not isinstance(v, CustomerEventDataSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CustomerEventDataSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: DefenderForEndpointAlertsSecretsConfig
+        if not isinstance(v, DefenderForEndpointAlertsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DefenderForEndpointAlertsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: DefenderXdrSecretsConfig
+        if not isinstance(v, DefenderXdrSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DefenderXdrSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: DefenderforcloudSecretsConfig
+        if not isinstance(v, DefenderforcloudSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DefenderforcloudSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: DevicesSecretsConfig
+        if not isinstance(v, DevicesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DevicesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: DuoSecurityActivityLogsSecretsConfig
+        if not isinstance(v, DuoSecurityActivityLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `DuoSecurityActivityLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: EksAuditLogsSecretsConfig
+        if not isinstance(v, EksAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EksAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: EndorLabsAuditLogsSecretsConfig
+        if not isinstance(v, EndorLabsAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EndorLabsAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: EntraIdSecretsConfig
+        if not isinstance(v, EntraIdSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EntraIdSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: EventSecretsConfig
+        if not isinstance(v, EventSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EventSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: FleetdmActivityLogsSecretsConfig
+        if not isinstance(v, FleetdmActivityLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FleetdmActivityLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: FloqastAuditLogsSecretsConfig
+        if not isinstance(v, FloqastAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FloqastAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: FullScansSecretsConfig
+        if not isinstance(v, FullScansSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FullScansSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: object
+        try:
+            instance.oneof_schema_83_validator = v
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # validate data type: GenesysCloudSecretsConfig
+        if not isinstance(v, GenesysCloudSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GenesysCloudSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: GithubAuditLogsSecretsConfig
+        if not isinstance(v, GithubAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GithubAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig
+        if not isinstance(v, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: GitlabIssuesSecretsConfig
+        if not isinstance(v, GitlabIssuesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GitlabIssuesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: GkeAuditLogsSecretsConfig
+        if not isinstance(v, GkeAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GkeAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: GleanSecretsConfig
+        if not isinstance(v, GleanSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GleanSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: GoogleCloudStorageSecretsConfig
+        if not isinstance(v, GoogleCloudStorageSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GoogleCloudStorageSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: GooglePubsubSecretsConfig
+        if not isinstance(v, GooglePubsubSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GooglePubsubSecretsConfig`")
+        else:
+            match += 1
         # validate data type: GoogleWorkspaceSecretsConfig
         if not isinstance(v, GoogleWorkspaceSecretsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `GoogleWorkspaceSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: GreenhouseAuditLogsSecretsConfig
+        if not isinstance(v, GreenhouseAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GreenhouseAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: IndividualAlertsSecretsConfig
+        if not isinstance(v, IndividualAlertsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IndividualAlertsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: InspectorSecretsConfig
+        if not isinstance(v, InspectorSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `InspectorSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: IssuesSecretsConfig
+        if not isinstance(v, IssuesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `IssuesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: JiraSecretsConfig
+        if not isinstance(v, JiraSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `JiraSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: JumpcloudEventsSecretsConfig
+        if not isinstance(v, JumpcloudEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `JumpcloudEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: KoiAuditLogsSecretsConfig
+        if not isinstance(v, KoiAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `KoiAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: KolideAuditLogsSecretsConfig
+        if not isinstance(v, KolideAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `KolideAuditLogsSecretsConfig`")
         else:
             match += 1
         # validate data type: LogAnalyticsQuerySecretsConfig
@@ -103,41 +1126,466 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `LogAnalyticsQuerySecretsConfig`")
         else:
             match += 1
+        # validate data type: LogEventsStreamConfigSecrets
+        if not isinstance(v, LogEventsStreamConfigSecrets):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `LogEventsStreamConfigSecrets`")
+        else:
+            match += 1
+        # validate data type: LookerAuditLogsSecretsConfig
+        if not isinstance(v, LookerAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `LookerAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: MerakiConfigLogsSecretsConfig
+        if not isinstance(v, MerakiConfigLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MerakiConfigLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: Microsoft365GenericSecretsConfig
+        if not isinstance(v, Microsoft365GenericSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `Microsoft365GenericSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: MicrosoftAzureQueueStorageSecretsConfig
+        if not isinstance(v, MicrosoftAzureQueueStorageSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MicrosoftAzureQueueStorageSecretsConfig`")
+        else:
+            match += 1
         # validate data type: Dict[str, object]
         try:
-            instance.oneof_schema_6_validator = v
+            instance.oneof_schema_107_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # validate data type: object
         try:
-            instance.oneof_schema_7_validator = v
+            instance.oneof_schema_108_validator = v
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # validate data type: MongodbSecretsConfig
+        if not isinstance(v, MongodbSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MongodbSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: MulesoftAuditLogsSecretsConfig
+        if not isinstance(v, MulesoftAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `MulesoftAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: NetsuiteSuitebillingAuditLogsSecretsConfig
+        if not isinstance(v, NetsuiteSuitebillingAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `NetsuiteSuitebillingAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: NightfallConfigSecrets
+        if not isinstance(v, NightfallConfigSecrets):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `NightfallConfigSecrets`")
+        else:
+            match += 1
+        # validate data type: ObjectStorageInputSecretsConfig
+        if not isinstance(v, ObjectStorageInputSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ObjectStorageInputSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: OktaSecretsConfig
+        if not isinstance(v, OktaSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OktaSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: OneloginEventsSecretsConfig
+        if not isinstance(v, OneloginEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OneloginEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: OpalEventsSecretsConfig
+        if not isinstance(v, OpalEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OpalEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: OpenaiAuditLogsSecretConfig
+        if not isinstance(v, OpenaiAuditLogsSecretConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenaiAuditLogsSecretConfig`")
+        else:
+            match += 1
+        # validate data type: OpenctiIndicatorsSecretsConfig
+        if not isinstance(v, OpenctiIndicatorsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenctiIndicatorsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: OperationLogsSecretsConfig
+        if not isinstance(v, OperationLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OperationLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: OracleLoginEventsSecretConfig
+        if not isinstance(v, OracleLoginEventsSecretConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OracleLoginEventsSecretConfig`")
+        else:
+            match += 1
+        # validate data type: OrgAuditLogsSecretsConfig
+        if not isinstance(v, OrgAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OrgAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: OwnbackupAccountEventsSecretsConfig
+        if not isinstance(v, OwnbackupAccountEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OwnbackupAccountEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: PagerdutyAuditRecordsSecretsConfig
+        if not isinstance(v, PagerdutyAuditRecordsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PagerdutyAuditRecordsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: PaloAltoCloudsecuritySecretsConfig
+        if not isinstance(v, PaloAltoCloudsecuritySecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PaloAltoCloudsecuritySecretsConfig`")
+        else:
+            match += 1
+        # validate data type: PaloAltoDataSecurityAlertsSecretsConfig
+        if not isinstance(v, PaloAltoDataSecurityAlertsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PaloAltoDataSecurityAlertsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: PasswordSecretsConfig
+        if not isinstance(v, PasswordSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PasswordSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: PersonaSecretConfig
+        if not isinstance(v, PersonaSecretConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PersonaSecretConfig`")
+        else:
+            match += 1
+        # validate data type: PolymerSecretsConfig
+        if not isinstance(v, PolymerSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PolymerSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: PostmanAuditLogsSecretsConfig
+        if not isinstance(v, PostmanAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PostmanAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: ProwlerComplianceOverviewSecretsConfig
+        if not isinstance(v, ProwlerComplianceOverviewSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ProwlerComplianceOverviewSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: ProwlerFindingsSecretsConfig
+        if not isinstance(v, ProwlerFindingsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ProwlerFindingsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: PubsubSecretsConfig
+        if not isinstance(v, PubsubSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `PubsubSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: Rapid7SecretsConfig
+        if not isinstance(v, Rapid7SecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `Rapid7SecretsConfig`")
+        else:
+            match += 1
+        # validate data type: RdsAuditLogsSecretsConfig
+        if not isinstance(v, RdsAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `RdsAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: RootlyAuditLogsSecretsConfig
+        if not isinstance(v, RootlyAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `RootlyAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SalesforceSearchEventsSecretsConfig
+        if not isinstance(v, SalesforceSearchEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SalesforceSearchEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SalesforceUsersSecretsConfig
+        if not isinstance(v, SalesforceUsersSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SalesforceUsersSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SemgrepCodeFindingsSecretsConfig
+        if not isinstance(v, SemgrepCodeFindingsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SemgrepCodeFindingsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SemgrepDeploymentsSecretsConfig
+        if not isinstance(v, SemgrepDeploymentsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SemgrepDeploymentsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SemgrepProjectDetailsSecretsConfig
+        if not isinstance(v, SemgrepProjectDetailsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SemgrepProjectDetailsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SemgrepProjectsSecretsConfig
+        if not isinstance(v, SemgrepProjectsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SemgrepProjectsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SemgrepSupplyChainFindingsSecretsConfig
+        if not isinstance(v, SemgrepSupplyChainFindingsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SemgrepSupplyChainFindingsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SentryOrgAuditLogsSecretsConfig
+        if not isinstance(v, SentryOrgAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SentryOrgAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: ServicenowSecretsConfig
+        if not isinstance(v, ServicenowSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ServicenowSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SlackEnterpriseAuditLogsSecretsConfig
+        if not isinstance(v, SlackEnterpriseAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SlackEnterpriseAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SlackUsersSecretsConfig
+        if not isinstance(v, SlackUsersSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SlackUsersSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SlackgroupsSecretsConfig
+        if not isinstance(v, SlackgroupsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SlackgroupsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SnowflakeSecretsConfig
+        if not isinstance(v, SnowflakeSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnowflakeSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SnowflakeAuthenticationLogsSecretsConfig
+        if not isinstance(v, SnowflakeAuthenticationLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnowflakeAuthenticationLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SnowflakeInputSecretsConfig
+        if not isinstance(v, SnowflakeInputSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnowflakeInputSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SnykIssuesSecretsConfig
+        if not isinstance(v, SnykIssuesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnykIssuesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SnykOrganizationsSecretsConfig
+        if not isinstance(v, SnykOrganizationsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnykOrganizationsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SnykProjectsSecretsConfig
+        if not isinstance(v, SnykProjectsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnykProjectsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SnykTargetsSecretsConfig
+        if not isinstance(v, SnykTargetsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SnykTargetsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SplunkEnterpriseNotableEventsSecretsConfig
+        if not isinstance(v, SplunkEnterpriseNotableEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SplunkEnterpriseNotableEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SplunkEnterpriseSearchResultsSecretsConfig
+        if not isinstance(v, SplunkEnterpriseSearchResultsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SplunkEnterpriseSearchResultsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SplunkObservabilityIncidentsSecretsConfig
+        if not isinstance(v, SplunkObservabilityIncidentsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SplunkObservabilityIncidentsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: SplunkSoarSecretsConfig
+        if not isinstance(v, SplunkSoarSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SplunkSoarSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: object
+        try:
+            instance.oneof_schema_159_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # validate data type: object
         try:
-            instance.oneof_schema_8_validator = v
+            instance.oneof_schema_160_validator = v
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # validate data type: object
-        try:
-            instance.oneof_schema_9_validator = v
+        # validate data type: TailscaleAuditLogsSecretsConfig
+        if not isinstance(v, TailscaleAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TailscaleAuditLogsSecretsConfig`")
+        else:
             match += 1
-        except (ValidationError, ValueError) as e:
-            error_messages.append(str(e))
+        # validate data type: TailscaleNetworkFlowLogsSecretsConfig
+        if not isinstance(v, TailscaleNetworkFlowLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TailscaleNetworkFlowLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TailscaleUsersSecretsConfig
+        if not isinstance(v, TailscaleUsersSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TailscaleUsersSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TaniumSecretsConfig
+        if not isinstance(v, TaniumSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TaniumSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TaniumGraphqlInputSecretsConfig
+        if not isinstance(v, TaniumGraphqlInputSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TaniumGraphqlInputSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TeamAccessLogsSecretsConfig
+        if not isinstance(v, TeamAccessLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TeamAccessLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TeamIntegrationLogsSecretsConfig
+        if not isinstance(v, TeamIntegrationLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TeamIntegrationLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TelephonyLogsSecretsConfig
+        if not isinstance(v, TelephonyLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TelephonyLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TeleportSecretConfig
+        if not isinstance(v, TeleportSecretConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TeleportSecretConfig`")
+        else:
+            match += 1
+        # validate data type: TenableAssetsSecretsConfig
+        if not isinstance(v, TenableAssetsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TenableAssetsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TenableAssetsCronSecretsConfig
+        if not isinstance(v, TenableAssetsCronSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TenableAssetsCronSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TenableVulnerabilitiesSecretsConfig
+        if not isinstance(v, TenableVulnerabilitiesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TenableVulnerabilitiesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TenableVulnerabilitiesCronSecretsConfig
+        if not isinstance(v, TenableVulnerabilitiesCronSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TenableVulnerabilitiesCronSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TinesAuditLogsSecretsConfig
+        if not isinstance(v, TinesAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TinesAuditLogsSecretsConfig`")
+        else:
+            match += 1
         # validate data type: TinesEventsLogsSecretsConfig
         if not isinstance(v, TinesEventsLogsSecretsConfig):
             error_messages.append(f"Error! Input type `{type(v)}` is not `TinesEventsLogsSecretsConfig`")
         else:
             match += 1
+        # validate data type: TwilioEventsSecretsConfig
+        if not isinstance(v, TwilioEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TwilioEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TwilioSendgridEmailActivitySecretsConfig
+        if not isinstance(v, TwilioSendgridEmailActivitySecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TwilioSendgridEmailActivitySecretsConfig`")
+        else:
+            match += 1
+        # validate data type: TwilioSendgridEventWebhookSecretsConfig
+        if not isinstance(v, TwilioSendgridEventWebhookSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `TwilioSendgridEventWebhookSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: UniversalSecretsConfig
+        if not isinstance(v, UniversalSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `UniversalSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: UsersSecretsConfig
+        if not isinstance(v, UsersSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `UsersSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: VeracodeApplicationsSecretsConfig
+        if not isinstance(v, VeracodeApplicationsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VeracodeApplicationsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: VercelUserEventsSecretsConfig
+        if not isinstance(v, VercelUserEventsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VercelUserEventsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: VoltioAuditLogsSecretsConfig
+        if not isinstance(v, VoltioAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VoltioAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: VulnerabilitiesSecretsConfig
+        if not isinstance(v, VulnerabilitiesSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VulnerabilitiesSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: VulnerabilitiesCronSecretsConfig
+        if not isinstance(v, VulnerabilitiesCronSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VulnerabilitiesCronSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: VulnerabilityFindingsSecretsConfig
+        if not isinstance(v, VulnerabilityFindingsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `VulnerabilityFindingsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: WellsfargoSecretsConfig
+        if not isinstance(v, WellsfargoSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `WellsfargoSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: WizAuditLogsSecretsConfig
+        if not isinstance(v, WizAuditLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `WizAuditLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: WorkatoSecretsConfig
+        if not isinstance(v, WorkatoSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `WorkatoSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: WorkivaActivityLogsSecretsConfig
+        if not isinstance(v, WorkivaActivityLogsSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `WorkivaActivityLogsSecretsConfig`")
+        else:
+            match += 1
+        # validate data type: ZoomSecretsConfig
+        if not isinstance(v, ZoomSecretsConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ZoomSecretsConfig`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, Dict[str, object], DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig, object. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in SecretProcessesorInputConfigSecrets with oneOf schemas: AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, Dict[str, object], DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig, object. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -152,9 +1600,153 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
         error_messages = []
         match = 0
 
+        # deserialize data into AikidoActivityLogSecretsConfig
+        try:
+            instance.actual_instance = AikidoActivityLogSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AikidoIssuesSecretsConfig
+        try:
+            instance.actual_instance = AikidoIssuesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AikidoOauthActivityLogSecretsConfig
+        try:
+            instance.actual_instance = AikidoOauthActivityLogSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AikidoOauthIssuesSecretsConfig
+        try:
+            instance.actual_instance = AikidoOauthIssuesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AivenServiceLogsSecretsConfig
+        try:
+            instance.actual_instance = AivenServiceLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AlienvaultOtxCredentials
+        try:
+            instance.actual_instance = AlienvaultOtxCredentials.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AlienvaultOtxIndicatorsSecretsConfig
+        try:
+            instance.actual_instance = AlienvaultOtxIndicatorsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicChatMessagesSecretsConfig
+        try:
+            instance.actual_instance = AnthropicChatMessagesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicComplianceActivitiesSecretsConfig
+        try:
+            instance.actual_instance = AnthropicComplianceActivitiesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicGroupsSecretsConfig
+        try:
+            instance.actual_instance = AnthropicGroupsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicOrganizationsSecretsConfig
+        try:
+            instance.actual_instance = AnthropicOrganizationsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicProjectsSecretsConfig
+        try:
+            instance.actual_instance = AnthropicProjectsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicRolesSecretsConfig
+        try:
+            instance.actual_instance = AnthropicRolesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AnthropicUsersSecretsConfig
+        try:
+            instance.actual_instance = AnthropicUsersSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AppleBusinessAuditEventsSecretsConfig
+        try:
+            instance.actual_instance = AppleBusinessAuditEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ArizeAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = ArizeAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AtlassianSecretsConfig
+        try:
+            instance.actual_instance = AtlassianSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into Auth0ConfigSecrets
+        try:
+            instance.actual_instance = Auth0ConfigSecrets.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AuthLogsSecretsConfig
+        try:
+            instance.actual_instance = AuthLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwsGuarddutySecretsConfig
+        try:
+            instance.actual_instance = AwsGuarddutySecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AwssecurityhubSecretsConfig
+        try:
+            instance.actual_instance = AwssecurityhubSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AzureActivityLogsSecretsConfig
+        try:
+            instance.actual_instance = AzureActivityLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into AzureBlobStorageSecretsConfig
         try:
             instance.actual_instance = AzureBlobStorageSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AzureEventHubsSecretsConfig
+        try:
+            instance.actual_instance = AzureEventHubsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into AzureVirtualMachineSettingsSecret
+        try:
+            instance.actual_instance = AzureVirtualMachineSettingsSecret.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -164,12 +1756,399 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into BackblazeB2SecretsConfig
+        try:
+            instance.actual_instance = BackblazeB2SecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BedrockInvocationLogsSecretsConfig
+        try:
+            instance.actual_instance = BedrockInvocationLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BigqueryCronSecretsConfig
+        try:
+            instance.actual_instance = BigqueryCronSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BigqueryInputSecretsConfig
+        try:
+            instance.actual_instance = BigqueryInputSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BitwardenSecretsConfig
+        try:
+            instance.actual_instance = BitwardenSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BoxEventsSecretsConfig
+        try:
+            instance.actual_instance = BoxEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BoxUsersSecretsConfig
+        try:
+            instance.actual_instance = BoxUsersSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BrinqaAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = BrinqaAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BugsnagOrgEventsSecretsConfig
+        try:
+            instance.actual_instance = BugsnagOrgEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BuildkiteAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = BuildkiteAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into BuildkiteGraphqlInputSecretsConfig
+        try:
+            instance.actual_instance = BuildkiteGraphqlInputSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CaptivateIqAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = CaptivateIqAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CatoNetworksEventsSecretsConfig
+        try:
+            instance.actual_instance = CatoNetworksEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into object
         try:
             # validation
-            instance.oneof_schema_3_validator = json.loads(json_str)
+            instance.oneof_schema_40_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_3_validator
+            instance.actual_instance = instance.oneof_schema_40_validator
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudAssetInventorySecretsConfig
+        try:
+            instance.actual_instance = CloudAssetInventorySecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudConfigurationFindingsSecretsConfig
+        try:
+            instance.actual_instance = CloudConfigurationFindingsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudLogsSecretsConfig
+        try:
+            instance.actual_instance = CloudLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudResourceInventorySecretsConfig
+        try:
+            instance.actual_instance = CloudResourceInventorySecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareAccessLoginEventsSecretsConfig
+        try:
+            instance.actual_instance = CloudflareAccessLoginEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = CloudflareAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareDdosAttackAnalyticsSecretsConfig
+        try:
+            instance.actual_instance = CloudflareDdosAttackAnalyticsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareDnsRecordsSecretsConfig
+        try:
+            instance.actual_instance = CloudflareDnsRecordsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareFirewallEventsSecretsConfig
+        try:
+            instance.actual_instance = CloudflareFirewallEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareHttpRequestsSecretsConfig
+        try:
+            instance.actual_instance = CloudflareHttpRequestsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflarePageShieldConnectionsSecretsConfig
+        try:
+            instance.actual_instance = CloudflarePageShieldConnectionsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareRulesetsSecretsConfig
+        try:
+            instance.actual_instance = CloudflareRulesetsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareSecurityInsightsSecretsConfig
+        try:
+            instance.actual_instance = CloudflareSecurityInsightsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareUrlScannerSecretsConfig
+        try:
+            instance.actual_instance = CloudflareUrlScannerSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareUsersSecretsConfig
+        try:
+            instance.actual_instance = CloudflareUsersSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareZeroTrustAccessRequestsSecretsConfig
+        try:
+            instance.actual_instance = CloudflareZeroTrustAccessRequestsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudflareZonesSecretsConfig
+        try:
+            instance.actual_instance = CloudflareZonesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudsmithAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = CloudsmithAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CloudwatchSecretsConfig
+        try:
+            instance.actual_instance = CloudwatchSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ClumioAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = ClumioAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ClumioConsolidatedAlertsSecretsConfig
+        try:
+            instance.actual_instance = ClumioConsolidatedAlertsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CodaAuditEventsSecretsConfig
+        try:
+            instance.actual_instance = CodaAuditEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CortexXsoarManagementLogsSecretsConfig
+        try:
+            instance.actual_instance = CortexXsoarManagementLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeEdrActorsInfoSecretsConfig
+        try:
+            instance.actual_instance = CrowdstrikeEdrActorsInfoSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeEdrDeviceDetailsSecretsConfig
+        try:
+            instance.actual_instance = CrowdstrikeEdrDeviceDetailsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeEdrLoginSessionsSecretsConfig
+        try:
+            instance.actual_instance = CrowdstrikeEdrLoginSessionsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeEdrRolesInfoSecretsConfig
+        try:
+            instance.actual_instance = CrowdstrikeEdrRolesInfoSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeEdrUsersInfoSecretsConfig
+        try:
+            instance.actual_instance = CrowdstrikeEdrUsersInfoSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CrowdstrikeFdrSecretsConfig
+        try:
+            instance.actual_instance = CrowdstrikeFdrSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into CustomerEventDataSecretsConfig
+        try:
+            instance.actual_instance = CustomerEventDataSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DefenderForEndpointAlertsSecretsConfig
+        try:
+            instance.actual_instance = DefenderForEndpointAlertsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DefenderXdrSecretsConfig
+        try:
+            instance.actual_instance = DefenderXdrSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DefenderforcloudSecretsConfig
+        try:
+            instance.actual_instance = DefenderforcloudSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DevicesSecretsConfig
+        try:
+            instance.actual_instance = DevicesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into DuoSecurityActivityLogsSecretsConfig
+        try:
+            instance.actual_instance = DuoSecurityActivityLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EksAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = EksAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EndorLabsAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = EndorLabsAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EntraIdSecretsConfig
+        try:
+            instance.actual_instance = EntraIdSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EventSecretsConfig
+        try:
+            instance.actual_instance = EventSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FleetdmActivityLogsSecretsConfig
+        try:
+            instance.actual_instance = FleetdmActivityLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FloqastAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = FloqastAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FullScansSecretsConfig
+        try:
+            instance.actual_instance = FullScansSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into object
+        try:
+            # validation
+            instance.oneof_schema_83_validator = json.loads(json_str)
+            # assign value to actual_instance
+            instance.actual_instance = instance.oneof_schema_83_validator
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GenesysCloudSecretsConfig
+        try:
+            instance.actual_instance = GenesysCloudSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GithubAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = GithubAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig
+        try:
+            instance.actual_instance = GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GitlabIssuesSecretsConfig
+        try:
+            instance.actual_instance = GitlabIssuesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GkeAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = GkeAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GleanSecretsConfig
+        try:
+            instance.actual_instance = GleanSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GoogleCloudStorageSecretsConfig
+        try:
+            instance.actual_instance = GoogleCloudStorageSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into GooglePubsubSecretsConfig
+        try:
+            instance.actual_instance = GooglePubsubSecretsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -179,45 +2158,507 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into GreenhouseAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = GreenhouseAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IndividualAlertsSecretsConfig
+        try:
+            instance.actual_instance = IndividualAlertsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into InspectorSecretsConfig
+        try:
+            instance.actual_instance = InspectorSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into IssuesSecretsConfig
+        try:
+            instance.actual_instance = IssuesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into JiraSecretsConfig
+        try:
+            instance.actual_instance = JiraSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into JumpcloudEventsSecretsConfig
+        try:
+            instance.actual_instance = JumpcloudEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into KoiAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = KoiAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into KolideAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = KolideAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into LogAnalyticsQuerySecretsConfig
         try:
             instance.actual_instance = LogAnalyticsQuerySecretsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into LogEventsStreamConfigSecrets
+        try:
+            instance.actual_instance = LogEventsStreamConfigSecrets.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into LookerAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = LookerAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MerakiConfigLogsSecretsConfig
+        try:
+            instance.actual_instance = MerakiConfigLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into Microsoft365GenericSecretsConfig
+        try:
+            instance.actual_instance = Microsoft365GenericSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MicrosoftAzureQueueStorageSecretsConfig
+        try:
+            instance.actual_instance = MicrosoftAzureQueueStorageSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into Dict[str, object]
         try:
             # validation
-            instance.oneof_schema_6_validator = json.loads(json_str)
+            instance.oneof_schema_107_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_6_validator
+            instance.actual_instance = instance.oneof_schema_107_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # deserialize data into object
         try:
             # validation
-            instance.oneof_schema_7_validator = json.loads(json_str)
+            instance.oneof_schema_108_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_7_validator
+            instance.actual_instance = instance.oneof_schema_108_validator
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MongodbSecretsConfig
+        try:
+            instance.actual_instance = MongodbSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into MulesoftAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = MulesoftAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into NetsuiteSuitebillingAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = NetsuiteSuitebillingAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into NightfallConfigSecrets
+        try:
+            instance.actual_instance = NightfallConfigSecrets.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ObjectStorageInputSecretsConfig
+        try:
+            instance.actual_instance = ObjectStorageInputSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OktaSecretsConfig
+        try:
+            instance.actual_instance = OktaSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OneloginEventsSecretsConfig
+        try:
+            instance.actual_instance = OneloginEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OpalEventsSecretsConfig
+        try:
+            instance.actual_instance = OpalEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OpenaiAuditLogsSecretConfig
+        try:
+            instance.actual_instance = OpenaiAuditLogsSecretConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OpenctiIndicatorsSecretsConfig
+        try:
+            instance.actual_instance = OpenctiIndicatorsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OperationLogsSecretsConfig
+        try:
+            instance.actual_instance = OperationLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OracleLoginEventsSecretConfig
+        try:
+            instance.actual_instance = OracleLoginEventsSecretConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OrgAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = OrgAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OwnbackupAccountEventsSecretsConfig
+        try:
+            instance.actual_instance = OwnbackupAccountEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PagerdutyAuditRecordsSecretsConfig
+        try:
+            instance.actual_instance = PagerdutyAuditRecordsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PaloAltoCloudsecuritySecretsConfig
+        try:
+            instance.actual_instance = PaloAltoCloudsecuritySecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PaloAltoDataSecurityAlertsSecretsConfig
+        try:
+            instance.actual_instance = PaloAltoDataSecurityAlertsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PasswordSecretsConfig
+        try:
+            instance.actual_instance = PasswordSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PersonaSecretConfig
+        try:
+            instance.actual_instance = PersonaSecretConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PolymerSecretsConfig
+        try:
+            instance.actual_instance = PolymerSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PostmanAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = PostmanAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ProwlerComplianceOverviewSecretsConfig
+        try:
+            instance.actual_instance = ProwlerComplianceOverviewSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ProwlerFindingsSecretsConfig
+        try:
+            instance.actual_instance = ProwlerFindingsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into PubsubSecretsConfig
+        try:
+            instance.actual_instance = PubsubSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into Rapid7SecretsConfig
+        try:
+            instance.actual_instance = Rapid7SecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into RdsAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = RdsAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into RootlyAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = RootlyAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SalesforceSearchEventsSecretsConfig
+        try:
+            instance.actual_instance = SalesforceSearchEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SalesforceUsersSecretsConfig
+        try:
+            instance.actual_instance = SalesforceUsersSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SemgrepCodeFindingsSecretsConfig
+        try:
+            instance.actual_instance = SemgrepCodeFindingsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SemgrepDeploymentsSecretsConfig
+        try:
+            instance.actual_instance = SemgrepDeploymentsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SemgrepProjectDetailsSecretsConfig
+        try:
+            instance.actual_instance = SemgrepProjectDetailsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SemgrepProjectsSecretsConfig
+        try:
+            instance.actual_instance = SemgrepProjectsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SemgrepSupplyChainFindingsSecretsConfig
+        try:
+            instance.actual_instance = SemgrepSupplyChainFindingsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SentryOrgAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = SentryOrgAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ServicenowSecretsConfig
+        try:
+            instance.actual_instance = ServicenowSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SlackEnterpriseAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = SlackEnterpriseAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SlackUsersSecretsConfig
+        try:
+            instance.actual_instance = SlackUsersSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SlackgroupsSecretsConfig
+        try:
+            instance.actual_instance = SlackgroupsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnowflakeSecretsConfig
+        try:
+            instance.actual_instance = SnowflakeSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnowflakeAuthenticationLogsSecretsConfig
+        try:
+            instance.actual_instance = SnowflakeAuthenticationLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnowflakeInputSecretsConfig
+        try:
+            instance.actual_instance = SnowflakeInputSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnykIssuesSecretsConfig
+        try:
+            instance.actual_instance = SnykIssuesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnykOrganizationsSecretsConfig
+        try:
+            instance.actual_instance = SnykOrganizationsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnykProjectsSecretsConfig
+        try:
+            instance.actual_instance = SnykProjectsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SnykTargetsSecretsConfig
+        try:
+            instance.actual_instance = SnykTargetsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SplunkEnterpriseNotableEventsSecretsConfig
+        try:
+            instance.actual_instance = SplunkEnterpriseNotableEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SplunkEnterpriseSearchResultsSecretsConfig
+        try:
+            instance.actual_instance = SplunkEnterpriseSearchResultsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SplunkObservabilityIncidentsSecretsConfig
+        try:
+            instance.actual_instance = SplunkObservabilityIncidentsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into SplunkSoarSecretsConfig
+        try:
+            instance.actual_instance = SplunkSoarSecretsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # deserialize data into object
         try:
             # validation
-            instance.oneof_schema_8_validator = json.loads(json_str)
+            instance.oneof_schema_159_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_8_validator
+            instance.actual_instance = instance.oneof_schema_159_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # deserialize data into object
         try:
             # validation
-            instance.oneof_schema_9_validator = json.loads(json_str)
+            instance.oneof_schema_160_validator = json.loads(json_str)
             # assign value to actual_instance
-            instance.actual_instance = instance.oneof_schema_9_validator
+            instance.actual_instance = instance.oneof_schema_160_validator
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TailscaleAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = TailscaleAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TailscaleNetworkFlowLogsSecretsConfig
+        try:
+            instance.actual_instance = TailscaleNetworkFlowLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TailscaleUsersSecretsConfig
+        try:
+            instance.actual_instance = TailscaleUsersSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TaniumSecretsConfig
+        try:
+            instance.actual_instance = TaniumSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TaniumGraphqlInputSecretsConfig
+        try:
+            instance.actual_instance = TaniumGraphqlInputSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TeamAccessLogsSecretsConfig
+        try:
+            instance.actual_instance = TeamAccessLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TeamIntegrationLogsSecretsConfig
+        try:
+            instance.actual_instance = TeamIntegrationLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TelephonyLogsSecretsConfig
+        try:
+            instance.actual_instance = TelephonyLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TeleportSecretConfig
+        try:
+            instance.actual_instance = TeleportSecretConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TenableAssetsSecretsConfig
+        try:
+            instance.actual_instance = TenableAssetsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TenableAssetsCronSecretsConfig
+        try:
+            instance.actual_instance = TenableAssetsCronSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TenableVulnerabilitiesSecretsConfig
+        try:
+            instance.actual_instance = TenableVulnerabilitiesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TenableVulnerabilitiesCronSecretsConfig
+        try:
+            instance.actual_instance = TenableVulnerabilitiesCronSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TinesAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = TinesAuditLogsSecretsConfig.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
@@ -227,13 +2668,109 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into TwilioEventsSecretsConfig
+        try:
+            instance.actual_instance = TwilioEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TwilioSendgridEmailActivitySecretsConfig
+        try:
+            instance.actual_instance = TwilioSendgridEmailActivitySecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into TwilioSendgridEventWebhookSecretsConfig
+        try:
+            instance.actual_instance = TwilioSendgridEventWebhookSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into UniversalSecretsConfig
+        try:
+            instance.actual_instance = UniversalSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into UsersSecretsConfig
+        try:
+            instance.actual_instance = UsersSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VeracodeApplicationsSecretsConfig
+        try:
+            instance.actual_instance = VeracodeApplicationsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VercelUserEventsSecretsConfig
+        try:
+            instance.actual_instance = VercelUserEventsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VoltioAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = VoltioAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VulnerabilitiesSecretsConfig
+        try:
+            instance.actual_instance = VulnerabilitiesSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VulnerabilitiesCronSecretsConfig
+        try:
+            instance.actual_instance = VulnerabilitiesCronSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into VulnerabilityFindingsSecretsConfig
+        try:
+            instance.actual_instance = VulnerabilityFindingsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into WellsfargoSecretsConfig
+        try:
+            instance.actual_instance = WellsfargoSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into WizAuditLogsSecretsConfig
+        try:
+            instance.actual_instance = WizAuditLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into WorkatoSecretsConfig
+        try:
+            instance.actual_instance = WorkatoSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into WorkivaActivityLogsSecretsConfig
+        try:
+            instance.actual_instance = WorkivaActivityLogsSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ZoomSecretsConfig
+        try:
+            instance.actual_instance = ZoomSecretsConfig.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, Dict[str, object], DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig, object. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into SecretProcessesorInputConfigSecrets with oneOf schemas: AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, Dict[str, object], DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig, object. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -247,7 +2784,7 @@ class SecretProcessesorInputConfigSecrets(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AzureBlobStorageSecretsConfig, AzureVnetFlowLogsSecretsConfig, Dict[str, object], GoogleWorkspaceSecretsConfig, LogAnalyticsQuerySecretsConfig, TinesEventsLogsSecretsConfig, object]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AikidoActivityLogSecretsConfig, AikidoIssuesSecretsConfig, AikidoOauthActivityLogSecretsConfig, AikidoOauthIssuesSecretsConfig, AivenServiceLogsSecretsConfig, AlienvaultOtxCredentials, AlienvaultOtxIndicatorsSecretsConfig, AnthropicChatMessagesSecretsConfig, AnthropicComplianceActivitiesSecretsConfig, AnthropicGroupsSecretsConfig, AnthropicOrganizationsSecretsConfig, AnthropicProjectsSecretsConfig, AnthropicRolesSecretsConfig, AnthropicUsersSecretsConfig, AppleBusinessAuditEventsSecretsConfig, ArizeAuditLogsSecretsConfig, AtlassianSecretsConfig, Auth0ConfigSecrets, AuthLogsSecretsConfig, AwsGuarddutySecretsConfig, AwssecurityhubSecretsConfig, AzureActivityLogsSecretsConfig, AzureBlobStorageSecretsConfig, AzureEventHubsSecretsConfig, AzureVirtualMachineSettingsSecret, AzureVnetFlowLogsSecretsConfig, BackblazeB2SecretsConfig, BedrockInvocationLogsSecretsConfig, BigqueryCronSecretsConfig, BigqueryInputSecretsConfig, BitwardenSecretsConfig, BoxEventsSecretsConfig, BoxUsersSecretsConfig, BrinqaAuditLogsSecretsConfig, BugsnagOrgEventsSecretsConfig, BuildkiteAuditLogsSecretsConfig, BuildkiteGraphqlInputSecretsConfig, CaptivateIqAuditLogsSecretsConfig, CatoNetworksEventsSecretsConfig, CloudAssetInventorySecretsConfig, CloudConfigurationFindingsSecretsConfig, CloudLogsSecretsConfig, CloudResourceInventorySecretsConfig, CloudflareAccessLoginEventsSecretsConfig, CloudflareAuditLogsSecretsConfig, CloudflareDdosAttackAnalyticsSecretsConfig, CloudflareDnsRecordsSecretsConfig, CloudflareFirewallEventsSecretsConfig, CloudflareHttpRequestsSecretsConfig, CloudflarePageShieldConnectionsSecretsConfig, CloudflareRulesetsSecretsConfig, CloudflareSecurityInsightsSecretsConfig, CloudflareUrlScannerSecretsConfig, CloudflareUsersSecretsConfig, CloudflareZeroTrustAccessRequestsSecretsConfig, CloudflareZonesSecretsConfig, CloudsmithAuditLogsSecretsConfig, CloudwatchSecretsConfig, ClumioAuditLogsSecretsConfig, ClumioConsolidatedAlertsSecretsConfig, CodaAuditEventsSecretsConfig, CortexXsoarManagementLogsSecretsConfig, CrowdstrikeEdrActorsInfoSecretsConfig, CrowdstrikeEdrDeviceDetailsSecretsConfig, CrowdstrikeEdrLoginSessionsSecretsConfig, CrowdstrikeEdrRolesInfoSecretsConfig, CrowdstrikeEdrUsersInfoSecretsConfig, CrowdstrikeFdrSecretsConfig, CustomerEventDataSecretsConfig, DefenderForEndpointAlertsSecretsConfig, DefenderXdrSecretsConfig, DefenderforcloudSecretsConfig, DevicesSecretsConfig, Dict[str, object], DuoSecurityActivityLogsSecretsConfig, EksAuditLogsSecretsConfig, EndorLabsAuditLogsSecretsConfig, EntraIdSecretsConfig, EventSecretsConfig, FleetdmActivityLogsSecretsConfig, FloqastAuditLogsSecretsConfig, FullScansSecretsConfig, GenesysCloudSecretsConfig, GithubAuditLogsSecretsConfig, GithubComMonadIncInputsPkgInputsAwsCommonSecretsConfig, GitlabIssuesSecretsConfig, GkeAuditLogsSecretsConfig, GleanSecretsConfig, GoogleCloudStorageSecretsConfig, GooglePubsubSecretsConfig, GoogleWorkspaceSecretsConfig, GreenhouseAuditLogsSecretsConfig, IndividualAlertsSecretsConfig, InspectorSecretsConfig, IssuesSecretsConfig, JiraSecretsConfig, JumpcloudEventsSecretsConfig, KoiAuditLogsSecretsConfig, KolideAuditLogsSecretsConfig, LogAnalyticsQuerySecretsConfig, LogEventsStreamConfigSecrets, LookerAuditLogsSecretsConfig, MerakiConfigLogsSecretsConfig, Microsoft365GenericSecretsConfig, MicrosoftAzureQueueStorageSecretsConfig, MongodbSecretsConfig, MulesoftAuditLogsSecretsConfig, NetsuiteSuitebillingAuditLogsSecretsConfig, NightfallConfigSecrets, ObjectStorageInputSecretsConfig, OktaSecretsConfig, OneloginEventsSecretsConfig, OpalEventsSecretsConfig, OpenaiAuditLogsSecretConfig, OpenctiIndicatorsSecretsConfig, OperationLogsSecretsConfig, OracleLoginEventsSecretConfig, OrgAuditLogsSecretsConfig, OwnbackupAccountEventsSecretsConfig, PagerdutyAuditRecordsSecretsConfig, PaloAltoCloudsecuritySecretsConfig, PaloAltoDataSecurityAlertsSecretsConfig, PasswordSecretsConfig, PersonaSecretConfig, PolymerSecretsConfig, PostmanAuditLogsSecretsConfig, ProwlerComplianceOverviewSecretsConfig, ProwlerFindingsSecretsConfig, PubsubSecretsConfig, Rapid7SecretsConfig, RdsAuditLogsSecretsConfig, RootlyAuditLogsSecretsConfig, SalesforceSearchEventsSecretsConfig, SalesforceUsersSecretsConfig, SemgrepCodeFindingsSecretsConfig, SemgrepDeploymentsSecretsConfig, SemgrepProjectDetailsSecretsConfig, SemgrepProjectsSecretsConfig, SemgrepSupplyChainFindingsSecretsConfig, SentryOrgAuditLogsSecretsConfig, ServicenowSecretsConfig, SlackEnterpriseAuditLogsSecretsConfig, SlackUsersSecretsConfig, SlackgroupsSecretsConfig, SnowflakeAuthenticationLogsSecretsConfig, SnowflakeInputSecretsConfig, SnowflakeSecretsConfig, SnykIssuesSecretsConfig, SnykOrganizationsSecretsConfig, SnykProjectsSecretsConfig, SnykTargetsSecretsConfig, SplunkEnterpriseNotableEventsSecretsConfig, SplunkEnterpriseSearchResultsSecretsConfig, SplunkObservabilityIncidentsSecretsConfig, SplunkSoarSecretsConfig, TailscaleAuditLogsSecretsConfig, TailscaleNetworkFlowLogsSecretsConfig, TailscaleUsersSecretsConfig, TaniumGraphqlInputSecretsConfig, TaniumSecretsConfig, TeamAccessLogsSecretsConfig, TeamIntegrationLogsSecretsConfig, TelephonyLogsSecretsConfig, TeleportSecretConfig, TenableAssetsCronSecretsConfig, TenableAssetsSecretsConfig, TenableVulnerabilitiesCronSecretsConfig, TenableVulnerabilitiesSecretsConfig, TinesAuditLogsSecretsConfig, TinesEventsLogsSecretsConfig, TwilioEventsSecretsConfig, TwilioSendgridEmailActivitySecretsConfig, TwilioSendgridEventWebhookSecretsConfig, UniversalSecretsConfig, UsersSecretsConfig, VeracodeApplicationsSecretsConfig, VercelUserEventsSecretsConfig, VoltioAuditLogsSecretsConfig, VulnerabilitiesCronSecretsConfig, VulnerabilitiesSecretsConfig, VulnerabilityFindingsSecretsConfig, WellsfargoSecretsConfig, WizAuditLogsSecretsConfig, WorkatoSecretsConfig, WorkivaActivityLogsSecretsConfig, ZoomSecretsConfig, object]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None
