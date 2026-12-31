@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **name** | **str** |  | [optional] 
 **organization_id** | **str** |  | [optional] 
 **pipeline_ids** | **List[str]** |  | [optional] 
+**refire_window** | **str** | RefireWindow is how often an open incident notifies again. Omitted means the default, about every hour. | [optional] 
 **resource_metadata** | [**ConnectormetaResourceMetadata**](ConnectormetaResourceMetadata.md) |  | [optional] 
 **rule_config** | **Dict[str, object]** |  | [optional] 
 **severity** | **str** |  | [optional] 

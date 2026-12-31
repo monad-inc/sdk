@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **InvertSelection** | Pointer to **bool** | InvertSelection reads pipeline_ids and tags as an exclude-list instead of an include-list, so the rule applies to all pipelines except those selected. An empty selection still means all pipelines either way. | [optional] 
 **Name** | Pointer to **string** | Name of the alert rule | [optional] 
 **PipelineIds** | Pointer to **[]string** | Pipeline IDs that this alert rule applies to | [optional] 
+**RefireWindow** | Pointer to **string** | RefireWindow is how often an open incident notifies again. Must be one of \&quot;4h\&quot;, \&quot;12h\&quot;, \&quot;24h\&quot;, \&quot;48h\&quot;, \&quot;72h\&quot;, \&quot;144h\&quot;. Null or omitted means the default, about every hour. Only for rule types whose metadata has lifecycle \&quot;incident\&quot;. | [optional] 
 **RuleConfig** | Pointer to **map[string]interface{}** | RuleConfig contains the configuration for the alert rule | [optional] 
 **Severity** | Pointer to **string** | Severity level of the alert. Must be one of \&quot;critical\&quot;, \&quot;high\&quot;, \&quot;medium\&quot;, \&quot;low\&quot;, \&quot;info\&quot;. | [optional] 
 **Tags** | Pointer to **[]string** | Tags (names) whose pipelines this alert rule also applies to. Only for rule types whose metadata has supports_tag_targeting. | [optional] 
@@ -157,6 +158,31 @@ SetPipelineIds sets PipelineIds field to given value.
 `func (o *CreateAlertRuleRequest) HasPipelineIds() bool`
 
 HasPipelineIds returns a boolean if a field has been set.
+
+### GetRefireWindow
+
+`func (o *CreateAlertRuleRequest) GetRefireWindow() string`
+
+GetRefireWindow returns the RefireWindow field if non-nil, zero value otherwise.
+
+### GetRefireWindowOk
+
+`func (o *CreateAlertRuleRequest) GetRefireWindowOk() (*string, bool)`
+
+GetRefireWindowOk returns a tuple with the RefireWindow field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRefireWindow
+
+`func (o *CreateAlertRuleRequest) SetRefireWindow(v string)`
+
+SetRefireWindow sets RefireWindow field to given value.
+
+### HasRefireWindow
+
+`func (o *CreateAlertRuleRequest) HasRefireWindow() bool`
+
+HasRefireWindow returns a boolean if a field has been set.
 
 ### GetRuleConfig
 

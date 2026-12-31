@@ -79,6 +79,11 @@ public class RoutesV3CreateAlertRuleRequest {
   @javax.annotation.Nullable
   private List<String> pipelineIds = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_REFIRE_WINDOW = "refire_window";
+  @SerializedName(SERIALIZED_NAME_REFIRE_WINDOW)
+  @javax.annotation.Nullable
+  private String refireWindow;
+
   public static final String SERIALIZED_NAME_RULE_CONFIG = "rule_config";
   @SerializedName(SERIALIZED_NAME_RULE_CONFIG)
   @javax.annotation.Nullable
@@ -205,6 +210,25 @@ public class RoutesV3CreateAlertRuleRequest {
   }
 
 
+  public RoutesV3CreateAlertRuleRequest refireWindow(@javax.annotation.Nullable String refireWindow) {
+    this.refireWindow = refireWindow;
+    return this;
+  }
+
+  /**
+   * RefireWindow is how often an open incident notifies again. Must be one of \&quot;4h\&quot;, \&quot;12h\&quot;, \&quot;24h\&quot;, \&quot;48h\&quot;, \&quot;72h\&quot;, \&quot;144h\&quot;. Null or omitted means the default, about every hour. Only for rule types whose metadata has lifecycle \&quot;incident\&quot;.
+   * @return refireWindow
+   */
+  @javax.annotation.Nullable
+  public String getRefireWindow() {
+    return refireWindow;
+  }
+
+  public void setRefireWindow(@javax.annotation.Nullable String refireWindow) {
+    this.refireWindow = refireWindow;
+  }
+
+
   public RoutesV3CreateAlertRuleRequest ruleConfig(@javax.annotation.Nullable Map<String, Object> ruleConfig) {
     this.ruleConfig = ruleConfig;
     return this;
@@ -312,6 +336,7 @@ public class RoutesV3CreateAlertRuleRequest {
         Objects.equals(this.invertSelection, routesV3CreateAlertRuleRequest.invertSelection) &&
         Objects.equals(this.name, routesV3CreateAlertRuleRequest.name) &&
         Objects.equals(this.pipelineIds, routesV3CreateAlertRuleRequest.pipelineIds) &&
+        Objects.equals(this.refireWindow, routesV3CreateAlertRuleRequest.refireWindow) &&
         Objects.equals(this.ruleConfig, routesV3CreateAlertRuleRequest.ruleConfig) &&
         Objects.equals(this.severity, routesV3CreateAlertRuleRequest.severity) &&
         Objects.equals(this.tags, routesV3CreateAlertRuleRequest.tags) &&
@@ -320,7 +345,7 @@ public class RoutesV3CreateAlertRuleRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(active, description, invertSelection, name, pipelineIds, ruleConfig, severity, tags, type);
+    return Objects.hash(active, description, invertSelection, name, pipelineIds, refireWindow, ruleConfig, severity, tags, type);
   }
 
   @Override
@@ -332,6 +357,7 @@ public class RoutesV3CreateAlertRuleRequest {
     sb.append("    invertSelection: ").append(toIndentedString(invertSelection)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    pipelineIds: ").append(toIndentedString(pipelineIds)).append("\n");
+    sb.append("    refireWindow: ").append(toIndentedString(refireWindow)).append("\n");
     sb.append("    ruleConfig: ").append(toIndentedString(ruleConfig)).append("\n");
     sb.append("    severity: ").append(toIndentedString(severity)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
@@ -354,7 +380,7 @@ public class RoutesV3CreateAlertRuleRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("active", "description", "invert_selection", "name", "pipeline_ids", "rule_config", "severity", "tags", "type"));
+    openapiFields = new HashSet<String>(Arrays.asList("active", "description", "invert_selection", "name", "pipeline_ids", "refire_window", "rule_config", "severity", "tags", "type"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -390,6 +416,9 @@ public class RoutesV3CreateAlertRuleRequest {
       // ensure the optional json data is an array if present
       if (jsonObj.get("pipeline_ids") != null && !jsonObj.get("pipeline_ids").isJsonNull() && !jsonObj.get("pipeline_ids").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pipeline_ids` to be an array in the JSON string but got `%s`", jsonObj.get("pipeline_ids").toString()));
+      }
+      if ((jsonObj.get("refire_window") != null && !jsonObj.get("refire_window").isJsonNull()) && !jsonObj.get("refire_window").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `refire_window` to be a primitive type in the JSON string but got `%s`", jsonObj.get("refire_window").toString()));
       }
       if ((jsonObj.get("severity") != null && !jsonObj.get("severity").isJsonNull()) && !jsonObj.get("severity").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `severity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("severity").toString()));

@@ -42,6 +42,7 @@ class TestAlertsAlertMeta(unittest.TestCase):
                 granularity = 'pipeline',
                 house = 'Metrics',
                 internal = True,
+                lifecycle = 'incident',
                 managed_by = 'customer',
                 name = '',
                 supports_tag_targeting = True,

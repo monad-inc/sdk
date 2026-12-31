@@ -21,6 +21,7 @@ export * from '../models/AlertsAlertCategory';
 export * from '../models/AlertsAlertGranularity';
 export * from '../models/AlertsAlertHouse';
 export * from '../models/AlertsAlertMeta';
+export * from '../models/AlertsLifecycle';
 export * from '../models/AlienvaultOtxCommonSettings';
 export * from '../models/AlienvaultOtxCredentials';
 export * from '../models/AlienvaultOtxIndicatorsSecretsConfig';
@@ -1079,7 +1080,8 @@ import { AksAuditLogsSourceConfig  , AksAuditLogsSourceConfigTypeEnum   } from '
 import { AlertsAlertCategory } from '../models/AlertsAlertCategory';
 import { AlertsAlertGranularity } from '../models/AlertsAlertGranularity';
 import { AlertsAlertHouse } from '../models/AlertsAlertHouse';
-import { AlertsAlertMeta            } from '../models/AlertsAlertMeta';
+import { AlertsAlertMeta             } from '../models/AlertsAlertMeta';
+import { AlertsLifecycle } from '../models/AlertsLifecycle';
 import { AlienvaultOtxCommonSettings } from '../models/AlienvaultOtxCommonSettings';
 import { AlienvaultOtxCredentials } from '../models/AlienvaultOtxCredentials';
 import { AlienvaultOtxIndicatorsSecretsConfig } from '../models/AlienvaultOtxIndicatorsSecretsConfig';
@@ -1841,7 +1843,7 @@ import { RoutesV2UpdatePipelineRequest } from '../models/RoutesV2UpdatePipelineR
 import { RoutesV2UpdateRoleV2Request } from '../models/RoutesV2UpdateRoleV2Request';
 import { RoutesV3AlertList } from '../models/RoutesV3AlertList';
 import { RoutesV3AlertRuleListResponse } from '../models/RoutesV3AlertRuleListResponse';
-import { RoutesV3AlertRuleResponse                } from '../models/RoutesV3AlertRuleResponse';
+import { RoutesV3AlertRuleResponse                 } from '../models/RoutesV3AlertRuleResponse';
 import { RoutesV3CreateAlertRuleRequest } from '../models/RoutesV3CreateAlertRuleRequest';
 import { RoutesV3CreateChildOrganizationRequest } from '../models/RoutesV3CreateChildOrganizationRequest';
 import { RoutesV3CreateConnectionRequest } from '../models/RoutesV3CreateConnectionRequest';
@@ -2134,6 +2136,7 @@ let enumsMap: Set<string> = new Set<string>([
     "AlertsAlertCategory",
     "AlertsAlertGranularity",
     "AlertsAlertHouse",
+    "AlertsLifecycle",
     "AnaplanAuditLogsSettingsConfigEventTypeEnum",
     "AnaplanAuthConfigAuthTypeEnum",
     "ArmorcodeAuditLogsAuditLogLevel",

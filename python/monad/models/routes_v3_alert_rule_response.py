@@ -39,13 +39,14 @@ class RoutesV3AlertRuleResponse(BaseModel):
     name: Optional[StrictStr] = None
     organization_id: Optional[StrictStr] = None
     pipeline_ids: Optional[List[StrictStr]] = None
+    refire_window: Optional[StrictStr] = Field(default=None, description="RefireWindow is how often an open incident notifies again. Omitted means the default, about every hour.")
     resource_metadata: Optional[ConnectormetaResourceMetadata] = None
     rule_config: Optional[Dict[str, Any]] = None
     severity: Optional[StrictStr] = None
     tags: Optional[List[StrictStr]] = Field(default=None, description="TODO(ENG-11020): drop omitempty once tagging is GA; it matches pipelines meanwhile.")
     type: Optional[StrictStr] = None
     updated_at: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["active", "created_at", "description", "id", "invert_selection", "managed_by", "name", "organization_id", "pipeline_ids", "resource_metadata", "rule_config", "severity", "tags", "type", "updated_at"]
+    __properties: ClassVar[List[str]] = ["active", "created_at", "description", "id", "invert_selection", "managed_by", "name", "organization_id", "pipeline_ids", "refire_window", "resource_metadata", "rule_config", "severity", "tags", "type", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -110,6 +111,7 @@ class RoutesV3AlertRuleResponse(BaseModel):
             "name": obj.get("name"),
             "organization_id": obj.get("organization_id"),
             "pipeline_ids": obj.get("pipeline_ids"),
+            "refire_window": obj.get("refire_window"),
             "resource_metadata": ConnectormetaResourceMetadata.from_dict(obj["resource_metadata"]) if obj.get("resource_metadata") is not None else None,
             "rule_config": obj.get("rule_config"),
             "severity": obj.get("severity"),

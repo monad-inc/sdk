@@ -13,6 +13,7 @@
 import { AlertsAlertCategory } from '../models/AlertsAlertCategory';
 import { AlertsAlertGranularity } from '../models/AlertsAlertGranularity';
 import { AlertsAlertHouse } from '../models/AlertsAlertHouse';
+import { AlertsLifecycle } from '../models/AlertsLifecycle';
 import { ModelsManagedBy } from '../models/ModelsManagedBy';
 import { HttpFile } from '../http/http';
 
@@ -23,6 +24,7 @@ export class AlertsAlertMeta {
     'granularity'?: AlertsAlertGranularity;
     'house'?: AlertsAlertHouse;
     'internal'?: boolean;
+    'lifecycle'?: AlertsLifecycle;
     'managedBy'?: ModelsManagedBy;
     'name'?: string;
     /**
@@ -71,6 +73,12 @@ export class AlertsAlertMeta {
             "name": "internal",
             "baseName": "internal",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "lifecycle",
+            "baseName": "lifecycle",
+            "type": "AlertsLifecycle",
             "format": ""
         },
         {

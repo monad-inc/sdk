@@ -30,6 +30,8 @@ type RoutesV3CreateAlertRuleRequest struct {
 	Name *string `json:"name,omitempty"`
 	// Pipeline IDs that this alert rule applies to
 	PipelineIds []string `json:"pipeline_ids,omitempty"`
+	// RefireWindow is how often an open incident notifies again. Must be one of \"4h\", \"12h\", \"24h\", \"48h\", \"72h\", \"144h\". Null or omitted means the default, about every hour. Only for rule types whose metadata has lifecycle \"incident\".
+	RefireWindow *string `json:"refire_window,omitempty"`
 	// RuleConfig contains the configuration for the alert rule
 	RuleConfig map[string]interface{} `json:"rule_config,omitempty"`
 	// Severity level of the alert. Must be one of \"critical\", \"high\", \"medium\", \"low\", \"info\".
@@ -217,6 +219,38 @@ func (o *RoutesV3CreateAlertRuleRequest) SetPipelineIds(v []string) {
 	o.PipelineIds = v
 }
 
+// GetRefireWindow returns the RefireWindow field value if set, zero value otherwise.
+func (o *RoutesV3CreateAlertRuleRequest) GetRefireWindow() string {
+	if o == nil || IsNil(o.RefireWindow) {
+		var ret string
+		return ret
+	}
+	return *o.RefireWindow
+}
+
+// GetRefireWindowOk returns a tuple with the RefireWindow field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RoutesV3CreateAlertRuleRequest) GetRefireWindowOk() (*string, bool) {
+	if o == nil || IsNil(o.RefireWindow) {
+		return nil, false
+	}
+	return o.RefireWindow, true
+}
+
+// HasRefireWindow returns a boolean if a field has been set.
+func (o *RoutesV3CreateAlertRuleRequest) HasRefireWindow() bool {
+	if o != nil && !IsNil(o.RefireWindow) {
+		return true
+	}
+
+	return false
+}
+
+// SetRefireWindow gets a reference to the given string and assigns it to the RefireWindow field.
+func (o *RoutesV3CreateAlertRuleRequest) SetRefireWindow(v string) {
+	o.RefireWindow = &v
+}
+
 // GetRuleConfig returns the RuleConfig field value if set, zero value otherwise.
 func (o *RoutesV3CreateAlertRuleRequest) GetRuleConfig() map[string]interface{} {
 	if o == nil || IsNil(o.RuleConfig) {
@@ -369,6 +403,9 @@ func (o RoutesV3CreateAlertRuleRequest) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.PipelineIds) {
 		toSerialize["pipeline_ids"] = o.PipelineIds
+	}
+	if !IsNil(o.RefireWindow) {
+		toSerialize["refire_window"] = o.RefireWindow
 	}
 	if !IsNil(o.RuleConfig) {
 		toSerialize["rule_config"] = o.RuleConfig

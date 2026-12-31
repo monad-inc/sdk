@@ -95,6 +95,7 @@ __all__ = [
     "AlertsAlertGranularity",
     "AlertsAlertHouse",
     "AlertsAlertMeta",
+    "AlertsLifecycle",
     "AlienvaultOtxCommonSettings",
     "AlienvaultOtxCredentials",
     "AlienvaultOtxIndicatorsSecretsConfig",
@@ -1213,6 +1214,7 @@ from monad.models.alerts_alert_category import AlertsAlertCategory as AlertsAler
 from monad.models.alerts_alert_granularity import AlertsAlertGranularity as AlertsAlertGranularity
 from monad.models.alerts_alert_house import AlertsAlertHouse as AlertsAlertHouse
 from monad.models.alerts_alert_meta import AlertsAlertMeta as AlertsAlertMeta
+from monad.models.alerts_lifecycle import AlertsLifecycle as AlertsLifecycle
 from monad.models.alienvault_otx_common_settings import AlienvaultOtxCommonSettings as AlienvaultOtxCommonSettings
 from monad.models.alienvault_otx_credentials import AlienvaultOtxCredentials as AlienvaultOtxCredentials
 from monad.models.alienvault_otx_indicators_secrets_config import AlienvaultOtxIndicatorsSecretsConfig as AlienvaultOtxIndicatorsSecretsConfig

@@ -29,6 +29,8 @@ type RoutesV3AlertRuleResponse struct {
 	Name *string `json:"name,omitempty"`
 	OrganizationId *string `json:"organization_id,omitempty"`
 	PipelineIds []string `json:"pipeline_ids,omitempty"`
+	// RefireWindow is how often an open incident notifies again. Omitted means the default, about every hour.
+	RefireWindow *string `json:"refire_window,omitempty"`
 	ResourceMetadata *ConnectormetaResourceMetadata `json:"resource_metadata,omitempty"`
 	RuleConfig map[string]interface{} `json:"rule_config,omitempty"`
 	Severity *string `json:"severity,omitempty"`
@@ -343,6 +345,38 @@ func (o *RoutesV3AlertRuleResponse) SetPipelineIds(v []string) {
 	o.PipelineIds = v
 }
 
+// GetRefireWindow returns the RefireWindow field value if set, zero value otherwise.
+func (o *RoutesV3AlertRuleResponse) GetRefireWindow() string {
+	if o == nil || IsNil(o.RefireWindow) {
+		var ret string
+		return ret
+	}
+	return *o.RefireWindow
+}
+
+// GetRefireWindowOk returns a tuple with the RefireWindow field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RoutesV3AlertRuleResponse) GetRefireWindowOk() (*string, bool) {
+	if o == nil || IsNil(o.RefireWindow) {
+		return nil, false
+	}
+	return o.RefireWindow, true
+}
+
+// HasRefireWindow returns a boolean if a field has been set.
+func (o *RoutesV3AlertRuleResponse) HasRefireWindow() bool {
+	if o != nil && !IsNil(o.RefireWindow) {
+		return true
+	}
+
+	return false
+}
+
+// SetRefireWindow gets a reference to the given string and assigns it to the RefireWindow field.
+func (o *RoutesV3AlertRuleResponse) SetRefireWindow(v string) {
+	o.RefireWindow = &v
+}
+
 // GetResourceMetadata returns the ResourceMetadata field value if set, zero value otherwise.
 func (o *RoutesV3AlertRuleResponse) GetResourceMetadata() ConnectormetaResourceMetadata {
 	if o == nil || IsNil(o.ResourceMetadata) {
@@ -571,6 +605,9 @@ func (o RoutesV3AlertRuleResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PipelineIds) {
 		toSerialize["pipeline_ids"] = o.PipelineIds
+	}
+	if !IsNil(o.RefireWindow) {
+		toSerialize["refire_window"] = o.RefireWindow
 	}
 	if !IsNil(o.ResourceMetadata) {
 		toSerialize["resource_metadata"] = o.ResourceMetadata

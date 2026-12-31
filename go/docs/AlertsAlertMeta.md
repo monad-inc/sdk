@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Granularity** | Pointer to [**AlertsAlertGranularity**](AlertsAlertGranularity.md) |  | [optional] 
 **House** | Pointer to [**AlertsAlertHouse**](AlertsAlertHouse.md) |  | [optional] 
 **Internal** | Pointer to **bool** |  | [optional] 
+**Lifecycle** | Pointer to [**AlertsLifecycle**](AlertsLifecycle.md) |  | [optional] 
 **ManagedBy** | Pointer to [**ModelsManagedBy**](ModelsManagedBy.md) |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **SupportsTagTargeting** | Pointer to **bool** | SupportsTagTargeting: the evaluator sees pipeline tags. api and ui gate tags on it. | [optional] 
@@ -194,6 +195,31 @@ SetInternal sets Internal field to given value.
 `func (o *AlertsAlertMeta) HasInternal() bool`
 
 HasInternal returns a boolean if a field has been set.
+
+### GetLifecycle
+
+`func (o *AlertsAlertMeta) GetLifecycle() AlertsLifecycle`
+
+GetLifecycle returns the Lifecycle field if non-nil, zero value otherwise.
+
+### GetLifecycleOk
+
+`func (o *AlertsAlertMeta) GetLifecycleOk() (*AlertsLifecycle, bool)`
+
+GetLifecycleOk returns a tuple with the Lifecycle field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLifecycle
+
+`func (o *AlertsAlertMeta) SetLifecycle(v AlertsLifecycle)`
+
+SetLifecycle sets Lifecycle field to given value.
+
+### HasLifecycle
+
+`func (o *AlertsAlertMeta) HasLifecycle() bool`
+
+HasLifecycle returns a boolean if a field has been set.
 
 ### GetManagedBy
 

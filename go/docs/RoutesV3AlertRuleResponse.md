@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** |  | [optional] 
 **OrganizationId** | Pointer to **string** |  | [optional] 
 **PipelineIds** | Pointer to **[]string** |  | [optional] 
+**RefireWindow** | Pointer to **string** | RefireWindow is how often an open incident notifies again. Omitted means the default, about every hour. | [optional] 
 **ResourceMetadata** | Pointer to [**ConnectormetaResourceMetadata**](ConnectormetaResourceMetadata.md) |  | [optional] 
 **RuleConfig** | Pointer to **map[string]interface{}** |  | [optional] 
 **Severity** | Pointer to **string** |  | [optional] 
@@ -263,6 +264,31 @@ SetPipelineIds sets PipelineIds field to given value.
 `func (o *RoutesV3AlertRuleResponse) HasPipelineIds() bool`
 
 HasPipelineIds returns a boolean if a field has been set.
+
+### GetRefireWindow
+
+`func (o *RoutesV3AlertRuleResponse) GetRefireWindow() string`
+
+GetRefireWindow returns the RefireWindow field if non-nil, zero value otherwise.
+
+### GetRefireWindowOk
+
+`func (o *RoutesV3AlertRuleResponse) GetRefireWindowOk() (*string, bool)`
+
+GetRefireWindowOk returns a tuple with the RefireWindow field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRefireWindow
+
+`func (o *RoutesV3AlertRuleResponse) SetRefireWindow(v string)`
+
+SetRefireWindow sets RefireWindow field to given value.
+
+### HasRefireWindow
+
+`func (o *RoutesV3AlertRuleResponse) HasRefireWindow() bool`
+
+HasRefireWindow returns a boolean if a field has been set.
 
 ### GetResourceMetadata
 

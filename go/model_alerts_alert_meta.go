@@ -26,6 +26,7 @@ type AlertsAlertMeta struct {
 	Granularity *AlertsAlertGranularity `json:"granularity,omitempty"`
 	House *AlertsAlertHouse `json:"house,omitempty"`
 	Internal *bool `json:"internal,omitempty"`
+	Lifecycle *AlertsLifecycle `json:"lifecycle,omitempty"`
 	ManagedBy *ModelsManagedBy `json:"managed_by,omitempty"`
 	Name *string `json:"name,omitempty"`
 	// SupportsTagTargeting: the evaluator sees pipeline tags. api and ui gate tags on it.
@@ -244,6 +245,38 @@ func (o *AlertsAlertMeta) SetInternal(v bool) {
 	o.Internal = &v
 }
 
+// GetLifecycle returns the Lifecycle field value if set, zero value otherwise.
+func (o *AlertsAlertMeta) GetLifecycle() AlertsLifecycle {
+	if o == nil || IsNil(o.Lifecycle) {
+		var ret AlertsLifecycle
+		return ret
+	}
+	return *o.Lifecycle
+}
+
+// GetLifecycleOk returns a tuple with the Lifecycle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AlertsAlertMeta) GetLifecycleOk() (*AlertsLifecycle, bool) {
+	if o == nil || IsNil(o.Lifecycle) {
+		return nil, false
+	}
+	return o.Lifecycle, true
+}
+
+// HasLifecycle returns a boolean if a field has been set.
+func (o *AlertsAlertMeta) HasLifecycle() bool {
+	if o != nil && !IsNil(o.Lifecycle) {
+		return true
+	}
+
+	return false
+}
+
+// SetLifecycle gets a reference to the given AlertsLifecycle and assigns it to the Lifecycle field.
+func (o *AlertsAlertMeta) SetLifecycle(v AlertsLifecycle) {
+	o.Lifecycle = &v
+}
+
 // GetManagedBy returns the ManagedBy field value if set, zero value otherwise.
 func (o *AlertsAlertMeta) GetManagedBy() ModelsManagedBy {
 	if o == nil || IsNil(o.ManagedBy) {
@@ -431,6 +464,9 @@ func (o AlertsAlertMeta) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Internal) {
 		toSerialize["internal"] = o.Internal
+	}
+	if !IsNil(o.Lifecycle) {
+		toSerialize["lifecycle"] = o.Lifecycle
 	}
 	if !IsNil(o.ManagedBy) {
 		toSerialize["managed_by"] = o.ManagedBy

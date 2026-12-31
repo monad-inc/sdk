@@ -43,6 +43,7 @@ class TestRoutesV3CreateAlertRuleRequest(unittest.TestCase):
                 pipeline_ids = [
                     ''
                     ],
+                refire_window = '',
                 rule_config = {
                     'key' : null
                     },

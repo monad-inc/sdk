@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **granularity** | [**AlertsAlertGranularity**](AlertsAlertGranularity.md) |  | [optional] 
 **house** | [**AlertsAlertHouse**](AlertsAlertHouse.md) |  | [optional] 
 **internal** | **bool** |  | [optional] 
+**lifecycle** | [**AlertsLifecycle**](AlertsLifecycle.md) |  | [optional] 
 **managed_by** | [**ModelsManagedBy**](ModelsManagedBy.md) |  | [optional] 
 **name** | **str** |  | [optional] 
 **supports_tag_targeting** | **bool** | SupportsTagTargeting: the evaluator sees pipeline tags. api and ui gate tags on it. | [optional] 

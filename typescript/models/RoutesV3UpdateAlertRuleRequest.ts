@@ -34,6 +34,10 @@ export class RoutesV3UpdateAlertRuleRequest {
     */
     'pipelineIds'?: Array<string>;
     /**
+    * RefireWindow is how often an open incident notifies again. Must be one of \"4h\", \"12h\", \"24h\", \"48h\", \"72h\", \"144h\". Null or omitted means the default, about every hour. Only for rule types whose metadata has lifecycle \"incident\".
+    */
+    'refireWindow'?: string;
+    /**
     * RuleConfig contains the configuration for the alert rule
     */
     'ruleConfig'?: { [key: string]: any; };
@@ -79,6 +83,12 @@ export class RoutesV3UpdateAlertRuleRequest {
             "name": "pipelineIds",
             "baseName": "pipeline_ids",
             "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "refireWindow",
+            "baseName": "refire_window",
+            "type": "string",
             "format": ""
         },
         {

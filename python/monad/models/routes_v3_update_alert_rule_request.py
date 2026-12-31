@@ -33,10 +33,11 @@ class RoutesV3UpdateAlertRuleRequest(BaseModel):
     invert_selection: Optional[StrictBool] = Field(default=None, description="InvertSelection reads pipeline_ids and tags as an exclude-list instead of an include-list, so the rule applies to all pipelines except those selected. An empty selection still means all pipelines either way.")
     name: Optional[StrictStr] = Field(default=None, description="Name of the alert rule")
     pipeline_ids: Optional[List[StrictStr]] = Field(default=None, description="Pipeline IDs that this alert rule applies to")
+    refire_window: Optional[StrictStr] = Field(default=None, description="RefireWindow is how often an open incident notifies again. Must be one of \"4h\", \"12h\", \"24h\", \"48h\", \"72h\", \"144h\". Null or omitted means the default, about every hour. Only for rule types whose metadata has lifecycle \"incident\".")
     rule_config: Optional[Dict[str, Any]] = Field(default=None, description="RuleConfig contains the configuration for the alert rule")
     severity: Optional[StrictStr] = Field(default=None, description="Severity level of the alert. Must be one of \"critical\", \"high\", \"medium\", \"low\", \"info\".")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Tags (names) whose pipelines this alert rule also applies to. Omitted leaves the rule's tags unchanged; [] clears them.")
-    __properties: ClassVar[List[str]] = ["active", "description", "invert_selection", "name", "pipeline_ids", "rule_config", "severity", "tags"]
+    __properties: ClassVar[List[str]] = ["active", "description", "invert_selection", "name", "pipeline_ids", "refire_window", "rule_config", "severity", "tags"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,6 +95,7 @@ class RoutesV3UpdateAlertRuleRequest(BaseModel):
             "invert_selection": obj.get("invert_selection"),
             "name": obj.get("name"),
             "pipeline_ids": obj.get("pipeline_ids"),
+            "refire_window": obj.get("refire_window"),
             "rule_config": obj.get("rule_config"),
             "severity": obj.get("severity"),
             "tags": obj.get("tags")

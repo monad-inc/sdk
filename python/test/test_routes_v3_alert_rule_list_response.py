@@ -49,6 +49,7 @@ class TestRoutesV3AlertRuleListResponse(unittest.TestCase):
                         pipeline_ids = [
                             ''
                             ], 
+                        refire_window = '', 
                         resource_metadata = monad.models.connectormeta/resource_metadata.connectormeta.ResourceMetadata(
                             category = '', 
                             description = '', 

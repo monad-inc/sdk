@@ -24,6 +24,10 @@ export class RoutesV3AlertRuleResponse {
     'name'?: string;
     'organizationId'?: string;
     'pipelineIds'?: Array<string>;
+    /**
+    * RefireWindow is how often an open incident notifies again. Omitted means the default, about every hour.
+    */
+    'refireWindow'?: string;
     'resourceMetadata'?: ConnectormetaResourceMetadata;
     'ruleConfig'?: { [key: string]: any; };
     'severity'?: string;
@@ -91,6 +95,12 @@ export class RoutesV3AlertRuleResponse {
             "name": "pipelineIds",
             "baseName": "pipeline_ids",
             "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "refireWindow",
+            "baseName": "refire_window",
+            "type": "string",
             "format": ""
         },
         {

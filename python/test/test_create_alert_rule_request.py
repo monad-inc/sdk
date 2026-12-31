@@ -43,6 +43,7 @@ class TestCreateAlertRuleRequest(unittest.TestCase):
                 pipeline_ids = [
                     ''
                     ],
+                refire_window = '',
                 rule_config = {
                     'key' : null
                     },

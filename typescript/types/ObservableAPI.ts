@@ -26,6 +26,7 @@ import { AlertsAlertCategory } from '../models/AlertsAlertCategory';
 import { AlertsAlertGranularity } from '../models/AlertsAlertGranularity';
 import { AlertsAlertHouse } from '../models/AlertsAlertHouse';
 import { AlertsAlertMeta } from '../models/AlertsAlertMeta';
+import { AlertsLifecycle } from '../models/AlertsLifecycle';
 import { AlienvaultOtxCommonSettings } from '../models/AlienvaultOtxCommonSettings';
 import { AlienvaultOtxCredentials } from '../models/AlienvaultOtxCredentials';
 import { AlienvaultOtxIndicatorsSecretsConfig } from '../models/AlienvaultOtxIndicatorsSecretsConfig';

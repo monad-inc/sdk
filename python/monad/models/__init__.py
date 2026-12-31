@@ -37,6 +37,7 @@ from monad.models.alerts_alert_category import AlertsAlertCategory
 from monad.models.alerts_alert_granularity import AlertsAlertGranularity
 from monad.models.alerts_alert_house import AlertsAlertHouse
 from monad.models.alerts_alert_meta import AlertsAlertMeta
+from monad.models.alerts_lifecycle import AlertsLifecycle
 from monad.models.alienvault_otx_common_settings import AlienvaultOtxCommonSettings
 from monad.models.alienvault_otx_credentials import AlienvaultOtxCredentials
 from monad.models.alienvault_otx_indicators_secrets_config import AlienvaultOtxIndicatorsSecretsConfig

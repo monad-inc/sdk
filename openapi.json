@@ -511,6 +511,9 @@
                     "internal": {
                         "type": "boolean"
                     },
+                    "lifecycle": {
+                        "$ref": "#/components/schemas/alerts.Lifecycle"
+                    },
                     "managed_by": {
                         "$ref": "#/components/schemas/models.ManagedBy"
                     },
@@ -529,6 +532,18 @@
                     }
                 },
                 "type": "object"
+            },
+            "alerts.Lifecycle": {
+                "description": "Lifecycle: unset lists as incident. api and ui gate the re-fire window on it.",
+                "enum": [
+                    "incident",
+                    "event"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "LifecycleIncident",
+                    "LifecycleEvent"
+                ]
             },
             "alienvault_otx.CommonSettings": {
                 "properties": {
@@ -8625,9 +8640,9 @@
                 ],
                 "type": "string",
                 "x-enum-varnames": [
+                    "defaultPayloadFormat",
                     "payloadFormatIndividual",
-                    "payloadFormatJSONArray",
-                    "defaultPayloadFormat"
+                    "payloadFormatJSONArray"
                 ]
             },
             "kafka.saslMechanism": {
@@ -16488,6 +16503,10 @@
                         "type": "array",
                         "uniqueItems": false
                     },
+                    "refire_window": {
+                        "description": "RefireWindow is how often an open incident notifies again. Omitted means the\ndefault, about every hour.",
+                        "type": "string"
+                    },
                     "resource_metadata": {
                         "$ref": "#/components/schemas/connectormeta.ResourceMetadata"
                     },
@@ -16540,6 +16559,10 @@
                         },
                         "type": "array",
                         "uniqueItems": false
+                    },
+                    "refire_window": {
+                        "description": "RefireWindow is how often an open incident notifies again. Must be one of \"4h\",\n\"12h\", \"24h\", \"48h\", \"72h\", \"144h\". Null or omitted means the default, about every\nhour. Only for rule types whose metadata has lifecycle \"incident\".",
+                        "type": "string"
                     },
                     "rule_config": {
                         "additionalProperties": {},
@@ -17213,6 +17236,10 @@
                         },
                         "type": "array",
                         "uniqueItems": false
+                    },
+                    "refire_window": {
+                        "description": "RefireWindow is how often an open incident notifies again. Must be one of \"4h\",\n\"12h\", \"24h\", \"48h\", \"72h\", \"144h\". Null or omitted means the default, about every\nhour. Only for rule types whose metadata has lifecycle \"incident\".",
+                        "type": "string"
                     },
                     "rule_config": {
                         "additionalProperties": {},

@@ -82,6 +82,14 @@ public class CreateAlertRuleRequestTest {
     }
 
     /**
+     * Test the property 'refireWindow'
+     */
+    @Test
+    public void refireWindowTest() {
+        // TODO: test refireWindow
+    }
+
+    /**
      * Test the property 'ruleConfig'
      */
     @Test

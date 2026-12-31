@@ -16,6 +16,7 @@
 |**name** | **String** |  |  [optional] |
 |**organizationId** | **String** |  |  [optional] |
 |**pipelineIds** | **List&lt;String&gt;** |  |  [optional] |
+|**refireWindow** | **String** | RefireWindow is how often an open incident notifies again. Omitted means the default, about every hour. |  [optional] |
 |**resourceMetadata** | [**ConnectormetaResourceMetadata**](ConnectormetaResourceMetadata.md) |  |  [optional] |
 |**ruleConfig** | **Map&lt;String, Object&gt;** |  |  [optional] |
 |**severity** | **String** |  |  [optional] |

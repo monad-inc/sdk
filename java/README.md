@@ -414,6 +414,7 @@ Class | Method | HTTP request | Description
  - [AlertsAlertGranularity](docs/AlertsAlertGranularity.md)
  - [AlertsAlertHouse](docs/AlertsAlertHouse.md)
  - [AlertsAlertMeta](docs/AlertsAlertMeta.md)
+ - [AlertsLifecycle](docs/AlertsLifecycle.md)
  - [AlienvaultOtxCommonSettings](docs/AlienvaultOtxCommonSettings.md)
  - [AlienvaultOtxCredentials](docs/AlienvaultOtxCredentials.md)
  - [AlienvaultOtxIndicatorsSecretsConfig](docs/AlienvaultOtxIndicatorsSecretsConfig.md)
