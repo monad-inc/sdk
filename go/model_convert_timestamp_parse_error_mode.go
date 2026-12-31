@@ -21,8 +21,8 @@ type ConvertTimestampParseErrorMode string
 
 // List of convert_timestamp.ParseErrorMode
 const (
-	OnParseErrorFail ConvertTimestampParseErrorMode = "fail"
-	OnParseErrorSkip ConvertTimestampParseErrorMode = "skip"
+	ConvertTimestampParseErrorModeOnParseErrorFail ConvertTimestampParseErrorMode = "fail"
+	ConvertTimestampParseErrorModeOnParseErrorSkip ConvertTimestampParseErrorMode = "skip"
 )
 
 // All allowed values of ConvertTimestampParseErrorMode enum

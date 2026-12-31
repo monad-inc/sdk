@@ -72,7 +72,7 @@ class TestRoutesTransformOperationArguments(unittest.TestCase):
                 zone_aliases = {
                     'key' : ''
                     },
-                on_parse_error = 'fail',
+                on_parse_error = 'skip',
                 source_format = 'auto',
                 source_format_custom = '',
                 source_key = '',

@@ -5,9 +5,9 @@
 ## Enum
 
 
-* `OnParseErrorFail` (value: `"fail"`)
+* `ConvertTimestampParseErrorModeOnParseErrorFail` (value: `"fail"`)
 
-* `OnParseErrorSkip` (value: `"skip"`)
+* `ConvertTimestampParseErrorModeOnParseErrorSkip` (value: `"skip"`)
 
 
 

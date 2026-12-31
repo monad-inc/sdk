@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 **strip_quotes** | **bool** | Remove one leading+trailing double-quote from values that carry both. Default false. | [optional] 
 **warnings_key** | **str** | Write parse warnings as a string array under this key; \&quot;\&quot; (default) omits them. | [optional] 
 **zone_aliases** | **Dict[str, str]** | Zone abbreviation -&gt; UTC offset (\&quot;PST\&quot;: \&quot;-08:00\&quot;) for the CEF \&quot;MMM dd yyyy HH:mm:ss zzz\&quot; form. Unlisted abbreviations emit UTC + unknown_zone warning. | [optional] 
-**on_parse_error** | [**ConvertTimestampParseErrorMode**](ConvertTimestampParseErrorMode.md) |  | [optional] 
+**on_parse_error** | [**MutateTypeParseErrorMode**](MutateTypeParseErrorMode.md) |  | [optional] 
 **source_format** | [**ConvertTimestampTimestampFormat**](ConvertTimestampTimestampFormat.md) |  | [optional] 
 **source_format_custom** | **str** | Optional: Custom Go time layout (only if SourceFormat &#x3D; \&quot;custom\&quot;) | [optional] 
 **source_key** | **str** | Required: JSONPath to source timestamp field | [optional] 

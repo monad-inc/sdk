@@ -16,6 +16,6 @@ import { HttpFile } from '../http/http';
 * Optional: What to do when the source value can\'t be parsed (default: fail)
 */
 export enum ConvertTimestampParseErrorMode {
-    OnParseErrorFail = 'fail',
-    OnParseErrorSkip = 'skip'
+    ConvertTimestampParseErrorModeOnParseErrorFail = 'fail',
+    ConvertTimestampParseErrorModeOnParseErrorSkip = 'skip'
 }

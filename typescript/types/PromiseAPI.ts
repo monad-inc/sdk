@@ -604,6 +604,7 @@ import { MongodbSettingsConfig } from '../models/MongodbSettingsConfig';
 import { MulesoftAuditLogsSecretsConfig } from '../models/MulesoftAuditLogsSecretsConfig';
 import { MulesoftAuditLogsSettingsConfig } from '../models/MulesoftAuditLogsSettingsConfig';
 import { MutateTypeArgumentsConfig } from '../models/MutateTypeArgumentsConfig';
+import { MutateTypeParseErrorMode } from '../models/MutateTypeParseErrorMode';
 import { MutateValueWhereKeyEqAndValueEqArgumentsConfig } from '../models/MutateValueWhereKeyEqAndValueEqArgumentsConfig';
 import { MutateValueWhereKeyEqArgumentsConfig } from '../models/MutateValueWhereKeyEqArgumentsConfig';
 import { NeatPulseAuditLogsSettingsConfig } from '../models/NeatPulseAuditLogsSettingsConfig';

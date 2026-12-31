@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **key** | **str** | The key to mutate the type of | [optional] 
+**on_parse_error** | [**MutateTypeParseErrorMode**](MutateTypeParseErrorMode.md) |  | [optional] 
 **type** | **str** | The new type of the key | [optional] 
 
 ## Example

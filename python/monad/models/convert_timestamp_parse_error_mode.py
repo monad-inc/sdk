@@ -27,8 +27,8 @@ class ConvertTimestampParseErrorMode(str, Enum):
     """
     allowed enum values
     """
-    OnParseErrorFail = 'fail'
-    OnParseErrorSkip = 'skip'
+    ConvertTimestampParseErrorModeOnParseErrorFail = 'fail'
+    ConvertTimestampParseErrorModeOnParseErrorSkip = 'skip'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

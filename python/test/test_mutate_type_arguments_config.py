@@ -37,6 +37,7 @@ class TestMutateTypeArgumentsConfig(unittest.TestCase):
         if include_optional:
             return MutateTypeArgumentsConfig(
                 key = '',
+                on_parse_error = 'skip',
                 type = ''
             )
         else:

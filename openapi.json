@@ -12761,12 +12761,27 @@
                         "description": "The key to mutate the type of",
                         "type": "string"
                     },
+                    "on_parse_error": {
+                        "$ref": "#/components/schemas/mutate_type.ParseErrorMode"
+                    },
                     "type": {
                         "description": "The new type of the key",
                         "type": "string"
                     }
                 },
                 "type": "object"
+            },
+            "mutate_type.ParseErrorMode": {
+                "description": "Optional: what to do when the value can't be converted (default: skip)",
+                "enum": [
+                    "skip",
+                    "fail"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "OnParseErrorSkip",
+                    "OnParseErrorFail"
+                ]
             },
             "mutate_value_where_key_eq.ArgumentsConfig": {
                 "properties": {

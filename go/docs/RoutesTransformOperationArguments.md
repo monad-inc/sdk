@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 **StripQuotes** | Pointer to **bool** | Remove one leading+trailing double-quote from values that carry both. Default false. | [optional] 
 **WarningsKey** | Pointer to **string** | Write parse warnings as a string array under this key; \&quot;\&quot; (default) omits them. | [optional] 
 **ZoneAliases** | Pointer to **map[string]string** | Zone abbreviation -&gt; UTC offset (\&quot;PST\&quot;: \&quot;-08:00\&quot;) for the CEF \&quot;MMM dd yyyy HH:mm:ss zzz\&quot; form. Unlisted abbreviations emit UTC + unknown_zone warning. | [optional] 
-**OnParseError** | Pointer to [**ConvertTimestampParseErrorMode**](ConvertTimestampParseErrorMode.md) |  | [optional] 
+**OnParseError** | Pointer to [**MutateTypeParseErrorMode**](MutateTypeParseErrorMode.md) |  | [optional] 
 **SourceFormat** | Pointer to [**ConvertTimestampTimestampFormat**](ConvertTimestampTimestampFormat.md) |  | [optional] 
 **SourceFormatCustom** | Pointer to **string** | Optional: Custom Go time layout (only if SourceFormat &#x3D; \&quot;custom\&quot;) | [optional] 
 **SourceKey** | Pointer to **string** | Required: JSONPath to source timestamp field | [optional] 
@@ -681,20 +681,20 @@ HasZoneAliases returns a boolean if a field has been set.
 
 ### GetOnParseError
 
-`func (o *RoutesTransformOperationArguments) GetOnParseError() ConvertTimestampParseErrorMode`
+`func (o *RoutesTransformOperationArguments) GetOnParseError() MutateTypeParseErrorMode`
 
 GetOnParseError returns the OnParseError field if non-nil, zero value otherwise.
 
 ### GetOnParseErrorOk
 
-`func (o *RoutesTransformOperationArguments) GetOnParseErrorOk() (*ConvertTimestampParseErrorMode, bool)`
+`func (o *RoutesTransformOperationArguments) GetOnParseErrorOk() (*MutateTypeParseErrorMode, bool)`
 
 GetOnParseErrorOk returns a tuple with the OnParseError field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOnParseError
 
-`func (o *RoutesTransformOperationArguments) SetOnParseError(v ConvertTimestampParseErrorMode)`
+`func (o *RoutesTransformOperationArguments) SetOnParseError(v MutateTypeParseErrorMode)`
 
 SetOnParseError sets OnParseError field to given value.
 

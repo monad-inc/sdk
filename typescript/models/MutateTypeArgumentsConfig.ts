@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { MutateTypeParseErrorMode } from '../models/MutateTypeParseErrorMode';
 import { HttpFile } from '../http/http';
 
 export class MutateTypeArgumentsConfig {
@@ -17,6 +18,7 @@ export class MutateTypeArgumentsConfig {
     * The key to mutate the type of
     */
     'key'?: string;
+    'onParseError'?: MutateTypeParseErrorMode;
     /**
     * The new type of the key
     */
@@ -34,6 +36,12 @@ export class MutateTypeArgumentsConfig {
             "format": ""
         },
         {
+            "name": "onParseError",
+            "baseName": "on_parse_error",
+            "type": "MutateTypeParseErrorMode",
+            "format": ""
+        },
+        {
             "name": "type",
             "baseName": "type",
             "type": "string",
@@ -47,3 +55,5 @@ export class MutateTypeArgumentsConfig {
     public constructor() {
     }
 }
+
+

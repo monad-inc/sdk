@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.MutateTypeParseErrorMode;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,6 +56,11 @@ public class MutateTypeArgumentsConfig {
   @javax.annotation.Nullable
   private String key;
 
+  public static final String SERIALIZED_NAME_ON_PARSE_ERROR = "on_parse_error";
+  @SerializedName(SERIALIZED_NAME_ON_PARSE_ERROR)
+  @javax.annotation.Nullable
+  private MutateTypeParseErrorMode onParseError;
+
   public static final String SERIALIZED_NAME_TYPE = "type";
   @SerializedName(SERIALIZED_NAME_TYPE)
   @javax.annotation.Nullable
@@ -79,6 +85,25 @@ public class MutateTypeArgumentsConfig {
 
   public void setKey(@javax.annotation.Nullable String key) {
     this.key = key;
+  }
+
+
+  public MutateTypeArgumentsConfig onParseError(@javax.annotation.Nullable MutateTypeParseErrorMode onParseError) {
+    this.onParseError = onParseError;
+    return this;
+  }
+
+  /**
+   * Get onParseError
+   * @return onParseError
+   */
+  @javax.annotation.Nullable
+  public MutateTypeParseErrorMode getOnParseError() {
+    return onParseError;
+  }
+
+  public void setOnParseError(@javax.annotation.Nullable MutateTypeParseErrorMode onParseError) {
+    this.onParseError = onParseError;
   }
 
 
@@ -112,12 +137,13 @@ public class MutateTypeArgumentsConfig {
     }
     MutateTypeArgumentsConfig mutateTypeArgumentsConfig = (MutateTypeArgumentsConfig) o;
     return Objects.equals(this.key, mutateTypeArgumentsConfig.key) &&
+        Objects.equals(this.onParseError, mutateTypeArgumentsConfig.onParseError) &&
         Objects.equals(this.type, mutateTypeArgumentsConfig.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, type);
+    return Objects.hash(key, onParseError, type);
   }
 
   @Override
@@ -125,6 +151,7 @@ public class MutateTypeArgumentsConfig {
     StringBuilder sb = new StringBuilder();
     sb.append("class MutateTypeArgumentsConfig {\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
+    sb.append("    onParseError: ").append(toIndentedString(onParseError)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -144,7 +171,7 @@ public class MutateTypeArgumentsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("key", "type"));
+    openapiFields = new HashSet<String>(Arrays.asList("key", "on_parse_error", "type"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -173,6 +200,10 @@ public class MutateTypeArgumentsConfig {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("key") != null && !jsonObj.get("key").isJsonNull()) && !jsonObj.get("key").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("key").toString()));
+      }
+      // validate the optional field `on_parse_error`
+      if (jsonObj.get("on_parse_error") != null && !jsonObj.get("on_parse_error").isJsonNull()) {
+        MutateTypeParseErrorMode.validateJsonElement(jsonObj.get("on_parse_error"));
       }
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));

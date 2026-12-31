@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from monad.models.mutate_type_parse_error_mode import MutateTypeParseErrorMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +30,9 @@ class MutateTypeArgumentsConfig(BaseModel):
     MutateTypeArgumentsConfig
     """ # noqa: E501
     key: Optional[StrictStr] = Field(default=None, description="The key to mutate the type of")
+    on_parse_error: Optional[MutateTypeParseErrorMode] = None
     type: Optional[StrictStr] = Field(default=None, description="The new type of the key")
-    __properties: ClassVar[List[str]] = ["key", "type"]
+    __properties: ClassVar[List[str]] = ["key", "on_parse_error", "type"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +86,7 @@ class MutateTypeArgumentsConfig(BaseModel):
 
         _obj = cls.model_validate({
             "key": obj.get("key"),
+            "on_parse_error": obj.get("on_parse_error"),
             "type": obj.get("type")
         })
         return _obj

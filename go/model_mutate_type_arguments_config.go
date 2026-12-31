@@ -22,6 +22,7 @@ var _ MappedNullable = &MutateTypeArgumentsConfig{}
 type MutateTypeArgumentsConfig struct {
 	// The key to mutate the type of
 	Key *string `json:"key,omitempty"`
+	OnParseError *MutateTypeParseErrorMode `json:"on_parse_error,omitempty"`
 	// The new type of the key
 	Type *string `json:"type,omitempty"`
 }
@@ -75,6 +76,38 @@ func (o *MutateTypeArgumentsConfig) SetKey(v string) {
 	o.Key = &v
 }
 
+// GetOnParseError returns the OnParseError field value if set, zero value otherwise.
+func (o *MutateTypeArgumentsConfig) GetOnParseError() MutateTypeParseErrorMode {
+	if o == nil || IsNil(o.OnParseError) {
+		var ret MutateTypeParseErrorMode
+		return ret
+	}
+	return *o.OnParseError
+}
+
+// GetOnParseErrorOk returns a tuple with the OnParseError field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MutateTypeArgumentsConfig) GetOnParseErrorOk() (*MutateTypeParseErrorMode, bool) {
+	if o == nil || IsNil(o.OnParseError) {
+		return nil, false
+	}
+	return o.OnParseError, true
+}
+
+// HasOnParseError returns a boolean if a field has been set.
+func (o *MutateTypeArgumentsConfig) HasOnParseError() bool {
+	if o != nil && !IsNil(o.OnParseError) {
+		return true
+	}
+
+	return false
+}
+
+// SetOnParseError gets a reference to the given MutateTypeParseErrorMode and assigns it to the OnParseError field.
+func (o *MutateTypeArgumentsConfig) SetOnParseError(v MutateTypeParseErrorMode) {
+	o.OnParseError = &v
+}
+
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *MutateTypeArgumentsConfig) GetType() string {
 	if o == nil || IsNil(o.Type) {
@@ -119,6 +152,9 @@ func (o MutateTypeArgumentsConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Key) {
 		toSerialize["key"] = o.Key
+	}
+	if !IsNil(o.OnParseError) {
+		toSerialize["on_parse_error"] = o.OnParseError
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

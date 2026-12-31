@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Key** | Pointer to **string** | The key to mutate the type of | [optional] 
+**OnParseError** | Pointer to [**MutateTypeParseErrorMode**](MutateTypeParseErrorMode.md) |  | [optional] 
 **Type** | Pointer to **string** | The new type of the key | [optional] 
 
 ## Methods
@@ -50,6 +51,31 @@ SetKey sets Key field to given value.
 `func (o *MutateTypeArgumentsConfig) HasKey() bool`
 
 HasKey returns a boolean if a field has been set.
+
+### GetOnParseError
+
+`func (o *MutateTypeArgumentsConfig) GetOnParseError() MutateTypeParseErrorMode`
+
+GetOnParseError returns the OnParseError field if non-nil, zero value otherwise.
+
+### GetOnParseErrorOk
+
+`func (o *MutateTypeArgumentsConfig) GetOnParseErrorOk() (*MutateTypeParseErrorMode, bool)`
+
+GetOnParseErrorOk returns a tuple with the OnParseError field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOnParseError
+
+`func (o *MutateTypeArgumentsConfig) SetOnParseError(v MutateTypeParseErrorMode)`
+
+SetOnParseError sets OnParseError field to given value.
+
+### HasOnParseError
+
+`func (o *MutateTypeArgumentsConfig) HasOnParseError() bool`
+
+HasOnParseError returns a boolean if a field has been set.
 
 ### GetType
 

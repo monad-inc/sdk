@@ -674,6 +674,7 @@ __all__ = [
     "MulesoftAuditLogsSecretsConfig",
     "MulesoftAuditLogsSettingsConfig",
     "MutateTypeArgumentsConfig",
+    "MutateTypeParseErrorMode",
     "MutateValueWhereKeyEqAndValueEqArgumentsConfig",
     "MutateValueWhereKeyEqArgumentsConfig",
     "NeatPulseAuditLogsSettingsConfig",
@@ -1793,6 +1794,7 @@ from monad.models.mongodb_settings_config import MongodbSettingsConfig as Mongod
 from monad.models.mulesoft_audit_logs_secrets_config import MulesoftAuditLogsSecretsConfig as MulesoftAuditLogsSecretsConfig
 from monad.models.mulesoft_audit_logs_settings_config import MulesoftAuditLogsSettingsConfig as MulesoftAuditLogsSettingsConfig
 from monad.models.mutate_type_arguments_config import MutateTypeArgumentsConfig as MutateTypeArgumentsConfig
+from monad.models.mutate_type_parse_error_mode import MutateTypeParseErrorMode as MutateTypeParseErrorMode
 from monad.models.mutate_value_where_key_eq_and_value_eq_arguments_config import MutateValueWhereKeyEqAndValueEqArgumentsConfig as MutateValueWhereKeyEqAndValueEqArgumentsConfig
 from monad.models.mutate_value_where_key_eq_arguments_config import MutateValueWhereKeyEqArgumentsConfig as MutateValueWhereKeyEqArgumentsConfig
 from monad.models.neat_pulse_audit_logs_settings_config import NeatPulseAuditLogsSettingsConfig as NeatPulseAuditLogsSettingsConfig

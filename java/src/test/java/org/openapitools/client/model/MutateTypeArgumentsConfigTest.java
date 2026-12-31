@@ -20,6 +20,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.MutateTypeParseErrorMode;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -43,6 +44,14 @@ public class MutateTypeArgumentsConfigTest {
     @Test
     public void keyTest() {
         // TODO: test key
+    }
+
+    /**
+     * Test the property 'onParseError'
+     */
+    @Test
+    public void onParseErrorTest() {
+        // TODO: test onParseError
     }
 
     /**

@@ -600,6 +600,7 @@ export * from '../models/MongodbSettingsConfig';
 export * from '../models/MulesoftAuditLogsSecretsConfig';
 export * from '../models/MulesoftAuditLogsSettingsConfig';
 export * from '../models/MutateTypeArgumentsConfig';
+export * from '../models/MutateTypeParseErrorMode';
 export * from '../models/MutateValueWhereKeyEqAndValueEqArgumentsConfig';
 export * from '../models/MutateValueWhereKeyEqArgumentsConfig';
 export * from '../models/NeatPulseAuditLogsSettingsConfig';
@@ -1659,7 +1660,8 @@ import { MongodbSecretsConfig } from '../models/MongodbSecretsConfig';
 import { MongodbSettingsConfig } from '../models/MongodbSettingsConfig';
 import { MulesoftAuditLogsSecretsConfig } from '../models/MulesoftAuditLogsSecretsConfig';
 import { MulesoftAuditLogsSettingsConfig  , MulesoftAuditLogsSettingsConfigRegionEnum    } from '../models/MulesoftAuditLogsSettingsConfig';
-import { MutateTypeArgumentsConfig } from '../models/MutateTypeArgumentsConfig';
+import { MutateTypeArgumentsConfig    } from '../models/MutateTypeArgumentsConfig';
+import { MutateTypeParseErrorMode } from '../models/MutateTypeParseErrorMode';
 import { MutateValueWhereKeyEqAndValueEqArgumentsConfig } from '../models/MutateValueWhereKeyEqAndValueEqArgumentsConfig';
 import { MutateValueWhereKeyEqArgumentsConfig } from '../models/MutateValueWhereKeyEqArgumentsConfig';
 import { NeatPulseAuditLogsSettingsConfig } from '../models/NeatPulseAuditLogsSettingsConfig';
@@ -2225,6 +2227,7 @@ let enumsMap: Set<string> = new Set<string>([
     "ModelsQuotaTimeframe",
     "ModelsRateUnit",
     "MulesoftAuditLogsSettingsConfigRegionEnum",
+    "MutateTypeParseErrorMode",
     "NistCVSSV3Severity",
     "ObjectStorageInputSettingsConfigCompressionEnum",
     "ObjectStorageInputSettingsConfigFormatEnum",

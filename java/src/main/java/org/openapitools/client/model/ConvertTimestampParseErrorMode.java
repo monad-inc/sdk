@@ -29,9 +29,9 @@ import com.google.gson.stream.JsonWriter;
 @JsonAdapter(ConvertTimestampParseErrorMode.Adapter.class)
 public enum ConvertTimestampParseErrorMode {
   
-  OnParseErrorFail("fail"),
+  ConvertTimestampParseErrorModeOnParseErrorFail("fail"),
   
-  OnParseErrorSkip("skip");
+  ConvertTimestampParseErrorModeOnParseErrorSkip("skip");
 
   private String value;
 

@@ -967,6 +967,7 @@ Class | Method | HTTP request | Description
  - [MulesoftAuditLogsSecretsConfig](docs/MulesoftAuditLogsSecretsConfig.md)
  - [MulesoftAuditLogsSettingsConfig](docs/MulesoftAuditLogsSettingsConfig.md)
  - [MutateTypeArgumentsConfig](docs/MutateTypeArgumentsConfig.md)
+ - [MutateTypeParseErrorMode](docs/MutateTypeParseErrorMode.md)
  - [MutateValueWhereKeyEqAndValueEqArgumentsConfig](docs/MutateValueWhereKeyEqAndValueEqArgumentsConfig.md)
  - [MutateValueWhereKeyEqArgumentsConfig](docs/MutateValueWhereKeyEqArgumentsConfig.md)
  - [NeatPulseAuditLogsSettingsConfig](docs/NeatPulseAuditLogsSettingsConfig.md)
