@@ -21,6 +21,7 @@ var _ MappedNullable = &ConvertTimestampArgumentsConfig{}
 // ConvertTimestampArgumentsConfig struct for ConvertTimestampArgumentsConfig
 type ConvertTimestampArgumentsConfig struct {
 	OnParseError *ConvertTimestampParseErrorMode `json:"on_parse_error,omitempty"`
+	OnTargetExists *OperationTargetExistsMode `json:"on_target_exists,omitempty"`
 	SourceFormat *ConvertTimestampTimestampFormat `json:"source_format,omitempty"`
 	// Optional: Custom Go time layout (only if SourceFormat = \"custom\")
 	SourceFormatCustom *string `json:"source_format_custom,omitempty"`
@@ -84,6 +85,38 @@ func (o *ConvertTimestampArgumentsConfig) HasOnParseError() bool {
 // SetOnParseError gets a reference to the given ConvertTimestampParseErrorMode and assigns it to the OnParseError field.
 func (o *ConvertTimestampArgumentsConfig) SetOnParseError(v ConvertTimestampParseErrorMode) {
 	o.OnParseError = &v
+}
+
+// GetOnTargetExists returns the OnTargetExists field value if set, zero value otherwise.
+func (o *ConvertTimestampArgumentsConfig) GetOnTargetExists() OperationTargetExistsMode {
+	if o == nil || IsNil(o.OnTargetExists) {
+		var ret OperationTargetExistsMode
+		return ret
+	}
+	return *o.OnTargetExists
+}
+
+// GetOnTargetExistsOk returns a tuple with the OnTargetExists field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConvertTimestampArgumentsConfig) GetOnTargetExistsOk() (*OperationTargetExistsMode, bool) {
+	if o == nil || IsNil(o.OnTargetExists) {
+		return nil, false
+	}
+	return o.OnTargetExists, true
+}
+
+// HasOnTargetExists returns a boolean if a field has been set.
+func (o *ConvertTimestampArgumentsConfig) HasOnTargetExists() bool {
+	if o != nil && !IsNil(o.OnTargetExists) {
+		return true
+	}
+
+	return false
+}
+
+// SetOnTargetExists gets a reference to the given OperationTargetExistsMode and assigns it to the OnTargetExists field.
+func (o *ConvertTimestampArgumentsConfig) SetOnTargetExists(v OperationTargetExistsMode) {
+	o.OnTargetExists = &v
 }
 
 // GetSourceFormat returns the SourceFormat field value if set, zero value otherwise.
@@ -354,6 +387,9 @@ func (o ConvertTimestampArgumentsConfig) ToMap() (map[string]interface{}, error)
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.OnParseError) {
 		toSerialize["on_parse_error"] = o.OnParseError
+	}
+	if !IsNil(o.OnTargetExists) {
+		toSerialize["on_target_exists"] = o.OnTargetExists
 	}
 	if !IsNil(o.SourceFormat) {
 		toSerialize["source_format"] = o.SourceFormat

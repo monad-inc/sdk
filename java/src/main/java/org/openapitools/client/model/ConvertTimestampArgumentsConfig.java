@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.client.model.ConvertTimestampParseErrorMode;
 import org.openapitools.client.model.ConvertTimestampTimestampFormat;
+import org.openapitools.client.model.OperationTargetExistsMode;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,6 +57,11 @@ public class ConvertTimestampArgumentsConfig {
   @SerializedName(SERIALIZED_NAME_ON_PARSE_ERROR)
   @javax.annotation.Nullable
   private ConvertTimestampParseErrorMode onParseError;
+
+  public static final String SERIALIZED_NAME_ON_TARGET_EXISTS = "on_target_exists";
+  @SerializedName(SERIALIZED_NAME_ON_TARGET_EXISTS)
+  @javax.annotation.Nullable
+  private OperationTargetExistsMode onTargetExists;
 
   public static final String SERIALIZED_NAME_SOURCE_FORMAT = "source_format";
   @SerializedName(SERIALIZED_NAME_SOURCE_FORMAT)
@@ -116,6 +122,25 @@ public class ConvertTimestampArgumentsConfig {
 
   public void setOnParseError(@javax.annotation.Nullable ConvertTimestampParseErrorMode onParseError) {
     this.onParseError = onParseError;
+  }
+
+
+  public ConvertTimestampArgumentsConfig onTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+    return this;
+  }
+
+  /**
+   * Get onTargetExists
+   * @return onTargetExists
+   */
+  @javax.annotation.Nullable
+  public OperationTargetExistsMode getOnTargetExists() {
+    return onTargetExists;
+  }
+
+  public void setOnTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
   }
 
 
@@ -282,6 +307,7 @@ public class ConvertTimestampArgumentsConfig {
     }
     ConvertTimestampArgumentsConfig convertTimestampArgumentsConfig = (ConvertTimestampArgumentsConfig) o;
     return Objects.equals(this.onParseError, convertTimestampArgumentsConfig.onParseError) &&
+        Objects.equals(this.onTargetExists, convertTimestampArgumentsConfig.onTargetExists) &&
         Objects.equals(this.sourceFormat, convertTimestampArgumentsConfig.sourceFormat) &&
         Objects.equals(this.sourceFormatCustom, convertTimestampArgumentsConfig.sourceFormatCustom) &&
         Objects.equals(this.sourceKey, convertTimestampArgumentsConfig.sourceKey) &&
@@ -294,7 +320,7 @@ public class ConvertTimestampArgumentsConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(onParseError, sourceFormat, sourceFormatCustom, sourceKey, sourceTimezone, targetFormat, targetFormatCustom, targetKey, targetTimezone);
+    return Objects.hash(onParseError, onTargetExists, sourceFormat, sourceFormatCustom, sourceKey, sourceTimezone, targetFormat, targetFormatCustom, targetKey, targetTimezone);
   }
 
   @Override
@@ -302,6 +328,7 @@ public class ConvertTimestampArgumentsConfig {
     StringBuilder sb = new StringBuilder();
     sb.append("class ConvertTimestampArgumentsConfig {\n");
     sb.append("    onParseError: ").append(toIndentedString(onParseError)).append("\n");
+    sb.append("    onTargetExists: ").append(toIndentedString(onTargetExists)).append("\n");
     sb.append("    sourceFormat: ").append(toIndentedString(sourceFormat)).append("\n");
     sb.append("    sourceFormatCustom: ").append(toIndentedString(sourceFormatCustom)).append("\n");
     sb.append("    sourceKey: ").append(toIndentedString(sourceKey)).append("\n");
@@ -328,7 +355,7 @@ public class ConvertTimestampArgumentsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("on_parse_error", "source_format", "source_format_custom", "source_key", "source_timezone", "target_format", "target_format_custom", "target_key", "target_timezone"));
+    openapiFields = new HashSet<String>(Arrays.asList("on_parse_error", "on_target_exists", "source_format", "source_format_custom", "source_key", "source_timezone", "target_format", "target_format_custom", "target_key", "target_timezone"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -358,6 +385,10 @@ public class ConvertTimestampArgumentsConfig {
       // validate the optional field `on_parse_error`
       if (jsonObj.get("on_parse_error") != null && !jsonObj.get("on_parse_error").isJsonNull()) {
         ConvertTimestampParseErrorMode.validateJsonElement(jsonObj.get("on_parse_error"));
+      }
+      // validate the optional field `on_target_exists`
+      if (jsonObj.get("on_target_exists") != null && !jsonObj.get("on_target_exists").isJsonNull()) {
+        OperationTargetExistsMode.validateJsonElement(jsonObj.get("on_target_exists"));
       }
       // validate the optional field `source_format`
       if (jsonObj.get("source_format") != null && !jsonObj.get("source_format").isJsonNull()) {

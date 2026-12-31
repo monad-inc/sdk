@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.OperationTargetExistsMode;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,6 +56,11 @@ public class AddIdArgumentsConfig {
   @javax.annotation.Nullable
   private String key;
 
+  public static final String SERIALIZED_NAME_ON_TARGET_EXISTS = "on_target_exists";
+  @SerializedName(SERIALIZED_NAME_ON_TARGET_EXISTS)
+  @javax.annotation.Nullable
+  private OperationTargetExistsMode onTargetExists;
+
   public static final String SERIALIZED_NAME_TYPE = "type";
   @SerializedName(SERIALIZED_NAME_TYPE)
   @javax.annotation.Nullable
@@ -79,6 +85,25 @@ public class AddIdArgumentsConfig {
 
   public void setKey(@javax.annotation.Nullable String key) {
     this.key = key;
+  }
+
+
+  public AddIdArgumentsConfig onTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+    return this;
+  }
+
+  /**
+   * Get onTargetExists
+   * @return onTargetExists
+   */
+  @javax.annotation.Nullable
+  public OperationTargetExistsMode getOnTargetExists() {
+    return onTargetExists;
+  }
+
+  public void setOnTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
   }
 
 
@@ -112,12 +137,13 @@ public class AddIdArgumentsConfig {
     }
     AddIdArgumentsConfig addIdArgumentsConfig = (AddIdArgumentsConfig) o;
     return Objects.equals(this.key, addIdArgumentsConfig.key) &&
+        Objects.equals(this.onTargetExists, addIdArgumentsConfig.onTargetExists) &&
         Objects.equals(this.type, addIdArgumentsConfig.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, type);
+    return Objects.hash(key, onTargetExists, type);
   }
 
   @Override
@@ -125,6 +151,7 @@ public class AddIdArgumentsConfig {
     StringBuilder sb = new StringBuilder();
     sb.append("class AddIdArgumentsConfig {\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
+    sb.append("    onTargetExists: ").append(toIndentedString(onTargetExists)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -144,7 +171,7 @@ public class AddIdArgumentsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("key", "type"));
+    openapiFields = new HashSet<String>(Arrays.asList("key", "on_target_exists", "type"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -173,6 +200,10 @@ public class AddIdArgumentsConfig {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("key") != null && !jsonObj.get("key").isJsonNull()) && !jsonObj.get("key").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("key").toString()));
+      }
+      // validate the optional field `on_target_exists`
+      if (jsonObj.get("on_target_exists") != null && !jsonObj.get("on_target_exists").isJsonNull()) {
+        OperationTargetExistsMode.validateJsonElement(jsonObj.get("on_target_exists"));
       }
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));

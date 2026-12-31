@@ -48,6 +48,7 @@ import org.openapitools.client.model.MutateTypeArgumentsConfig;
 import org.openapitools.client.model.MutateTypeParseErrorMode;
 import org.openapitools.client.model.MutateValueWhereKeyEqAndValueEqArgumentsConfig;
 import org.openapitools.client.model.MutateValueWhereKeyEqArgumentsConfig;
+import org.openapitools.client.model.OperationTargetExistsMode;
 import org.openapitools.client.model.RenameKeyArgumentsConfig;
 import org.openapitools.client.model.RenameKeyWhereValueEqArgumentsConfig;
 import org.openapitools.client.model.UtcTimestampArgumentsConfig;

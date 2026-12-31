@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Key** | Pointer to **string** | The Key value to multiply | [optional] 
 **NewKey** | Pointer to **string** | The key to store the result of the multiplication | [optional] 
+**OnTargetExists** | Pointer to [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 **Value** | Pointer to **interface{}** |  | [optional] 
 
 ## Methods
@@ -76,6 +77,31 @@ SetNewKey sets NewKey field to given value.
 `func (o *MathMultiplyWithValueArgumentsConfig) HasNewKey() bool`
 
 HasNewKey returns a boolean if a field has been set.
+
+### GetOnTargetExists
+
+`func (o *MathMultiplyWithValueArgumentsConfig) GetOnTargetExists() OperationTargetExistsMode`
+
+GetOnTargetExists returns the OnTargetExists field if non-nil, zero value otherwise.
+
+### GetOnTargetExistsOk
+
+`func (o *MathMultiplyWithValueArgumentsConfig) GetOnTargetExistsOk() (*OperationTargetExistsMode, bool)`
+
+GetOnTargetExistsOk returns a tuple with the OnTargetExists field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOnTargetExists
+
+`func (o *MathMultiplyWithValueArgumentsConfig) SetOnTargetExists(v OperationTargetExistsMode)`
+
+SetOnTargetExists sets OnTargetExists field to given value.
+
+### HasOnTargetExists
+
+`func (o *MathMultiplyWithValueArgumentsConfig) HasOnTargetExists() bool`
+
+HasOnTargetExists returns a boolean if a field has been set.
 
 ### GetValue
 

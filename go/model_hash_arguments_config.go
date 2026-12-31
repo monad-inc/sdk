@@ -26,6 +26,7 @@ type HashArgumentsConfig struct {
 	Fields []string `json:"fields,omitempty"`
 	// Key to store the resulting hash in
 	Key *string `json:"key,omitempty"`
+	OnTargetExists *OperationTargetExistsMode `json:"on_target_exists,omitempty"`
 }
 
 // NewHashArgumentsConfig instantiates a new HashArgumentsConfig object
@@ -141,6 +142,38 @@ func (o *HashArgumentsConfig) SetKey(v string) {
 	o.Key = &v
 }
 
+// GetOnTargetExists returns the OnTargetExists field value if set, zero value otherwise.
+func (o *HashArgumentsConfig) GetOnTargetExists() OperationTargetExistsMode {
+	if o == nil || IsNil(o.OnTargetExists) {
+		var ret OperationTargetExistsMode
+		return ret
+	}
+	return *o.OnTargetExists
+}
+
+// GetOnTargetExistsOk returns a tuple with the OnTargetExists field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HashArgumentsConfig) GetOnTargetExistsOk() (*OperationTargetExistsMode, bool) {
+	if o == nil || IsNil(o.OnTargetExists) {
+		return nil, false
+	}
+	return o.OnTargetExists, true
+}
+
+// HasOnTargetExists returns a boolean if a field has been set.
+func (o *HashArgumentsConfig) HasOnTargetExists() bool {
+	if o != nil && !IsNil(o.OnTargetExists) {
+		return true
+	}
+
+	return false
+}
+
+// SetOnTargetExists gets a reference to the given OperationTargetExistsMode and assigns it to the OnTargetExists field.
+func (o *HashArgumentsConfig) SetOnTargetExists(v OperationTargetExistsMode) {
+	o.OnTargetExists = &v
+}
+
 func (o HashArgumentsConfig) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -159,6 +192,9 @@ func (o HashArgumentsConfig) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Key) {
 		toSerialize["key"] = o.Key
+	}
+	if !IsNil(o.OnTargetExists) {
+		toSerialize["on_target_exists"] = o.OnTargetExists
 	}
 	return toSerialize, nil
 }

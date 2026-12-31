@@ -12,10 +12,12 @@
 
 import { ConvertTimestampParseErrorMode } from '../models/ConvertTimestampParseErrorMode';
 import { ConvertTimestampTimestampFormat } from '../models/ConvertTimestampTimestampFormat';
+import { OperationTargetExistsMode } from '../models/OperationTargetExistsMode';
 import { HttpFile } from '../http/http';
 
 export class ConvertTimestampArgumentsConfig {
     'onParseError'?: ConvertTimestampParseErrorMode;
+    'onTargetExists'?: OperationTargetExistsMode;
     'sourceFormat'?: ConvertTimestampTimestampFormat;
     /**
     * Optional: Custom Go time layout (only if SourceFormat = \"custom\")
@@ -52,6 +54,12 @@ export class ConvertTimestampArgumentsConfig {
             "name": "onParseError",
             "baseName": "on_parse_error",
             "type": "ConvertTimestampParseErrorMode",
+            "format": ""
+        },
+        {
+            "name": "onTargetExists",
+            "baseName": "on_target_exists",
+            "type": "OperationTargetExistsMode",
             "format": ""
         },
         {

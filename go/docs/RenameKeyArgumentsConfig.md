@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Key** | Pointer to **string** | The key to rename | [optional] 
 **NewKey** | Pointer to **string** | The new key to rename to | [optional] 
+**OnTargetExists** | Pointer to [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 
 ## Methods
 
@@ -75,6 +76,31 @@ SetNewKey sets NewKey field to given value.
 `func (o *RenameKeyArgumentsConfig) HasNewKey() bool`
 
 HasNewKey returns a boolean if a field has been set.
+
+### GetOnTargetExists
+
+`func (o *RenameKeyArgumentsConfig) GetOnTargetExists() OperationTargetExistsMode`
+
+GetOnTargetExists returns the OnTargetExists field if non-nil, zero value otherwise.
+
+### GetOnTargetExistsOk
+
+`func (o *RenameKeyArgumentsConfig) GetOnTargetExistsOk() (*OperationTargetExistsMode, bool)`
+
+GetOnTargetExistsOk returns a tuple with the OnTargetExists field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOnTargetExists
+
+`func (o *RenameKeyArgumentsConfig) SetOnTargetExists(v OperationTargetExistsMode)`
+
+SetOnTargetExists sets OnTargetExists field to given value.
+
+### HasOnTargetExists
+
+`func (o *RenameKeyArgumentsConfig) HasOnTargetExists() bool`
+
+HasOnTargetExists returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

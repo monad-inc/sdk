@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **OnParseError** | Pointer to [**ConvertTimestampParseErrorMode**](ConvertTimestampParseErrorMode.md) |  | [optional] 
+**OnTargetExists** | Pointer to [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 **SourceFormat** | Pointer to [**ConvertTimestampTimestampFormat**](ConvertTimestampTimestampFormat.md) |  | [optional] 
 **SourceFormatCustom** | Pointer to **string** | Optional: Custom Go time layout (only if SourceFormat &#x3D; \&quot;custom\&quot;) | [optional] 
 **SourceKey** | Pointer to **string** | Required: JSONPath to source timestamp field | [optional] 
@@ -57,6 +58,31 @@ SetOnParseError sets OnParseError field to given value.
 `func (o *ConvertTimestampArgumentsConfig) HasOnParseError() bool`
 
 HasOnParseError returns a boolean if a field has been set.
+
+### GetOnTargetExists
+
+`func (o *ConvertTimestampArgumentsConfig) GetOnTargetExists() OperationTargetExistsMode`
+
+GetOnTargetExists returns the OnTargetExists field if non-nil, zero value otherwise.
+
+### GetOnTargetExistsOk
+
+`func (o *ConvertTimestampArgumentsConfig) GetOnTargetExistsOk() (*OperationTargetExistsMode, bool)`
+
+GetOnTargetExistsOk returns a tuple with the OnTargetExists field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOnTargetExists
+
+`func (o *ConvertTimestampArgumentsConfig) SetOnTargetExists(v OperationTargetExistsMode)`
+
+SetOnTargetExists sets OnTargetExists field to given value.
+
+### HasOnTargetExists
+
+`func (o *ConvertTimestampArgumentsConfig) HasOnTargetExists() bool`
+
+HasOnTargetExists returns a boolean if a field has been set.
 
 ### GetSourceFormat
 

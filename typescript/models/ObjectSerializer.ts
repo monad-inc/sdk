@@ -640,6 +640,7 @@ export * from '../models/OpensearchSettingsConfig';
 export * from '../models/OperationInformation';
 export * from '../models/OperationLogsSecretsConfig';
 export * from '../models/OperationLogsSettingsConfig';
+export * from '../models/OperationTargetExistsMode';
 export * from '../models/OracleLoginEventsSecretConfig';
 export * from '../models/OracleLoginEventsSettingsConfig';
 export * from '../models/OracleOciAuditEventsSettingsConfig';
@@ -1062,8 +1063,8 @@ export * from '../models/ZoomSettingsConfig';
 import { AbnormalSettingsConfig } from '../models/AbnormalSettingsConfig';
 import { AbsSecretsConfig } from '../models/AbsSecretsConfig';
 import { AbsSettingsConfig } from '../models/AbsSettingsConfig';
-import { AddArgumentsConfig } from '../models/AddArgumentsConfig';
-import { AddIdArgumentsConfig } from '../models/AddIdArgumentsConfig';
+import { AddArgumentsConfig    } from '../models/AddArgumentsConfig';
+import { AddIdArgumentsConfig    } from '../models/AddIdArgumentsConfig';
 import { AikidoActivityLogSecretsConfig } from '../models/AikidoActivityLogSecretsConfig';
 import { AikidoActivityLogSettingsConfig } from '../models/AikidoActivityLogSettingsConfig';
 import { AikidoIssuesSecretsConfig } from '../models/AikidoIssuesSecretsConfig';
@@ -1261,7 +1262,7 @@ import { ConfluentMessagesSettingsConfig        } from '../models/ConfluentMessa
 import { ConnectormetaResourceMetadata } from '../models/ConnectormetaResourceMetadata';
 import { ContactCenterOperationLogsSettingsConfig } from '../models/ContactCenterOperationLogsSettingsConfig';
 import { ConvertCefArgumentsConfig } from '../models/ConvertCefArgumentsConfig';
-import { ConvertTimestampArgumentsConfig          } from '../models/ConvertTimestampArgumentsConfig';
+import { ConvertTimestampArgumentsConfig           } from '../models/ConvertTimestampArgumentsConfig';
 import { ConvertTimestampParseErrorMode } from '../models/ConvertTimestampParseErrorMode';
 import { ConvertTimestampTimestampFormat } from '../models/ConvertTimestampTimestampFormat';
 import { CoralogixCommunicationConfig , CoralogixCommunicationConfigTypeEnum   } from '../models/CoralogixCommunicationConfig';
@@ -1279,7 +1280,7 @@ import { CreateChildOrganizationRequestClass } from '../models/CreateChildOrgani
 import { CreateConnectionRequestClass } from '../models/CreateConnectionRequest';
 import { CreateEnrichmentRequestClass } from '../models/CreateEnrichmentRequest';
 import { CreateInputRequestClass } from '../models/CreateInputRequest';
-import { CreateKeyValueIfKeyValueArgumentsConfig } from '../models/CreateKeyValueIfKeyValueArgumentsConfig';
+import { CreateKeyValueIfKeyValueArgumentsConfig      } from '../models/CreateKeyValueIfKeyValueArgumentsConfig';
 import { CreateOutputRequestClass } from '../models/CreateOutputRequest';
 import { CreatePipelineRequestClass } from '../models/CreatePipelineRequest';
 import { CreateResourceSharesRequestClass } from '../models/CreateResourceSharesRequest';
@@ -1341,7 +1342,7 @@ import { DropRecordWhereValueEqArgumentsConfig } from '../models/DropRecordWhere
 import { DtmAlertsSettingsConfig } from '../models/DtmAlertsSettingsConfig';
 import { DuoSecurityActivityLogsSecretsConfig } from '../models/DuoSecurityActivityLogsSecretsConfig';
 import { DuoSecurityActivityLogsSettingsConfig } from '../models/DuoSecurityActivityLogsSettingsConfig';
-import { DuplicateKeyValueToKeyArgumentsConfig } from '../models/DuplicateKeyValueToKeyArgumentsConfig';
+import { DuplicateKeyValueToKeyArgumentsConfig    } from '../models/DuplicateKeyValueToKeyArgumentsConfig';
 import { EksAuditLogsSecretsConfig } from '../models/EksAuditLogsSecretsConfig';
 import { EksAuditLogsSettingsConfig } from '../models/EksAuditLogsSettingsConfig';
 import { ElasticsearchAuthConfig  , ElasticsearchAuthConfigTypeEnum   } from '../models/ElasticsearchAuthConfig';
@@ -1421,7 +1422,7 @@ import { GoogleWorkspaceSecretsConfig } from '../models/GoogleWorkspaceSecretsCo
 import { GoogleWorkspaceSettingsConfig } from '../models/GoogleWorkspaceSettingsConfig';
 import { GreenhouseAuditLogsSecretsConfig } from '../models/GreenhouseAuditLogsSecretsConfig';
 import { GreenhouseAuditLogsSettingsConfig } from '../models/GreenhouseAuditLogsSettingsConfig';
-import { HashArgumentsConfig } from '../models/HashArgumentsConfig';
+import { HashArgumentsConfig     } from '../models/HashArgumentsConfig';
 import { HttpHeaders } from '../models/HttpHeaders';
 import { HttpPayloadStructure } from '../models/HttpPayloadStructure';
 import { HttpSecretsConfig } from '../models/HttpSecretsConfig';
@@ -1515,7 +1516,7 @@ import { LookerAuditLogsSettingsConfig } from '../models/LookerAuditLogsSettings
 import { MaskArgumentsConfig } from '../models/MaskArgumentsConfig';
 import { MaskDeterministicVariant } from '../models/MaskDeterministicVariant';
 import { MaskModeConfig } from '../models/MaskModeConfig';
-import { MathMultiplyWithValueArgumentsConfig } from '../models/MathMultiplyWithValueArgumentsConfig';
+import { MathMultiplyWithValueArgumentsConfig     } from '../models/MathMultiplyWithValueArgumentsConfig';
 import { MerakiConfigLogsSecretsConfig } from '../models/MerakiConfigLogsSecretsConfig';
 import { MerakiConfigLogsSettingsConfig } from '../models/MerakiConfigLogsSettingsConfig';
 import { MethodFinancialAccountsSettingsConfig, MethodFinancialAccountsSettingsConfigAccountTypeEnum    , MethodFinancialAccountsSettingsConfigEnvironmentEnum    } from '../models/MethodFinancialAccountsSettingsConfig';
@@ -1701,6 +1702,7 @@ import { OpensearchSettingsConfig        } from '../models/OpensearchSettingsCon
 import { OperationInformation } from '../models/OperationInformation';
 import { OperationLogsSecretsConfig } from '../models/OperationLogsSecretsConfig';
 import { OperationLogsSettingsConfig } from '../models/OperationLogsSettingsConfig';
+import { OperationTargetExistsMode } from '../models/OperationTargetExistsMode';
 import { OracleLoginEventsSecretConfig } from '../models/OracleLoginEventsSecretConfig';
 import { OracleLoginEventsSettingsConfig } from '../models/OracleLoginEventsSettingsConfig';
 import { OracleOciAuditEventsSettingsConfig } from '../models/OracleOciAuditEventsSettingsConfig';
@@ -1759,8 +1761,8 @@ import { RdsAuditLogsSecretsConfig } from '../models/RdsAuditLogsSecretsConfig';
 import { RdsAuditLogsSettingsConfig } from '../models/RdsAuditLogsSettingsConfig';
 import { RedshiftAuditLogsSettingsConfig  , RedshiftAuditLogsSettingsConfigLogTypeEnum      } from '../models/RedshiftAuditLogsSettingsConfig';
 import { RegenerateAPIKeyRequestClass } from '../models/RegenerateAPIKeyRequest';
-import { RenameKeyArgumentsConfig } from '../models/RenameKeyArgumentsConfig';
-import { RenameKeyWhereValueEqArgumentsConfig } from '../models/RenameKeyWhereValueEqArgumentsConfig';
+import { RenameKeyArgumentsConfig    } from '../models/RenameKeyArgumentsConfig';
+import { RenameKeyWhereValueEqArgumentsConfig     } from '../models/RenameKeyWhereValueEqArgumentsConfig';
 import { ReplaceEnrichmentRequestClass } from '../models/ReplaceEnrichmentRequest';
 import { ReplaceInputRequestClass } from '../models/ReplaceInputRequest';
 import { ReplaceOutputRequestClass } from '../models/ReplaceOutputRequest';
@@ -2069,7 +2071,7 @@ import { UpwindSecurityThreatDetectionsSettingsConfig      , UpwindSecurityThrea
 import { UpwindSecurityVulnerabilityFindingsSettingsConfig        } from '../models/UpwindSecurityVulnerabilityFindingsSettingsConfig';
 import { UsersSecretsConfig } from '../models/UsersSecretsConfig';
 import { UsersSettingsConfig } from '../models/UsersSettingsConfig';
-import { UtcTimestampArgumentsConfig   } from '../models/UtcTimestampArgumentsConfig';
+import { UtcTimestampArgumentsConfig    } from '../models/UtcTimestampArgumentsConfig';
 import { UtcTimestampTimestampFormat } from '../models/UtcTimestampTimestampFormat';
 import { VeracodeApplicationsSecretsConfig } from '../models/VeracodeApplicationsSecretsConfig';
 import { VeracodeApplicationsSettingsConfig } from '../models/VeracodeApplicationsSettingsConfig';
@@ -2234,6 +2236,7 @@ let enumsMap: Set<string> = new Set<string>([
     "ObjectStorageInputSettingsConfigPartitionFormatEnum",
     "OpenaiComplianceLogsSourceConfigSourceTypeEnum",
     "OpensearchAuthMode",
+    "OperationTargetExistsMode",
     "OwnbackupAccountEventsSettingsConfigRegionEnum",
     "PagerdutyEventType",
     "ProofpointSettingsConfigRegionEnum",

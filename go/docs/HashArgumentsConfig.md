@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Algorithm** | Pointer to **string** | Hash algorithm | [optional] 
 **Fields** | Pointer to **[]string** | Fields to hash, in order; empty hashes the whole record | [optional] 
 **Key** | Pointer to **string** | Key to store the resulting hash in | [optional] 
+**OnTargetExists** | Pointer to [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 
 ## Methods
 
@@ -101,6 +102,31 @@ SetKey sets Key field to given value.
 `func (o *HashArgumentsConfig) HasKey() bool`
 
 HasKey returns a boolean if a field has been set.
+
+### GetOnTargetExists
+
+`func (o *HashArgumentsConfig) GetOnTargetExists() OperationTargetExistsMode`
+
+GetOnTargetExists returns the OnTargetExists field if non-nil, zero value otherwise.
+
+### GetOnTargetExistsOk
+
+`func (o *HashArgumentsConfig) GetOnTargetExistsOk() (*OperationTargetExistsMode, bool)`
+
+GetOnTargetExistsOk returns a tuple with the OnTargetExists field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOnTargetExists
+
+`func (o *HashArgumentsConfig) SetOnTargetExists(v OperationTargetExistsMode)`
+
+SetOnTargetExists sets OnTargetExists field to given value.
+
+### HasOnTargetExists
+
+`func (o *HashArgumentsConfig) HasOnTargetExists() bool`
+
+HasOnTargetExists returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

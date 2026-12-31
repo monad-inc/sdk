@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { OperationTargetExistsMode } from '../models/OperationTargetExistsMode';
 import { HttpFile } from '../http/http';
 
 export class CreateKeyValueIfKeyValueArgumentsConfig {
@@ -21,6 +22,7 @@ export class CreateKeyValueIfKeyValueArgumentsConfig {
     * The key to watch for
     */
     'keyToWatch'?: string;
+    'onTargetExists'?: OperationTargetExistsMode;
     'value'?: any | null;
     'valueToWatch'?: any | null;
 
@@ -39,6 +41,12 @@ export class CreateKeyValueIfKeyValueArgumentsConfig {
             "name": "keyToWatch",
             "baseName": "key_to_watch",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "onTargetExists",
+            "baseName": "on_target_exists",
+            "type": "OperationTargetExistsMode",
             "format": ""
         },
         {
@@ -61,3 +69,5 @@ export class CreateKeyValueIfKeyValueArgumentsConfig {
     public constructor() {
     }
 }
+
+

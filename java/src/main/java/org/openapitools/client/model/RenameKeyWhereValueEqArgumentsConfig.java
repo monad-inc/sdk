@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.OperationTargetExistsMode;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -60,6 +61,11 @@ public class RenameKeyWhereValueEqArgumentsConfig {
   @SerializedName(SERIALIZED_NAME_NEW_KEY)
   @javax.annotation.Nullable
   private String newKey;
+
+  public static final String SERIALIZED_NAME_ON_TARGET_EXISTS = "on_target_exists";
+  @SerializedName(SERIALIZED_NAME_ON_TARGET_EXISTS)
+  @javax.annotation.Nullable
+  private OperationTargetExistsMode onTargetExists;
 
   public static final String SERIALIZED_NAME_VALUE = "value";
   @SerializedName(SERIALIZED_NAME_VALUE)
@@ -107,6 +113,25 @@ public class RenameKeyWhereValueEqArgumentsConfig {
   }
 
 
+  public RenameKeyWhereValueEqArgumentsConfig onTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+    return this;
+  }
+
+  /**
+   * Get onTargetExists
+   * @return onTargetExists
+   */
+  @javax.annotation.Nullable
+  public OperationTargetExistsMode getOnTargetExists() {
+    return onTargetExists;
+  }
+
+  public void setOnTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+  }
+
+
   public RenameKeyWhereValueEqArgumentsConfig value(@javax.annotation.Nullable Object value) {
     this.value = value;
     return this;
@@ -138,6 +163,7 @@ public class RenameKeyWhereValueEqArgumentsConfig {
     RenameKeyWhereValueEqArgumentsConfig renameKeyWhereValueEqArgumentsConfig = (RenameKeyWhereValueEqArgumentsConfig) o;
     return Objects.equals(this.key, renameKeyWhereValueEqArgumentsConfig.key) &&
         Objects.equals(this.newKey, renameKeyWhereValueEqArgumentsConfig.newKey) &&
+        Objects.equals(this.onTargetExists, renameKeyWhereValueEqArgumentsConfig.onTargetExists) &&
         Objects.equals(this.value, renameKeyWhereValueEqArgumentsConfig.value);
   }
 
@@ -147,7 +173,7 @@ public class RenameKeyWhereValueEqArgumentsConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, newKey, value);
+    return Objects.hash(key, newKey, onTargetExists, value);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -163,6 +189,7 @@ public class RenameKeyWhereValueEqArgumentsConfig {
     sb.append("class RenameKeyWhereValueEqArgumentsConfig {\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("    newKey: ").append(toIndentedString(newKey)).append("\n");
+    sb.append("    onTargetExists: ").append(toIndentedString(onTargetExists)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -182,7 +209,7 @@ public class RenameKeyWhereValueEqArgumentsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("key", "new_key", "value"));
+    openapiFields = new HashSet<String>(Arrays.asList("key", "new_key", "on_target_exists", "value"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -214,6 +241,10 @@ public class RenameKeyWhereValueEqArgumentsConfig {
       }
       if ((jsonObj.get("new_key") != null && !jsonObj.get("new_key").isJsonNull()) && !jsonObj.get("new_key").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `new_key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("new_key").toString()));
+      }
+      // validate the optional field `on_target_exists`
+      if (jsonObj.get("on_target_exists") != null && !jsonObj.get("on_target_exists").isJsonNull()) {
+        OperationTargetExistsMode.validateJsonElement(jsonObj.get("on_target_exists"));
       }
   }
 

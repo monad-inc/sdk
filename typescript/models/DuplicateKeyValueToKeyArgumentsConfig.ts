@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { OperationTargetExistsMode } from '../models/OperationTargetExistsMode';
 import { HttpFile } from '../http/http';
 
 export class DuplicateKeyValueToKeyArgumentsConfig {
@@ -21,6 +22,7 @@ export class DuplicateKeyValueToKeyArgumentsConfig {
     * The new key to duplicate the value to
     */
     'newKey'?: string;
+    'onTargetExists'?: OperationTargetExistsMode;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -38,6 +40,12 @@ export class DuplicateKeyValueToKeyArgumentsConfig {
             "baseName": "new_key",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "onTargetExists",
+            "baseName": "on_target_exists",
+            "type": "OperationTargetExistsMode",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
@@ -47,3 +55,5 @@ export class DuplicateKeyValueToKeyArgumentsConfig {
     public constructor() {
     }
 }
+
+

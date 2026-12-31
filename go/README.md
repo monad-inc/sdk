@@ -982,6 +982,7 @@ Class | Method | HTTP request | Description
  - [OperationInformation](docs/OperationInformation.md)
  - [OperationLogsSecretsConfig](docs/OperationLogsSecretsConfig.md)
  - [OperationLogsSettingsConfig](docs/OperationLogsSettingsConfig.md)
+ - [OperationTargetExistsMode](docs/OperationTargetExistsMode.md)
  - [OracleLoginEventsSecretConfig](docs/OracleLoginEventsSecretConfig.md)
  - [OracleLoginEventsSettingsConfig](docs/OracleLoginEventsSettingsConfig.md)
  - [OracleOciAuditEventsSettingsConfig](docs/OracleOciAuditEventsSettingsConfig.md)

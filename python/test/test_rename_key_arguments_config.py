@@ -37,7 +37,8 @@ class TestRenameKeyArgumentsConfig(unittest.TestCase):
         if include_optional:
             return RenameKeyArgumentsConfig(
                 key = '',
-                new_key = ''
+                new_key = '',
+                on_target_exists = 'overwrite'
             )
         else:
             return RenameKeyArgumentsConfig(

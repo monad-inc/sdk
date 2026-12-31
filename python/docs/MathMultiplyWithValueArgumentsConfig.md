@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **key** | **str** | The Key value to multiply | [optional] 
 **new_key** | **str** | The key to store the result of the multiplication | [optional] 
+**on_target_exists** | [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 **value** | **object** |  | [optional] 
 
 ## Example

@@ -38,6 +38,7 @@ class TestMathMultiplyWithValueArgumentsConfig(unittest.TestCase):
             return MathMultiplyWithValueArgumentsConfig(
                 key = '',
                 new_key = '',
+                on_target_exists = 'overwrite',
                 value = None
             )
         else:

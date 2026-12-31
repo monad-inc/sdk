@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **key** | **str** | The key to store the timestamp in | [optional] 
+**on_target_exists** | [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 **value** | **object** |  | [optional] 
 **type** | **str** | The new type of the key | [optional] 
 **columns** | **Dict[str, str]** | Custom CEF-key -&gt; output-column map; entries override the preset. | [optional] 

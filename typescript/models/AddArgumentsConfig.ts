@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { OperationTargetExistsMode } from '../models/OperationTargetExistsMode';
 import { HttpFile } from '../http/http';
 
 export class AddArgumentsConfig {
@@ -17,6 +18,7 @@ export class AddArgumentsConfig {
     * The key to add to the record
     */
     'key'?: string;
+    'onTargetExists'?: OperationTargetExistsMode;
     'value'?: any | null;
 
     static readonly discriminator: string | undefined = undefined;
@@ -28,6 +30,12 @@ export class AddArgumentsConfig {
             "name": "key",
             "baseName": "key",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "onTargetExists",
+            "baseName": "on_target_exists",
+            "type": "OperationTargetExistsMode",
             "format": ""
         },
         {
@@ -44,3 +52,5 @@ export class AddArgumentsConfig {
     public constructor() {
     }
 }
+
+

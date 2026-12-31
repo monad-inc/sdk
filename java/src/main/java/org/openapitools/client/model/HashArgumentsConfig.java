@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.client.model.OperationTargetExistsMode;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -66,6 +67,11 @@ public class HashArgumentsConfig {
   @SerializedName(SERIALIZED_NAME_KEY)
   @javax.annotation.Nullable
   private String key;
+
+  public static final String SERIALIZED_NAME_ON_TARGET_EXISTS = "on_target_exists";
+  @SerializedName(SERIALIZED_NAME_ON_TARGET_EXISTS)
+  @javax.annotation.Nullable
+  private OperationTargetExistsMode onTargetExists;
 
   public HashArgumentsConfig() {
   }
@@ -135,6 +141,25 @@ public class HashArgumentsConfig {
   }
 
 
+  public HashArgumentsConfig onTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+    return this;
+  }
+
+  /**
+   * Get onTargetExists
+   * @return onTargetExists
+   */
+  @javax.annotation.Nullable
+  public OperationTargetExistsMode getOnTargetExists() {
+    return onTargetExists;
+  }
+
+  public void setOnTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -147,12 +172,13 @@ public class HashArgumentsConfig {
     HashArgumentsConfig hashArgumentsConfig = (HashArgumentsConfig) o;
     return Objects.equals(this.algorithm, hashArgumentsConfig.algorithm) &&
         Objects.equals(this.fields, hashArgumentsConfig.fields) &&
-        Objects.equals(this.key, hashArgumentsConfig.key);
+        Objects.equals(this.key, hashArgumentsConfig.key) &&
+        Objects.equals(this.onTargetExists, hashArgumentsConfig.onTargetExists);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(algorithm, fields, key);
+    return Objects.hash(algorithm, fields, key, onTargetExists);
   }
 
   @Override
@@ -162,6 +188,7 @@ public class HashArgumentsConfig {
     sb.append("    algorithm: ").append(toIndentedString(algorithm)).append("\n");
     sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
+    sb.append("    onTargetExists: ").append(toIndentedString(onTargetExists)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -180,7 +207,7 @@ public class HashArgumentsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "fields", "key"));
+    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "fields", "key", "on_target_exists"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -216,6 +243,10 @@ public class HashArgumentsConfig {
       }
       if ((jsonObj.get("key") != null && !jsonObj.get("key").isJsonNull()) && !jsonObj.get("key").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("key").toString()));
+      }
+      // validate the optional field `on_target_exists`
+      if (jsonObj.get("on_target_exists") != null && !jsonObj.get("on_target_exists").isJsonNull()) {
+        OperationTargetExistsMode.validateJsonElement(jsonObj.get("on_target_exists"));
       }
   }
 

@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.client.model.ConvertTimestampParseErrorMode;
 import org.openapitools.client.model.ConvertTimestampTimestampFormat;
+import org.openapitools.client.model.OperationTargetExistsMode;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -45,6 +46,14 @@ public class ConvertTimestampArgumentsConfigTest {
     @Test
     public void onParseErrorTest() {
         // TODO: test onParseError
+    }
+
+    /**
+     * Test the property 'onTargetExists'
+     */
+    @Test
+    public void onTargetExistsTest() {
+        // TODO: test onTargetExists
     }
 
     /**

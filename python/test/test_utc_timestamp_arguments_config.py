@@ -37,7 +37,8 @@ class TestUtcTimestampArgumentsConfig(unittest.TestCase):
         if include_optional:
             return UtcTimestampArgumentsConfig(
                 format = 'rfc3339',
-                key = ''
+                key = '',
+                on_target_exists = 'overwrite'
             )
         else:
             return UtcTimestampArgumentsConfig(

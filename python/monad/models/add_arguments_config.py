@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from monad.models.operation_target_exists_mode import OperationTargetExistsMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +30,9 @@ class AddArgumentsConfig(BaseModel):
     AddArgumentsConfig
     """ # noqa: E501
     key: Optional[StrictStr] = Field(default=None, description="The key to add to the record")
+    on_target_exists: Optional[OperationTargetExistsMode] = None
     value: Optional[Any] = None
-    __properties: ClassVar[List[str]] = ["key", "value"]
+    __properties: ClassVar[List[str]] = ["key", "on_target_exists", "value"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +91,7 @@ class AddArgumentsConfig(BaseModel):
 
         _obj = cls.model_validate({
             "key": obj.get("key"),
+            "on_target_exists": obj.get("on_target_exists"),
             "value": obj.get("value")
         })
         return _obj

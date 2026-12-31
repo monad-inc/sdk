@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.OperationTargetExistsMode;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -59,6 +60,11 @@ public class DuplicateKeyValueToKeyArgumentsConfig {
   @SerializedName(SERIALIZED_NAME_NEW_KEY)
   @javax.annotation.Nullable
   private String newKey;
+
+  public static final String SERIALIZED_NAME_ON_TARGET_EXISTS = "on_target_exists";
+  @SerializedName(SERIALIZED_NAME_ON_TARGET_EXISTS)
+  @javax.annotation.Nullable
+  private OperationTargetExistsMode onTargetExists;
 
   public DuplicateKeyValueToKeyArgumentsConfig() {
   }
@@ -101,6 +107,25 @@ public class DuplicateKeyValueToKeyArgumentsConfig {
   }
 
 
+  public DuplicateKeyValueToKeyArgumentsConfig onTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+    return this;
+  }
+
+  /**
+   * Get onTargetExists
+   * @return onTargetExists
+   */
+  @javax.annotation.Nullable
+  public OperationTargetExistsMode getOnTargetExists() {
+    return onTargetExists;
+  }
+
+  public void setOnTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -112,12 +137,13 @@ public class DuplicateKeyValueToKeyArgumentsConfig {
     }
     DuplicateKeyValueToKeyArgumentsConfig duplicateKeyValueToKeyArgumentsConfig = (DuplicateKeyValueToKeyArgumentsConfig) o;
     return Objects.equals(this.key, duplicateKeyValueToKeyArgumentsConfig.key) &&
-        Objects.equals(this.newKey, duplicateKeyValueToKeyArgumentsConfig.newKey);
+        Objects.equals(this.newKey, duplicateKeyValueToKeyArgumentsConfig.newKey) &&
+        Objects.equals(this.onTargetExists, duplicateKeyValueToKeyArgumentsConfig.onTargetExists);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, newKey);
+    return Objects.hash(key, newKey, onTargetExists);
   }
 
   @Override
@@ -126,6 +152,7 @@ public class DuplicateKeyValueToKeyArgumentsConfig {
     sb.append("class DuplicateKeyValueToKeyArgumentsConfig {\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("    newKey: ").append(toIndentedString(newKey)).append("\n");
+    sb.append("    onTargetExists: ").append(toIndentedString(onTargetExists)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -144,7 +171,7 @@ public class DuplicateKeyValueToKeyArgumentsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("key", "new_key"));
+    openapiFields = new HashSet<String>(Arrays.asList("key", "new_key", "on_target_exists"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -176,6 +203,10 @@ public class DuplicateKeyValueToKeyArgumentsConfig {
       }
       if ((jsonObj.get("new_key") != null && !jsonObj.get("new_key").isJsonNull()) && !jsonObj.get("new_key").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `new_key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("new_key").toString()));
+      }
+      // validate the optional field `on_target_exists`
+      if (jsonObj.get("on_target_exists") != null && !jsonObj.get("on_target_exists").isJsonNull()) {
+        OperationTargetExistsMode.validateJsonElement(jsonObj.get("on_target_exists"));
       }
   }
 

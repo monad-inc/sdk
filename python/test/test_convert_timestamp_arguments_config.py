@@ -37,6 +37,7 @@ class TestConvertTimestampArgumentsConfig(unittest.TestCase):
         if include_optional:
             return ConvertTimestampArgumentsConfig(
                 on_parse_error = 'fail',
+                on_target_exists = 'overwrite',
                 source_format = 'auto',
                 source_format_custom = '',
                 source_key = '',

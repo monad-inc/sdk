@@ -644,6 +644,7 @@ import { OpensearchSettingsConfig } from '../models/OpensearchSettingsConfig';
 import { OperationInformation } from '../models/OperationInformation';
 import { OperationLogsSecretsConfig } from '../models/OperationLogsSecretsConfig';
 import { OperationLogsSettingsConfig } from '../models/OperationLogsSettingsConfig';
+import { OperationTargetExistsMode } from '../models/OperationTargetExistsMode';
 import { OracleLoginEventsSecretConfig } from '../models/OracleLoginEventsSecretConfig';
 import { OracleLoginEventsSettingsConfig } from '../models/OracleLoginEventsSettingsConfig';
 import { OracleOciAuditEventsSettingsConfig } from '../models/OracleOciAuditEventsSettingsConfig';

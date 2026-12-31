@@ -20,6 +20,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.OperationTargetExistsMode;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -52,6 +53,14 @@ public class CreateKeyValueIfKeyValueArgumentsConfigTest {
     @Test
     public void keyToWatchTest() {
         // TODO: test keyToWatch
+    }
+
+    /**
+     * Test the property 'onTargetExists'
+     */
+    @Test
+    public void onTargetExistsTest() {
+        // TODO: test onTargetExists
     }
 
     /**

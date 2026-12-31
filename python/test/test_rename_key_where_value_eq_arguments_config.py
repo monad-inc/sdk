@@ -38,6 +38,7 @@ class TestRenameKeyWhereValueEqArgumentsConfig(unittest.TestCase):
             return RenameKeyWhereValueEqArgumentsConfig(
                 key = '',
                 new_key = '',
+                on_target_exists = 'overwrite',
                 value = None
             )
         else:

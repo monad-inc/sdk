@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **key** | **str** | The key to add to the record with id value | [optional] 
+**on_target_exists** | [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 **type** | **str** | The type of the identifier | [optional] 
 
 ## Example

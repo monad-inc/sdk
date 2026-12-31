@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **key** | **str** | The key to duplicate from the record | [optional] 
 **new_key** | **str** | The new key to duplicate the value to | [optional] 
+**on_target_exists** | [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 
 ## Example
 

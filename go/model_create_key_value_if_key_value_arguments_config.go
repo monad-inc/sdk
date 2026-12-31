@@ -24,6 +24,7 @@ type CreateKeyValueIfKeyValueArgumentsConfig struct {
 	Key *string `json:"key,omitempty"`
 	// The key to watch for
 	KeyToWatch *string `json:"key_to_watch,omitempty"`
+	OnTargetExists *OperationTargetExistsMode `json:"on_target_exists,omitempty"`
 	Value interface{} `json:"value,omitempty"`
 	ValueToWatch interface{} `json:"value_to_watch,omitempty"`
 }
@@ -109,6 +110,38 @@ func (o *CreateKeyValueIfKeyValueArgumentsConfig) SetKeyToWatch(v string) {
 	o.KeyToWatch = &v
 }
 
+// GetOnTargetExists returns the OnTargetExists field value if set, zero value otherwise.
+func (o *CreateKeyValueIfKeyValueArgumentsConfig) GetOnTargetExists() OperationTargetExistsMode {
+	if o == nil || IsNil(o.OnTargetExists) {
+		var ret OperationTargetExistsMode
+		return ret
+	}
+	return *o.OnTargetExists
+}
+
+// GetOnTargetExistsOk returns a tuple with the OnTargetExists field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateKeyValueIfKeyValueArgumentsConfig) GetOnTargetExistsOk() (*OperationTargetExistsMode, bool) {
+	if o == nil || IsNil(o.OnTargetExists) {
+		return nil, false
+	}
+	return o.OnTargetExists, true
+}
+
+// HasOnTargetExists returns a boolean if a field has been set.
+func (o *CreateKeyValueIfKeyValueArgumentsConfig) HasOnTargetExists() bool {
+	if o != nil && !IsNil(o.OnTargetExists) {
+		return true
+	}
+
+	return false
+}
+
+// SetOnTargetExists gets a reference to the given OperationTargetExistsMode and assigns it to the OnTargetExists field.
+func (o *CreateKeyValueIfKeyValueArgumentsConfig) SetOnTargetExists(v OperationTargetExistsMode) {
+	o.OnTargetExists = &v
+}
+
 // GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateKeyValueIfKeyValueArgumentsConfig) GetValue() interface{} {
 	if o == nil {
@@ -190,6 +223,9 @@ func (o CreateKeyValueIfKeyValueArgumentsConfig) ToMap() (map[string]interface{}
 	}
 	if !IsNil(o.KeyToWatch) {
 		toSerialize["key_to_watch"] = o.KeyToWatch
+	}
+	if !IsNil(o.OnTargetExists) {
+		toSerialize["on_target_exists"] = o.OnTargetExists
 	}
 	if o.Value != nil {
 		toSerialize["value"] = o.Value

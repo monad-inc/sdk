@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.client.model.OperationTargetExistsMode;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -61,6 +62,14 @@ public class HashArgumentsConfigTest {
     @Test
     public void keyTest() {
         // TODO: test key
+    }
+
+    /**
+     * Test the property 'onTargetExists'
+     */
+    @Test
+    public void onTargetExistsTest() {
+        // TODO: test onTargetExists
     }
 
 }

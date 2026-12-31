@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Key** | Pointer to **string** | The key to rename | [optional] 
 **NewKey** | Pointer to **string** | The new key to rename to | [optional] 
+**OnTargetExists** | Pointer to [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 **Value** | Pointer to **interface{}** |  | [optional] 
 
 ## Methods
@@ -76,6 +77,31 @@ SetNewKey sets NewKey field to given value.
 `func (o *RenameKeyWhereValueEqArgumentsConfig) HasNewKey() bool`
 
 HasNewKey returns a boolean if a field has been set.
+
+### GetOnTargetExists
+
+`func (o *RenameKeyWhereValueEqArgumentsConfig) GetOnTargetExists() OperationTargetExistsMode`
+
+GetOnTargetExists returns the OnTargetExists field if non-nil, zero value otherwise.
+
+### GetOnTargetExistsOk
+
+`func (o *RenameKeyWhereValueEqArgumentsConfig) GetOnTargetExistsOk() (*OperationTargetExistsMode, bool)`
+
+GetOnTargetExistsOk returns a tuple with the OnTargetExists field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOnTargetExists
+
+`func (o *RenameKeyWhereValueEqArgumentsConfig) SetOnTargetExists(v OperationTargetExistsMode)`
+
+SetOnTargetExists sets OnTargetExists field to given value.
+
+### HasOnTargetExists
+
+`func (o *RenameKeyWhereValueEqArgumentsConfig) HasOnTargetExists() bool`
+
+HasOnTargetExists returns a boolean if a field has been set.
 
 ### GetValue
 

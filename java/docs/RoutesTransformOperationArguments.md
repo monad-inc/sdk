@@ -8,6 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**key** | **String** | The key to store the timestamp in |  [optional] |
+|**onTargetExists** | **OperationTargetExistsMode** |  |  [optional] |
 |**value** | **Object** |  |  [optional] |
 |**type** | **String** | The new type of the key |  [optional] |
 |**columns** | **Map&lt;String, String&gt;** | Custom CEF-key -&gt; output-column map; entries override the preset. |  [optional] |

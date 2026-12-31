@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **format** | [**UtcTimestampTimestampFormat**](UtcTimestampTimestampFormat.md) |  | [optional] 
 **key** | **str** | The key to store the timestamp in | [optional] 
+**on_target_exists** | [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 
 ## Example
 

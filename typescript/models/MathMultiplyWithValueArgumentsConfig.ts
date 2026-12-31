@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { OperationTargetExistsMode } from '../models/OperationTargetExistsMode';
 import { HttpFile } from '../http/http';
 
 export class MathMultiplyWithValueArgumentsConfig {
@@ -21,6 +22,7 @@ export class MathMultiplyWithValueArgumentsConfig {
     * The key to store the result of the multiplication
     */
     'newKey'?: string;
+    'onTargetExists'?: OperationTargetExistsMode;
     'value'?: any | null;
 
     static readonly discriminator: string | undefined = undefined;
@@ -41,6 +43,12 @@ export class MathMultiplyWithValueArgumentsConfig {
             "format": ""
         },
         {
+            "name": "onTargetExists",
+            "baseName": "on_target_exists",
+            "type": "OperationTargetExistsMode",
+            "format": ""
+        },
+        {
             "name": "value",
             "baseName": "value",
             "type": "any",
@@ -54,3 +62,5 @@ export class MathMultiplyWithValueArgumentsConfig {
     public constructor() {
     }
 }
+
+

@@ -24,6 +24,7 @@ type DuplicateKeyValueToKeyArgumentsConfig struct {
 	Key *string `json:"key,omitempty"`
 	// The new key to duplicate the value to
 	NewKey *string `json:"new_key,omitempty"`
+	OnTargetExists *OperationTargetExistsMode `json:"on_target_exists,omitempty"`
 }
 
 // NewDuplicateKeyValueToKeyArgumentsConfig instantiates a new DuplicateKeyValueToKeyArgumentsConfig object
@@ -107,6 +108,38 @@ func (o *DuplicateKeyValueToKeyArgumentsConfig) SetNewKey(v string) {
 	o.NewKey = &v
 }
 
+// GetOnTargetExists returns the OnTargetExists field value if set, zero value otherwise.
+func (o *DuplicateKeyValueToKeyArgumentsConfig) GetOnTargetExists() OperationTargetExistsMode {
+	if o == nil || IsNil(o.OnTargetExists) {
+		var ret OperationTargetExistsMode
+		return ret
+	}
+	return *o.OnTargetExists
+}
+
+// GetOnTargetExistsOk returns a tuple with the OnTargetExists field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DuplicateKeyValueToKeyArgumentsConfig) GetOnTargetExistsOk() (*OperationTargetExistsMode, bool) {
+	if o == nil || IsNil(o.OnTargetExists) {
+		return nil, false
+	}
+	return o.OnTargetExists, true
+}
+
+// HasOnTargetExists returns a boolean if a field has been set.
+func (o *DuplicateKeyValueToKeyArgumentsConfig) HasOnTargetExists() bool {
+	if o != nil && !IsNil(o.OnTargetExists) {
+		return true
+	}
+
+	return false
+}
+
+// SetOnTargetExists gets a reference to the given OperationTargetExistsMode and assigns it to the OnTargetExists field.
+func (o *DuplicateKeyValueToKeyArgumentsConfig) SetOnTargetExists(v OperationTargetExistsMode) {
+	o.OnTargetExists = &v
+}
+
 func (o DuplicateKeyValueToKeyArgumentsConfig) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -122,6 +155,9 @@ func (o DuplicateKeyValueToKeyArgumentsConfig) ToMap() (map[string]interface{}, 
 	}
 	if !IsNil(o.NewKey) {
 		toSerialize["new_key"] = o.NewKey
+	}
+	if !IsNil(o.OnTargetExists) {
+		toSerialize["on_target_exists"] = o.OnTargetExists
 	}
 	return toSerialize, nil
 }

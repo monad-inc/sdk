@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from monad.models.operation_target_exists_mode import OperationTargetExistsMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +32,8 @@ class HashArgumentsConfig(BaseModel):
     algorithm: Optional[StrictStr] = Field(default=None, description="Hash algorithm")
     fields: Optional[List[StrictStr]] = Field(default=None, description="Fields to hash, in order; empty hashes the whole record")
     key: Optional[StrictStr] = Field(default=None, description="Key to store the resulting hash in")
-    __properties: ClassVar[List[str]] = ["algorithm", "fields", "key"]
+    on_target_exists: Optional[OperationTargetExistsMode] = None
+    __properties: ClassVar[List[str]] = ["algorithm", "fields", "key", "on_target_exists"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,7 +88,8 @@ class HashArgumentsConfig(BaseModel):
         _obj = cls.model_validate({
             "algorithm": obj.get("algorithm"),
             "fields": obj.get("fields"),
-            "key": obj.get("key")
+            "key": obj.get("key"),
+            "on_target_exists": obj.get("on_target_exists")
         })
         return _obj
 

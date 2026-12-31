@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from monad.models.operation_target_exists_mode import OperationTargetExistsMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,8 +31,9 @@ class RenameKeyWhereValueEqArgumentsConfig(BaseModel):
     """ # noqa: E501
     key: Optional[StrictStr] = Field(default=None, description="The key to rename")
     new_key: Optional[StrictStr] = Field(default=None, description="The new key to rename to")
+    on_target_exists: Optional[OperationTargetExistsMode] = None
     value: Optional[Any] = None
-    __properties: ClassVar[List[str]] = ["key", "new_key", "value"]
+    __properties: ClassVar[List[str]] = ["key", "new_key", "on_target_exists", "value"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +93,7 @@ class RenameKeyWhereValueEqArgumentsConfig(BaseModel):
         _obj = cls.model_validate({
             "key": obj.get("key"),
             "new_key": obj.get("new_key"),
+            "on_target_exists": obj.get("on_target_exists"),
             "value": obj.get("value")
         })
         return _obj

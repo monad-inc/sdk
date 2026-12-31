@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Key** | Pointer to **string** | The key to store the timestamp in | [optional] 
+**OnTargetExists** | Pointer to [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 **Value** | Pointer to **interface{}** |  | [optional] 
 **Type** | Pointer to **string** | The new type of the key | [optional] 
 **Columns** | Pointer to **map[string]string** | Custom CEF-key -&gt; output-column map; entries override the preset. | [optional] 
@@ -93,6 +94,31 @@ SetKey sets Key field to given value.
 `func (o *RoutesTransformOperationArguments) HasKey() bool`
 
 HasKey returns a boolean if a field has been set.
+
+### GetOnTargetExists
+
+`func (o *RoutesTransformOperationArguments) GetOnTargetExists() OperationTargetExistsMode`
+
+GetOnTargetExists returns the OnTargetExists field if non-nil, zero value otherwise.
+
+### GetOnTargetExistsOk
+
+`func (o *RoutesTransformOperationArguments) GetOnTargetExistsOk() (*OperationTargetExistsMode, bool)`
+
+GetOnTargetExistsOk returns a tuple with the OnTargetExists field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOnTargetExists
+
+`func (o *RoutesTransformOperationArguments) SetOnTargetExists(v OperationTargetExistsMode)`
+
+SetOnTargetExists sets OnTargetExists field to given value.
+
+### HasOnTargetExists
+
+`func (o *RoutesTransformOperationArguments) HasOnTargetExists() bool`
+
+HasOnTargetExists returns a boolean if a field has been set.
 
 ### GetValue
 

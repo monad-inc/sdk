@@ -38,6 +38,7 @@ class TestCreateKeyValueIfKeyValueArgumentsConfig(unittest.TestCase):
             return CreateKeyValueIfKeyValueArgumentsConfig(
                 key = '',
                 key_to_watch = '',
+                on_target_exists = 'overwrite',
                 value = None,
                 value_to_watch = None
             )

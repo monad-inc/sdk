@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.OperationTargetExistsMode;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -60,6 +61,11 @@ public class CreateKeyValueIfKeyValueArgumentsConfig {
   @SerializedName(SERIALIZED_NAME_KEY_TO_WATCH)
   @javax.annotation.Nullable
   private String keyToWatch;
+
+  public static final String SERIALIZED_NAME_ON_TARGET_EXISTS = "on_target_exists";
+  @SerializedName(SERIALIZED_NAME_ON_TARGET_EXISTS)
+  @javax.annotation.Nullable
+  private OperationTargetExistsMode onTargetExists;
 
   public static final String SERIALIZED_NAME_VALUE = "value";
   @SerializedName(SERIALIZED_NAME_VALUE)
@@ -109,6 +115,25 @@ public class CreateKeyValueIfKeyValueArgumentsConfig {
 
   public void setKeyToWatch(@javax.annotation.Nullable String keyToWatch) {
     this.keyToWatch = keyToWatch;
+  }
+
+
+  public CreateKeyValueIfKeyValueArgumentsConfig onTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+    return this;
+  }
+
+  /**
+   * Get onTargetExists
+   * @return onTargetExists
+   */
+  @javax.annotation.Nullable
+  public OperationTargetExistsMode getOnTargetExists() {
+    return onTargetExists;
+  }
+
+  public void setOnTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
   }
 
 
@@ -162,6 +187,7 @@ public class CreateKeyValueIfKeyValueArgumentsConfig {
     CreateKeyValueIfKeyValueArgumentsConfig createKeyValueIfKeyValueArgumentsConfig = (CreateKeyValueIfKeyValueArgumentsConfig) o;
     return Objects.equals(this.key, createKeyValueIfKeyValueArgumentsConfig.key) &&
         Objects.equals(this.keyToWatch, createKeyValueIfKeyValueArgumentsConfig.keyToWatch) &&
+        Objects.equals(this.onTargetExists, createKeyValueIfKeyValueArgumentsConfig.onTargetExists) &&
         Objects.equals(this.value, createKeyValueIfKeyValueArgumentsConfig.value) &&
         Objects.equals(this.valueToWatch, createKeyValueIfKeyValueArgumentsConfig.valueToWatch);
   }
@@ -172,7 +198,7 @@ public class CreateKeyValueIfKeyValueArgumentsConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, keyToWatch, value, valueToWatch);
+    return Objects.hash(key, keyToWatch, onTargetExists, value, valueToWatch);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -188,6 +214,7 @@ public class CreateKeyValueIfKeyValueArgumentsConfig {
     sb.append("class CreateKeyValueIfKeyValueArgumentsConfig {\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("    keyToWatch: ").append(toIndentedString(keyToWatch)).append("\n");
+    sb.append("    onTargetExists: ").append(toIndentedString(onTargetExists)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    valueToWatch: ").append(toIndentedString(valueToWatch)).append("\n");
     sb.append("}");
@@ -208,7 +235,7 @@ public class CreateKeyValueIfKeyValueArgumentsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("key", "key_to_watch", "value", "value_to_watch"));
+    openapiFields = new HashSet<String>(Arrays.asList("key", "key_to_watch", "on_target_exists", "value", "value_to_watch"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -240,6 +267,10 @@ public class CreateKeyValueIfKeyValueArgumentsConfig {
       }
       if ((jsonObj.get("key_to_watch") != null && !jsonObj.get("key_to_watch").isJsonNull()) && !jsonObj.get("key_to_watch").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `key_to_watch` to be a primitive type in the JSON string but got `%s`", jsonObj.get("key_to_watch").toString()));
+      }
+      // validate the optional field `on_target_exists`
+      if (jsonObj.get("on_target_exists") != null && !jsonObj.get("on_target_exists").isJsonNull()) {
+        OperationTargetExistsMode.validateJsonElement(jsonObj.get("on_target_exists"));
       }
   }
 

@@ -37,6 +37,7 @@ class TestRoutesTransformOperationArguments(unittest.TestCase):
         if include_optional:
             return RoutesTransformOperationArguments(
                 key = '',
+                on_target_exists = 'overwrite',
                 value = None,
                 type = '',
                 columns = {

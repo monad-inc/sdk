@@ -40,7 +40,8 @@ class TestHashArgumentsConfig(unittest.TestCase):
                 fields = [
                     ''
                     ],
-                key = ''
+                key = '',
+                on_target_exists = 'overwrite'
             )
         else:
             return HashArgumentsConfig(

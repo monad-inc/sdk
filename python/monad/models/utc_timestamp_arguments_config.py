@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from monad.models.operation_target_exists_mode import OperationTargetExistsMode
 from monad.models.utc_timestamp_timestamp_format import UtcTimestampTimestampFormat
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,7 +32,8 @@ class UtcTimestampArgumentsConfig(BaseModel):
     """ # noqa: E501
     format: Optional[UtcTimestampTimestampFormat] = None
     key: Optional[StrictStr] = Field(default=None, description="The key to store the timestamp in")
-    __properties: ClassVar[List[str]] = ["format", "key"]
+    on_target_exists: Optional[OperationTargetExistsMode] = None
+    __properties: ClassVar[List[str]] = ["format", "key", "on_target_exists"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,7 +87,8 @@ class UtcTimestampArgumentsConfig(BaseModel):
 
         _obj = cls.model_validate({
             "format": obj.get("format"),
-            "key": obj.get("key")
+            "key": obj.get("key"),
+            "on_target_exists": obj.get("on_target_exists")
         })
         return _obj
 

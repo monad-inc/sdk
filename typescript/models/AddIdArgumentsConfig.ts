@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { OperationTargetExistsMode } from '../models/OperationTargetExistsMode';
 import { HttpFile } from '../http/http';
 
 export class AddIdArgumentsConfig {
@@ -17,6 +18,7 @@ export class AddIdArgumentsConfig {
     * The key to add to the record with id value
     */
     'key'?: string;
+    'onTargetExists'?: OperationTargetExistsMode;
     /**
     * The type of the identifier
     */
@@ -34,6 +36,12 @@ export class AddIdArgumentsConfig {
             "format": ""
         },
         {
+            "name": "onTargetExists",
+            "baseName": "on_target_exists",
+            "type": "OperationTargetExistsMode",
+            "format": ""
+        },
+        {
             "name": "type",
             "baseName": "type",
             "type": "string",
@@ -47,3 +55,5 @@ export class AddIdArgumentsConfig {
     public constructor() {
     }
 }
+
+

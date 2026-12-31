@@ -714,6 +714,7 @@ __all__ = [
     "OperationInformation",
     "OperationLogsSecretsConfig",
     "OperationLogsSettingsConfig",
+    "OperationTargetExistsMode",
     "OracleLoginEventsSecretConfig",
     "OracleLoginEventsSettingsConfig",
     "OracleOciAuditEventsSettingsConfig",
@@ -1834,6 +1835,7 @@ from monad.models.opensearch_settings_config import OpensearchSettingsConfig as 
 from monad.models.operation_information import OperationInformation as OperationInformation
 from monad.models.operation_logs_secrets_config import OperationLogsSecretsConfig as OperationLogsSecretsConfig
 from monad.models.operation_logs_settings_config import OperationLogsSettingsConfig as OperationLogsSettingsConfig
+from monad.models.operation_target_exists_mode import OperationTargetExistsMode as OperationTargetExistsMode
 from monad.models.oracle_login_events_secret_config import OracleLoginEventsSecretConfig as OracleLoginEventsSecretConfig
 from monad.models.oracle_login_events_settings_config import OracleLoginEventsSettingsConfig as OracleLoginEventsSettingsConfig
 from monad.models.oracle_oci_audit_events_settings_config import OracleOciAuditEventsSettingsConfig as OracleOciAuditEventsSettingsConfig

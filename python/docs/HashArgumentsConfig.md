@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **algorithm** | **str** | Hash algorithm | [optional] 
 **fields** | **List[str]** | Fields to hash, in order; empty hashes the whole record | [optional] 
 **key** | **str** | Key to store the resulting hash in | [optional] 
+**on_target_exists** | [**OperationTargetExistsMode**](OperationTargetExistsMode.md) |  | [optional] 
 
 ## Example
 

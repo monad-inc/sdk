@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.OperationTargetExistsMode;
 import org.openapitools.client.model.UtcTimestampTimestampFormat;
 
 import com.google.gson.Gson;
@@ -60,6 +61,11 @@ public class UtcTimestampArgumentsConfig {
   @SerializedName(SERIALIZED_NAME_KEY)
   @javax.annotation.Nullable
   private String key;
+
+  public static final String SERIALIZED_NAME_ON_TARGET_EXISTS = "on_target_exists";
+  @SerializedName(SERIALIZED_NAME_ON_TARGET_EXISTS)
+  @javax.annotation.Nullable
+  private OperationTargetExistsMode onTargetExists;
 
   public UtcTimestampArgumentsConfig() {
   }
@@ -102,6 +108,25 @@ public class UtcTimestampArgumentsConfig {
   }
 
 
+  public UtcTimestampArgumentsConfig onTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+    return this;
+  }
+
+  /**
+   * Get onTargetExists
+   * @return onTargetExists
+   */
+  @javax.annotation.Nullable
+  public OperationTargetExistsMode getOnTargetExists() {
+    return onTargetExists;
+  }
+
+  public void setOnTargetExists(@javax.annotation.Nullable OperationTargetExistsMode onTargetExists) {
+    this.onTargetExists = onTargetExists;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -113,12 +138,13 @@ public class UtcTimestampArgumentsConfig {
     }
     UtcTimestampArgumentsConfig utcTimestampArgumentsConfig = (UtcTimestampArgumentsConfig) o;
     return Objects.equals(this.format, utcTimestampArgumentsConfig.format) &&
-        Objects.equals(this.key, utcTimestampArgumentsConfig.key);
+        Objects.equals(this.key, utcTimestampArgumentsConfig.key) &&
+        Objects.equals(this.onTargetExists, utcTimestampArgumentsConfig.onTargetExists);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(format, key);
+    return Objects.hash(format, key, onTargetExists);
   }
 
   @Override
@@ -127,6 +153,7 @@ public class UtcTimestampArgumentsConfig {
     sb.append("class UtcTimestampArgumentsConfig {\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
+    sb.append("    onTargetExists: ").append(toIndentedString(onTargetExists)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -145,7 +172,7 @@ public class UtcTimestampArgumentsConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("format", "key"));
+    openapiFields = new HashSet<String>(Arrays.asList("format", "key", "on_target_exists"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -178,6 +205,10 @@ public class UtcTimestampArgumentsConfig {
       }
       if ((jsonObj.get("key") != null && !jsonObj.get("key").isJsonNull()) && !jsonObj.get("key").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("key").toString()));
+      }
+      // validate the optional field `on_target_exists`
+      if (jsonObj.get("on_target_exists") != null && !jsonObj.get("on_target_exists").isJsonNull()) {
+        OperationTargetExistsMode.validateJsonElement(jsonObj.get("on_target_exists"));
       }
   }
 

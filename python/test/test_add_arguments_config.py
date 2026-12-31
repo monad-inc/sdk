@@ -37,6 +37,7 @@ class TestAddArgumentsConfig(unittest.TestCase):
         if include_optional:
             return AddArgumentsConfig(
                 key = '',
+                on_target_exists = 'overwrite',
                 value = None
             )
         else:

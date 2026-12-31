@@ -78,6 +78,9 @@
                         "description": "The key to add to the record",
                         "type": "string"
                     },
+                    "on_target_exists": {
+                        "$ref": "#/components/schemas/operation.TargetExistsMode"
+                    },
                     "value": {
                         "description": "The value to add to the record"
                     }
@@ -89,6 +92,9 @@
                     "key": {
                         "description": "The key to add to the record with id value",
                         "type": "string"
+                    },
+                    "on_target_exists": {
+                        "$ref": "#/components/schemas/operation.TargetExistsMode"
                     },
                     "type": {
                         "description": "The type of the identifier",
@@ -4201,6 +4207,9 @@
                     "on_parse_error": {
                         "$ref": "#/components/schemas/convert_timestamp.ParseErrorMode"
                     },
+                    "on_target_exists": {
+                        "$ref": "#/components/schemas/operation.TargetExistsMode"
+                    },
                     "source_format": {
                         "$ref": "#/components/schemas/convert_timestamp.TimestampFormat"
                     },
@@ -4403,6 +4412,9 @@
                     "key_to_watch": {
                         "description": "The key to watch for",
                         "type": "string"
+                    },
+                    "on_target_exists": {
+                        "$ref": "#/components/schemas/operation.TargetExistsMode"
                     },
                     "value": {
                         "description": "The value to add to the record"
@@ -5467,6 +5479,9 @@
                     "new_key": {
                         "description": "The new key to duplicate the value to",
                         "type": "string"
+                    },
+                    "on_target_exists": {
+                        "$ref": "#/components/schemas/operation.TargetExistsMode"
                     }
                 },
                 "type": "object"
@@ -7209,6 +7224,9 @@
                     "key": {
                         "description": "Key to store the resulting hash in",
                         "type": "string"
+                    },
+                    "on_target_exists": {
+                        "$ref": "#/components/schemas/operation.TargetExistsMode"
                     }
                 },
                 "type": "object"
@@ -9383,6 +9401,9 @@
                     "new_key": {
                         "description": "The key to store the result of the multiplication",
                         "type": "string"
+                    },
+                    "on_target_exists": {
+                        "$ref": "#/components/schemas/operation.TargetExistsMode"
                     },
                     "value": {
                         "description": "The value to multiply with"
@@ -13546,6 +13567,23 @@
                 },
                 "type": "object"
             },
+            "operation.TargetExistsMode": {
+                "description": "What to do when the target key already exists",
+                "enum": [
+                    "overwrite",
+                    "skip",
+                    "fail"
+                ],
+                "type": "string",
+                "x-enum-comments": {
+                    "OnTargetExistsOverwrite": "default"
+                },
+                "x-enum-varnames": [
+                    "OnTargetExistsOverwrite",
+                    "OnTargetExistsSkip",
+                    "OnTargetExistsFail"
+                ]
+            },
             "operation_logs.SecretsConfig": {
                 "description": "Zoom Operation Logs secrets",
                 "properties": {
@@ -14710,6 +14748,9 @@
                     "new_key": {
                         "description": "The new key to rename to",
                         "type": "string"
+                    },
+                    "on_target_exists": {
+                        "$ref": "#/components/schemas/operation.TargetExistsMode"
                     }
                 },
                 "type": "object"
@@ -14723,6 +14764,9 @@
                     "new_key": {
                         "description": "The new key to rename to",
                         "type": "string"
+                    },
+                    "on_target_exists": {
+                        "$ref": "#/components/schemas/operation.TargetExistsMode"
                     },
                     "value": {
                         "description": "The value to check for"
@@ -22121,6 +22165,9 @@
                     "key": {
                         "description": "The key to store the timestamp in",
                         "type": "string"
+                    },
+                    "on_target_exists": {
+                        "$ref": "#/components/schemas/operation.TargetExistsMode"
                     }
                 },
                 "type": "object"

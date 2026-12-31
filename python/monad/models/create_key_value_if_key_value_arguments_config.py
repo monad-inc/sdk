@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from monad.models.operation_target_exists_mode import OperationTargetExistsMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,9 +31,10 @@ class CreateKeyValueIfKeyValueArgumentsConfig(BaseModel):
     """ # noqa: E501
     key: Optional[StrictStr] = Field(default=None, description="The key to add to the record")
     key_to_watch: Optional[StrictStr] = Field(default=None, description="The key to watch for")
+    on_target_exists: Optional[OperationTargetExistsMode] = None
     value: Optional[Any] = None
     value_to_watch: Optional[Any] = None
-    __properties: ClassVar[List[str]] = ["key", "key_to_watch", "value", "value_to_watch"]
+    __properties: ClassVar[List[str]] = ["key", "key_to_watch", "on_target_exists", "value", "value_to_watch"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,6 +99,7 @@ class CreateKeyValueIfKeyValueArgumentsConfig(BaseModel):
         _obj = cls.model_validate({
             "key": obj.get("key"),
             "key_to_watch": obj.get("key_to_watch"),
+            "on_target_exists": obj.get("on_target_exists"),
             "value": obj.get("value"),
             "value_to_watch": obj.get("value_to_watch")
         })
